@@ -34,7 +34,7 @@ deploy_dev:
     chmod 600 ~/.ssh
 
     ssh -p22 deployer@185.212.47.198 << 'EOF'
-      cd /srv/adev/arc-web
+      cd /srv/arc-web
       git pull origin dev
 
       docker compose -f docker-compose.dev.yml build --no-cache
