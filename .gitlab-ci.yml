@@ -36,12 +36,11 @@ deploy_dev:
     ssh -p22 deployer@185.212.47.198 << 'EOF'
       cd /srv/adev/arc-web
       git pull origin dev
-      cd ..
+
       docker compose -f docker-compose.dev.yml build --no-cache
       docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up -d
-      docker compose -f docker-compose.dev.yml ps -a
-      docker logs adev-wallet-1 --follow
+      docker compose -f docker-compose.dev.yml up
+      docker logs arc-web-wallet-1 --follow
     EOF
   only:
     refs:
