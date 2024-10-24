@@ -1,8 +1,10 @@
+---
 services:
   wallet:
     build:
       context: .
       dockerfile: Dockerfile
+      pull_policy: always
       # args:
       #   - VITE_BE_URL=${VITE_BE_URL}
       #   - VITE_FE_URL=${VITE_FE_URL}
@@ -32,7 +34,5 @@ services:
     #   - VITE_TON_PINCODE_SALT=${VITE_TON_PINCODE_SALT}
     #   - VITE_P2P_BE_URL=${VITE_P2P_BE_URL}
     volumes:
-      - ./frontend:/apps/main/dist/
+      - ./frontend:/arc-web/apps/main/dist/
       # - ./.env:/architecton/.env
-
-
