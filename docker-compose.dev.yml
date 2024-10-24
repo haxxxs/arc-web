@@ -4,7 +4,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      pull_policy: always
       # args:
       #   - VITE_BE_URL=${VITE_BE_URL}
       #   - VITE_FE_URL=${VITE_FE_URL}
