@@ -1,6 +1,6 @@
 FROM node:20 AS build
 
-WORKDIR /apps
+WORKDIR /
 COPY . .
 # COPY package*.json .
 
