@@ -186,7 +186,7 @@ const AuthLayer = () => {
 
   // инициализация нашего глобального состояния авторизации или сдк объекта должна быть выше, то есть внутри роутов авторизации мы будем к нему обращаться и менять его состояние
 
-  return <Router>{activeWallet ? <MainRoutes /> : <RegisterRoutes />}</Router>;
+  return <Router basename="/wallet">{activeWallet ? <MainRoutes /> : <RegisterRoutes />}</Router>;
 };
 
 AuthLayer.displayName = "AuthLayer";
