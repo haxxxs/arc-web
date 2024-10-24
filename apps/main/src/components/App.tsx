@@ -5,18 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  bindMiniAppCSSVars,
-  bindThemeParamsCSSVars,
-  bindViewportCSSVars,
-  SDKProvider,
-  useBackButton,
-  useLaunchParams,
-  useMainButton,
-  useMiniApp,
-  useThemeParams,
-  useViewport,
-} from "@telegram-apps/sdk-react";
+import { SDKProvider, useBackButton, useLaunchParams, useMainButton, useViewport } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useSetAtom } from "jotai/react";
 
@@ -86,7 +75,7 @@ const RegisterWelcome = React.lazy(() =>
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 60000, // 1 min
+      staleTime: 30000, // 30 sec
       refetchOnWindowFocus: false,
       refetchOnMount: false,
     },
@@ -105,41 +94,17 @@ export const App = () => (
 
 const TWALayer = () => {
   const lp = useLaunchParams();
-  const miniApp = useMiniApp();
-  const themeParams = useThemeParams();
   const viewport = useViewport();
 
-  // Enable debug mode to see all the methods sent and events received.
+  // NOTE: Enable debug mode to see all the methods sent and events received.
   useEffect(() => {
     if (lp.initData?.startParam === "debug") {
       import("eruda").then((lib) => lib.default.init());
     }
   }, [lp.initData?.startParam]);
 
-  useEffect(() => bindMiniAppCSSVars(miniApp, themeParams), [miniApp, themeParams]);
+  if (!viewport) return <PageLoader />;
 
-  useEffect(() => bindThemeParamsCSSVars(themeParams), [themeParams]);
-
-  useEffect(() => viewport && bindViewportCSSVars(viewport), [viewport]);
-
-  useEffect(() => {
-    if (!viewport) return;
-
-    const handler = (height: number) => {
-      document.documentElement.style.setProperty("--app-height", `${height}px`);
-    };
-
-    viewport.on("change:height", handler);
-
-    return () => {
-      viewport.off("change:height", handler);
-    };
-  }, [viewport]);
-
-  if (!viewport) return null; // TODO: Loader
-
-  // TODO: все взаимодействия со стилями тут (Сетаем тему например)
-  // TODO: также, если будем хранить в глобальном сторе наш core SDK объект, то конеткст/стор будем инициалиизровать тут.
   return <I18NLayer />;
 };
 
@@ -433,6 +398,7 @@ const InitTelegramDataListener = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lp.initData?.user?.languageCode]);
+
   return null;
 };
 
