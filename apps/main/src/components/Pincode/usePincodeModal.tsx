@@ -62,15 +62,15 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
           return;
         }
 
-        let mnemonic: string[];
-
         try {
-          mnemonic = await decodePrivateKeyByPin(list[0].encodedMnemonics, pin);
+          // NOTE: вызов исключительно для проверки, если пинкод неверный, то будет ошибка
+          await decodePrivateKeyByPin(list[0].encodedMnemonics, pin);
 
           if (resolvePromise) {
-            resolvePromise(mnemonic);
+            resolvePromise(pin);
             setResolvePromise(null);
           }
+
           setIsOpen(false);
         } catch (err) {
           console.error("Error unhashing or sending:", err);
