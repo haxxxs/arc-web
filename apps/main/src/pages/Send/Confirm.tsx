@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -9,13 +8,11 @@ import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useCreateSendJettonTransfer } from "@/api/node/useGenerateSend";
+import { useTransferBuilder } from "@/api/node/useTransferBuilder";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-import { formatToNano } from "@/utils/format";
-import { isNativeAddress, NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
-import { isValidAddress } from "@/utils/isValidAddress";
+import { isNativeAddress } from "@/utils/isNativeAddress";
 
 const comment = false;
 
@@ -30,103 +27,77 @@ export const Confirm = ({
 }) => {
   const navigate = useNavigate();
 
+  const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const activeWallet = useTonWallet();
-  const { data: asset } = useAssetDetails(assetAddress);
 
-  const canSend = useMemo(
-    () => isValidAddress(toAddress) && isValidAddress(assetAddress) && !Number.isNaN(Number(amount) && !!activeWallet),
-    [toAddress, assetAddress, amount, activeWallet],
-  );
+  const { data: asset, isFetching: isFetchingAsset } = useAssetDetails(assetAddress);
 
-  const { data: transfer, isFetching: isTransferFetching } = useCreateSendJettonTransfer({
+  const { transfer, isFetching } = useTransferBuilder({
     toAddress,
     fromAsset: assetAddress,
-    amount: !Number.isNaN(Number(amount)) ? formatToNano(amount, asset?.asset.decimals).toString() : "",
+    amount,
   });
 
   const send = useSendTransaction();
-  const { promptPincode, PincodeModalComponent } = usePincodeModal();
 
   const handleSend = async () => {
-    if (canSend) {
-      let mnemonics: string[] | null;
+    if (!transfer || !activeWallet) {
+      toast.error("We couldn't send the transaction. Please try again.", {
+        id: "error-send-transaction",
+      });
 
-      try {
-        mnemonics = await promptPincode("decode");
+      return;
+    }
 
-        if (mnemonics) {
-          if (isNativeAddress(assetAddress)) {
-            send.mutate(
-              {
-                publicKey: activeWallet!.publicKey,
-                mnemonics,
-                walletVersion: activeWallet!.walletVersion,
+    try {
+      const mnemonics = await promptPincode("decode");
 
-                value: formatToNano(amount, asset?.asset.decimals),
-                to: Address.parse(toAddress),
-              },
-              {
-                onError: (error) => {
-                  toast.error(
-                    error instanceof Error ? error.message : "We couldn't send the transaction. Please try again.",
-                    {
-                      id: "error-send-transaction",
-                    },
-                  );
-                },
-              },
-            );
-          } else {
-            if (!transfer) {
-              toast.error("We couldn't send the transaction. Please try again.", {
-                id: "error-send-transaction",
-              });
-              return;
-            }
+      if (mnemonics) {
+        await send.mutateAsync(
+          {
+            publicKey: activeWallet.publicKey,
+            mnemonics,
+            walletVersion: activeWallet.walletVersion,
 
-            send.mutate(
-              {
-                publicKey: activeWallet!.publicKey,
-                mnemonics,
-                walletVersion: activeWallet!.walletVersion,
+            value: BigInt(transfer.value),
+            to: Address.parse(transfer.to),
+            body: transfer.body,
+            mode: transfer.mode,
+          },
+          {
+            onError: (error) => {
+              console.error(error);
+              toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+            },
+          },
+        );
 
-                value: BigInt(transfer.value),
-                to: Address.parse(transfer.to),
-                body: transfer.body,
-                mode: transfer.mode,
-              },
-              {
-                onError: (error) => {
-                  toast.error(
-                    error instanceof Error ? error.message : "We couldn't send the transaction. Please try again.",
-                    {
-                      id: "error-send-transaction",
-                    },
-                  );
-                },
-              },
-            );
-          }
-          navigate(`/`);
-          return;
-        }
-
-        console.error("No mnemonics provided");
-      } catch (error) {
-        console.error("Error unhashing or sending:", error);
+        navigate(`/`);
+        return;
       }
+
+      console.error("No mnemonics provided");
+    } catch (error) {
+      console.error(error);
+      toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
     }
   };
 
-  const averageFee = assetAddress === NATIVE_TON_ADDRESS ? 0.0055 : 0.037;
+  const generationFailed = !activeWallet || (!transfer && !isFetching);
+
+  const averageFee = isNativeAddress(assetAddress) ? 0.0055 : 0.037;
+
+  const currency = isFetchingAsset ? (
+    <div className="bg-separator h-4 w-12 animate-pulse rounded-2xl" />
+  ) : (
+    <div className="flex items-center gap-2">
+      <span>{asset?.asset.symbol}</span>
+      <img src={asset?.asset.image_url} alt={asset?.asset.symbol} className="h-4 w-4 rounded-full" />
+    </div>
+  );
 
   return (
-    <ShowMainButton
-      hidden={!canSend || (!isTransferFetching && !transfer && !isNativeAddress(assetAddress))}
-      onClick={handleSend}
-      title="Confirm"
-      loading={isTransferFetching}
-    >
+    <ShowMainButton hidden={generationFailed} onClick={handleSend} title="Confirm" loading={isFetching}>
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">
           <ArrowCircleUp2Icon className="bg-accent flex h-8 w-8 items-center justify-center rounded-full stroke-white p-1" />
@@ -138,7 +109,7 @@ export const Confirm = ({
 
         <List>
           <ListItem leftTopText="Recipient" rightTopText={trimAddress(toAddress)} withSeparator />
-          <ListItem leftTopText="Currency" rightTopText={asset?.asset.symbol} withSeparator />
+          <ListItem leftTopText="Currency" rightTopText={currency} withSeparator />
           {!Number.isNaN(Number(amount)) && (
             <ListItem leftTopText="Amount" rightTopText={Number(amount)} withSeparator />
           )}
@@ -146,12 +117,8 @@ export const Confirm = ({
           {comment && <ListItem leftTopText="Comment" rightTopText="In process" withSeparator />}
         </List>
 
-        {!canSend && (
-          <div className="text-negative text-headline p-2">Please enter valid address, asset and amount</div>
-        )}
-        {!isTransferFetching && !transfer && !isNativeAddress(assetAddress) && (
-          <div className="text-negative text-headline p-2">Error when create transaction body</div>
-        )}
+        {generationFailed && <div className="text-negative text-headline p-2">Error when create transaction body</div>}
+
         {PincodeModalComponent}
       </div>
     </ShowMainButton>

@@ -47,7 +47,7 @@ export const WalletHistory = () => {
       >
         {history.slice(0, 4).map((tx) => (
           <ListItem
-            key={tx.utime}
+            key={tx.utime + tx.type}
             leftIcon={
               tx.type === "in" ? (
                 <ArrowCircleDown2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />

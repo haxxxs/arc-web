@@ -25,4 +25,5 @@ export const useAssetsList = (walletAddress: string | undefined) =>
     staleTime: 60000,
     gcTime: 300000,
     select: (data) => data.filter((asset) => !asset.mintless),
+    refetchInterval: 10000,
   });

@@ -12,6 +12,7 @@ interface Options {
   fromAsset: string; // "kQDJ4yZlYHbwbUtFAtyk7YOMt7cWUY-Hk0TB9-pg2ZOxHMMf" -- ARC Testnet
   amount: string;
   forwardTonAmount?: string;
+  enabled?: boolean;
 }
 
 interface SendJettonTransferRequest {
@@ -26,7 +27,7 @@ interface SendJettonTransferRequest {
   forward_payload: string;
 }
 
-interface SendJettonTransferResponse {
+export interface SendJettonTransferResponse {
   to: string;
   body: string;
   value: number;
@@ -34,42 +35,49 @@ interface SendJettonTransferResponse {
   body_hash: string;
 }
 
-export const useCreateSendJettonTransfer = (options: Options) => {
+export const useBuildJettonCreateTransfer = ({
+  toAddress,
+  fromAsset,
+  amount,
+  forwardTonAmount,
+  enabled = true,
+}: Options) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
 
   return useQuery({
-    queryKey: ["sendArc", options],
+    queryKey: ["buildJettonCreateTransfer", toAddress, fromAsset, amount, forwardTonAmount],
     queryFn: async () => {
       try {
         if (!activeWallet) {
           throw new Error("No active wallet");
         }
 
+        const body = {
+          user_wallet: activeWallet?.address.toString(),
+          destination_user_wallet: toAddress,
+
+          from_asset: fromAsset,
+          amount,
+
+          response_destination: toAddress,
+          forward_ton_amount: forwardTonAmount,
+        };
+
         const response = await nodeAxiosInstance.post<
           SendJettonTransferRequest,
           AxiosResponse<SendJettonTransferResponse>
-        >(
-          "/builder/jetton/create-transfer",
-          {
-            user_wallet: activeWallet?.address.toString(),
-            destination_user_wallet: options.toAddress,
-            from_asset: options.fromAsset,
-            amount: options.amount,
-            response_destination: options.toAddress,
-            forward_ton_amount: options.forwardTonAmount,
-          },
-          { baseURL: getArcNodeBaseUrl(network) },
-        );
+        >("api/v2/node/builder/jetton/create-transfer", body, { baseURL: getArcNodeBaseUrl(network) });
 
         return response.data;
       } catch (err) {
-        toast.error(err instanceof Error ? err.message : "We couldn't generate the transaction. Please try again.", {
-          id: "error-create-transfer",
+        console.error(err);
+        toast.error("We couldn't generate the transaction. Please try again.", {
+          id: "error-build-jetton-create-transfer",
         });
         return null;
       }
     },
-    enabled: !!options.toAddress && !!options.fromAsset && !!options.amount,
+    enabled: !!toAddress && !!fromAsset && !!amount && enabled,
   });
 };

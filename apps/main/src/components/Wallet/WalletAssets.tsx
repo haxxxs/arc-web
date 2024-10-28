@@ -1,10 +1,12 @@
 import { memo, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
+import { AppRoute } from "@/routes";
 import { formatFromNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
@@ -29,8 +31,7 @@ const useAssetInfo = ({
   const balance = useMemo(() => {
     if (!data || isError || isLoading) return undefined;
 
-    const decimals = data.asset.decimals || 9;
-    const numBalance = formatFromNano(nanoBalance, decimals);
+    const numBalance = formatFromNano(nanoBalance, data.asset.decimals);
 
     return numBalance.toString();
   }, [nanoBalance, data, isError, isLoading]);
@@ -65,6 +66,7 @@ interface AssetItemProps {
 }
 
 const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
+  const navigate = useNavigate();
   const { assetName, assetIcon, priceUsd, fullPriceUsd, isLoading, isError, amount } = useAssetInfo({
     type,
     address,
@@ -83,9 +85,12 @@ const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
       rightTopText={<p className="font-medium">{amount}</p>}
       rightBottomText={`$ ${fullPriceUsd}`}
       withSeparator
+      onClick={() => navigate(`${AppRoute.send}?assetAddress=${type === "native" ? NATIVE_TON_ADDRESS : address}`)}
     />
   );
 });
+
+AssetItem.displayName = "AssetItem";
 
 // ---------------------------------------------------------------------------------------------------------------------
 interface WalletAssetsProps {
@@ -128,5 +133,3 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
     </div>
   );
 };
-
-AssetItem.displayName = "AssetItem";

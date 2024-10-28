@@ -67,6 +67,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
               "text-negative": !isEnoughBalance,
             })}
             value={amount}
+            decimals={asset?.asset.decimals}
             onChange={(value) => setAmount(value)}
           />
           <div
@@ -105,19 +106,20 @@ interface TokenAmountInputProps {
   className?: string;
   onChange: (value: string) => void;
   value: string;
+  decimals?: number;
   placeholder?: string;
 }
 
 const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
-  ({ className, onChange, value, placeholder }, ref) => {
+  ({ className, onChange, value, decimals = 9, placeholder }, ref) => {
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       let newValue = event.target.value;
 
-      // Заменяем запятую на точку
       newValue = newValue.replace(",", ".");
 
-      // Проверяем, что введено допустимое число
-      if (/^(\d*\.?\d{0,6})$/.test(newValue) || newValue === "") {
+      const regex = new RegExp(`^(\\d*\\.?\\d{0,${decimals}})$`);
+
+      if (regex.test(newValue) || newValue === "") {
         onChange(newValue);
       }
     };

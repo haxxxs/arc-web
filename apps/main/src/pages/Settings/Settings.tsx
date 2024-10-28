@@ -28,6 +28,12 @@ export const Settings: React.FC = () => {
           }
         />
       </List>
+
+      {network === "testnet" && (
+        <div className="text-negative text-headline p-2">
+          At this moment, assets and sending transactions are not available on testnet
+        </div>
+      )}
     </div>
   );
 };

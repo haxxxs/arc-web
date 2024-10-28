@@ -8,8 +8,6 @@ import { getWalletContract } from "../utils/getWalletContract";
 import { useTonClient } from "./useTonClient";
 
 interface MutateOptions {
-  // TODO: useActiveWallet
-  // TODO: will be hashed key
   mnemonics: string[];
   publicKey: string;
   walletVersion: "V5R1" | "V4";
@@ -44,16 +42,8 @@ export const useSendTransaction = ({ network }: Options = {}) => {
 
       const contract = tonClient.open(wallet);
 
-      // TODO: remove (hack for avoiding node 429 error)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // TODO: add check for seqno, need storing in global state
       const seqnoCurrent: number = await contract.getSeqno();
-
-      if (options.lastSeqno && seqnoCurrent !== options.lastSeqno) {
-        throw new Error("Seqno is not current");
-      }
-
-      // TODO: if toAddress is not deployed, add TON?
-
       // setLastSeqno
 
       // @ts-ignore
@@ -70,15 +60,7 @@ export const useSendTransaction = ({ network }: Options = {}) => {
         ],
       });
 
-      // TODO: remove (hack for avoiding node 429 error)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      const trx = await contract.send(transfer);
-
-      // const hash = Buffer.from(`${options.to.toString()}.${seqnoCurrent}`, "utf-8").toString("hex");
-
-      console.log({ trx });
-      // dispatch(setExpiration());
+      await contract.send(transfer);
 
       return transfer;
     },
