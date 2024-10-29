@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { type Address } from "@ton/core";
 
-import { useTonClient } from "@/hooks/useTonClient";
+import { useTonClient } from "./useTonClient";
 
 interface Options {
   address: Address;

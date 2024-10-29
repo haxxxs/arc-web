@@ -4,8 +4,8 @@ import { useMutation } from "@tanstack/react-query";
 import { Cell, internal, SendMode } from "@ton/core";
 import { mnemonicToPrivateKey } from "@ton/crypto";
 
-import { useTonClient } from "@/hooks/useTonClient";
-import { getWalletContract } from "@/utils/getWalletContract";
+import { getWalletContract } from "../utils/getWalletContract";
+import { useTonClient } from "./useTonClient";
 
 interface MutateOptions {
   mnemonics: string[];

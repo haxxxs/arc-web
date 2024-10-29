@@ -3,8 +3,8 @@ import { useMemo } from "react";
 import { Address } from "@ton/core";
 import { useAtomValue } from "jotai";
 
-import { useNetwork } from "@/hooks/useNetwork";
-import { activeWalletAtom } from "@/state/keys";
+import { activeWalletAtom } from "../state/keys";
+import { useNetwork } from "./useNetwork";
 
 export const useTonWallet = () => {
   const walletInfo = useAtomValue(activeWalletAtom);

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 
 import { useAtom } from "jotai";
 
-import { networkAtom } from "@/state/network";
+import { networkAtom } from "../state/network";
 
 export const useNetwork = () => {
   const [network, setNetwork] = useAtom(networkAtom);
