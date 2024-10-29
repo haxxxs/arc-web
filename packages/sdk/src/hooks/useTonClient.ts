@@ -2,7 +2,7 @@ import { getHttpEndpoint } from "@orbs-network/ton-access";
 import { useQuery } from "@tanstack/react-query";
 import { TonClient } from "@ton/ton";
 
-import { useNetwork } from "./useNetwork";
+import { useNetwork } from "@/hooks/useNetwork";
 
 const MAINNET_NODE_1 = "https://tonb.architecton.site/jsonRPC/";
 const MAINNET_NODE_2 = "https://toncenter.com/api/v2/jsonRPC";

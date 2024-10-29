@@ -5,9 +5,9 @@ import { type UUID } from "crypto";
 import { mnemonicToPrivateKey } from "@ton/crypto";
 import { useAtom } from "jotai";
 
-import { activeWalletIdAtom, storedWalletsAtom, walletsCounterAtom } from "../state/keys";
-import { getWalletContract } from "../utils/getWalletContract";
-import { encodePrivateKeyByPin } from "../utils/pincode";
+import { activeWalletIdAtom, storedWalletsAtom, walletsCounterAtom } from "@/state/keys";
+import { getWalletContract } from "@/utils/getWalletContract";
+import { encodePrivateKeyByPin } from "@/utils/pincode";
 
 export const useTonWallets = () => {
   const [wallets, setWallets] = useAtom(storedWalletsAtom);
