@@ -1,8 +1,8 @@
-import { memo } from "react";
+import * as React from "react";
 
 import { cn } from "@/utils/cn";
 
-interface ButtonProps {
+export interface ButtonProps {
   icon: React.ElementType;
   label?: string;
   disabled?: boolean;
@@ -10,7 +10,7 @@ interface ButtonProps {
   className?: string;
 }
 
-export const Button = memo(({ icon: Icon, label, disabled, onClick, className }: ButtonProps) => (
+export const Button = React.memo(({ icon: Icon, label, disabled, onClick, className }: ButtonProps) => (
   <button
     type="button"
     className={cn(
