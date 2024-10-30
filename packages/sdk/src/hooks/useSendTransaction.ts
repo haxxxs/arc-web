@@ -42,12 +42,12 @@ export const useSendTransaction = ({ network }: Options = {}) => {
 
       const contract = tonClient.open(wallet);
 
-      // TODO: add check for seqno, need storing in global state
+      // TODO: add check for seqno, need storing in global state (seqnoCurrent needs to be larger than lastSeqno)
       const seqnoCurrent: number = await contract.getSeqno();
       // setLastSeqno
 
-      // @ts-ignore
-      const transfer = await contract.createTransfer({
+      // @ts-expect-error too hard to create correct typing between different wallet versions
+      const transfer = contract.createTransfer({
         seqno: seqnoCurrent,
         secretKey: keyPair.secretKey,
         sendMode: options.mode === undefined ? SendMode.PAY_GAS_SEPARATELY : options.mode,
@@ -56,6 +56,8 @@ export const useSendTransaction = ({ network }: Options = {}) => {
             value: options.value,
             to: options.to,
             body: options.body ? Cell.fromBase64(options.body) : undefined,
+            bounce: false,
+            init: seqnoCurrent === 0 ? contract.init : undefined,
           }),
         ],
       });
