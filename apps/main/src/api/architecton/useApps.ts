@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
+import { useAtomValue } from "jotai";
 
 import axiosInstance from "@/api/architecton";
+import { authTokenAtom } from "@/atoms/user";
 
 // TODO: Скорее всего переедет в отдельный дистр catalog, который сам будет менеджить свои запросы в сеть
 
@@ -26,7 +28,7 @@ export interface MarketingItemDTO {
   id: string;
   image: string;
   url: string;
-  title?: string;
+  title: string;
 }
 
 export type AppsResponse = {
@@ -35,15 +37,19 @@ export type AppsResponse = {
 };
 
 // TODO: use new service
-export const useApps = (search?: string) =>
-  useQuery<AppsResponse>({
-    queryKey: ["apps", search],
+export const useApps = (search?: string, categoryId?: string) => {
+  const authToken = useAtomValue(authTokenAtom);
+
+  return useQuery<AppsResponse>({
+    queryKey: ["apps", search, categoryId],
     queryFn: async () => {
       const response = await axiosInstance.get<AppsResponse>("/apps", {
-        params: { search },
+        params: { search, categoryId },
       });
       return response.data;
     },
     staleTime: 120000,
     gcTime: 300000,
+    enabled: !!authToken,
   });
+};

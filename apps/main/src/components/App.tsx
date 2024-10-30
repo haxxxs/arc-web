@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SDKProvider, useBackButton, useLaunchParams, useMainButton, useViewport } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useSetAtom } from "jotai/react";
+import { NuqsAdapter } from "nuqs/adapters/react-router";
 
 import { useNetwork, useTonWallet, useTonWallets } from "@arc/sdk";
 
@@ -151,7 +152,11 @@ const AuthLayer = () => {
 
   // инициализация нашего глобального состояния авторизации или сдк объекта должна быть выше, то есть внутри роутов авторизации мы будем к нему обращаться и менять его состояние
 
-  return <Router>{activeWallet ? <MainRoutes /> : <RegisterRoutes />}</Router>;
+  return (
+    <NuqsAdapter>
+      <Router>{activeWallet ? <MainRoutes /> : <RegisterRoutes />}</Router>
+    </NuqsAdapter>
+  );
 };
 
 AuthLayer.displayName = "AuthLayer";

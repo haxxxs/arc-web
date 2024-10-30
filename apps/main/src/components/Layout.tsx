@@ -6,7 +6,6 @@ import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { cn } from "@arc/ui/cn";
-import { BookIcon } from "@arc/ui/icons/book";
 import { BriefcaseIcon } from "@arc/ui/icons/briefcase";
 import { Convert3DCubeIcon } from "@arc/ui/icons/convert-3d-cube";
 import { UserIcon } from "@arc/ui/icons/user";
@@ -64,16 +63,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       active: location.pathname.startsWith(AppRoute.market),
       disabled: location.pathname === AppRoute.market,
     },
-    {
-      label: "News",
-      icon: <BookIcon />,
-      onClick: () => {
-        haptic.impactOccurred("medium");
-        navigate(AppRoute.news);
-      },
-      active: location.pathname.startsWith(AppRoute.news),
-      disabled: location.pathname === AppRoute.news,
-    },
+
     {
       label: "Account",
       icon: <UserIcon />,

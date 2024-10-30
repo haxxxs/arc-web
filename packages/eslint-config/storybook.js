@@ -2,7 +2,6 @@
 module.exports = {
   parser: "@typescript-eslint/parser",
   extends: [
-    "eslint:recommended",
     "plugin:@typescript-eslint/recommended",
     "airbnb",
     "airbnb/hooks",
@@ -13,7 +12,7 @@ module.exports = {
     "plugin:storybook/csf-strict",
     "prettier",
   ],
-  plugins: ["@typescript-eslint", "import", "unicorn"],
+  plugins: ["@typescript-eslint", "import", "unused-imports", "unicorn"],
 
   globals: {
     React: true,
@@ -54,6 +53,7 @@ module.exports = {
   ],
 
   rules: {
+    "import/order": ["off"],
     "import/prefer-default-export": "off",
     "import/no-relative-packages": "error",
     "import/no-extraneous-dependencies": ["error", { devDependencies: ["**/*.test.ts", "**/*.test.ts", "**/cn.ts"] }],
@@ -75,6 +75,18 @@ module.exports = {
     "consistent-return": "off",
     "no-plusplus": "off",
     "no-underscore-dangle": "off",
+    "no-unused-vars": "off",
+    "@typescript-eslint/no-unused-vars": "off",
+    "unused-imports/no-unused-imports": "error",
+    "unused-imports/no-unused-vars": [
+      "warn",
+      {
+        vars: "all",
+        varsIgnorePattern: "^_",
+        args: "after-used",
+        argsIgnorePattern: "^_",
+      },
+    ],
     "no-else-return": "off",
     "no-shadow": "warn",
     "no-console": [
@@ -93,6 +105,7 @@ module.exports = {
 
     "jsx-a11y/anchor-is-valid": "off",
 
+    "react/require-default-props": "off",
     "react/react-in-jsx-scope": "off",
     "react/prop-types": "off",
     "react/jsx-filename-extension": [
@@ -106,6 +119,7 @@ module.exports = {
       "error",
       {
         html: "ignore",
+        exceptions: ["RouterLink", "Link"],
       },
     ],
     "react/function-component-definition": [
@@ -117,6 +131,5 @@ module.exports = {
     ],
 
     "react-hooks/exhaustive-deps": "warn",
-    "react/require-default-props": "off",
   },
 };

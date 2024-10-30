@@ -22,6 +22,11 @@
       "types": "./dist/assets/icons/*.d.ts",
       "require": "./dist/assets/icons/*.cjs",
       "default": "./dist/assets/icons/*.js"
+    },
+    "./features/*": {
+      "types": "./dist/features/*.d.ts",
+      "require": "./dist/features/*.cjs",
+      "default": "./dist/features/*.js"
     }
   },
   "files": [
@@ -60,6 +65,7 @@
     "clsx": "^2.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-snap-carousel": "^0.5.0",
     "storybook": "^8.2.9"
   },
   "devDependencies": {

@@ -30,7 +30,7 @@ const config = {
   ],
   importOrderTypeScriptVersion: "5.4.5",
 
-  tailwindFunctions: ["cn", "clsx"],
+  tailwindFunctions: ["cn", "clsx", "cva"],
 };
 
 export default config;
