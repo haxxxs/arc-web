@@ -59,7 +59,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ title, apps, searchV
             key={app.id}
             leftIcon={
               <div className="flex items-center gap-3">
-                <div className="text-text-secondary text-headline">{idx + 1}.</div>
+                <div className="text-text-secondary text-headline w-6">{idx + 1}.</div>
                 <img className="h-14 w-14 rounded-xl" src={getImageUrl(app.icon)} alt="" />
               </div>
             }
