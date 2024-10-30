@@ -9,8 +9,6 @@ const networks = ["mainnet", "testnet"] as const;
 
 const networksMap = networks.map((network) => ({ label: network.toUpperCase(), value: network }));
 
-type Network = (typeof networks)[number];
-
 export const Settings: React.FC = () => {
   const { network, switchNetwork } = useNetwork();
 
@@ -23,7 +21,7 @@ export const Settings: React.FC = () => {
           leftTopText="App Network"
           rightTopText={
             <div className="flex items-center gap-2">
-              <TabGroup<Network> items={networksMap} value={network} onSelect={switchNetwork} />
+              <TabGroup items={networksMap} value={network} onSelect={switchNetwork as (value: string) => void} />
             </div>
           }
         />

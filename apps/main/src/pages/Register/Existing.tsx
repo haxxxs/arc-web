@@ -13,7 +13,7 @@ const WALLET_VERSIONS = ["V5R1", "V4"] as const;
 const WALLET_VERSIONS_MAP = {
   V5R1: "V5",
   V4: "V4",
-} as const;
+};
 
 type WalletVersion = (typeof WALLET_VERSIONS)[number];
 
@@ -82,10 +82,10 @@ export const RegisterExisting = () => {
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-title-1 mb-5 mt-4 font-medium">{t("REGISTER.EXISTING")}</h1>
 
-        <TabGroup<WalletVersion>
+        <TabGroup
           items={WALLET_VERSIONS.map((version) => ({ label: WALLET_VERSIONS_MAP[version], value: version }))}
           value={walletVersion}
-          onSelect={setWalletVersion}
+          onSelect={setWalletVersion as (value: string) => void}
         />
       </div>
 
