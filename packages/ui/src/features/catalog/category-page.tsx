@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
+import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
 interface App {
@@ -58,8 +59,15 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({ title, apps, searchV
           <ListItem
             key={app.id}
             leftIcon={
-              <div className="flex items-center gap-3">
-                <div className="text-text-secondary text-headline w-6">{idx + 1}.</div>
+              <div className="text-text-secondary flex items-center gap-3">
+                <div
+                  className={cn("text-headline text-center", {
+                    "w-[24px]": apps.length >= 10,
+                    "w-[30px]": apps.length >= 100,
+                  })}
+                >
+                  {idx + 1}.
+                </div>
                 <img className="h-14 w-14 rounded-xl" src={getImageUrl(app.icon)} alt="" />
               </div>
             }
