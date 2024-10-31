@@ -1,4 +1,4 @@
-import { Canvas, Meta, Source } from "@storybook/blocks";
+import { Canvas, Controls, Meta, Source } from "@storybook/blocks";
 
 import * as SkeletonStories from "./skeleton.stories";
 
@@ -10,21 +10,7 @@ The `Skeleton` component is used to display a loading placeholder for content.
 
 ## Props
 
-### `size`
-
-- `base`: Default size.
-- `headline`: Larger size for headlines.
-- `subhead`: Medium size for subheadings.
-- `caption-1`: Smaller size for captions.
-- `caption-2`: Smallest size for captions.
-
-### `rounded`
-
-- `none`: No rounding.
-- `sm`: Small rounding.
-- `md`: Medium rounding.
-- `lg`: Large rounding.
-- `full`: Full rounding for circular shapes.
+<Controls of={SkeletonStories.Default} />
 
 ## Preview
 
