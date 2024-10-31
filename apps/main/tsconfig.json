@@ -6,7 +6,8 @@
     // Custom settings
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@arc/ui/*": ["../../packages/ui/src/*"]
     }
   },
 
