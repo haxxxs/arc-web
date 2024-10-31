@@ -44,7 +44,6 @@
         ".env"
       ]
     },
-    "clean": { "cache": false },
-    "sync": { "cache": false }
+    "clean": { "cache": false }
   }
 }
