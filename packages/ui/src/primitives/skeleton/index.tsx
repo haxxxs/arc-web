@@ -1,13 +1,38 @@
+import type { VariantProps } from "class-variance-authority";
+
+import { memo } from "react";
+
+import { cva } from "class-variance-authority";
+
 import { cn } from "@/utils/cn";
 
-/**
- * A primitive component that renders a skeleton.
- * @param props HTML Div Element props.
- * @param props.className The className to apply to the skeleton.
- * @returns The skeleton component.
- */
-const Skeleton = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("bg-accent animate-pulse rounded-md", className)} {...props} />
-);
+const skeletonVariants = cva("animate-pulse bg-black/10 dark:bg-white/10", {
+  variants: {
+    size: {
+      base: "h-4 w-10",
+      headline: "h-5 w-9",
+      subhead: "h-3.5 w-8",
+      "caption-1": "h-3 w-6",
+      "caption-2": "h-2.5 w-5",
+    },
+    rounded: {
+      none: "rounded-none",
+      sm: "rounded-sm",
+      md: "rounded-md",
+      lg: "rounded-lg",
+      full: "rounded-full",
+    },
+  },
+  defaultVariants: {
+    size: "base",
+    rounded: "full",
+  },
+});
 
-export { Skeleton };
+type SkeletonProps = React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof skeletonVariants>;
+
+export const Skeleton = memo(({ className, size, rounded, style, ...props }: SkeletonProps) => (
+  <div className={cn(skeletonVariants({ size, rounded }), className)} style={style} {...props} />
+));
+
+Skeleton.displayName = "Skeleton";
