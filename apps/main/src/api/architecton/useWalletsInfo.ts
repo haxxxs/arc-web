@@ -15,7 +15,7 @@ interface CoinMetaDTO {
   symbol?: string;
 }
 
-interface CoinDTO {
+export interface CoinDTO {
   type: string;
   amount: number;
   usdPrice: number;
