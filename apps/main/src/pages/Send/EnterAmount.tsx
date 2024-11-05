@@ -64,7 +64,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
         <div className="flex h-16 max-w-full gap-3 pb-2 pt-3">
           <TokenAmountInput
             className={cn("text-text bg-background w-0 min-w-[1ch] text-[40px] font-medium outline-none", {
-              "text-negative": !isEnoughBalance,
+              "text-negative placeholder:text-negative": !isEnoughBalance,
             })}
             value={amount}
             decimals={asset?.asset.decimals}

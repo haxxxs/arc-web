@@ -8,7 +8,7 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
-import { AppRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";

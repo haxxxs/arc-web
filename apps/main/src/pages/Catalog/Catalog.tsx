@@ -34,6 +34,7 @@ export const Catalog: React.FC = () => {
   return (
     <MainPage
       data={data}
+      displayCategoryLink={!debouncedSearchValue}
       isLoading={isPending}
       tabs={categories}
       activeTab={activeCategory}

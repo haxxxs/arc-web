@@ -40,30 +40,40 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   return (
     <>
       <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] p-5">
-        <div className="mb-4 flex items-center justify-between">
-          <button type="button" className="flex items-center" onClick={() => setIsOpen(true)}>
-            <span className="text-text text-headline font-medium">{walletName || "N/A"}</span>
-            <ArrowCircleDownIcon
-              className={cn("stroke-text fill-none transition-transform duration-300", isOpen && "rotate-180")}
-            />
-          </button>
-          <div className="flex items-center gap-2">
-            <ScannerIcon className="stroke-text h-6 w-6 fill-none" />
-            <Setting2Icon className="stroke-text h-6 w-6 fill-none" />
-          </div>
-        </div>
-
-        <div className="mb-7">
-          {isLoading ? (
-            <div className="inline-flex h-9 w-20 animate-pulse rounded-xl bg-black/10 dark:bg-white/10" />
-          ) : (
-            <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
-              $ {formatCurrency(totalBalance)}
-            </h2>
-          )}
-        </div>
-
         {walletAddress && (
+          <div className="mb-4 flex items-center justify-between">
+            <button type="button" className="flex items-center" onClick={() => setIsOpen(true)}>
+              <span className="text-text text-headline font-medium">{walletName || "N/A"}</span>
+              <ArrowCircleDownIcon
+                className={cn("stroke-text fill-none transition-transform duration-300", isOpen && "rotate-180")}
+              />
+            </button>
+            <div className="flex items-center gap-2">
+              <ScannerIcon className="stroke-text h-6 w-6 fill-none" />
+              <Setting2Icon className="stroke-text h-6 w-6 fill-none" />
+            </div>
+          </div>
+        )}
+
+        {walletAddress ? (
+          <div className="mb-7">
+            {isLoading ? (
+              <div className="inline-flex h-9 w-20 animate-pulse rounded-xl bg-black/10 dark:bg-white/10" />
+            ) : (
+              <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+                $ {formatCurrency(totalBalance)}
+              </h2>
+            )}
+          </div>
+        ) : (
+          <div className="mb-7 mt-3">
+            <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+              $ {formatCurrency(0)}
+            </h2>
+          </div>
+        )}
+
+        {walletAddress ? (
           <div
             className="flex w-min items-center"
             onClick={handleCopyAddress}
@@ -80,6 +90,8 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
             </span>
             <CopyIcon bold className="stroke-text-secondary ml-1 h-4 w-4 fill-none" />
           </div>
+        ) : (
+          <span className="text-text-secondary text-headline whitespace-nowrap font-medium">Connect your wallet</span>
         )}
       </div>
 

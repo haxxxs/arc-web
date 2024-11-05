@@ -6,7 +6,7 @@ import { ListItem } from "@arc/ui/list-item";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
-import { AppRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 import { formatFromNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
