@@ -1,117 +1,98 @@
-import React, { useCallback, useState } from "react"
-import { List } from "@/primitives/list"
-import { ListItem } from "@/primitives/list-item"
-import { MessageQuestionIcon } from "@/assets/icons/message-question"
-import { AddIcon } from "@/assets/icons/add"
-import { ArrowUpIcon } from "@/assets/icons/arrow-up"
-import { ArrowRightIcon } from "@/assets/icons/arrow-right"
-import { IconButton } from "@/primitives/icon-button"
-import { Box } from "@/primitives/box/box"
-import { DropDown } from "@/primitives/dropdown"
-import { DropDownItem } from "@/primitives/dropdown-item"
+import React, { useCallback, useMemo, useState } from "react";
 
-interface DropDownDto {
-  key: string | number;
-  value: string;
-}
+import { AddIcon } from "@/assets/icons/add";
+import { ArrowRightIcon } from "@/assets/icons/arrow-right";
+import { ArrowUpIcon } from "@/assets/icons/arrow-up";
+import { MessageQuestionIcon } from "@/assets/icons/message-question";
+import { Box } from "@/primitives/box/box";
+import { Dropdown } from "@/primitives/dropdown";
+import { DropdownItem } from "@/primitives/dropdown-item";
+import { IconButton } from "@/primitives/icon-button";
+import { List } from "@/primitives/list";
+import { ListItem } from "@/primitives/list-item";
+
 interface MainPageProps {
-  buyActionHandler: () => void;
-  sellActionHandler: () => void;
-  supportHandler: () => void;
+  onBuyClick: () => void;
+  onSellClick: () => void;
+  onSupportClick: () => void;
 }
 
-const historyDropDownData: DropDownDto[] = [
+const historyDropdownData = [
   { key: "active", value: "Active" },
   { key: "history", value: "History" },
-]
+];
 
-export const MainPage: React.FC<MainPageProps> = ({
-  buyActionHandler,
-  sellActionHandler,
-  supportHandler
-}) => {
-  const [isOpen, setIsOpen] = useState<boolean>(false)
-  const [dropdownSelectedData, setDropdownSelectedData] = useState<DropDownDto | undefined>(historyDropDownData[0])
+export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick }) => {
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [dropdownSelectedItem, setDropdownSelectedItem] = useState<number>(0);
 
   const dropDownHandler = () => {
-    setIsOpen(isOpen => !isOpen)
-  }
+    setIsOpen((isOpen) => !isOpen);
+  };
 
-  const onChange = useCallback((k: string | number) => {
-    const dropdownData = historyDropDownData.find(d => d.key === k)
-    if (dropdownData) {
-      setDropdownSelectedData(dropdownData)
-    }
-    setIsOpen(false)
-  }, [])
+  const closeDropdown = () => {
+    setIsOpen(false);
+  };
+
+  const onChange = useCallback((k: number) => {
+    setDropdownSelectedItem(k);
+    setIsOpen(false);
+  }, []);
+
+  const dropdownSelectedData = useMemo(() => {
+    return historyDropdownData[dropdownSelectedItem];
+  }, [dropdownSelectedItem]);
 
   return (
-    <>
+    <div>
       <section className="flex flex-col gap-3">
         <h1 className="text-title-1 text-text font-medium">P2P Community Market</h1>
         <div className="flex flex-col">
-          <Box className="flex items-center gap-3 w-full justify-around">
-            <IconButton
-              icon={AddIcon}
-              label="Buy"
-              onClick={buyActionHandler}
-            />
-            <IconButton
-              icon={ArrowUpIcon}
-              label="Sell"
-              onClick={sellActionHandler}
-            />
+          <Box className="flex w-full items-center justify-around gap-3">
+            <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
+            <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="w-full my-2">
+          <List className="my-2 w-full">
             <ListItem
-              leftIcon={<MessageQuestionIcon/>}
+              leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
               leftTopText={"Need Help"}
               leftBottomText={"If you have questions about P2P market"}
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-              onClick={supportHandler}
+              onClick={onSupportClick}
               withSeparator
-            >
-              {/* <div className="flex items-center gap-3 grow" data-to="https://t.me/architecton_support">
-                <MessageQuestionIcon className="self-start" />
-                <div className="grow">
-                  <div className="ads-block-title">Need Help</div>
-                  <div className="ads-block-hint">If you have questions about P2P market test</div>
-                </div>
-                <ArrowRightIcon className="icon-color-secondary" />
-              </div> */}
-
-            </ListItem>
-            <button
-              className="text-accent text-headline whitespace-nowrap py-3"
-              type="button"
-              onClick={() => {}}
-            >Create Order</button>
+            ></ListItem>
+            <button className="text-accent text-headline whitespace-nowrap py-3" type="button" onClick={() => {}}>
+              Create Order
+            </button>
           </List>
         </div>
       </section>
       <section className="mt-4">
         <div className="flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
-          <DropDown 
-            className="right-0 drop-shadow-xl w-[106px]"
+          <Dropdown
+            className="right-0 w-[106px] drop-shadow-xl"
             onClick={dropDownHandler}
-            placeHodler={dropdownSelectedData?.value}
+            onBlur={closeDropdown}
+            placehodler={dropdownSelectedData?.value}
             isOpen={isOpen}
           >
-            {historyDropDownData.map((dropdownData: DropDownDto) => (
-              <DropDownItem 
+            {historyDropdownData.map((dropdownData, index: number) => (
+              <DropdownItem
                 key={dropdownData.key}
-                keyParam={dropdownData.key}
-                value={dropdownData.value} 
+                value={index}
+                label={dropdownData.value}
                 isChecked={dropdownSelectedData?.key === dropdownData.key}
                 onClick={onChange}
               />
             ))}
-          </DropDown>
+          </Dropdown>
         </div>
-        <Box className="flex items-center justify-center text-text-secondary py-20 px-3">Your orders will apear here</Box>
+        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+          Your orders will apear here
+        </Box>
       </section>
-    </>
-  ) 
-}
+    </div>
+  );
+};

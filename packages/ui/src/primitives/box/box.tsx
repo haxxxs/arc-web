@@ -1,5 +1,6 @@
-import { cn } from "@/utils/cn";
 import React from "react";
+
+import { cn } from "@/utils/cn";
 
 interface BoxProps {
   className?: string;
@@ -7,9 +8,5 @@ interface BoxProps {
 }
 
 export const Box: React.FC<BoxProps> = ({ className, children }) => {
-  return (
-    <div className={cn("bg-background-secondary rounded-2xl my-2", className)}>
-      {children}
-    </div>
-  )
-}
+  return <div className={cn("bg-background-secondary my-2 rounded-2xl", className)}>{children}</div>;
+};

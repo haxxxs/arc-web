@@ -1,6 +1,7 @@
-import { ArrowDropDownIcon } from "@/assets/icons/arrow-dropdown";
-import { cn } from "@/utils/cn";
 import React from "react";
+
+import { ArrowDropdownIcon } from "@/assets/icons/arrow-dropdown";
+import { cn } from "@/utils/cn";
 
 interface SelectButtonPropsInterface {
   children: React.ReactNode;
@@ -11,9 +12,9 @@ interface SelectButtonPropsInterface {
 
 const SelectButton = ({ onClick, children, className, placeHolder }: SelectButtonPropsInterface) => {
   return (
-    <button onClick={onClick} className={cn("flex gap-1 items-center", className)}>
-      {children || <span className="select-button-placeholder">{placeHolder}</span>}
-      <ArrowDropDownIcon />
+    <button onClick={onClick} className={cn("flex items-center gap-1", className)}>
+      {children || <span className="text-text-secondary capitalize">{placeHolder}</span>}
+      <ArrowDropdownIcon className="stroke-accent" />
     </button>
   );
 };

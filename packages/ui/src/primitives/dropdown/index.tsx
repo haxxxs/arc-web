@@ -1,28 +1,30 @@
 import React from "react";
-import { List } from "../list";
-import SelectButton from "../select-button";
+
+import { useOutsideClick } from "@/hooks/useOutsideClick";
 import { cn } from "@/utils/cn";
 
-interface DropDownProps {
+import { List } from "../list";
+import SelectButton from "../select-button";
+
+interface DropdownProps {
   onClick: () => void;
-  placeHodler?: string;
+  onBlur: () => void;
+  placehodler?: string;
   className?: string;
   children: React.ReactNode;
   isOpen: boolean;
-};
+}
 
-export const DropDown: React.FC<DropDownProps> = ({
-  placeHodler,
-  className,
-  isOpen,
-  onClick,
-  children,
-}) => {
+export const Dropdown: React.FC<DropdownProps> = ({ placehodler, className, isOpen, onClick, onBlur, children }) => {
+  const ref = useOutsideClick(onBlur);
+
   return (
     <div className="relative">
-      <SelectButton onClick={onClick} className="text-accent">{placeHodler || "Select"}</SelectButton>
+      <SelectButton onClick={onClick} className="text-accent">
+        {placehodler || "Select"}
+      </SelectButton>
       {isOpen && (
-        <List className={cn("absolute w-auto", className)}>
+        <List className={cn("absolute w-auto", className)} listRef={ref}>
           {children}
         </List>
       )}
