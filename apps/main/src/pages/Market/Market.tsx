@@ -17,7 +17,7 @@ export const Market: React.FC = () => {
     } else {
       window.open("https://t.me/architecton_support", "__blank");
     }
-  }, [isTma]);
+  }, [isTma, utils]);
 
   return <MainPage onBuyClick={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} />;
 };
