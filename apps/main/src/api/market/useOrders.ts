@@ -96,7 +96,7 @@ export const useMyOrders = () => {
   return useQuery<MarketOrdersDTO>({
     queryKey: ["myOrders", authToken],
     queryFn: async () => {
-      const response = await axiosInstance.get<MarketOrdersDTO>("/orders");
+      const response = await axiosInstance.get<MarketOrdersDTO>("/orders?status=history");
       return response.data;
     },
     staleTime: 60000, // Данные считаются свежими в течение 1 минуты
