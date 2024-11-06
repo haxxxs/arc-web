@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 
 interface BoxProps {
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export const Box: React.FC<BoxProps> = ({ className, children }) => {

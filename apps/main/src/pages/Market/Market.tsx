@@ -1,19 +1,19 @@
 import React, { useCallback } from "react";
 
 import { useUtils } from "@telegram-apps/sdk-react";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
-import { Box } from "@arc/ui/box";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { OrderStatus, useMyOrders } from "@/api/market/useOrders";
+import { myOrdersListTypeAtom } from "@/atoms/market";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { OrderCard } from "@/components/Market/OrderCard";
+import { OrdersHistoryList } from "@/components/Market/OrdersHistoryList";
 
 export const Market: React.FC = () => {
-  const { data: myOrders, isLoading } = useMyOrders();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
+  const ordersListType = useAtomValue(myOrdersListTypeAtom);
+  const setOrdersListType = useSetAtom(myOrdersListTypeAtom);
 
   const supportHandler = useCallback(() => {
     if (isTma) {
@@ -23,27 +23,20 @@ export const Market: React.FC = () => {
     }
   }, [isTma]);
 
-  if (isLoading) {
-    // TODO: return ordercard skeleton
-    return null;
-  }
+  const onHistoryChange = (k: "active" | "history") => {
+    setOrdersListType(k);
+  };
 
   return (
-    <MainPage onBuyClick={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} onOrderCreate={() => {}}>
-      {!isLoading && !myOrders?.items.length && (
-        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-          Your orders will apear here
-        </Box>
-      )}
-      {!!myOrders?.items.length &&
-        myOrders.items.map((order) => (
-          <OrderCard
-            order={order}
-            onCancel={() => {}}
-            disabled={[OrderStatus.CREATED, OrderStatus.EXECUTING, OrderStatus.CANCELING].includes(order.status)}
-            isActive={![OrderStatus.CANCELED, OrderStatus.FINISHED, OrderStatus.EXPIRED].includes(order.status)}
-          />
-        ))}
+    <MainPage
+      onBuyClick={() => {}}
+      onSellClick={() => {}}
+      onSupportClick={supportHandler}
+      onOrderCreate={() => {}}
+      onHistoryChange={onHistoryChange}
+      ordersListType={ordersListType}
+    >
+      <OrdersHistoryList />
     </MainPage>
   );
 };

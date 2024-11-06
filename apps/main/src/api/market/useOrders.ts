@@ -3,7 +3,7 @@ import type { Address } from "@ton/core";
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { authTokenAtom } from "@/atoms/user";
+import { myOrdersListTypeAtom } from "@/atoms/market";
 
 import axiosInstance from ".";
 import { CoinDTO } from "../architecton/useWalletsInfo";
@@ -91,16 +91,16 @@ export interface OrderTxParams {
 }
 
 export const useMyOrders = () => {
-  const authToken = useAtomValue(authTokenAtom);
+  const status = useAtomValue(myOrdersListTypeAtom);
 
   return useQuery<MarketOrdersDTO>({
-    queryKey: ["myOrders", authToken],
+    queryKey: ["myOrders", { status }],
     queryFn: async () => {
-      const response = await axiosInstance.get<MarketOrdersDTO>("/orders?status=history");
+      const response = await axiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
       return response.data;
     },
     staleTime: 60000, // Данные считаются свежими в течение 1 минуты
     gcTime: 300000, // Данные хранятся в кэше 5 минут
-    enabled: !!authToken,
+    enabled: !!status,
   });
 };

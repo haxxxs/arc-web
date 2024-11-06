@@ -3,10 +3,8 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const ARCHITECTON_P2P_API_FQDN = import.meta.env.VITE_P2P_BE_URL;
-
 const axiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_P2P_API_FQDN}/v1`,
+  baseURL: import.meta.env.VITE_P2P_BE_URL,
   headers: {
     "Content-Type": "application/json",
   },

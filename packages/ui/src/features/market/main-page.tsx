@@ -16,8 +16,12 @@ interface MainPageProps {
   onSellClick: () => void;
   onSupportClick: () => void;
   onOrderCreate: () => void;
+  onHistoryChange: (k: "active" | "history") => void;
+  ordersListType: DropdownFilterKeyType;
   children: React.ReactNode;
 }
+
+type DropdownFilterKeyType = "active" | "history";
 
 const historyDropdownData = [
   { key: "active", value: "Active" },
@@ -29,10 +33,12 @@ export const MainPage: React.FC<MainPageProps> = ({
   onSellClick,
   onSupportClick,
   onOrderCreate,
+  onHistoryChange,
+  ordersListType,
   children,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
+  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
 
   const dropDownHandler = () => {
     setIsOpen((isOpen) => !isOpen);
@@ -43,7 +49,8 @@ export const MainPage: React.FC<MainPageProps> = ({
   };
 
   const onChange = useCallback((k: string | number) => {
-    setDropdownSelectedKey(k as string);
+    setDropdownSelectedKey(k as DropdownFilterKeyType);
+    onHistoryChange(k as DropdownFilterKeyType);
     setIsOpen(false);
   }, []);
 
@@ -74,7 +81,7 @@ export const MainPage: React.FC<MainPageProps> = ({
         </div>
       </section>
       <section className="mt-4">
-        <div className="flex items-center justify-between">
+        <div className="mb-1.5 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
             className="right-0 w-[106px] drop-shadow-xl"
@@ -83,7 +90,7 @@ export const MainPage: React.FC<MainPageProps> = ({
             placehodler={dropdownSelectedData?.value}
             isOpen={isOpen}
           >
-            {historyDropdownData.map((dropdownData, index: number) => (
+            {historyDropdownData.map((dropdownData) => (
               <DropdownItem
                 key={dropdownData.key}
                 value={dropdownData.key}

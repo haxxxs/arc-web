@@ -1,23 +1,23 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@arc/ui/cn";
-import { List } from "@arc/ui/list";
-import { ListItem } from "@arc/ui/list-item";
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import toast from "react-hot-toast";
-import { CopyIcon } from "@arc/ui/icons/copy";
+
+import { useHapticFeedback } from "@telegram-apps/sdk-react";
+
+import { Box } from "@arc/ui/box";
 import { CloseCircleIcon } from "@arc/ui/icons/close-circle";
-import { TickCircleIcon } from "@arc/ui/icons/tick-circle";
+import { CopyIcon } from "@arc/ui/icons/copy";
 import { LoaderIcon } from "@arc/ui/icons/loader";
+import { TickCircleIcon } from "@arc/ui/icons/tick-circle";
+
 import { MarketOrderDTO, OrderStatus } from "@/api/market/useOrders";
 
 interface OrderCardProps {
-  order: any;
-  isActive?: boolean;
+  order: MarketOrderDTO;
   disabled?: boolean;
   onCancel: (uuid: string) => void;
-};
+}
 
-export type OrderDataType = MarketOrderDTO & {
+type OrderDataType = MarketOrderDTO & {
   date: string;
   time: string;
   isActive: boolean;
@@ -29,15 +29,20 @@ export type OrderDataType = MarketOrderDTO & {
 
 const ORDER_EXPIRED_TIME = 10 * 60000;
 
-export const OrderCard: React.FC<OrderCardProps> = ({
-  order,
-  isActive = false,
-  disabled,
-  onCancel,
-}) => {
+const StatusLabel: React.FC<{ label: string; icon: React.ReactNode }> = ({ label, icon }) => {
+  return (
+    <div className="text-text-secondary flex items-center gap-0.5 rounded-lg bg-black/5 px-2 pb-0.5 pt-1 dark:bg-white/5">
+      <div>{label}</div>
+      {icon}
+    </div>
+  );
+};
+
+export const OrderCard: React.FC<OrderCardProps> = ({ order, disabled, onCancel }) => {
   const haptic = useHapticFeedback();
   const timer = useRef<NodeJS.Timeout | null>(null);
   const [time, setTime] = useState<number>(0);
+  const [timerData, setTimerData] = useState<string[]>([]);
 
   const handleCopyAddress = () => {
     if (order) {
@@ -51,24 +56,28 @@ export const OrderCard: React.FC<OrderCardProps> = ({
     }
   };
 
-
   const orderData = useMemo<OrderDataType | undefined>(() => {
     if (order) {
       const { createdAt } = order;
-      const createdAtDate = new Date(createdAt)
+      const createdAtDate = new Date(createdAt);
       return {
         ...order,
         fromAsset: order.isOwner ? order.fromAsset : order.toAsset,
         toAsset: order.isOwner ? order.toAsset : order.fromAsset,
         fromValue: order.isOwner ? order.fromValue : order.toValue,
         toValue: order.isOwner ? order.toValue : order.fromValue,
-        date: createdAtDate.toLocaleDateString("en-GB", {day: "2-digit", month: "long", year: "numeric"}),
-        time: createdAtDate.toLocaleTimeString("en-EN", {hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false}),
+        date: createdAtDate.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" }),
+        time: createdAtDate.toLocaleTimeString("en-EN", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }),
         isActive: order?.status === OrderStatus.ACTIVE,
         isDone: order?.status === OrderStatus.FINISHED,
         isExecuting: [OrderStatus.EXECUTING, OrderStatus.CANCELING].includes(order?.status),
         isCanceled: order?.status === OrderStatus.CANCELED,
-        isExpired: order?.status === OrderStatus.EXPIRED
+        isExpired: order?.status === OrderStatus.EXPIRED,
       };
     }
     return undefined;
@@ -91,133 +100,126 @@ export const OrderCard: React.FC<OrderCardProps> = ({
       }, 1000);
     } else if (timer.current) {
       clearTimeout(timer.current);
-      timer.current = null
+      timer.current = null;
     }
 
     return () => {
-      if (timer.current)
-        clearTimeout(timer.current);
+      if (timer.current) clearTimeout(timer.current);
     };
   }, [time]);
 
-  const getFormatedTimer = () => {
-    const lockedTime = Date.now() + time * 1000
-    const formatedTime = new Date(lockedTime).toLocaleTimeString("en", {minute: "numeric", second: "2-digit"});
-    return formatedTime.replace(/^0/g, "")
-  };
-
-  const getUnlockTime = () => {
-    const lockedTime = Date.now() + time * 1000
-    const unlockTime = new Date(lockedTime).toLocaleTimeString("en", {minute: "numeric", second: "2-digit"});
-    return unlockTime.replace(/^0/g, "").replace(":", " m ") + " s"
-  }
+  useEffect(() => {
+    const minutes: number | string = Math.floor(time / 60);
+    let seconds: number | string = time % 60;
+    if (seconds < 10) seconds = `0${seconds}`;
+    setTimerData([minutes.toString(), seconds.toString()]);
+  }, [time]);
 
   if (!orderData) {
-    return null
+    return null;
   }
 
   return (
-    <List>
-      <ListItem>
-        <div className="flex items-center justify-between grow">
-          <div className="flex items-center justify-start gap-2 text-text-secondary">
+    <Box className="mb-1 mt-2 py-4">
+      <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0">
+        <div className="flex grow items-center justify-between">
+          <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
             <div>Order</div>
-            <div className="order-id">{`#${order.uuid}`}</div>
+            <div className="text-text w-auto text-nowrap">{`#${order.uuid.split("-")[0]}`}</div>
             <div onClick={handleCopyAddress} role="presentation">
-              <CopyIcon bold className="stroke-text-secondary ml-1 h-4 w-4 fill-none" />
+              <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
             </div>
           </div>
           <div>
-            {orderData.isDone && (
-              <div className="flex text-text-secondary py-1 px-2 rounded-lg bg-black/5 dark:bg-white/5">
-                <div>Done</div>
-                <TickCircleIcon />
-              </div>
-            )}
-            {orderData.isCanceled && (
-              <div className="flex text-text-secondary py-1 px-2 rounded-lg bg-black/5 dark:bg-white/5">
-                <div>Canceled</div>
-                <CloseCircleIcon />
-              </div>
-            )}
-            {(orderData.isActive || orderData.status === OrderStatus.CREATED) && (
+            {orderData.isDone && <StatusLabel label="Done" icon={<TickCircleIcon />} />}
+            {orderData.isCanceled && <StatusLabel label="Canceled" icon={<CloseCircleIcon />} />}
+            {(orderData.isActive || orderData.status === OrderStatus.CREATED) && time <= 0 && (
               <button
-                className="small-button rounded-button primary-button timer-button"
+                className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
                 onClick={() => onCancel(orderData.uuid)}
-                disabled={disabled || time > 0}
+                disabled={disabled}
               >
-                {(time > 0 && getFormatedTimer()) || "Cancel"}
+                Cancel
               </button>
             )}
+            {(orderData.isActive || orderData.status === OrderStatus.CREATED) && time > 0 && (
+              <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
+                {`${timerData[0]}:${timerData[1]}`}
+              </div>
+            )}
             {orderData.isExecuting && (
-              <div className="flex text-text-secondary py-1 px-2 rounded-lg bg-black/5 dark:bg-white/5">
-                <div>
-                  {(orderData.status === OrderStatus.EXECUTING && "Executing") || "Canceling"}
-                </div>
-                <LoaderIcon className="animate-spin" />
-              </div>
+              <StatusLabel
+                label={(orderData.status === OrderStatus.EXECUTING && "Executing") || "Canceling"}
+                icon={<LoaderIcon className="animate-spin" />}
+              />
             )}
-            {orderData.isExpired && (
-              <div className="flex text-text-secondary py-1 px-2 rounded-lg bg-black/5 dark:bg-white/5">
-                <div>Expired</div>
-                <CloseCircleIcon />
-              </div>
-            )}
+            {orderData.isExpired && <StatusLabel label="Expired" icon={<CloseCircleIcon />} />}
           </div>
         </div>
-      </ListItem>
-      <ListItem>
-        <div className="flex flex-col grow">
-          <div className="flex">
+      </div>
+      <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0">
+        <div className="text-title-2 flex grow flex-col gap-2 font-medium">
+          <div className="flex items-center gap-2">
             <img
-              src={orderData.toAsset?.meta?.image || (orderData.toAsset?.meta?.imageData && `data:image/png;base64, ${orderData.toAsset?.meta?.imageData}`)}
+              src={
+                orderData.toAsset?.meta?.image ||
+                (orderData.toAsset?.meta?.imageData && `data:image/png;base64, ${orderData.toAsset?.meta?.imageData}`)
+              }
               alt=""
-              className="w-8 h-8 rounded-2xl"
+              className="h-8 w-8 rounded-2xl"
             />
-            <div className="grow asset-value">
-              + {orderData.toValue}
-              <span className="asset-symbol">{orderData.toAsset.meta?.symbol}</span>
+            <div className="asset-value grow">
+              + {orderData.toValue.toLocaleString("fr-FR")}
+              <span className="asset-symbol text-text-secondary pl-2 text-xs font-normal">
+                {orderData.toAsset.meta?.symbol}
+              </span>
             </div>
           </div>
-          <div className="flex">
+          <div className="flex items-center gap-2">
             <img
-              src={orderData.fromAsset?.meta?.image || (orderData.fromAsset?.meta?.imageData && `data:image/png;base64, ${orderData.fromAsset?.meta?.imageData}`)}
+              src={
+                orderData.fromAsset?.meta?.image ||
+                (orderData.fromAsset?.meta?.imageData &&
+                  `data:image/png;base64, ${orderData.fromAsset?.meta?.imageData}`)
+              }
               alt=""
-              className="w-8 h-8 rounded-2xl"
+              className="h-8 w-8 rounded-2xl"
             />
-            <div className="grow asset-value">
-              - {orderData.fromValue}
-              <span className="asset-symbol">{orderData.fromAsset.meta?.symbol}</span>
+            <div className="asset-value grow">
+              - {orderData.fromValue.toLocaleString("fr-FR")}
+              <span className="asset-symbol text-text-secondary pl-2 text-xs font-normal">
+                {orderData.fromAsset.meta?.symbol}
+              </span>
             </div>
           </div>
         </div>
-      </ListItem>
-      <ListItem>
-        <div className="flex flex-col w-full">
+      </div>
+      <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 last:mb-0 last:border-b-0 last:pb-0">
+        <div className="flex w-full flex-col gap-1 text-base">
           <div className="flex justify-start">
-            <div className="w-2/5">Type</div>
+            <div className="text-text-secondary w-2/5">Type</div>
             <div className="grow capitalize">{orderData?.type}</div>
           </div>
           <div className="flex justify-start">
-            <div className="w-2/5">Date</div>
+            <div className="text-text-secondary w-2/5">Date</div>
             <div>{orderData?.date}</div>
           </div>
           {orderData && !orderData.isActive && (
             <div className="flex justify-start">
-              <div className="w-2/5">Time</div>
+              <div className="text-text-secondary w-2/5">Time</div>
               <div>{orderData?.time}</div>
             </div>
           )}
         </div>
-      </ListItem>
+      </div>
       {time > 0 && (
-        <ListItem>
-          <div className="flex justify-start w-full">
+        <div className="flex w-full justify-between px-3 pb-0">
+          <div className="flex w-full justify-start">
             <div className="w-2/5">Unlock</div>
-            <div>{getUnlockTime()}</div>
+            <div>{`${timerData[0]} m ${timerData[1]} s`}</div>
           </div>
-        </ListItem>
+        </div>
       )}
-    </List>
-  )
-}
+    </Box>
+  );
+};
