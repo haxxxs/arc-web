@@ -1,12 +1,16 @@
-import { Canvas, Meta, Source } from "@storybook/blocks";
+import { Canvas, Controls, Meta, Source } from "@storybook/blocks";
 
 import * as SkeletonStories from "./skeleton.stories";
 
 <Meta of={SkeletonStories} />
 
-# Skeleton
+# Skeleton Component
 
-Use to show a placeholder while content is loading.
+The `Skeleton` component is used to display a loading placeholder for content.
+
+## Props
+
+<Controls of={SkeletonStories.Default} />
 
 ## Preview
 
@@ -16,13 +20,19 @@ Use to show a placeholder while content is loading.
 
 export const importCode = `import { Skeleton } from "@arc/ui/skeleton";`;
 
-export const usageCode = `<Skeleton className="w-[100px] h-[20px] rounded-full" />`;
+export const usageCode = `<Skeleton rounded="lg" size="caption-1" className="m-0.5 ml-auto" />`;
 
 <Source code={importCode} language="ts" dark />
 <Source code={usageCode} language="tsx" dark />
 
 ## Examples
 
-### Card
+### LoadingListItem
 
-<Canvas of={SkeletonStories.Card} />
+<Canvas of={SkeletonStories.LoadingListItem} />
+
+---
+
+### LoadingList
+
+<Canvas of={SkeletonStories.LoadingList} />

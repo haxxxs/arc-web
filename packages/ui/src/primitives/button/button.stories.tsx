@@ -24,3 +24,5 @@ export default meta;
 type Story = StoryObj<typeof Button>;
 
 export const Default: Story = {};
+export const Primary: Story = {};
+export const Outline: Story = {};

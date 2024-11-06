@@ -33,7 +33,7 @@ deploy_dev:
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
 
-    ssh -p22 deployer@185.212.47.198 << 'EOF'
+    ssh -p22 deployer@89.169.141.104 << 'EOF'
       cd /srv/arc-web
       git pull origin dev
 
