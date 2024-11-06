@@ -1,12 +1,14 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import { useTonWallets } from "@arc/sdk";
 import { TabGroup } from "@arc/ui/tab-group";
 
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { AppRoute } from "@/constants/routes";
 
 // TODO: move to SDK
 const WALLET_VERSIONS = ["V5R1", "V4"] as const;
@@ -17,8 +19,9 @@ const WALLET_VERSIONS_MAP = {
 
 type WalletVersion = (typeof WALLET_VERSIONS)[number];
 
-export const RegisterExisting = () => {
+export const Existing = () => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const [seedPhrase, setSeedPhrase] = useState<string[]>(Array(24).fill(""));
@@ -38,6 +41,8 @@ export const RegisterExisting = () => {
       const trimmedSeedPhrase = seedPhrase.map((word) => word.trim());
 
       addWallet(trimmedSeedPhrase, pin, walletVersion);
+
+      navigate(AppRoute.wallet);
     } catch (err) {
       setHideButton(false);
       toast.error(

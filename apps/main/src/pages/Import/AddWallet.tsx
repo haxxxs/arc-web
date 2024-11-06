@@ -8,9 +8,9 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { RegisterRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 
-export const RegisterAddWallet = () => {
+export const AddWallet = () => {
   const navigate = useNavigate();
 
   return (
@@ -27,7 +27,7 @@ export const RegisterAddWallet = () => {
             <div className="text-caption-1 text-text-secondary text-left">Create a new custom wallet in two clicks</div>
           }
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-          onClick={() => navigate(RegisterRoute["secret-key"])}
+          onClick={() => navigate(`${AppRoute.import}?mode=secret-key`)}
         />
         <ListItem
           className="px-5 py-4"
@@ -40,7 +40,7 @@ export const RegisterAddWallet = () => {
             </div>
           }
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-          onClick={() => navigate(RegisterRoute.existing)}
+          onClick={() => navigate(`${AppRoute.import}?mode=existing`)}
         />
 
         <ListItem

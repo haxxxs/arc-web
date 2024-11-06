@@ -1,4 +1,7 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+
+import { useSetAtom } from "jotai/react";
 
 import { CoinIcon } from "@arc/ui/icons/coin";
 import { GameboyIcon } from "@arc/ui/icons/gameboy";
@@ -6,14 +9,36 @@ import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { useApps } from "@/api/architecton/useApps";
+import { showMenuAtom } from "@/atoms/ui";
+import { onboardingCompletedAtom } from "@/atoms/user";
 import { ShowMainButton } from "@/components/MainButton";
-import { RegisterRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 
-export const RegisterWelcome = () => {
+export const Welcome = () => {
+  const showMenu = useSetAtom(showMenuAtom);
+
   const navigate = useNavigate();
+  const setOnboardingCompleted = useSetAtom(onboardingCompletedAtom);
+  useApps(); // prefetch for best new users experience
+
+  useEffect(() => {
+    showMenu(false);
+
+    return () => {
+      showMenu(true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
-    <ShowMainButton onClick={() => navigate(RegisterRoute["add-wallet"])} title="Next">
+    <ShowMainButton
+      onClick={() => {
+        setOnboardingCompleted(true);
+        navigate(AppRoute.catalog);
+      }}
+      title="Next"
+    >
       <h1 className="text-title-1 mb-5 mt-4 font-medium">
         Welcome to <span className="text-accent">Architec.TON</span>
       </h1>
@@ -22,10 +47,11 @@ export const RegisterWelcome = () => {
         <ListItem
           className="px-5 py-4"
           leftIconClassName="self-start"
-          leftIcon={<CoinIcon className="stroke-accent h-6 w-6 self-start" />}
+          leftIcon={<CoinIcon className="stroke-accent h-6 w-6" />}
           leftTopText={<div className="mt-0.5">Low transaction fees</div>}
           leftBottomText="Our wallet has some of the lowest transaction levels on the TON blockchain network in the world. We are working to make sure that you pay even less."
         />
+
         <ListItem
           className="px-5 py-4"
           leftIconClassName="self-start"
@@ -33,6 +59,7 @@ export const RegisterWelcome = () => {
           leftTopText={<div className="mt-0.5">Combining game projects</div>}
           leftBottomText="Massive support for tokens of a large number of game projects created on the basis of the TON blockchain. Tokenization of everyday products."
         />
+
         <ListItem
           className="px-5 py-4"
           leftIconClassName="self-start"

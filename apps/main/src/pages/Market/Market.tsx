@@ -21,7 +21,7 @@ export const Market: React.FC = () => {
     } else {
       window.open("https://t.me/architecton_support", "__blank");
     }
-  }, [isTma]);
+  }, [isTma, utils]);
 
   const onHistoryChange = (k: "active" | "history") => {
     setOrdersListType(k);

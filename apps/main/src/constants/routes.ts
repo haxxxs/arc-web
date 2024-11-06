@@ -1,5 +1,6 @@
 export const AppRoute = {
-  register: "/register",
+  welcome: "/welcome",
+  import: "/import",
   settings: "/settings",
   catalog: "/catalog",
   news: "/news",
@@ -9,17 +10,7 @@ export const AppRoute = {
   swap: "/swap",
   send: "/send",
   market: "/market",
-  home: "/",
-} as const;
-
-export const RegisterRoute = {
-  index: AppRoute.register,
-  "add-wallet": `${AppRoute.register}/add-wallet`,
-  "secret-key": `${AppRoute.register}/secret-key`,
-  "confirm-secret-key": `${AppRoute.register}/confirm-secret-key`,
-  finish: `${AppRoute.register}/finish`,
-  existing: `${AppRoute.register}/existing`,
-  completed: `${AppRoute.register}/completed`,
+  wallet: "/wallet",
 } as const;
 
 export const DepositRoute = {
@@ -54,7 +45,3 @@ export const SettingsRoute = {
   index: AppRoute.settings,
   walletSafety: `${AppRoute.settings}/wallet-safety`,
 } as const;
-
-export const any = (route: string): string => `${route}/*`;
-
-export const relative = (path: string): string => `.${path}`;

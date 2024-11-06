@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { mnemonicNew } from "@ton/crypto";
@@ -11,11 +12,14 @@ import { CopyIcon } from "@arc/ui/icons/copy";
 import { Loader } from "@/components/Loader";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { AppRoute } from "@/constants/routes";
 
 const mnemonicAtom = atom<string[]>([]);
 
-export const RegisterSecretKey = () => {
+export const SecretKey = () => {
   const haptic = useHapticFeedback();
+  const navigate = useNavigate();
+
   const [mnemonic, setMnemonic] = useAtom(mnemonicAtom);
   const mnemonicExists = mnemonic.length > 0;
   const [hideMainButton, setHideMainButton] = useState(false);
@@ -49,6 +53,8 @@ export const RegisterSecretKey = () => {
       addWallet(mnemonic, pin, "V5R1");
 
       setMnemonic([]);
+
+      navigate(AppRoute.wallet);
     } catch (err) {
       setHideMainButton(false);
       haptic.notificationOccurred("error");

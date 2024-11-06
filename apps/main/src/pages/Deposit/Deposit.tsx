@@ -8,7 +8,7 @@ import { ScanBarcodeIcon } from "@arc/ui/icons/scan-barcode";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { DepositRoute } from "@/routes";
+import { DepositRoute } from "@/constants/routes";
 
 export const Deposit = () => {
   const navigate = useNavigate();
