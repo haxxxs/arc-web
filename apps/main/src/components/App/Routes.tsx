@@ -1,17 +1,15 @@
-/* eslint-disable no-use-before-define */
-
 import React, { Suspense, useEffect, useMemo } from "react";
-import { Navigate, Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai/react";
-import { NuqsAdapter } from "nuqs/adapters/react-router";
 
 import { useTonWallet } from "@arc/sdk";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
 import { AppRoute, BankRoute, CatalogRoute, DepositRoute, MarketRoute, SettingsRoute } from "@/constants/routes";
+import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
 import { PageLoader } from "../Loader";
@@ -59,6 +57,8 @@ export const MainRoutes = () => {
   const onboardingCompleted = useAtomValue(onboardingCompletedAtom);
   const activeWallet = useTonWallet();
 
+  useStartParamsParser(lp);
+
   const startPath = useMemo(() => {
     if (!onboardingCompleted) return AppRoute.welcome;
     if (!activeWallet) return AppRoute.catalog;
@@ -72,26 +72,22 @@ export const MainRoutes = () => {
   }, []);
 
   return (
-    <NuqsAdapter>
-      <Router>
-        <Routes>
-          <Route element={<Layout platform={lp.platform} />}>
-            {Object.entries(appRoutes).map(([path, Component]) => (
-              <Route
-                key={path}
-                path={path}
-                element={
-                  <Suspense fallback={<PageLoader />}>
-                    <Component />
-                  </Suspense>
-                }
-              />
-            ))}
+    <Routes>
+      <Route element={<Layout platform={lp.platform} />}>
+        {Object.entries(appRoutes).map(([path, Component]) => (
+          <Route
+            key={path}
+            element={
+              <Suspense fallback={<PageLoader />}>
+                <Component />
+              </Suspense>
+            }
+            path={path}
+          />
+        ))}
 
-            <Route path="*" element={<Navigate to={startPath} />} />
-          </Route>
-        </Routes>
-      </Router>
-    </NuqsAdapter>
+        <Route element={<Navigate to={startPath} />} path="*" />
+      </Route>
+    </Routes>
   );
 };
