@@ -15,6 +15,7 @@ interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
   onSupportClick: () => void;
+  onOrderCreate: () => void;
 }
 
 const historyDropdownData = [
@@ -22,7 +23,7 @@ const historyDropdownData = [
   { key: "history", value: "History" },
 ];
 
-export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick }) => {
+export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick, onOrderCreate }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
 
@@ -52,7 +53,7 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
             <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full" onExpand={() => {}} expandText="Create Order">
+          <List className="my-2 w-full" onExpand={onOrderCreate} expandText="Create Order">
             <ListItem
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
