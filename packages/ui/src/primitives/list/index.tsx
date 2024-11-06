@@ -8,7 +8,6 @@ interface ListProps {
   onExpand?: () => void;
   expandText?: string;
   className?: string;
-  // listRef?: RefObject<HTMLDivElement>;
 }
 
 type Ref = HTMLDivElement;
