@@ -1,5 +1,3 @@
-/* eslint-disable no-use-before-define */
-
 import type React from "react";
 
 import { useEffect, useMemo } from "react";

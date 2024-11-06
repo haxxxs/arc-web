@@ -1,7 +1,8 @@
-/* eslint-disable no-use-before-define */
+import { BrowserRouter as Router } from "react-router-dom";
 
 import { keepPreviousData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { SDKProvider } from "@telegram-apps/sdk-react";
+import { NuqsAdapter } from "nuqs/adapters/react-router";
 
 import { ErrorBoundary, ErrorBoundaryError } from "@/components/ErrorBoundary";
 
@@ -28,7 +29,11 @@ export const App = () => (
         <TMALayer>
           <I18NLayer>
             <AuthLayer>
-              <MainRoutes />
+              <NuqsAdapter>
+                <Router>
+                  <MainRoutes />
+                </Router>
+              </NuqsAdapter>
             </AuthLayer>
           </I18NLayer>
         </TMALayer>
