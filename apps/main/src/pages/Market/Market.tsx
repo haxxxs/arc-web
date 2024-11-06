@@ -29,7 +29,7 @@ export const Market: React.FC = () => {
   }
 
   return (
-    <MainPage buyActionHandler={() => {}} sellActionHandler={() => {}} supportHandler={supportHandler}>
+    <MainPage onBuyClick={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} onOrderCreate={() => {}}>
       {!isLoading && !myOrders?.items.length && (
         <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
           Your orders will apear here

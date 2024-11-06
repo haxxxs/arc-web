@@ -1,4 +1,4 @@
-import React, { forwardRef, HTMLAttributes, RefObject } from "react";
+import React, { forwardRef, HTMLAttributes } from "react";
 
 import { cn } from "@/utils/cn";
 
