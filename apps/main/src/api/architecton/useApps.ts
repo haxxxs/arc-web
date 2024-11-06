@@ -4,8 +4,6 @@ import { useAtomValue } from "jotai";
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
 
-// TODO: Скорее всего переедет в отдельный дистр catalog, который сам будет менеджить свои запросы в сеть
-
 export type GameListItemDTO = {
   icon: string;
   id: string;

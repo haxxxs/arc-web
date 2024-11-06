@@ -1,8 +1,11 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useTonWallet, useTonWallets } from "@arc/sdk";
 import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
+
+import { AppRoute } from "@/constants/routes";
 
 import { WalletItem } from "./WalletItem";
 
@@ -12,7 +15,9 @@ interface WalletsListProps {
 }
 
 export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
-  const { list, selectWallet } = useTonWallets();
+  const navigate = useNavigate();
+
+  const { list } = useTonWallets();
   const activeWallet = useTonWallet();
 
   useEffect(() => {
@@ -24,7 +29,14 @@ export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
 
   return (
     <Drawer isOpen={isOpen} title="Wallets" onClose={onClose} fullHeight={list.length > 3}>
-      <List withGap className="m-4" expandText="Add new" onExpand={() => selectWallet(undefined)}>
+      <List
+        withGap
+        className="m-4"
+        expandText="Add new"
+        onExpand={() => {
+          navigate(AppRoute.import);
+        }}
+      >
         {list.map((wallet) => (
           <WalletItem
             key={wallet.id}

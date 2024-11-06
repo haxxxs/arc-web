@@ -1,3 +1,3 @@
 export { Swap } from "./Swap";
-export { Home } from "./Home";
+export { Wallet } from "./Wallet";
 export { History } from "./History";

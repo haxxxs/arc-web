@@ -4,14 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 
 import { ShowMainButton } from "@/components/MainButton";
-import { AppRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 
-export const RegisterCompleted = () => {
+export const Completed = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
   return (
-    <ShowMainButton onClick={() => navigate(AppRoute.home)} title={t("REGISTER.LETSGO")}>
+    <ShowMainButton onClick={() => navigate(AppRoute.wallet)} title={t("REGISTER.LETSGO")}>
       <h1 className="text-title-1 mb-2 mt-4 font-medium">{t("REGISTER.COMPLETED")}</h1>
 
       <div className="text-text-secondary text-base">
