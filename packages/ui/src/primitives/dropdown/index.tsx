@@ -16,7 +16,7 @@ interface DropdownProps {
 }
 
 export const Dropdown: React.FC<DropdownProps> = ({ placehodler, className, isOpen, onClick, onBlur, children }) => {
-  const ref = useOutsideClick(onBlur);
+  const ref = useOutsideClick<HTMLDivElement>(onBlur);
 
   return (
     <div className="relative">
@@ -24,7 +24,7 @@ export const Dropdown: React.FC<DropdownProps> = ({ placehodler, className, isOp
         {placehodler || "Select"}
       </SelectButton>
       {isOpen && (
-        <List className={cn("absolute w-auto", className)} listRef={ref}>
+        <List className={cn("absolute w-auto", className)} ref={ref}>
           {children}
         </List>
       )}

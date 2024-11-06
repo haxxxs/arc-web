@@ -4,8 +4,8 @@ import { cn } from "@/utils/cn";
 
 interface DropdownItemProps {
   label: string;
-  value: number;
-  onClick: (i: number) => void;
+  value: string | number;
+  onClick: (i: string | number) => void;
   isChecked?: boolean;
   className?: string;
 }

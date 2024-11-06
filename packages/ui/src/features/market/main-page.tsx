@@ -24,7 +24,7 @@ const historyDropdownData = [
 
 export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [dropdownSelectedItem, setDropdownSelectedItem] = useState<number>(0);
+  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
 
   const dropDownHandler = () => {
     setIsOpen((isOpen) => !isOpen);
@@ -34,17 +34,17 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
     setIsOpen(false);
   };
 
-  const onChange = useCallback((k: number) => {
-    setDropdownSelectedItem(k);
+  const onChange = useCallback((k: string | number) => {
+    setDropdownSelectedKey(k as string);
     setIsOpen(false);
   }, []);
 
   const dropdownSelectedData = useMemo(() => {
-    return historyDropdownData[dropdownSelectedItem];
-  }, [dropdownSelectedItem]);
+    return historyDropdownData.find((data) => data.key === dropdownSelectedKey);
+  }, [dropdownSelectedKey]);
 
   return (
-    <div>
+    <>
       <section className="flex flex-col gap-3">
         <h1 className="text-title-1 text-text font-medium">P2P Community Market</h1>
         <div className="flex flex-col">
@@ -52,7 +52,7 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
             <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full">
+          <List className="my-2 w-full" onExpand={() => {}} expandText="Create Order">
             <ListItem
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
@@ -62,9 +62,6 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
               onClick={onSupportClick}
               withSeparator
             ></ListItem>
-            <button className="text-accent text-headline whitespace-nowrap py-3" type="button" onClick={() => {}}>
-              Create Order
-            </button>
           </List>
         </div>
       </section>
@@ -81,7 +78,7 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             {historyDropdownData.map((dropdownData, index: number) => (
               <DropdownItem
                 key={dropdownData.key}
-                value={index}
+                value={dropdownData.key}
                 label={dropdownData.value}
                 isChecked={dropdownSelectedData?.key === dropdownData.key}
                 onClick={onChange}
@@ -93,6 +90,6 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
           Your orders will apear here
         </Box>
       </section>
-    </div>
+    </>
   );
 };
