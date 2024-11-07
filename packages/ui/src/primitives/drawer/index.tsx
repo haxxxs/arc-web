@@ -58,7 +58,6 @@ export const Drawer = ({ children, isOpen, onClose, title, fullHeight = false }:
 
       <div
         ref={drawerRef}
-        role="dialog"
         className={cn(
           "bg-background fixed bottom-0 left-0 z-20 flex h-[60%] w-full translate-y-full transform flex-col shadow-lg transition-all duration-500",
           {
@@ -67,6 +66,7 @@ export const Drawer = ({ children, isOpen, onClose, title, fullHeight = false }:
             "h-4/6 rounded-t-2xl": !fullHeight,
           },
         )}
+        role="dialog"
       >
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 p-2">
           <div className="bg-background h-1 w-8 rounded-full" />

@@ -20,39 +20,39 @@ export const AddWallet = () => {
       <List withGap>
         <ListItem
           className="px-5 py-4"
-          leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
           leftBottomText={
             <div className="text-caption-1 text-text-secondary text-left">Create a new custom wallet in two clicks</div>
           }
+          leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
+          leftIconClassName="self-start"
+          leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
           onClick={() => navigate(`${AppRoute.import}?mode=secret-key`)}
         />
         <ListItem
           className="px-5 py-4"
-          leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
           leftBottomText={
             <div className="text-caption-1 text-text-secondary text-left">
               Add an existing wallet using a 24-word secret key
             </div>
           }
+          leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
+          leftIconClassName="self-start"
+          leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
           onClick={() => navigate(`${AppRoute.import}?mode=existing`)}
         />
 
         <ListItem
           className="px-5 py-4 opacity-50"
-          leftIcon={<ImportSquareIcon className="stroke-accent fill-none" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">Import wallet</div>}
           leftBottomText={
             <div className="text-caption-1 text-text-secondary text-left">
               Import Wallet, Ton Space, Tonkeeper, MyTonWallet and etc.
             </div>
           }
+          leftIcon={<ImportSquareIcon className="stroke-accent fill-none" />}
+          leftIconClassName="self-start"
+          leftTopText={<div className="mt-0.5 text-base">Import wallet</div>}
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
           onClick={() =>
             toast(

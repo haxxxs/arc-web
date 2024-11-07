@@ -4,7 +4,6 @@
   "extends": "./dom.json",
   "compilerOptions": {
     "target": "ES2020",
-    "jsx": "react-jsx",
-
+    "jsx": "react-jsx"
   }
 }

@@ -28,11 +28,11 @@ export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
   }, [list.length, activeWallet?.id]);
 
   return (
-    <Drawer isOpen={isOpen} title="Wallets" onClose={onClose} fullHeight={list.length > 3}>
+    <Drawer fullHeight={list.length > 3} isOpen={isOpen} title="Wallets" onClose={onClose}>
       <List
-        withGap
         className="m-4"
         expandText="Add new"
+        withGap
         onExpand={() => {
           navigate(AppRoute.import);
         }}
@@ -40,8 +40,8 @@ export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
         {list.map((wallet) => (
           <WalletItem
             key={wallet.id}
-            id={wallet.id}
             address={wallet.address}
+            id={wallet.id}
             title={wallet.walletName}
             version={wallet.walletVersion}
           />

@@ -42,7 +42,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] p-5">
         {walletAddress && (
           <div className="mb-4 flex items-center justify-between">
-            <button type="button" className="flex items-center" onClick={() => setIsOpen(true)}>
+            <button className="flex items-center" type="button" onClick={() => setIsOpen(true)}>
               <span className="text-text text-headline font-medium">{walletName || "N/A"}</span>
               <ArrowCircleDownIcon
                 className={cn("stroke-text fill-none transition-transform duration-300", isOpen && "rotate-180")}
@@ -76,9 +76,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
         {walletAddress ? (
           <div
             className="flex w-min items-center"
-            onClick={handleCopyAddress}
             role="button"
             tabIndex={0}
+            onClick={handleCopyAddress}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 handleCopyAddress();

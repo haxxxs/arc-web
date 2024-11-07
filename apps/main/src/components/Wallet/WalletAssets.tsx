@@ -79,11 +79,11 @@ const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
 
   return (
     <ListItem
-      leftIcon={<img className="h-11 w-11 rounded-full" src={assetIcon} alt={assetName} />}
-      leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
       leftBottomText={`$ ${priceUsd}`}
-      rightTopText={<p className="font-medium">{amount}</p>}
+      leftIcon={<img alt={assetName} className="h-11 w-11 rounded-full" src={assetIcon} />}
+      leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
       rightBottomText={`$ ${fullPriceUsd}`}
+      rightTopText={<p className="font-medium">{amount}</p>}
       withSeparator
       onClick={() => navigate(`${AppRoute.send}?assetAddress=${type === "native" ? NATIVE_TON_ADDRESS : address}`)}
     />
@@ -124,9 +124,9 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
         {assetsList.map((asset) => (
           <AssetItem
             key={asset.address}
-            type={asset.asset.type}
             address={asset.asset.address}
             nanoBalance={asset.balance}
+            type={asset.asset.type}
           />
         ))}
       </List>

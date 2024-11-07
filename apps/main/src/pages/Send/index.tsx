@@ -39,5 +39,5 @@ export const SendRoutes = () => {
     return <EnterAmount assetAddress={assetAddress} toAddress={toAddress} />;
   }
 
-  return <Confirm assetAddress={assetAddress} toAddress={toAddress} amount={amount} />;
+  return <Confirm amount={amount} assetAddress={assetAddress} toAddress={toAddress} />;
 };

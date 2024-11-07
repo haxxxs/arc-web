@@ -79,10 +79,10 @@ export const Existing = () => {
 
   return (
     <ShowMainButton
-      onClick={handleSubmit}
-      title={t("REGISTER.NEXT")}
       disabled={seedPhrase.some((word) => word.trim().length === 0)}
       hidden={hideButton}
+      title={t("REGISTER.NEXT")}
+      onClick={handleSubmit}
     >
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-title-1 mb-5 mt-4 font-medium">{t("REGISTER.EXISTING")}</h1>
@@ -100,6 +100,7 @@ export const Existing = () => {
           <div key={index} className="bg-background-secondary flex items-center gap-2 rounded-2xl px-5 py-4">
             <div className="text-text-secondary">{index + 1}.</div>
             <input
+              className="w-full bg-transparent focus:outline-none"
               type="text"
               value={word}
               onChange={(e) => handleInputChange(index, e.target.value)}
@@ -107,7 +108,6 @@ export const Existing = () => {
                 e.preventDefault();
                 handlePaste(e.clipboardData.getData("text"));
               }}
-              className="w-full bg-transparent focus:outline-none"
             />
           </div>
         ))}
