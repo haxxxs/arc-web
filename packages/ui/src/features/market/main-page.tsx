@@ -28,7 +28,7 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
 
   const dropDownHandler = () => {
-    setIsOpen((isOpen) => !isOpen);
+    setIsOpen((prev) => !prev);
   };
 
   const closeDropdown = () => {
@@ -40,9 +40,10 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
     setIsOpen(false);
   }, []);
 
-  const dropdownSelectedData = useMemo(() => {
-    return historyDropdownData.find((data) => data.key === dropdownSelectedKey);
-  }, [dropdownSelectedKey]);
+  const dropdownSelectedData = useMemo(
+    () => historyDropdownData.find((data) => data.key === dropdownSelectedKey),
+    [dropdownSelectedKey],
+  );
 
   return (
     <>
@@ -53,16 +54,16 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
             <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full" onExpand={onOrderCreate} expandText="Create Order">
+          <List className="my-2 w-full" expandText="Create Order" onExpand={onOrderCreate}>
             <ListItem
+              leftBottomText="If you have questions about P2P market"
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
-              leftTopText={"Need Help"}
-              leftBottomText={"If you have questions about P2P market"}
+              leftTopText="Need Help"
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-              onClick={onSupportClick}
               withSeparator
-            ></ListItem>
+              onClick={onSupportClick}
+            />
           </List>
         </div>
       </section>
@@ -71,17 +72,17 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
             className="right-0 w-[106px] drop-shadow-xl"
-            onClick={dropDownHandler}
-            onBlur={closeDropdown}
-            placehodler={dropdownSelectedData?.value}
             isOpen={isOpen}
+            placehodler={dropdownSelectedData?.value}
+            onBlur={closeDropdown}
+            onClick={dropDownHandler}
           >
-            {historyDropdownData.map((dropdownData, index: number) => (
+            {historyDropdownData.map((dropdownData) => (
               <DropdownItem
                 key={dropdownData.key}
-                value={dropdownData.key}
-                label={dropdownData.value}
                 isChecked={dropdownSelectedData?.key === dropdownData.key}
+                label={dropdownData.value}
+                value={dropdownData.key}
                 onClick={onChange}
               />
             ))}

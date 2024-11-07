@@ -20,6 +20,6 @@ export const Market: React.FC = () => {
   }, [isTma, utils]);
 
   return (
-    <MainPage onBuyClick={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} onOrderCreate={() => {}} />
+    <MainPage onBuyClick={() => {}} onOrderCreate={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} />
   );
 };
