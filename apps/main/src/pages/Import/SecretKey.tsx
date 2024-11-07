@@ -62,7 +62,7 @@ export const SecretKey = () => {
         err instanceof Error ? err.message : "We couldn't create your wallet at this time. Please try again later.",
       );
     }
-  }, [mnemonic, mnemonicExists, addWallet, promptPincode, list.length, haptic, setMnemonic]);
+  }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, haptic, setMnemonic]);
 
   const handleCopy = () => {
     haptic.impactOccurred("light");
@@ -76,7 +76,7 @@ export const SecretKey = () => {
   };
 
   return (
-    <ShowMainButton onClick={hideMainButton ? undefined : handleSubmit} title={hideMainButton ? undefined : "Next"}>
+    <ShowMainButton title={hideMainButton ? undefined : "Next"} onClick={hideMainButton ? undefined : handleSubmit}>
       <h1 className="text-title-1 mb-5 mt-4 font-medium">Your secret key</h1>
 
       {/* TODO: skeleton */}
@@ -97,9 +97,9 @@ export const SecretKey = () => {
 
       {mnemonicExists && (
         <button
+          className="border-accent text-accent mx-auto flex w-min items-center justify-center gap-2 rounded-2xl border px-6 py-2"
           type="button"
           onClick={handleCopy}
-          className="border-accent text-accent mx-auto flex w-min items-center justify-center gap-2 rounded-2xl border px-6 py-2"
         >
           <CopyIcon className="stroke-accent h-6 w-6 fill-none stroke-1" />
           <span className="whitespace-nowrap">Copy to clipboard</span>

@@ -27,9 +27,9 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
 
   return (
     <ShowMainButton
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${address}`)}
-      title="Continue"
       hidden={!isValidAddress()}
+      title="Continue"
+      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${address}`)}
     >
       <AddressInput onAddressChange={setAddress} onScan={() => {}} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
@@ -81,39 +81,39 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
 
   return (
     <div
-      role="presentation"
       className={cn(
         "bg-background-secondary flex items-center rounded-2xl border-2 border-transparent px-4 py-2.5 transition-all duration-200 ease-in-out focus:outline-none",
         isFocused && "border-accent",
       )}
+      role="presentation"
       onClick={() => inputRef.current?.focus()}
     >
       <input
         ref={inputRef}
-        type="text"
+        className="text-text placeholder-text-secondary w-full flex-grow bg-transparent text-base outline-none"
         placeholder="Address"
+        type="text"
         value={address}
-        onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         onChange={handleAddressChange}
-        className="text-text placeholder-text-secondary w-full flex-grow bg-transparent text-base outline-none"
+        onFocus={() => setIsFocused(true)}
       />
 
       <div className="ml-4 flex flex-shrink-0 items-center space-x-2">
         <button
+          className="text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out"
           type="button"
           onClick={handlePaste}
-          className="text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out"
         >
           Paste
         </button>
 
         <button
+          aria-label="Refresh"
+          className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
+          disabled
           type="button"
           onClick={handleScan}
-          className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
-          aria-label="Refresh"
-          disabled
         >
           <ScannerIcon className="stroke-accent h-6 w-6 fill-none" />
         </button>

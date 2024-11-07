@@ -97,12 +97,12 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
 
   const PincodeModalComponent = (
     <PincodeModal
-      mode={mode}
-      topLevelError={error}
       isOpen={isOpen}
+      mode={mode}
       setTopLevelError={setError}
-      onPinComplete={handlePinComplete}
+      topLevelError={error}
       onClose={handleClose}
+      onPinComplete={handlePinComplete}
     />
   );
 

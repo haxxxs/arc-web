@@ -28,7 +28,6 @@ const config: Omit<Config, "content"> = {
           active: "blue",
           focus: "red",
         },
-
         "accent-2": {
           DEFAULT: "var(--accent-2)",
           focus: "red",
@@ -72,7 +71,17 @@ const config: Omit<Config, "content"> = {
         sans: ["Roboto", "'Helvetica Neue'", "Arial", "sans-serif"],
       },
 
+      backgroundImage: {
+        "partner-animation":
+          "linear-gradient(135deg, rgba(247, 249, 251, 0) 0%, rgba(247, 249, 251, 0.25) 39.58%, rgba(247, 249, 251, 0.5) 52.08%, rgba(247, 249, 251, 0.25) 64.58%, rgba(247, 249, 251, 0) 100%)",
+      },
+
       keyframes: {
+        gradientAnimation: {
+          "0%": { backgroundPosition: "100% 50%" },
+          "50%": { backgroundPosition: "0% 50%" },
+          "100%": { backgroundPosition: "100% 50%" },
+        },
         shake: {
           "10%, 90%": { transform: "translate3d(-1px, 0, 0)" },
           "20%, 80%": { transform: "translate3d(2px, 0, 0)" },
@@ -80,9 +89,12 @@ const config: Omit<Config, "content"> = {
           "40%, 60%": { transform: "translate3d(4px, 0, 0)" },
         },
       },
-
       animation: {
+        gradientAnimation: "gradientAnimation 8s ease infinite",
         shake: "shake 0.82s cubic-bezier(.36,.07,.19,.97) both",
+      },
+      backgroundSize: {
+        "200": "200% 200%",
       },
     },
   },

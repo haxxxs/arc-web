@@ -33,7 +33,7 @@ const appRoutes = {
   [DepositRoute.external]: React.lazy(() => import("@/pages/Deposit").then((module) => ({ default: module.DepositExternal })),),
 
   [CatalogRoute.index]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.Catalog }))),
-  [CatalogRoute.game]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogGame }))),
+  [CatalogRoute.detail]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogDetail }))),
   [CatalogRoute.leaders]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogLeaders })),),
   [CatalogRoute.category]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogCategory })),),
 

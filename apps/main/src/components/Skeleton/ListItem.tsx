@@ -6,11 +6,11 @@ const priceSkeleton = <div className="m-0.5 h-3 w-6 rounded-xl bg-black/10 dark:
 
 export const SkeletonListItem = () => (
   <ListItem
+    leftBottomText={priceSkeleton}
     leftIcon={iconSkeleton}
     leftTopText={nameSkeleton}
-    leftBottomText={priceSkeleton}
-    rightTopText={nameSkeleton}
     rightBottomText={priceSkeleton}
+    rightTopText={nameSkeleton}
     withSeparator
   />
 );

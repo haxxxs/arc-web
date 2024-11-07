@@ -26,13 +26,13 @@ export const ChooseAsset = () => {
           assets.map((asset) => (
             <ListItem
               key={asset.address}
-              leftIcon={<img className="h-11 w-11 rounded-full" src={asset.image} alt={asset.name} />}
-              leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
               leftBottomText={asset.balance}
+              leftIcon={<img alt={asset.name} className="h-11 w-11 rounded-full" src={asset.image} />}
+              leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
+              withSeparator
               onClick={() => {
                 navigate(`/send?assetAddress=${asset.address}`);
               }}
-              withSeparator
             />
           ))
         )}

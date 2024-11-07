@@ -17,6 +17,7 @@ export const DropdownItem: React.FC<DropdownItemProps> = ({ label, value, isChec
 
   return (
     <div
+      aria-selected={isChecked}
       className={cn(
         "relative items-center gap-2 px-4 py-2 pl-8",
         "focus:bg-background-secondary/70 rounded-b-none border-b border-black/5 last:rounded-b-2xl last:border-b-0 focus:outline-none dark:border-white/5",
@@ -25,7 +26,14 @@ export const DropdownItem: React.FC<DropdownItemProps> = ({ label, value, isChec
         isChecked && "before:border-b-text before:border-r-text",
         className,
       )}
+      role="option"
+      tabIndex={0}
       onClick={clickHandler}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") {
+          clickHandler();
+        }
+      }}
     >
       {label}
     </div>

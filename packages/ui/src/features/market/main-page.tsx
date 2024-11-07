@@ -56,9 +56,10 @@ export const MainPage: React.FC<MainPageProps> = ({
     setIsOpen(false);
   }, []);
 
-  const dropdownSelectedData = useMemo(() => {
-    return historyDropdownData.find((data) => data.key === dropdownSelectedKey);
-  }, [dropdownSelectedKey]);
+  const dropdownSelectedData = useMemo(
+    () => historyDropdownData.find((data) => data.key === dropdownSelectedKey),
+    [dropdownSelectedKey],
+  );
 
   return (
     <>
@@ -69,15 +70,15 @@ export const MainPage: React.FC<MainPageProps> = ({
             <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
             <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full" onExpand={onOrderCreate} expandText="Create Order">
+          <List className="my-2 w-full" expandText="Create Order" onExpand={onOrderCreate}>
             <ListItem
+              leftBottomText="If you have questions about P2P market"
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
-              leftTopText={"Need Help"}
-              leftBottomText={"If you have questions about P2P market"}
+              leftTopText="Need Help"
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-              onClick={onSupportClick}
               withSeparator
+              onClick={onSupportClick}
             />
           </List>
         </div>
@@ -87,17 +88,17 @@ export const MainPage: React.FC<MainPageProps> = ({
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
             className="right-0 z-10 w-[106px] drop-shadow-xl"
-            onClick={dropdownHandler}
-            onBlur={closeDropdown}
-            placehodler={dropdownSelectedData?.value}
             isOpen={isOpen}
+            placehodler={dropdownSelectedData?.value}
+            onBlur={closeDropdown}
+            onClick={dropdownHandler}
           >
             {historyDropdownData.map((dropdownData) => (
               <DropdownItem
                 key={dropdownData.key}
-                value={dropdownData.key}
-                label={dropdownData.value}
                 isChecked={dropdownSelectedData?.key === dropdownData.key}
+                label={dropdownData.value}
+                value={dropdownData.key}
                 onClick={onChange}
               />
             ))}

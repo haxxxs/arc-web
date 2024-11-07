@@ -27,13 +27,13 @@ export const TabGroup = memo(<T extends string>({ items, value, size = "sm", onS
   <div className={cn(tabGroupVariants({ size }))}>
     {items.map((item) => (
       <button
-        type="button"
         key={item.value}
         className={cn({
           "text-text-secondary flex flex-1 items-center justify-center rounded-xl px-2 py-1": true,
           "bg-background text-accent": value === item.value,
           "px-5 py-2.5 font-medium": size === "md",
         })}
+        type="button"
         onClick={() => onSelect(item.value)}
       >
         {item.label}

@@ -89,7 +89,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
         </div>
       </div>
 
-      {showMenu && <Menu standalone={platform === "ios"} items={items} />}
+      {showMenu && <Menu items={items} standalone={platform === "ios"} />}
 
       <MainButton />
       <BackButton />

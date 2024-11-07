@@ -1,18 +1,74 @@
-import { useParams } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { CategoryPage } from "@arc/ui/features/catalog/category-page";
 
 import { useApps } from "@/api/architecton/useApps";
+import { useFilterModal } from "@/components/FilterModal/useFilterModal";
 
 export const CatalogCategory: React.FC = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const [filters, setFilters] = useState({
+    sortByName: false,
+    sortByRating: false,
+    sortByNewest: false,
+    sortOrder: "asc",
+  });
+
+  const handleFilterChange = (newFilters: typeof filters) => {
+    setFilters(newFilters);
+  };
+
+  const handleAppClick = (gameId: string) => {
+    navigate(`/catalog/${gameId}`);
+  };
+
+  const { promptFilterModal, FilterModalComponent } = useFilterModal(handleFilterChange);
 
   const { data } = useApps(undefined, id);
+
+  const filteredApps = useMemo(
+    () =>
+      data?.categories[0]?.apps.sort((a, b) => {
+        if (filters.sortByName) {
+          return filters.sortOrder === "asc" ? b.title.localeCompare(a.title) : a.title.localeCompare(b.title);
+        }
+        // if (filters.sortByRating) {
+        //   return b.rating - a.rating;
+        // }
+        // if (filters.sortByNewest) {
+        //   return new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime();
+        // }
+        return 0;
+      }),
+    [data, filters],
+  );
 
   if (!data?.categories[0]) {
     // TODO: красивая 404
     return null;
   }
 
-  return <CategoryPage title={data?.categories[0].title} apps={data?.categories[0].apps} />;
+  const handleChangeFiltersDirection = () => {
+    setFilters((prevFilters) => ({
+      ...prevFilters,
+      sortOrder: prevFilters.sortOrder === "asc" ? "desc" : "asc",
+    }));
+  };
+
+  const isAnyFilterActive = filters.sortByName || filters.sortByRating || filters.sortByNewest;
+
+  return (
+    <CategoryPage
+      apps={filteredApps}
+      FilterDrawerComponent={FilterModalComponent}
+      filtersValue={filters}
+      isAnyFilterActive={isAnyFilterActive}
+      title={data?.categories[0].title}
+      onAppClick={handleAppClick}
+      onChangeRotateFilter={handleChangeFiltersDirection}
+      onPromptFilterDrawer={promptFilterModal}
+    />
+  );
 };

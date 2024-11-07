@@ -1,14 +1,14 @@
 import React, { memo, useRef } from "react";
 
-import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
 import { List } from "@/primitives/list";
-import { ListItem } from "@/primitives/list-item";
 import { TabGroup } from "@/primitives/tab-group";
 import { chunkArray } from "@/utils/chunk-array";
 import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
+
+import { AppItem as AppItemComponent } from "./app-item";
 
 interface AppItem {
   id: string;
@@ -45,6 +45,7 @@ export interface MainPageProps {
 
   onSelectTab: (category: string) => void;
   onCategoryClick?: (categoryId: string) => void;
+  onAppClick?: (gameId: string) => void;
 }
 
 export const MainPage: React.FC<MainPageProps> = ({
@@ -61,6 +62,7 @@ export const MainPage: React.FC<MainPageProps> = ({
 
   onSelectTab,
   onCategoryClick,
+  onAppClick,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const handleSearchChange = (value: string) => {
@@ -74,22 +76,22 @@ export const MainPage: React.FC<MainPageProps> = ({
   return (
     <section className="flex flex-col gap-3">
       <div
-        role="presentation"
         className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base"
+        role="presentation"
         onClick={handleSearchFocus}
       >
         <SearchNormalIcon className="stroke-text-secondary h-6 w-6" />
 
         <input
           ref={inputRef}
-          placeholder="Search"
           className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 outline-none"
+          placeholder="Search"
           value={searchValue}
           onChange={(e) => handleSearchChange(e.target.value)}
         />
       </div>
 
-      <TabGroup items={tabs} value={activeTab} size="md" onSelect={onSelectTab} />
+      <TabGroup items={tabs} size="md" value={activeTab} onSelect={onSelectTab} />
 
       <div className="-ml-4 mb-1 w-[calc(100%+2rem)]">
         <Marketings marketings={data?.marketings} />
@@ -99,6 +101,7 @@ export const MainPage: React.FC<MainPageProps> = ({
         <Categories
           categories={data.categories}
           isLoading={isLoading}
+          onAppClick={onAppClick}
           onSeeAllClick={displayCategoryLink ? onCategoryClick : undefined}
         />
       )}
@@ -119,9 +122,10 @@ const Marketings: React.FC<{ marketings?: MarketingItem[] }> = memo(
               isSnapPoint && "snap-start",
             )}
           >
-            <img className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item.image)} alt="" />
+            <img alt="" className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item.image)} />
           </li>
         )}
+        showDots={marketings.length > 1}
       />
     ) : null,
   (prevProps, nextProps) => {
@@ -137,17 +141,16 @@ Marketings.displayName = "Marketings";
 const Categories: React.FC<{
   categories: CategoryItem[];
   isLoading: boolean;
+  onAppClick?: (gameId: string) => void;
   onSeeAllClick?: (categoryId: string) => void;
-}> = ({ categories, isLoading, onSeeAllClick }) => {
-  console.log("cats");
-
-  if (isLoading) return {};
+}> = ({ categories, isLoading, onAppClick, onSeeAllClick }) => {
+  if (isLoading) return null;
 
   return categories.map((category) => {
     const categoryPages = chunkArray(category.apps, 3);
 
     return (
-      <div className="-ml-4 mb-5 w-[calc(100%+2rem)]" key={category.id}>
+      <div key={category.id} className="-ml-4 mb-5 w-[calc(100%+2rem)]">
         <div className="mb-2 flex items-end justify-between px-4">
           <h3 className="text-title-1">{category.title}</h3>
           {!!onSeeAllClick && category.apps.length > 3 && (
@@ -162,7 +165,6 @@ const Categories: React.FC<{
         </div>
 
         <HorizontalScroller<AppItem[]>
-          showDots={false}
           items={categoryPages}
           renderItem={({ item: page, isSnapPoint }) => (
             <li
@@ -174,22 +176,19 @@ const Categories: React.FC<{
             >
               <List className="w-full">
                 {page.map((app) => (
-                  <ListItem
+                  <AppItemComponent
                     key={app.id}
-                    leftTopText={
-                      <p className="max-w-[184px] overflow-hidden text-ellipsis whitespace-nowrap">{app.title}</p>
-                    }
-                    leftBottomText={<p className="line-clamp-2">{app.subtitle}</p>}
-                    leftIcon={<img className="h-14 w-14 rounded-xl" src={getImageUrl(app.icon)} alt="" />}
-                    rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-                    withSeparator
-                    fullWidth
-                    className="h-[82px]"
+                    icon={getImageUrl(app.icon)}
+                    isPartner={app.isPartner}
+                    subtitle={app.subtitle}
+                    title={app.title}
+                    onClick={() => onAppClick?.(app.id)}
                   />
                 ))}
               </List>
             </li>
           )}
+          showDots={false}
         />
       </div>
     );

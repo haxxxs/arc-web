@@ -1,6 +1,6 @@
-import { Component } from "react";
-
 import type { ComponentType, FC, GetDerivedStateFromError, PropsWithChildren, ReactNode } from "react";
+
+import { Component } from "react";
 
 export interface ErrorBoundaryProps extends PropsWithChildren {
   fallback?: ReactNode | ComponentType<{ error: unknown }>;
