@@ -1,4 +1,5 @@
 import React, { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
@@ -6,10 +7,12 @@ import { useAtomValue } from "jotai";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
+import { MarketRoute } from "@/constants/routes";
 
 export const Market: React.FC = () => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
+  const navigate = useNavigate();
 
   const supportHandler = useCallback(() => {
     if (isTma) {
@@ -20,6 +23,11 @@ export const Market: React.FC = () => {
   }, [isTma, utils]);
 
   return (
-    <MainPage onBuyClick={() => {}} onSellClick={() => {}} onSupportClick={supportHandler} onOrderCreate={() => {}} />
+    <MainPage
+      onBuyClick={() => {}}
+      onSellClick={() => {}}
+      onSupportClick={supportHandler}
+      onOrderCreate={() => navigate(MarketRoute.create)}
+    />
   );
 };
