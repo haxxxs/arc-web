@@ -48,9 +48,9 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
   return (
     <ShowMainButton
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${toAddress}&amount=${amount}`)}
-      title="Continue"
       hidden={!isEnoughBalance || !amount || amount === "0"}
+      title="Continue"
+      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${toAddress}&amount=${amount}`)}
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">
@@ -66,8 +66,8 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
             className={cn("text-text bg-background w-0 min-w-[1ch] text-[40px] font-medium outline-none", {
               "text-negative placeholder:text-negative": !isEnoughBalance,
             })}
-            value={amount}
             decimals={asset?.asset.decimals}
+            value={amount}
             onChange={(value) => setAmount(value)}
           />
           <div
@@ -87,7 +87,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
         <div className="mt-auto flex items-center gap-2 pt-3">
           <div className="h-8 w-8 flex-shrink-0">
-            <img className="h-full w-full rounded-full" src={asset?.asset.image_url} alt={asset?.asset.display_name} />
+            <img alt={asset?.asset.display_name} className="h-full w-full rounded-full" src={asset?.asset.image_url} />
           </div>
 
           <div className="flex w-full flex-col gap-0.5">
@@ -137,16 +137,16 @@ const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputEl
     return (
       <input
         ref={ref}
-        className={className}
-        onChange={handleInputChange}
-        value={value}
-        inputMode="decimal"
         autoComplete="off"
         autoCorrect="off"
-        type="text"
+        className={className}
+        inputMode="decimal"
         placeholder={placeholder ?? "0"}
         spellCheck="false"
         style={style}
+        type="text"
+        value={value}
+        onChange={handleInputChange}
       />
     );
   },

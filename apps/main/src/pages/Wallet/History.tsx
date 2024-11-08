@@ -62,6 +62,7 @@ export const History = () => {
             {transactions.map((tx) => (
               <ListItem
                 key={tx.utime}
+                leftBottomText={trimAddress(tx.type === "in" ? tx.addressFrom : tx.addressTo)}
                 leftIcon={
                   tx.type === "in" ? (
                     <ArrowCircleDown2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
@@ -70,13 +71,12 @@ export const History = () => {
                   )
                 }
                 leftTopText={<p className="font-normal">{tx.type === "in" ? "Received" : "Sent"}</p>}
-                leftBottomText={trimAddress(tx.type === "in" ? tx.addressFrom : tx.addressTo)}
+                rightBottomText={formatDate(new Date(tx.utime * 1000))}
                 rightTopText={
                   <p
                     className={cn("font-medium", tx.type === "in" && "text-positive")}
                   >{`${tx.type === "in" ? "+" : "-"}${formatTokenValue(tx.value)} ${tx.symbol}`}</p>
                 }
-                rightBottomText={formatDate(new Date(tx.utime * 1000))}
                 withSeparator
               />
             ))}

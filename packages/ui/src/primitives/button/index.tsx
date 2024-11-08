@@ -12,12 +12,12 @@ export interface ButtonProps {
 
 export const Button = React.memo(({ icon: Icon, label, disabled, onClick, className }: ButtonProps) => (
   <button
-    type="button"
     className={cn(
       "flex flex-1 flex-col items-center justify-center gap-1 px-1 pb-2 pt-3 disabled:opacity-50",
       className,
     )}
     disabled={disabled || !onClick}
+    type="button"
     onClick={onClick}
   >
     <div className="bg-accent flex w-min items-center justify-center rounded-full p-3">

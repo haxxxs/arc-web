@@ -10,13 +10,11 @@ interface SelectButtonPropsInterface {
   placeholder?: string;
 }
 
-const SelectButton = ({ onClick, children, className, placeholder }: SelectButtonPropsInterface) => {
-  return (
-    <button onClick={onClick} className={cn("flex items-center gap-1", className)}>
-      {children || <span className="text-text-secondary capitalize">{placeholder}</span>}
-      <ArrowDropdownIcon className="stroke-accent" />
-    </button>
-  );
-};
+const SelectButton = ({ onClick, children, className, placeholder }: SelectButtonPropsInterface) => (
+  <button className={cn("flex items-center gap-1", className)} type="button" onClick={onClick}>
+    {children || <span className="text-text-secondary capitalize">{placeholder}</span>}
+    <ArrowDropdownIcon className="stroke-accent" />
+  </button>
+);
 
 export default SelectButton;

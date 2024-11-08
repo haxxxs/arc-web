@@ -32,11 +32,11 @@ export const Default: Story = {};
 export const LoadingListItem: Story = {
   render: (args) => (
     <ListItem
-      leftIcon={<Skeleton {...args} rounded="full" className="size-11" />}
-      leftTopText={<Skeleton {...args} rounded="lg" size="base" className="m-0.5" />}
-      leftBottomText={<Skeleton {...args} rounded="lg" size="caption-1" className="m-0.5" />}
-      rightTopText={<Skeleton {...args} rounded="lg" size="base" className="m-0.5" />}
-      rightBottomText={<Skeleton {...args} rounded="lg" size="caption-1" className="m-0.5 ml-auto" />}
+      leftBottomText={<Skeleton {...args} className="m-0.5" rounded="lg" size="caption-1" />}
+      leftIcon={<Skeleton {...args} className="size-11" rounded="full" />}
+      leftTopText={<Skeleton {...args} className="m-0.5" rounded="lg" size="base" />}
+      rightBottomText={<Skeleton {...args} className="m-0.5 ml-auto" rounded="lg" size="caption-1" />}
+      rightTopText={<Skeleton {...args} className="m-0.5" rounded="lg" size="base" />}
     />
   ),
 };
@@ -45,27 +45,27 @@ export const LoadingList: Story = {
   render: (args) => (
     <List className="w-[300px]">
       <ListItem
-        leftIcon={<Skeleton rounded="full" className="size-11" />}
-        leftTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        leftBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5" />}
-        rightTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        rightBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5 ml-auto" />}
+        leftBottomText={<Skeleton className="m-0.5" rounded="lg" size="caption-1" />}
+        leftIcon={<Skeleton className="size-11" rounded="full" />}
+        leftTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
+        rightBottomText={<Skeleton className="m-0.5 ml-auto" rounded="lg" size="caption-1" />}
+        rightTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
         withSeparator
       />
       <ListItem
-        leftIcon={<Skeleton rounded="full" className="size-11" />}
-        leftTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        leftBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5" />}
-        rightTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        rightBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5 ml-auto" />}
+        leftBottomText={<Skeleton className="m-0.5" rounded="lg" size="caption-1" />}
+        leftIcon={<Skeleton className="size-11" rounded="full" />}
+        leftTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
+        rightBottomText={<Skeleton className="m-0.5 ml-auto" rounded="lg" size="caption-1" />}
+        rightTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
         withSeparator
       />
       <ListItem
-        leftIcon={<Skeleton rounded="full" className="size-11" />}
-        leftTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        leftBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5" />}
-        rightTopText={<Skeleton rounded="lg" size="base" className="m-0.5" />}
-        rightBottomText={<Skeleton rounded="lg" size="caption-1" className="m-0.5 ml-auto" />}
+        leftBottomText={<Skeleton className="m-0.5" rounded="lg" size="caption-1" />}
+        leftIcon={<Skeleton className="size-11" rounded="full" />}
+        leftTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
+        rightBottomText={<Skeleton className="m-0.5 ml-auto" rounded="lg" size="caption-1" />}
+        rightTopText={<Skeleton className="m-0.5" rounded="lg" size="base" />}
         withSeparator
       />
     </List>

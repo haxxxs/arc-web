@@ -31,17 +31,22 @@ export const Catalog: React.FC = () => {
     navigate(`/catalog/category/${categoryId}`);
   };
 
+  const handleAppClick = (gameId: string) => {
+    navigate(`/catalog/${gameId}`);
+  };
+
   return (
     <MainPage
+      activeTab={activeCategory}
       data={data}
       displayCategoryLink={!debouncedSearchValue}
       isLoading={isPending}
-      tabs={categories}
-      activeTab={activeCategory}
-      onSelectTab={setActiveCategory}
-      onCategoryClick={handleCategoryClick}
       searchValue={searchValue}
+      tabs={categories}
+      onAppClick={handleAppClick}
+      onCategoryClick={handleCategoryClick}
       onSearchChange={setSearchValue}
+      onSelectTab={setActiveCategory}
     />
   );
 };

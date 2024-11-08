@@ -20,10 +20,10 @@ interface MenuProps {
 // TODO: refactor using splitAtom
 const MenuButton: React.FC<MenuItem> = memo(({ label, icon, onClick, active, disabled }) => (
   <button
-    type="button"
-    disabled={disabled}
-    onClick={onClick}
     className="flex flex-1 flex-col items-center justify-center gap-1 p-3"
+    disabled={disabled}
+    type="button"
+    onClick={onClick}
   >
     <div className={cn({ "stroke-text-secondary flex fill-none": true, "stroke-accent fill-icon-fill": active })}>
       {icon}
@@ -53,11 +53,11 @@ export const Menu: React.FC<MenuProps> = ({ standalone, items }) => (
       {items.map((item) => (
         <MenuButton
           key={item.label}
-          label={item.label}
-          icon={item.icon}
-          onClick={item.onClick}
           active={item.active}
           disabled={item.disabled}
+          icon={item.icon}
+          label={item.label}
+          onClick={item.onClick}
         />
       ))}
     </div>

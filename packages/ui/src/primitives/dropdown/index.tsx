@@ -20,11 +20,11 @@ export const Dropdown: React.FC<DropdownProps> = ({ placehodler, className, isOp
 
   return (
     <div className="relative">
-      <SelectButton onClick={onClick} className="text-accent">
+      <SelectButton className="text-accent" onClick={onClick}>
         {placehodler || "Select"}
       </SelectButton>
       {isOpen && (
-        <List className={cn("absolute w-auto", className)} ref={ref}>
+        <List ref={ref} className={cn("absolute w-auto", className)}>
           {children}
         </List>
       )}

@@ -38,23 +38,23 @@ export const History: Story = {
         <h2 className="mb-2 mt-5 text-lg font-semibold">Today</h2>
         <List className="p-0">
           <ListItem
+            leftBottomText="0x123...abc"
             leftIcon={
               <ArrowCircleDown2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
             }
             leftTopText={<p className="font-normal">Received</p>}
-            leftBottomText="0x123...abc"
-            rightTopText={<p className="text-positive font-medium">+100.00 TOKEN</p>}
             rightBottomText="10:00 AM"
+            rightTopText={<p className="text-positive font-medium">+100.00 TOKEN</p>}
             withSeparator
           />
           <ListItem
+            leftBottomText="0x456...def"
             leftIcon={
               <ArrowCircleUp2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
             }
             leftTopText={<p className="font-normal">Sent</p>}
-            leftBottomText="0x456...def"
-            rightTopText={<p className="font-medium">-50.00 TOKEN</p>}
             rightBottomText="11:00 AM"
+            rightTopText={<p className="font-medium">-50.00 TOKEN</p>}
             withSeparator
           />
         </List>

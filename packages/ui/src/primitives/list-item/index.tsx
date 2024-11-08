@@ -66,14 +66,14 @@ export const ListItem: React.FC<ListItemProps> = ({
         "focus:bg-background-secondary/70 rounded-b-none border-b border-black/5 last:rounded-b-2xl last:border-b-0 focus:outline-none dark:border-white/5",
       className,
     )}
+    role="button"
+    tabIndex={0}
     onClick={onClick}
     onKeyDown={(e) => {
       if (e.key === "Enter") {
         onClick?.();
       }
     }}
-    role="button"
-    tabIndex={0}
   >
     <div className="flex items-center gap-3">
       {!!leftIcon && <div className={cn("flex-shrink-0", leftIconClassName)}>{leftIcon}</div>}

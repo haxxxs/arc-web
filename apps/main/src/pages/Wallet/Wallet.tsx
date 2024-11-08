@@ -27,25 +27,25 @@ export const Wallet: FC = () => {
         <List withGap>
           <ListItem
             className="px-5 py-4"
-            leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
-            leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
             leftBottomText={
               <div className="text-caption-1 text-text-secondary text-left">
                 Create a new custom wallet in two clicks
               </div>
             }
+            leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
+            leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() => navigate(`${AppRoute.import}?mode=secret-key`)}
           />
           <ListItem
             className="px-5 py-4"
-            leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
-            leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
             leftBottomText={
               <div className="text-caption-1 text-text-secondary text-left">
                 Add an existing wallet using a secret key
               </div>
             }
+            leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
+            leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() => navigate(`${AppRoute.import}?mode=existing`)}
           />

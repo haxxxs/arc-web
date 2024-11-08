@@ -11,7 +11,7 @@ export const Completed = () => {
   const navigate = useNavigate();
 
   return (
-    <ShowMainButton onClick={() => navigate(AppRoute.wallet)} title={t("REGISTER.LETSGO")}>
+    <ShowMainButton title={t("REGISTER.LETSGO")} onClick={() => navigate(AppRoute.wallet)}>
       <h1 className="text-title-1 mb-2 mt-4 font-medium">{t("REGISTER.COMPLETED")}</h1>
 
       <div className="text-text-secondary text-base">

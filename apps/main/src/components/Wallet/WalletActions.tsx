@@ -16,14 +16,14 @@ export const WalletActions = () => {
   return (
     <div className="bg-background-secondary mb-[30px] flex justify-center rounded-2xl">
       <IconButton
+        disabled={!activeWallet}
         icon={AddIcon}
         label="Add Crypto "
         onClick={() => navigate(AppRoute.deposit)}
-        disabled={!activeWallet}
       />
-      <IconButton icon={ArrowUpIcon} label="Send" onClick={() => navigate(AppRoute.send)} disabled={!activeWallet} />
-      <IconButton icon={ArrowSwapHorizontalIcon} label="Swap" onClick={() => navigate(AppRoute.swap)} disabled />
-      <IconButton icon={BankIcon} label="Bank" onClick={() => navigate(AppRoute.bank)} disabled />
+      <IconButton disabled={!activeWallet} icon={ArrowUpIcon} label="Send" onClick={() => navigate(AppRoute.send)} />
+      <IconButton disabled icon={ArrowSwapHorizontalIcon} label="Swap" onClick={() => navigate(AppRoute.swap)} />
+      <IconButton disabled icon={BankIcon} label="Bank" onClick={() => navigate(AppRoute.bank)} />
     </div>
   );
 };

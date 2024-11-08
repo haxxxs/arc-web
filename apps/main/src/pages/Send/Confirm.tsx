@@ -92,12 +92,12 @@ export const Confirm = ({
   ) : (
     <div className="flex items-center gap-2">
       <span>{asset?.asset.symbol}</span>
-      <img src={asset?.asset.image_url} alt={asset?.asset.symbol} className="h-4 w-4 rounded-full" />
+      <img alt={asset?.asset.symbol} className="h-4 w-4 rounded-full" src={asset?.asset.image_url} />
     </div>
   );
 
   return (
-    <ShowMainButton hidden={generationFailed} onClick={handleSend} title="Confirm" loading={isFetching}>
+    <ShowMainButton hidden={generationFailed} loading={isFetching} title="Confirm" onClick={handleSend}>
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">
           <ArrowCircleUp2Icon className="bg-accent flex h-8 w-8 items-center justify-center rounded-full stroke-white p-1" />
