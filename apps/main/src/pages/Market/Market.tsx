@@ -1,19 +1,18 @@
-import React, { useCallback } from "react";
+import React, { useCallback, useState } from "react";
 
 import { useUtils } from "@telegram-apps/sdk-react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useAtomValue } from "jotai";
 
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { myOrdersListTypeAtom } from "@/atoms/market";
+import { MyOrdersStatusType } from "@/api/market/useOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { OrdersHistoryList } from "@/components/Market/OrdersHistoryList";
 
 export const Market: React.FC = () => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
-  const ordersListType = useAtomValue(myOrdersListTypeAtom);
-  const setOrdersListType = useSetAtom(myOrdersListTypeAtom);
+  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
 
   const supportHandler = useCallback(() => {
     if (isTma) {
@@ -36,7 +35,7 @@ export const Market: React.FC = () => {
       onHistoryChange={onHistoryChange}
       ordersListType={ordersListType}
     >
-      <OrdersHistoryList />
+      <OrdersHistoryList status={ordersListType} />
     </MainPage>
   );
 };

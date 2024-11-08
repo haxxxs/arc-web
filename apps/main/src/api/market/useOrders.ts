@@ -4,24 +4,29 @@ import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { myOrdersListTypeAtom } from "@/atoms/market";
+import { authTokenAtom } from "@/atoms/user";
 
-import axiosInstance from ".";
+import marketAxiosInstance from ".";
 import { CoinDTO } from "../architecton/useWalletsInfo";
 
-export enum MarketModeEnum {
-  SELL = "sell",
-  BUY = "buy",
-}
+const MarketMode = {
+  SELL: "sell",
+  BUY: "buy",
+} as const;
 
-export enum OrderStatus {
-  CREATED = "created",
-  ACTIVE = "active",
-  EXECUTING = "executing",
-  FINISHED = "finished",
-  CANCELED = "canceled",
-  CANCELING = "cancelling",
-  EXPIRED = "expired",
-}
+export type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
+
+export const OrderStatus = {
+  CREATED: "created",
+  ACTIVE: "active",
+  EXECUTING: "executing",
+  FINISHED: "finished",
+  CANCELED: "canceled",
+  CANCELING: "cancelling",
+  EXPIRED: "expired",
+} as const;
+
+export type OrderStatusType = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 export type CreateOrderAsset = {
   type: string;
@@ -29,9 +34,9 @@ export type CreateOrderAsset = {
 };
 
 export interface MarketOrderDTO {
-  type: MarketModeEnum;
+  type: MarketModeType;
   createdAt: string;
-  status: OrderStatus;
+  status: OrderStatusType;
   fromValue: number;
   toValue: number;
   uuid: string;
@@ -54,7 +59,7 @@ export interface MarketOrdersDTO {
 }
 
 export interface MarketOrdersRequestQuery {
-  mode: MarketModeEnum;
+  mode: MarketModeType;
   page?: number;
   size?: number;
   from_asset?: string;
@@ -63,7 +68,7 @@ export interface MarketOrdersRequestQuery {
 }
 
 export interface CreateOrderRequestQuery {
-  type?: MarketModeEnum;
+  type?: MarketModeType;
   fromAsset: CreateOrderAsset;
   toAsset: CreateOrderAsset;
   fromValue: number;
@@ -71,9 +76,9 @@ export interface CreateOrderRequestQuery {
 }
 
 export interface CreateOrderDTO {
-  type: MarketModeEnum;
+  type: MarketModeType;
   createdAt: string;
-  status: OrderStatus;
+  status: OrderStatusType;
   fromValue: number;
   toValue: number;
   uuid: string;
@@ -90,17 +95,18 @@ export interface OrderTxParams {
   bodyHash: string;
 }
 
-export const useMyOrders = () => {
-  const status = useAtomValue(myOrdersListTypeAtom);
+export type MyOrdersStatusType = "active" | "history";
+
+export const useMyOrders = (status: MyOrdersStatusType) => {
+  // const status = useAtomValue(myOrdersListTypeAtom);
+  const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<MarketOrdersDTO>({
-    queryKey: ["myOrders", { status }],
+    queryKey: ["myOrders", authToken, status],
     queryFn: async () => {
-      const response = await axiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
+      const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
       return response.data;
     },
-    staleTime: 60000, // Данные считаются свежими в течение 1 минуты
-    gcTime: 300000, // Данные хранятся в кэше 5 минут
-    enabled: !!status,
+    enabled: !!status && !!authToken,
   });
 };

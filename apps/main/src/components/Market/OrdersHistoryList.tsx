@@ -1,23 +1,25 @@
 import React, { useEffect } from "react";
 
-import { useAtomValue } from "jotai";
-
 import { Box } from "@arc/ui/box";
 
-import { OrderStatus, useMyOrders } from "@/api/market/useOrders";
-import { myOrdersListTypeAtom } from "@/atoms/market";
+import { MyOrdersStatusType, useMyOrders } from "@/api/market/useOrders";
+import { ORDER_EXPIRED_TIME } from "@/constants/market";
 
 import { OrderCard } from "./OrderCard";
 
-export const OrdersHistoryList: React.FC = () => {
-  const ordersListType = useAtomValue(myOrdersListTypeAtom);
-  const { data: myOrders, isLoading, isPending, refetch } = useMyOrders();
+export const OrdersHistoryList: React.FC<{ status: MyOrdersStatusType }> = ({ status }) => {
+  const { data: myOrders, isLoading, isPending, refetch } = useMyOrders(status);
 
   useEffect(() => {
-    if (ordersListType) {
+    if (status) {
       refetch();
     }
-  }, [ordersListType]);
+  }, [status]);
+
+  const getRemainingTime = (createdAt: string) => {
+    const timeDelta = Date.now() - new Date(createdAt).valueOf();
+    return Math.floor((ORDER_EXPIRED_TIME - timeDelta) / 1000);
+  };
 
   if (isLoading || isPending) {
     return <Box className="animate-pulse px-3 py-20" />;
@@ -35,8 +37,8 @@ export const OrdersHistoryList: React.FC = () => {
           <OrderCard
             key={order.uuid}
             order={order}
+            remainingTime={getRemainingTime(order.createdAt)}
             onCancel={() => {}}
-            disabled={[OrderStatus.CREATED, OrderStatus.EXECUTING, OrderStatus.CANCELING].includes(order.status)}
           />
         ))}
     </>

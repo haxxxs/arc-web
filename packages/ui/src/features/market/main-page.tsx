@@ -40,8 +40,10 @@ export const MainPage: React.FC<MainPageProps> = ({
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
 
-  const dropDownHandler = () => {
-    setIsOpen((isOpen) => !isOpen);
+  const dropdownHandler = () => {
+    if (!isOpen) {
+      setIsOpen(true);
+    }
   };
 
   const closeDropdown = () => {
@@ -76,7 +78,7 @@ export const MainPage: React.FC<MainPageProps> = ({
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               onClick={onSupportClick}
               withSeparator
-            ></ListItem>
+            />
           </List>
         </div>
       </section>
@@ -84,8 +86,8 @@ export const MainPage: React.FC<MainPageProps> = ({
         <div className="mb-1.5 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
-            className="right-0 w-[106px] drop-shadow-xl"
-            onClick={dropDownHandler}
+            className="right-0 z-10 w-[106px] drop-shadow-xl"
+            onClick={dropdownHandler}
             onBlur={closeDropdown}
             placehodler={dropdownSelectedData?.value}
             isOpen={isOpen}
