@@ -3,7 +3,6 @@ import type { Address } from "@ton/core";
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { myOrdersListTypeAtom } from "@/atoms/market";
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";

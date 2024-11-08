@@ -1,8 +1,8 @@
 import React from "react";
 
-import { CloseCircleIcon } from "@arc/ui/assets/icons/close-circle";
-import { LoaderIcon } from "@arc/ui/assets/icons/loader";
-import { TickCircleIcon } from "@arc/ui/assets/icons/tick-circle";
+import { CloseCircleIcon } from "@arc/ui/icons/close-circle";
+import { LoaderIcon } from "@arc/ui/icons/loader";
+import { TickCircleIcon } from "@arc/ui/icons/tick-circle";
 
 import { OrderStatus, OrderStatusType } from "@/api/market/useOrders";
 
