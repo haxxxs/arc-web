@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { CategoryPage } from "@arc/ui/features/catalog/category-page";
 
-import { useApps } from "@/api/architecton/useApps";
+import { useApps } from "@/api/catalog/useApps";
 import { useFilterModal } from "@/components/FilterModal/useFilterModal";
 
 export const CatalogCategory: React.FC = () => {
@@ -26,7 +26,7 @@ export const CatalogCategory: React.FC = () => {
 
   const { promptFilterModal, FilterModalComponent } = useFilterModal(handleFilterChange);
 
-  const { data } = useApps(undefined, id);
+  const { data } = useApps({ categoryId: id });
 
   const filteredApps = useMemo(
     () =>

@@ -5,7 +5,7 @@ import { List } from "@/primitives/list";
 import { getImageUrl } from "@/utils/get-image-url";
 import { getIndent } from "@/utils/get-intend";
 
-import { AppItem } from "./app-item";
+import { AppItem } from "./components/app-item";
 
 interface App {
   id: string;

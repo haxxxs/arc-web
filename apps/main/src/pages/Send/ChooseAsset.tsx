@@ -15,7 +15,7 @@ export const ChooseAsset = () => {
   return (
     <>
       <h1 className="text-title-1 text-text my-4">Choose asset to send</h1>
-      <List className={assets.length <= 1 ? "p-0" : undefined}>
+      <List className={assets.length <= 1 ? "p-0" : "pt-1"}>
         {isLoading ? (
           <>
             <SkeletonListItem />

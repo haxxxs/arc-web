@@ -2,7 +2,7 @@ import React from "react";
 
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
-import AppIcon from "@/features/catalog/app-icon/app-icon";
+import AppIcon from "@/features/catalog/components/app-icon";
 import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 

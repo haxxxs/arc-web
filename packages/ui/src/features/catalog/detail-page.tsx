@@ -10,7 +10,7 @@ import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
-import AppIcon from "./app-icon/app-icon";
+import AppIcon from "./components/app-icon";
 
 interface Resource {
   type: "telegram" | "jetton" | "web";
@@ -26,10 +26,8 @@ interface App {
   isPartner: boolean;
   icon: string;
   description: string;
-  categoryId: string;
   gallery: string[];
   resources: Resource[];
-  slug: string;
   url: string;
 }
 

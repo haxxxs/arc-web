@@ -6,7 +6,7 @@ import { useAtomValue } from "jotai";
 
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
-import { useAppDetails } from "@/api/architecton/useAppDetails";
+import { useApp } from "@/api/catalog/useApp";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { PageLoader } from "@/components/Loader";
 
@@ -16,7 +16,7 @@ export const CatalogDetail: React.FC = () => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
 
-  const { data, isLoading } = useAppDetails(id!);
+  const { data, isLoading } = useApp(id);
 
   const appOpeningHandler = useCallback(
     (url: string) => {
