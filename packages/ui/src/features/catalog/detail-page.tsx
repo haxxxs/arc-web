@@ -44,6 +44,7 @@ interface DetailPageProps {
   app: App;
   onResourceClick: (url: string) => void;
   onDisabledRatingCategoryClick: () => void;
+  onVoteClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -52,7 +53,12 @@ const resourceTypesMap = {
   web: "Web Page",
 };
 
-export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick, onDisabledRatingCategoryClick }) => {
+export const DetailPage: React.FC<DetailPageProps> = ({
+  app,
+  onResourceClick,
+  onDisabledRatingCategoryClick,
+  onVoteClick,
+}) => {
   const [isTextHidden, setTextHidden] = useState(() => app.description.length > 250);
   return (
     <div>
@@ -98,7 +104,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick, on
               <button
                 className="border-accent right-4 flex items-center justify-center rounded-2xl border-2 px-6 py-1"
                 type="button"
-                onClick={() => {}}
+                onClick={onVoteClick}
               >
                 <LogoOutlineIcon className="stroke-accent h-4 w-4" />
                 <p className="text-headline text-accent ml-1 font-medium">Vote</p>

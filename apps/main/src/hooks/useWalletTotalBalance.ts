@@ -2,8 +2,8 @@ import { useMemo } from "react";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { formatFromNano } from "@/utils/format";
-import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
 
 export const useWalletTotalBalance = (walletAddress: string | undefined) => {
   const { data: assetsData } = useAssetsList(walletAddress);

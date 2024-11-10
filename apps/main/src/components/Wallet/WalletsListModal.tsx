@@ -28,7 +28,7 @@ export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
   }, [list.length, activeWallet?.id]);
 
   return (
-    <Drawer fullHeight={list.length > 3} isOpen={isOpen} title="Wallets" onClose={onClose}>
+    <Drawer height={list.length > 3 ? "full" : "md"} isOpen={isOpen} title="Wallets" onClose={onClose}>
       <List
         className="m-4"
         expandText="Add new"

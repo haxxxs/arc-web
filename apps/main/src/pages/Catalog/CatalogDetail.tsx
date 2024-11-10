@@ -1,15 +1,20 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
+import { Address } from "@ton/core";
 import { useAtomValue } from "jotai";
 
+import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
 import { useApp } from "@/api/catalog/useApp";
+import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { PageLoader } from "@/components/Loader";
+import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { VoteModal } from "@/components/VoteModal/VoteModal";
 
 export const CatalogDetail: React.FC = () => {
   const { id } = useParams();
@@ -18,6 +23,13 @@ export const CatalogDetail: React.FC = () => {
   const utils = useUtils();
 
   const { data, isLoading } = useApp(id);
+
+  const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
+
+  const activeWallet = useTonWallet();
+
+  const { promptPincode, PincodeModalComponent } = usePincodeModal();
+  const send = useSendTransaction();
 
   const appOpeningHandler = useCallback(
     (url: string) => {
@@ -34,15 +46,72 @@ export const CatalogDetail: React.FC = () => {
     toast.error("Custom categories coming soon!", { icon: null });
   }, []);
 
-  if (isLoading) return <PageLoader />;
+  const onVoteClick = useCallback(() => {
+    setIsVoteModalOpen(true);
+  }, []);
+
+  const onVoteConfirm = useCallback(async (tx: VoteTransactionResponse) => {
+    if (!activeWallet) {
+      toast.error("No wallet connected");
+      return;
+    }
+
+    try {
+      setIsVoteModalOpen(false);
+      const mnemonics = await promptPincode("decode");
+
+      if (mnemonics) {
+        const promise = send.mutateAsync({
+          publicKey: activeWallet.publicKey,
+          mnemonics,
+          walletVersion: activeWallet.walletVersion,
+
+          value: BigInt(tx.value),
+          to: Address.parse(tx.to),
+          body: tx.body,
+          mode: tx.mode,
+        });
+
+        toast.promise(promise, {
+          loading: "Sending vote transaction",
+          success: "Vote transaction sent successfully",
+          error: "We couldn't send the transaction. Please try again.",
+        });
+
+        return;
+      } else {
+        toast.error("You are cancelling the vote transaction");
+      }
+
+      console.error("No mnemonics provided");
+    } catch (error) {
+      console.error(error);
+      toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+    }
+  }, []);
+
+  if (isLoading || !data) return <PageLoader />;
 
   return (
-    data && (
+    <>
       <DetailPage
         app={data}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onResourceClick={appOpeningHandler}
+        onVoteClick={onVoteClick}
       />
-    )
+
+      <VoteModal
+        appId={data.id}
+        appTitle={data.title}
+        isOpen={isVoteModalOpen}
+        onClose={() => {
+          setIsVoteModalOpen(false);
+        }}
+        onConfirm={onVoteConfirm}
+      />
+
+      {PincodeModalComponent}
+    </>
   );
 };
