@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useQueryState } from "nuqs";
@@ -34,12 +33,6 @@ export const Catalog: React.FC = () => {
 
   const { data: topApps } = useTopApps();
 
-  useEffect(() => {
-    if (activeCategory !== "Categories") {
-      setSearchValue("");
-    }
-  }, [setSearchValue, activeCategory]);
-
   const handleCategoryClick = (categoryId: string) => {
     navigate(`/catalog/category/${categoryId}`);
   };
@@ -55,6 +48,11 @@ export const Catalog: React.FC = () => {
     }
   };
 
+  const handleSelectTab = (tab: string) => {
+    setActiveCategory(tab);
+    setSearchValue("");
+  };
+
   return (
     <MainPage
       activeTab={activeCategory}
@@ -68,7 +66,7 @@ export const Catalog: React.FC = () => {
       onAppClick={handleAppClick}
       onCategoryClick={handleCategoryClick}
       onSearchChange={handleSearchChange}
-      onSelectTab={setActiveCategory}
+      onSelectTab={handleSelectTab}
     />
   );
 };
