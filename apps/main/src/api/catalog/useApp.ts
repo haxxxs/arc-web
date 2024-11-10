@@ -21,6 +21,9 @@ export interface AppDTO {
   url: string;
   gallery: string[];
   resources: Resource[];
+  ratings: {
+    numberOfVotes: number;
+  };
   slug: string;
 }
 

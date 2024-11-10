@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
@@ -29,7 +30,19 @@ export const CatalogDetail: React.FC = () => {
     [isTma, utils],
   );
 
+  const onDisabledRatingCategoryClick = useCallback(() => {
+    toast.error("Custom categories coming soon!", { icon: null });
+  }, []);
+
   if (isLoading) return <PageLoader />;
 
-  return data && <DetailPage app={data} onResourceClick={appOpeningHandler} />;
+  return (
+    data && (
+      <DetailPage
+        app={data}
+        onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
+        onResourceClick={appOpeningHandler}
+      />
+    )
+  );
 };
