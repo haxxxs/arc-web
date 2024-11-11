@@ -11,6 +11,7 @@ import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
+import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
@@ -31,6 +32,8 @@ export const CatalogDetail: React.FC = () => {
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const send = useSendTransaction();
 
+  const takeParticipation = useTakeParticipationMutation();
+
   const appOpeningHandler = useCallback(
     (url: string) => {
       if (isTma) {
@@ -49,6 +52,20 @@ export const CatalogDetail: React.FC = () => {
   const onVoteClick = useCallback(() => {
     setIsVoteModalOpen(true);
   }, []);
+
+  const onTakeParticipationClick = useCallback(async () => {
+    if (!id) {
+      return;
+    }
+
+    const promise = takeParticipation.mutateAsync(id);
+
+    toast.promise(promise, {
+      loading: "Taking participation",
+      success: "Participation taken successfully",
+      error: "We couldn't take participation. Please try again.",
+    });
+  }, [id, takeParticipation]);
 
   const onVoteConfirm = useCallback(
     async (tx: VoteTransactionResponse) => {
@@ -103,6 +120,7 @@ export const CatalogDetail: React.FC = () => {
         isLoading={isLoading}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onResourceClick={appOpeningHandler}
+        onTakeParticipationClick={onTakeParticipationClick}
         onVoteClick={onVoteClick}
       />
 

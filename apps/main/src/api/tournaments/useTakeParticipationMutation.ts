@@ -1,5 +1,3 @@
-import toast from "react-hot-toast";
-
 import { useMutation } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
@@ -18,6 +16,7 @@ export const useTakeParticipationMutation = () => {
       if (!authToken) {
         throw new Error("No auth token");
       }
+
       const response = await tournamentsAxiosInstance.post<string>(
         "/game_participation/take-participation",
         { game_id: gameId },
@@ -29,11 +28,6 @@ export const useTakeParticipationMutation = () => {
       );
 
       return response.data;
-    },
-    onError: () => {
-      toast.error("Tournament service error. Unable to participate. Please try again later", {
-        id: "take-participation-error",
-      });
     },
   });
 };

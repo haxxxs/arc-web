@@ -48,6 +48,7 @@ interface DetailPageProps {
   onResourceClick: (url: string) => void;
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
+  onTakeParticipationClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -63,6 +64,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onResourceClick,
   onDisabledRatingCategoryClick,
   onVoteClick,
+  onTakeParticipationClick,
 }) => {
   const [isTextHidden, setTextHidden] = useState(false);
 
@@ -159,6 +161,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         <button
           className="text-headline border-accent text-accent flex w-full items-center justify-center rounded-2xl border py-3 font-medium"
           type="button"
+          onClick={onTakeParticipationClick}
         >
           Participate
         </button>
