@@ -3,10 +3,12 @@ import type { VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMu
 import { memo, useEffect, useMemo, useState } from "react";
 
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { useSetAtom } from "jotai";
 
 import { Drawer } from "@arc/ui/drawer";
 
 import { useVoteTransactionMutation } from "@/api/catalog/useVoteTransactionMutation";
+import { showMenuAtom } from "@/atoms/ui";
 import { ARC_JETTON_ADDRESS } from "@/constants/tokens";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
@@ -61,6 +63,11 @@ export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: 
       setIsConfirming(false);
     }
   }, [isOpen]);
+
+  const showMenu = useSetAtom(showMenuAtom);
+  useEffect(() => {
+    showMenu(!isOpen);
+  }, [isOpen, showMenu]);
 
   return (
     <ShowMainButton

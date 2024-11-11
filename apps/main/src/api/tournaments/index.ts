@@ -3,7 +3,7 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const TOURNAMENTS_API_FQDN = "https://tournaments.architecton.site/";
+export const TOURNAMENTS_API_FQDN = "https://tournaments.architecton.site";
 
 const tournamentsAxiosInstance = axios.create({
   baseURL: `${TOURNAMENTS_API_FQDN}/api/v1`,

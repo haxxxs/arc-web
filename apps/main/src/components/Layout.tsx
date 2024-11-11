@@ -62,7 +62,6 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       active: location.pathname.startsWith(AppRoute.market),
       disabled: location.pathname === AppRoute.market,
     },
-
     {
       label: "Account",
       icon: <UserIcon />,
