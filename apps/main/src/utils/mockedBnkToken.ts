@@ -14,7 +14,7 @@ export const bnkTokenAssetData: GetStonFiAssetResponse = {
   asset: {
     blacklisted: false,
     community: false,
-    contract_address: "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQCQAD",
+    contract_address: BNK_JETTON_ADDRESS,
     decimals: 0,
     default_symbol: false,
     deprecated: false,
