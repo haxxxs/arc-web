@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 export const useOrderCancelCountdown = (remainingTime: number) => {
   const [time, setTime] = useState<number>(remainingTime);
