@@ -1,4 +1,4 @@
-import React, { useCallback } from "react";
+import React, { ChangeEvent, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@arc/ui/cn";
@@ -13,16 +13,12 @@ const AssetIcon: React.FC<{ src: string | null; className: string }> = ({ src, c
   return <img src={src as string} alt="" className={className} />;
 };
 
-enum MarketModeEnum {
-  SELL = "sell",
-  BUY = "buy",
-}
-
 const fromAsset = {
   amount: 0,
   meta: {
     name: "Ton",
     imageData: null,
+    decimals: 9,
     image:
       "https://asset.ston.fi/img/EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c/4ecd4687e0b5b8ff21a7fbe03f9d281c26a2dc13eac7b7d16048cc693fe0ec39",
   },
@@ -32,16 +28,22 @@ const toAsset = {
   meta: {
     name: "BNK",
     imageData: null,
+    decimals: 0,
     image:
       "https://asset.ston.fi/img/EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c/4ecd4687e0b5b8ff21a7fbe03f9d281c26a2dc13eac7b7d16048cc693fe0ec39",
   },
 };
-const orderMode = MarketModeEnum.BUY;
-const fromValue = 0;
-const toValue = 0;
+const MarketMode = {
+  BUY: "buy",
+  SELL: "sell",
+} as const;
+type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 export const CreateOrder: React.FC = () => {
   const { t } = useTranslation();
+  const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
+  const [fromValue, setFromValue] = useState<string>("");
+  const [toValue, setToValue] = useState<string>("");
 
   const orderTypes = [
     { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: "buy" },
@@ -52,8 +54,8 @@ export const CreateOrder: React.FC = () => {
     sell: {
       "sell-asset": t("MARKET.SELL-ASSET", { defaultValue: "Sell Asset" }),
       "receive-asset": t("MARKET.RECEIVE-ASSET", { defaultValue: "Receive Asset" }),
-      "sell-amount": t("sell-amount"),
-      "receive-amount": t("receive-amount"),
+      "sell-amount": t("MARKET.SELL-AMOUNT", { defaultValue: "Sell Amount" }),
+      "receive-amount": t("MARKET.RECEIVE-AMOUNT", { defaultValue: "Receive Amount" }),
     },
     buy: {
       "sell-asset": t("MARKET.BUY-ASSET", { defaultValue: "Buy Asset" }),
@@ -63,15 +65,51 @@ export const CreateOrder: React.FC = () => {
     },
   };
 
-  const onSelectTab = () => {};
+  const onSelectTab = (value: string) => {
+    if (value === MarketMode.BUY) {
+      setOrderMode(MarketMode.BUY);
+    } else {
+      setOrderMode(MarketMode.SELL);
+    }
+  };
 
   const onFromAssetClick = useCallback(() => {}, []);
 
   const onToAssetClick = useCallback(() => {}, []);
 
-  const onFromAssetChange = useCallback(() => {}, []);
+  const isPartialNumber = (value: string) => {
+    return value.endsWith(",") || value.endsWith(".");
+  };
 
-  const onToAssetChange = useCallback(() => {}, []);
+  const onFromAssetChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const currentValue = e.currentTarget.value;
+    if (isPartialNumber(currentValue)) {
+      setFromValue(currentValue);
+      return;
+    }
+    const value = Number(currentValue.replace(",", "."));
+    if (!isNaN(value)) {
+      const decimalsLength = Math.pow(10, Number(fromAsset?.meta?.decimals));
+      setFromValue((Math.round(value * decimalsLength) / decimalsLength).toString());
+      return;
+    }
+    setFromValue("");
+  }, []);
+
+  const onToAssetChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    const currentValue = e.currentTarget.value;
+    if (isPartialNumber(currentValue)) {
+      setToValue(currentValue);
+      return;
+    }
+    const value = Number(currentValue.replace(",", "."));
+    if (!isNaN(value)) {
+      const decimalsLength = Math.pow(10, Number(toAsset?.meta?.decimals));
+      setToValue((Math.round(value * decimalsLength) / decimalsLength).toString());
+      return;
+    }
+    setToValue("");
+  }, []);
 
   return (
     <>
@@ -81,10 +119,10 @@ export const CreateOrder: React.FC = () => {
             <div>{t("MARKET.WANT-TO", { defaultValue: "I want to" })}</div>
             <TabGroup
               items={orderTypes}
-              value="buy"
+              value={orderMode}
               size="xs"
               onSelect={onSelectTab}
-              className="bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
+              className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
             />
           </div>
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
@@ -101,7 +139,10 @@ export const CreateOrder: React.FC = () => {
           </div>
         </List>
       </Section>
-      <Section title={assetLabels[orderMode]["sell-amount"]} leftIcon={<ReceiveSquare2Icon />}>
+      <Section
+        title={assetLabels[orderMode]["sell-amount"]}
+        leftIcon={<ReceiveSquare2Icon className="stroke-accent" />}
+      >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
@@ -114,11 +155,12 @@ export const CreateOrder: React.FC = () => {
             <div className="grow text-xl">{fromAsset?.meta?.name}</div>
             <div className="text-text-secondary">
               <input
-                className={cn("w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-                  error:
-                    orderMode.valueOf() == MarketModeEnum.SELL.valueOf() &&
-                    Number(fromValue) > Number(fromAsset?.amount || 0),
-                })}
+                className={cn(
+                  "text-text-secondary w-full border-none bg-transparent p-0 text-right text-xl outline-none",
+                  {
+                    error: orderMode == MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
+                  },
+                )}
                 type="text"
                 inputMode="decimal"
                 pattern="[0-9.,]"
@@ -134,7 +176,10 @@ export const CreateOrder: React.FC = () => {
           </div>
         </List>
       </Section>
-      <Section title={assetLabels[orderMode]["receive-amount"]} leftIcon={<SendSquare2Icon />}>
+      <Section
+        title={assetLabels[orderMode]["receive-amount"]}
+        leftIcon={<SendSquare2Icon className="stroke-accent" />}
+      >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
@@ -147,9 +192,12 @@ export const CreateOrder: React.FC = () => {
             <div className="grow">{toAsset?.meta?.name}</div>
             <div className="text-text-secondary">
               <input
-                className={cn("w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-                  error: orderMode === MarketModeEnum.BUY && Number(toValue) > Number(toAsset?.amount || 0),
-                })}
+                className={cn(
+                  "text-text-secondary w-full border-none bg-transparent p-0 text-right text-xl outline-none",
+                  {
+                    error: orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
+                  },
+                )}
                 type="text"
                 inputMode="decimal"
                 pattern="[0-9.,]"
