@@ -3,10 +3,10 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const ARCHITECTON_API_FQDN = "https://catalog.architecton.site";
+export const CATALOG_API_FQDN = "https://catalog.architecton.site";
 
 const catalogAxiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_API_FQDN}/api/v2/catalog`,
+  baseURL: `${CATALOG_API_FQDN}/api/v2/catalog`,
   headers: {
     "Content-Type": "application/json",
   },
