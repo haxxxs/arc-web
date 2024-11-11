@@ -4,10 +4,6 @@ import { useAtomValue } from "jotai";
 import tournamentsAxiosInstance from "@/api/tournaments";
 import { authTokenAtom } from "@/atoms/user";
 
-interface RequestBody {
-  game_id: string;
-}
-
 export const useTakeParticipationMutation = () => {
   const authToken = useAtomValue(authTokenAtom);
 

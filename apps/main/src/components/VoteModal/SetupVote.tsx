@@ -1,9 +1,9 @@
 import toast from "react-hot-toast";
 
-import { AddIcon } from "@arc/ui/assets/icons/add";
-import { MinusIcon } from "@arc/ui/assets/icons/minus";
 import { cn } from "@arc/ui/cn";
+import { AddIcon } from "@arc/ui/icons/add";
 import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
+import { MinusIcon } from "@arc/ui/icons/minus";
 
 import { TokenAmountInput } from "@/pages/Send/EnterAmount";
 
