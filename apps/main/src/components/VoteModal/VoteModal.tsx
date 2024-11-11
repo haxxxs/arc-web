@@ -3,12 +3,10 @@ import type { VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMu
 import { memo, useEffect, useMemo, useState } from "react";
 
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
-import { useSetAtom } from "jotai";
 
 import { Drawer } from "@arc/ui/drawer";
 
 import { useVoteTransactionMutation } from "@/api/catalog/useVoteTransactionMutation";
-import { showMenuAtom } from "@/atoms/ui";
 import { ARC_JETTON_ADDRESS } from "@/constants/tokens";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
@@ -34,7 +32,11 @@ export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: 
   const [amount, setAmount] = useState("0");
   const arcBalanceInNano = useAssetBalance(ARC_JETTON_ADDRESS);
 
-  const arcBalance = useMemo(() => Number(formatFromNano(arcBalanceInNano, 9)), [arcBalanceInNano, formatFromNano]);
+  const arcBalance = useMemo(() => {
+    const formattedBalance = Number(formatFromNano(arcBalanceInNano, 9));
+
+    return Number.isNaN(formattedBalance) ? 0 : formattedBalance;
+  }, [arcBalanceInNano, formatFromNano]);
 
   const handleMinusClick = () => {
     if (Number(amount) <= 0) return;
@@ -64,15 +66,10 @@ export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: 
     }
   }, [isOpen]);
 
-  const showMenu = useSetAtom(showMenuAtom);
-  useEffect(() => {
-    showMenu(!isOpen);
-  }, [isOpen, showMenu]);
-
   return (
     <ShowMainButton
       disabled={Number(amount) <= 0 || Number(amount) > arcBalance}
-      hidden={!isOpen}
+      hidden={!isOpen || arcBalance === 0}
       loading={isPending}
       title={isConfirming ? "Confirm" : `Vote ~ ${formatTokenValue(Number(amount))} ARC`}
       onClick={isConfirming ? handleConfirm : openConfirmation}

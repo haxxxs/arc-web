@@ -47,7 +47,7 @@ export const SetupVote = ({
         </button>
         <TokenAmountInput
           className={cn("bg-background-secondary text-text m-2 max-w-[4ch] text-center text-base outline-none", {
-            "text-negative placeholder:text-negative": arcBalance < Number(amount),
+            "text-negative placeholder:text-negative": arcBalance < Number(amount) || arcBalance === 0,
           })}
           decimals={0} // only integer values
           disableStyle

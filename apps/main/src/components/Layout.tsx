@@ -39,7 +39,10 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
         haptic.impactOccurred("medium");
         navigate(AppRoute.wallet);
       },
-      active: location.pathname.startsWith(AppRoute.wallet) || location.pathname.startsWith(AppRoute.send),
+      active:
+        location.pathname.startsWith(AppRoute.wallet) ||
+        location.pathname.startsWith(AppRoute.send) ||
+        location.pathname.startsWith(AppRoute.deposit),
       disabled: location.pathname === AppRoute.wallet,
     },
     {

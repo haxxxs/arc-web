@@ -50,11 +50,21 @@ export const CatalogDetail: React.FC = () => {
   }, []);
 
   const onVoteClick = useCallback(() => {
+    if (!activeWallet) {
+      toast.error("Please, create your wallet first");
+      return;
+    }
+
     setIsVoteModalOpen(true);
-  }, []);
+  }, [activeWallet]);
 
   const onTakeParticipationClick = useCallback(async () => {
     if (!id) {
+      return;
+    }
+
+    if (!activeWallet) {
+      toast.error("Please, create your wallet first");
       return;
     }
 
@@ -63,9 +73,9 @@ export const CatalogDetail: React.FC = () => {
     toast.promise(promise, {
       loading: "Taking participation",
       success: "Participation taken successfully",
-      error: "We couldn't take participation. Please try again.",
+      error: "Sorry, we couldn't take your participation. Please try again.",
     });
-  }, [id, takeParticipation]);
+  }, [id, takeParticipation, activeWallet]);
 
   const onVoteConfirm = useCallback(
     async (tx: VoteTransactionResponse) => {

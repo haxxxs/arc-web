@@ -3,14 +3,11 @@
 import { memo, useEffect, useState } from "react";
 
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
-import { useSetAtom } from "jotai";
 
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
 import { KeyboardDelIcon } from "@arc/ui/icons/keyboard-del";
-
-import { showMenuAtom } from "@/atoms/ui";
 
 interface PincodeModalProps {
   mode: "set" | "get" | "decode";
@@ -36,11 +33,6 @@ export const PincodeModal = memo(
 
       return "Enter PIN code";
     };
-
-    const showMenu = useSetAtom(showMenuAtom);
-    useEffect(() => {
-      showMenu(!isOpen);
-    }, [isOpen, showMenu]);
 
     useEffect(() => {
       if (!error && !topLevelError) return;
