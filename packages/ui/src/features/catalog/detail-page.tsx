@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { AddCircleIcon } from "@/assets/icons/add-circle";
 import { CrownIcon } from "@/assets/icons/crown";
@@ -17,6 +17,7 @@ import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
 import AppIcon from "./components/app-icon";
+import { DetailSkeleton } from "./components/detail-skeleton";
 
 interface Resource {
   type: "telegram" | "jetton" | "web";
@@ -41,7 +42,9 @@ interface App {
 }
 
 interface DetailPageProps {
-  app: App;
+  data: App | undefined;
+  isError: boolean;
+  isLoading: boolean;
   onResourceClick: (url: string) => void;
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
@@ -54,35 +57,47 @@ const resourceTypesMap = {
 };
 
 export const DetailPage: React.FC<DetailPageProps> = ({
-  app,
+  data,
+  isError,
+  isLoading,
   onResourceClick,
   onDisabledRatingCategoryClick,
   onVoteClick,
 }) => {
-  const [isTextHidden, setTextHidden] = useState(() => app.description.length > 250);
+  const [isTextHidden, setTextHidden] = useState(false);
+
+  useEffect(() => {
+    if (data?.description) {
+      setTextHidden(data?.description.length > 250);
+    }
+  }, [data?.description]);
+
+  if (isError) return "Error";
+  if (isLoading || !data) return <DetailSkeleton />;
+
   return (
     <div>
       <div className="flex w-full gap-4 rounded-[20px]">
         <div className="relative flex h-24 w-24">
           <img
-            alt={app.title}
-            className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": app.isPartner })}
-            src={getImageUrl(app.icon)}
+            alt={data.title}
+            className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": data.isPartner })}
+            src={getImageUrl(data.icon)}
           />
-          {app.isPartner && (
+          {data.isPartner && (
             <div className="bg-accent bg-background-primary border-accent absolute bottom-1 right-1 z-10 flex h-6 w-6 translate-x-1/2 translate-y-1/2 transform items-center justify-center rounded-full border-2">
               <LogoFillIcon className="h-4 fill-white stroke-white" />
             </div>
           )}
-          {app.isPartner && <AppIcon borderRadius="20px" />}
+          {data.isPartner && <AppIcon borderRadius="20px" />}
         </div>
 
         <div className="flex w-full flex-col justify-around">
           <div className="flex min-h-24 flex-col">
             <span className="text-text mt-2 flex font-medium">
               <span className="text-title-1 max-w-[calc(100%-24px)] [word-break:break-word]">
-                {app.title}
-                {app.isPartner && (
+                {data.title}
+                {data.isPartner && (
                   <span className="ml-1 inline-flex">
                     <VerifiedIcon />
                   </span>
@@ -90,13 +105,13 @@ export const DetailPage: React.FC<DetailPageProps> = ({
               </span>
             </span>
             <span className="text-subhead text-text-secondary mb-2 mt-1 font-medium">
-              <span className="whitespace-wrap">{app.subtitle}</span>
+              <span className="whitespace-wrap">{data.subtitle}</span>
             </span>
             <div className="mt-auto flex items-end justify-between gap-4">
               <button
                 className="bg-accent border-accent flex items-center justify-center rounded-2xl border-2 px-4 py-1"
                 type="button"
-                onClick={() => app.url && onResourceClick(app.url)}
+                onClick={() => data.url && onResourceClick(data.url)}
               >
                 <p className="text-headline font-medium text-white">Play</p>
               </button>
@@ -114,10 +129,10 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         </div>
       </div>
 
-      {app.gallery.length > 0 && (
+      {data.gallery.length > 0 && (
         <HorizontalScroller<string>
           className="mb-4 mt-2 gap-4"
-          items={app.gallery}
+          items={data.gallery}
           renderItem={({ item, isSnapPoint }) => (
             <li
               key={item}
@@ -126,7 +141,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 isSnapPoint && "snap-start",
               )}
             >
-              <img alt={app.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
+              <img alt={data.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
             </li>
           )}
           showDots={false}
@@ -149,7 +164,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         </button>
       </div>
 
-      {app.description && (
+      {data.description && (
         <div className="mt-6">
           <h2 className="text-title-2 font-medium">Description</h2>
           <div className="bg-background-secondary text-text relative mt-4 rounded-2xl p-4">
@@ -158,10 +173,10 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 "line-clamp-none": !isTextHidden,
               })}
             >
-              {app.description}
+              {data.description}
             </p>
 
-            {app.description.length > 250 && (
+            {data.description.length > 250 && (
               <button
                 className="text-accent w-full text-right"
                 type="button"
@@ -180,7 +195,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           <ListItem
             leftIcon={<CrownIcon className="fill-accent h-4 w-4" />}
             leftTopText={<p className="text-text text-base">Overall Votes</p>}
-            rightTopText={<p className="text-text min-w-6 text-center text-base">{app.ratings.numberOfVotes}</p>}
+            rightTopText={<p className="text-text min-w-6 text-center text-base">{data.ratings.numberOfVotes}</p>}
           />
           <ListItem
             className="opacity-25"
@@ -213,11 +228,11 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         </List>
       </div>
 
-      {app.resources.length > 0 && (
+      {data.resources.length > 0 && (
         <div>
           <h2 className="text-title-2 mt-5 font-medium">Project Resources</h2>
           <List className="mb-4 mt-2" withGap>
-            {app.resources.map((item) => (
+            {data.resources.map((item) => (
               <ListItem
                 key={item.title}
                 leftBottomText={<p className="text-text text-base">{item.title}</p>}

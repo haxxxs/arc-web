@@ -77,7 +77,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className="flex-grow overflow-y-auto">
+      <div className="flex-grow overflow-y-auto" id="scroll-container">
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,

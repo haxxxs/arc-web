@@ -12,8 +12,8 @@ import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { PageLoader } from "@/components/Loader";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 
 export const CatalogDetail: React.FC = () => {
@@ -22,7 +22,7 @@ export const CatalogDetail: React.FC = () => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
 
-  const { data, isLoading } = useApp(id);
+  const { data, isLoading, isError } = useApp(id);
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -50,66 +50,73 @@ export const CatalogDetail: React.FC = () => {
     setIsVoteModalOpen(true);
   }, []);
 
-  const onVoteConfirm = useCallback(async (tx: VoteTransactionResponse) => {
-    if (!activeWallet) {
-      toast.error("No wallet connected");
-      return;
-    }
-
-    try {
-      setIsVoteModalOpen(false);
-      const mnemonics = await promptPincode("decode");
-
-      if (mnemonics) {
-        const promise = send.mutateAsync({
-          publicKey: activeWallet.publicKey,
-          mnemonics,
-          walletVersion: activeWallet.walletVersion,
-
-          value: BigInt(tx.value),
-          to: Address.parse(tx.to),
-          body: tx.body,
-          mode: tx.mode,
-        });
-
-        toast.promise(promise, {
-          loading: "Sending vote transaction",
-          success: "Vote transaction sent successfully",
-          error: "We couldn't send the transaction. Please try again.",
-        });
-
+  const onVoteConfirm = useCallback(
+    async (tx: VoteTransactionResponse) => {
+      if (!activeWallet) {
+        toast.error("No wallet connected");
         return;
-      } else {
-        toast.error("You are cancelling the vote transaction");
       }
 
-      console.error("No mnemonics provided");
-    } catch (error) {
-      console.error(error);
-      toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
-    }
-  }, []);
+      try {
+        setIsVoteModalOpen(false);
+        const mnemonics = await promptPincode("decode");
 
-  if (isLoading || !data) return <PageLoader />;
+        if (mnemonics) {
+          const promise = send.mutateAsync({
+            publicKey: activeWallet.publicKey,
+            mnemonics,
+            walletVersion: activeWallet.walletVersion,
+
+            value: BigInt(tx.value),
+            to: Address.parse(tx.to),
+            body: tx.body,
+            mode: tx.mode,
+          });
+
+          toast.promise(promise, {
+            loading: "Sending vote transaction",
+            success: "Vote transaction sent successfully",
+            error: "We couldn't send the transaction. Please try again.",
+          });
+
+          return;
+        } else {
+          toast.error("You are cancelling the vote transaction");
+        }
+
+        console.error("No mnemonics provided");
+      } catch (error) {
+        console.error(error);
+        toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+      }
+    },
+    [activeWallet, send, promptPincode],
+  );
 
   return (
     <>
+      <ScrollToTopOnMount />
+
       <DetailPage
-        app={data}
+        data={data}
+        isError={isError}
+        isLoading={isLoading}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
       />
 
-      <VoteModal
-        appId={data.id}
-        appTitle={data.title}
-        isOpen={isVoteModalOpen}
-        onClose={() => {
-          setIsVoteModalOpen(false);
-        }}
-        onConfirm={onVoteConfirm}
-      />
+      {data && (
+        <VoteModal
+          appId={data.id}
+          appTitle={data.title}
+          isOpen={isVoteModalOpen}
+          onClose={() => {
+            setIsVoteModalOpen(false);
+          }}
+          onConfirm={onVoteConfirm}
+        />
+      )}
 
       {PincodeModalComponent}
     </>

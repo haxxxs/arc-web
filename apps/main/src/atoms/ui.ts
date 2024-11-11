@@ -1,3 +1,5 @@
+import { type RefObject } from "react";
+
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { atom } from "jotai";
 
@@ -19,3 +21,5 @@ export const mainButtonAtom = atom<{
   disabled?: boolean;
   hidden?: boolean;
 }>({});
+
+export const scrollContainerRefAtom = atom<RefObject<HTMLElement> | null>(null);
