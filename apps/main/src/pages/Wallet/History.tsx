@@ -58,7 +58,7 @@ export const History = () => {
       {Object.entries(groupedTransactions).map(([date, transactions]) => (
         <div key={date}>
           <h2 className="mb-2 mt-5 text-lg font-semibold">{date}</h2>
-          <List className={transactions.length <= 1 ? "p-0" : undefined}>
+          <List className={transactions.length <= 1 ? "p-0" : "pt-1"}>
             {transactions.map((tx) => (
               <ListItem
                 key={tx.utime}

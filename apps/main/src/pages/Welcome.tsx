@@ -9,7 +9,7 @@ import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useApps } from "@/api/architecton/useApps";
+import { useApps } from "@/api/catalog/useApps";
 import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
 import { ShowMainButton } from "@/components/MainButton";
@@ -20,7 +20,7 @@ export const Welcome = () => {
 
   const navigate = useNavigate();
   const setOnboardingCompleted = useSetAtom(onboardingCompletedAtom);
-  useApps(); // prefetch for best new users experience
+  useApps();
 
   useEffect(() => {
     showMenu(false);

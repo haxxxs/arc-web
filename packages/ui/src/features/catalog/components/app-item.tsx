@@ -2,7 +2,7 @@ import React from "react";
 
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
-import AppIcon from "@/features/catalog/app-icon/app-icon";
+import AppIcon from "@/features/catalog/components/app-icon";
 import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 
@@ -27,7 +27,7 @@ export const AppItem: React.FC<AppItemProps> = ({
 }) => (
   <ListItem
     className="h-[82px] w-full"
-    leftBottomText={<p className="line-clamp-2">{subtitle}</p>}
+    leftBottomText={<div className="line-clamp-2">{subtitle}</div>}
     leftIcon={
       <div className="flex items-center gap-3">
         {index !== undefined && (
@@ -57,7 +57,7 @@ export const AppItem: React.FC<AppItemProps> = ({
         </div>
       </div>
     }
-    leftTopText={<p className="line-clamp-1 overflow-hidden text-ellipsis">{title}</p>}
+    leftTopText={<div className="line-clamp-1 overflow-hidden text-ellipsis">{title}</div>}
     rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
     withSeparator
     onClick={onClick}

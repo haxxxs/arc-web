@@ -1,7 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { AddCircleIcon } from "@/assets/icons/add-circle";
+import { CrownIcon } from "@/assets/icons/crown";
+import { CupIcon } from "@/assets/icons/cup";
+import { GhostIcon } from "@/assets/icons/ghost";
+import { Lock1Icon } from "@/assets/icons/lock-1";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
 import { LogoOutlineIcon } from "@/assets/icons/logo-outline";
+import { PetIcon } from "@/assets/icons/pet";
 import { Send2Icon } from "@/assets/icons/send-2";
 import { VerifiedIcon } from "@/assets/icons/verified";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
@@ -10,7 +16,8 @@ import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
-import AppIcon from "./app-icon/app-icon";
+import AppIcon from "./components/app-icon";
+import { DetailSkeleton } from "./components/detail-skeleton";
 
 interface Resource {
   type: "telegram" | "jetton" | "web";
@@ -24,18 +31,24 @@ interface App {
   title: string;
   subtitle: string;
   isPartner: boolean;
+  ratings: {
+    numberOfVotes: number;
+  };
   icon: string;
   description: string;
-  categoryId: string;
   gallery: string[];
   resources: Resource[];
-  slug: string;
   url: string;
 }
 
 interface DetailPageProps {
-  app: App;
+  data: App | undefined;
+  isError: boolean;
+  isLoading: boolean;
   onResourceClick: (url: string) => void;
+  onDisabledRatingCategoryClick: () => void;
+  onVoteClick: () => void;
+  onTakeParticipationClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -44,31 +57,49 @@ const resourceTypesMap = {
   web: "Web Page",
 };
 
-export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick }) => {
-  const [isTextHidden, setTextHidden] = useState(() => app.description.length > 250);
+export const DetailPage: React.FC<DetailPageProps> = ({
+  data,
+  isError,
+  isLoading,
+  onResourceClick,
+  onDisabledRatingCategoryClick,
+  onVoteClick,
+  onTakeParticipationClick,
+}) => {
+  const [isTextHidden, setTextHidden] = useState(false);
+
+  useEffect(() => {
+    if (data?.description) {
+      setTextHidden(data?.description.length > 250);
+    }
+  }, [data?.description]);
+
+  if (isError) return "Error";
+  if (isLoading || !data) return <DetailSkeleton />;
+
   return (
     <div>
       <div className="flex w-full gap-4 rounded-[20px]">
         <div className="relative flex h-24 w-24">
           <img
-            alt={app.title}
-            className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": app.isPartner })}
-            src={getImageUrl(app.icon)}
+            alt={data.title}
+            className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": data.isPartner })}
+            src={getImageUrl(data.icon)}
           />
-          {app.isPartner && (
+          {data.isPartner && (
             <div className="bg-accent bg-background-primary border-accent absolute bottom-1 right-1 z-10 flex h-6 w-6 translate-x-1/2 translate-y-1/2 transform items-center justify-center rounded-full border-2">
               <LogoFillIcon className="h-4 fill-white stroke-white" />
             </div>
           )}
-          {app.isPartner && <AppIcon borderRadius="20px" />}
+          {data.isPartner && <AppIcon borderRadius="20px" />}
         </div>
 
         <div className="flex w-full flex-col justify-around">
           <div className="flex min-h-24 flex-col">
             <span className="text-text mt-2 flex font-medium">
               <span className="text-title-1 max-w-[calc(100%-24px)] [word-break:break-word]">
-                {app.title}
-                {app.isPartner && (
+                {data.title}
+                {data.isPartner && (
                   <span className="ml-1 inline-flex">
                     <VerifiedIcon />
                   </span>
@@ -76,13 +107,13 @@ export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick }) 
               </span>
             </span>
             <span className="text-subhead text-text-secondary mb-2 mt-1 font-medium">
-              <span className="whitespace-wrap">{app.subtitle}</span>
+              <span className="whitespace-wrap">{data.subtitle}</span>
             </span>
             <div className="mt-auto flex items-end justify-between gap-4">
               <button
                 className="bg-accent border-accent flex items-center justify-center rounded-2xl border-2 px-4 py-1"
                 type="button"
-                onClick={() => app.url && onResourceClick(app.url)}
+                onClick={() => data.url && onResourceClick(data.url)}
               >
                 <p className="text-headline font-medium text-white">Play</p>
               </button>
@@ -90,18 +121,37 @@ export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick }) 
               <button
                 className="border-accent right-4 flex items-center justify-center rounded-2xl border-2 px-6 py-1"
                 type="button"
-                onClick={() => {}}
+                onClick={onVoteClick}
               >
                 <LogoOutlineIcon className="stroke-accent h-4 w-4" />
-                <p className="text-headline text-accent ml-1 font-medium">350k+</p>
+                <p className="text-headline text-accent ml-1 font-medium">Vote</p>
               </button>
             </div>
           </div>
         </div>
       </div>
 
+      {data.gallery.length > 0 && (
+        <HorizontalScroller<string>
+          className="mb-4 mt-2 gap-4"
+          items={data.gallery}
+          renderItem={({ item, isSnapPoint }) => (
+            <li
+              key={item}
+              className={cn(
+                "mt-5 flex w-3/4 flex-shrink-0 items-center justify-center rounded-2xl",
+                isSnapPoint && "snap-start",
+              )}
+            >
+              <img alt={data.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
+            </li>
+          )}
+          showDots={false}
+        />
+      )}
+
       <div className="mt-5 flex flex-col gap-3">
-        <h1 className="text-title-2 font-medium">Take part in competition</h1>
+        <h2 className="text-title-2 font-medium">Take part in competition</h2>
         <div className="bg-background-secondary text-text rounded-2xl p-4">
           <p>
             Become a participant in weekly prize distribution! Each week, you stand a chance to win exciting prizes just
@@ -111,24 +161,25 @@ export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick }) 
         <button
           className="text-headline border-accent text-accent flex w-full items-center justify-center rounded-2xl border py-3 font-medium"
           type="button"
+          onClick={onTakeParticipationClick}
         >
           Participate
         </button>
       </div>
 
-      {app.description && (
+      {data.description && (
         <div className="mt-6">
-          <h1 className="text-title-2 font-medium">Description</h1>
+          <h2 className="text-title-2 font-medium">Description</h2>
           <div className="bg-background-secondary text-text relative mt-4 rounded-2xl p-4">
             <p
               className={cn("relative line-clamp-5 overflow-hidden text-ellipsis whitespace-pre-wrap transition-all", {
                 "line-clamp-none": !isTextHidden,
               })}
             >
-              {app.description}
+              {data.description}
             </p>
 
-            {app.description.length > 250 && (
+            {data.description.length > 250 && (
               <button
                 className="text-accent w-full text-right"
                 type="button"
@@ -141,30 +192,50 @@ export const DetailPage: React.FC<DetailPageProps> = ({ app, onResourceClick }) 
         </div>
       )}
 
-      {app.gallery.length > 0 && (
-        <HorizontalScroller<string>
-          className="mb-4 mt-2 gap-4"
-          items={app.gallery}
-          renderItem={({ item, isSnapPoint }) => (
-            <li
-              key={item}
-              className={cn(
-                "mt-5 flex w-3/4 flex-shrink-0 items-center justify-center rounded-2xl",
-                isSnapPoint && "snap-start",
-              )}
-            >
-              <img alt={app.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
-            </li>
-          )}
-          showDots={false}
-        />
-      )}
+      <div>
+        <h2 className="text-title-2 mt-5 font-medium">Ratings</h2>
+        <List className="mb-4 mt-2" withGap>
+          <ListItem
+            leftIcon={<CrownIcon className="fill-accent h-4 w-4" />}
+            leftTopText={<p className="text-text text-base">Overall Votes</p>}
+            rightTopText={<p className="text-text min-w-6 text-center text-base">{data.ratings.numberOfVotes}</p>}
+          />
+          <ListItem
+            className="opacity-25"
+            leftIcon={<CupIcon className="fill-accent h-4 w-4" />}
+            leftTopText={<p className="text-text text-base">High-quality gameplay</p>}
+            rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
+            onClick={onDisabledRatingCategoryClick}
+          />
+          <ListItem
+            className="opacity-25"
+            leftIcon={<GhostIcon className="fill-accent h-4 w-4" />}
+            leftTopText={<p className="text-text text-base">Beautiful personages</p>}
+            rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
+            onClick={onDisabledRatingCategoryClick}
+          />
+          <ListItem
+            className="opacity-25"
+            leftIcon={<PetIcon className="fill-accent h-4 w-4" />}
+            leftTopText={<p className="text-text text-base">Large number of levels</p>}
+            rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
+            onClick={onDisabledRatingCategoryClick}
+          />
+          <ListItem
+            className="opacity-25"
+            leftIcon={<LogoFillIcon className="fill-accent h-4 w-4" />}
+            leftTopText={<p className="text-text text-base">Start a new rating...</p>}
+            rightIcon={<AddCircleIcon className="fill-accent h-6 w-6" />}
+            onClick={onDisabledRatingCategoryClick}
+          />
+        </List>
+      </div>
 
-      {app.resources.length > 0 && (
+      {data.resources.length > 0 && (
         <div>
-          <h1 className="text-title-2 mt-5 font-medium">Project Resources</h1>
+          <h2 className="text-title-2 mt-5 font-medium">Project Resources</h2>
           <List className="mb-4 mt-2" withGap>
-            {app.resources.map((item) => (
+            {data.resources.map((item) => (
               <ListItem
                 key={item.title}
                 leftBottomText={<p className="text-text text-base">{item.title}</p>}

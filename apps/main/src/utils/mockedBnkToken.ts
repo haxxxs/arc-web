@@ -1,12 +1,11 @@
 import { Address } from "@ton/core";
 
 import { type GetStonFiAssetResponse } from "@/api/stonFi/useAssetDetails";
-
-const BNK_TOKEN_ADDRESS = "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQCQAD";
+import { BNK_JETTON_ADDRESS } from "@/constants/tokens";
 
 export const isBnkToken = (address: string) => {
   const addressParsed = Address.parse(address);
-  const bankAddress = Address.parse(BNK_TOKEN_ADDRESS);
+  const bankAddress = Address.parse(BNK_JETTON_ADDRESS);
 
   return addressParsed.equals(bankAddress);
 };
@@ -15,7 +14,7 @@ export const bnkTokenAssetData: GetStonFiAssetResponse = {
   asset: {
     blacklisted: false,
     community: false,
-    contract_address: "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQCQAD",
+    contract_address: BNK_JETTON_ADDRESS,
     decimals: 0,
     default_symbol: false,
     deprecated: false,

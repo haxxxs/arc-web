@@ -8,10 +8,10 @@ interface DrawerProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
-  fullHeight?: boolean;
+  height?: "full" | "xl" | "lg" | "md" | "sm";
 }
 
-export const Drawer = ({ children, isOpen, onClose, title, fullHeight = false }: DrawerProps) => {
+export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: DrawerProps) => {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -62,8 +62,11 @@ export const Drawer = ({ children, isOpen, onClose, title, fullHeight = false }:
           "bg-background fixed bottom-0 left-0 z-20 flex h-[60%] w-full translate-y-full transform flex-col shadow-lg transition-all duration-500",
           {
             "translate-y-0": isOpen,
-            "h-full": fullHeight,
-            "h-4/6 rounded-t-2xl": !fullHeight,
+            "h-full": height === "full",
+            "h-5/6 rounded-t-2xl": height === "xl",
+            "h-4/6 rounded-t-2xl": height === "lg",
+            "h-3/6 rounded-t-2xl": height === "md",
+            "h-2/6 rounded-t-2xl": height === "sm",
           },
         )}
         role="dialog"
