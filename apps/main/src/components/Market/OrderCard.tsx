@@ -4,22 +4,56 @@ import toast from "react-hot-toast";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 
 import { Box } from "@arc/ui/box";
+import { OrderAsset } from "@arc/ui/features/market/order-asset";
+import { OrderInfo } from "@arc/ui/features/market/order-info";
+import { OrderStatusAction } from "@arc/ui/features/market/order-status-action";
+import { StatusLabel } from "@arc/ui/features/market/order-status-label";
+import { CloseCircleIcon } from "@arc/ui/icons/close-circle";
 import { CopyIcon } from "@arc/ui/icons/copy";
+import { LoaderIcon } from "@arc/ui/icons/loader";
+import { MinusIcon } from "@arc/ui/icons/minus";
+import { PlusIcon } from "@arc/ui/icons/plus";
+import { TickCircleIcon } from "@arc/ui/icons/tick-circle";
 
-import { MarketOrderDTO, OrderStatus } from "@/api/market/useOrders";
+import { MarketOrderDTO, OrderStatus, OrderStatusType } from "@/api/market/useOrders";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-
-import { OrderAsset } from "./OrderAsset";
-import { OrderInfo } from "./OrderInfo";
-import { OrderStatusAction } from "./OrderStatusAction";
-import { StatusLabel } from "./StatusLabel";
 
 interface OrderCardProps {
   order: MarketOrderDTO;
   remainingTime?: number;
   onCancel: (uuid: string) => void;
 }
+
+interface StatusConfig {
+  label: string;
+  icon: React.ReactNode;
+}
+
+const statusConfig: Record<OrderStatusType, StatusConfig | undefined> = {
+  [OrderStatus.FINISHED]: {
+    label: "Done",
+    icon: <TickCircleIcon className="stroke-text-secondary" />,
+  },
+  [OrderStatus.CANCELED]: {
+    label: "Canceled",
+    icon: <CloseCircleIcon className="stroke-text-secondary" />,
+  },
+  [OrderStatus.EXPIRED]: {
+    label: "Expired",
+    icon: <CloseCircleIcon className="stroke-text-secondary" />,
+  },
+  [OrderStatus.EXECUTING]: {
+    label: "Executing",
+    icon: <LoaderIcon className="stroke-accent animate-spin" />,
+  },
+  [OrderStatus.CANCELING]: {
+    label: "Canceling",
+    icon: <LoaderIcon className="stroke-accent animate-spin" />,
+  },
+  [OrderStatus.ACTIVE]: undefined,
+  [OrderStatus.CREATED]: undefined,
+};
 
 export const OrderCard: React.FC<OrderCardProps> = ({ order, remainingTime = 0, onCancel }) => {
   const { formatDate, formatTime, formatTokenValue } = useFormatter();
@@ -69,7 +103,9 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, remainingTime = 0, 
             </div>
           </div>
           <div>
-            <StatusLabel status={orderData.status} />
+            {statusConfig[orderData.status] && (
+              <StatusLabel label={statusConfig[orderData.status]?.label} icon={statusConfig[orderData.status]?.icon} />
+            )}
             <OrderStatusAction
               timerData={timerData}
               isCancelable={order.status === OrderStatus.ACTIVE || order.status === OrderStatus.CREATED}
@@ -82,8 +118,22 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, remainingTime = 0, 
       </div>
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="text-title-2 flex grow flex-col gap-2 font-medium">
-          <OrderAsset asset={orderData.toAsset} value={`+ ${formatTokenValue(orderData.toValue)}`} />
-          <OrderAsset asset={orderData.fromAsset} value={`- ${formatTokenValue(orderData.fromValue)}`} />
+          <OrderAsset
+            image={orderData.toAsset.meta?.image}
+            imageData={orderData.toAsset.meta?.imageData}
+            name={orderData.toAsset.meta?.name}
+            symbol={orderData.toAsset.meta?.symbol}
+            value={formatTokenValue(orderData.toValue)}
+            icon={<PlusIcon className="stroke-text" />}
+          />
+          <OrderAsset
+            image={orderData.fromAsset.meta?.image}
+            imageData={orderData.fromAsset.meta?.imageData}
+            name={orderData.fromAsset.meta?.name}
+            symbol={orderData.fromAsset.meta?.symbol}
+            value={formatTokenValue(orderData.fromValue)}
+            icon={<MinusIcon className="stroke-text" />}
+          />
         </div>
       </div>
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 last:mb-0 last:border-b-0 last:pb-0 dark:border-white/5">

@@ -1,29 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 
 export const useOrderCancelCountdown = (remainingTime: number) => {
-  const timer = useRef<NodeJS.Timeout | null>(null);
   const [time, setTime] = useState<number>(remainingTime);
-  const [timerData, setTimerData] = useState<string[]>([]);
 
   useEffect(() => {
-    if (time > 0) {
-      timer.current = setTimeout(() => {
-        setTime((t) => t - 1);
-      }, 1000);
-
-      const minutes: number | string = Math.floor(time / 60);
-      let seconds: number | string = time % 60;
-      if (seconds < 10) seconds = `0${seconds}`;
-      setTimerData([minutes.toString(), seconds.toString()]);
-    } else if (timer.current) {
-      clearTimeout(timer.current);
-      timer.current = null;
+    if (time <= 0) {
+      return;
     }
 
-    return () => {
-      if (timer.current) clearTimeout(timer.current);
-    };
+    const timerId = setTimeout(() => {
+      setTime((t) => t - 1);
+    }, 1000);
+
+    return () => clearTimeout(timerId);
   }, [time]);
+
+  const minutes = Math.floor(time / 60).toString();
+  const seconds = (time % 60).toString().padStart(2, "0");
+  const timerData = [minutes, seconds];
 
   return { time, timerData };
 };
