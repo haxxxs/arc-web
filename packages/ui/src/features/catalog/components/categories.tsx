@@ -7,6 +7,7 @@ import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
 import { AppItem as AppItemComponent } from "./app-item";
+import { CategoriesSkeleton } from "./categories-skeleton";
 
 interface AppItem {
   id: string;
@@ -28,7 +29,7 @@ export const Categories: React.FC<{
   onAppClick?: (gameId: string) => void;
   onSeeAllClick?: (categoryId: string) => void;
 }> = ({ categories, isLoading, onAppClick, onSeeAllClick }) => {
-  if (isLoading) return null;
+  if (isLoading) return <CategoriesSkeleton />;
 
   return categories.map((category) => {
     const categoryPages = chunkArray(category.apps, 3);

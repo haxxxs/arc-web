@@ -5,6 +5,7 @@ import { CategoryPage } from "@arc/ui/features/catalog/category-page";
 
 import { useApps } from "@/api/catalog/useApps";
 import { useFilterModal } from "@/components/FilterModal/useFilterModal";
+import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 
 export const CatalogCategory: React.FC = () => {
   const { id } = useParams();
@@ -26,7 +27,7 @@ export const CatalogCategory: React.FC = () => {
 
   const { promptFilterModal, FilterModalComponent } = useFilterModal(handleFilterChange);
 
-  const { data } = useApps({ categoryId: id });
+  const { data, isLoading } = useApps({ categoryId: id });
 
   const filteredApps = useMemo(
     () =>
@@ -45,11 +46,6 @@ export const CatalogCategory: React.FC = () => {
     [data, filters],
   );
 
-  if (!data?.categories[0]) {
-    // TODO: красивая 404
-    return null;
-  }
-
   const handleChangeFiltersDirection = () => {
     setFilters((prevFilters) => ({
       ...prevFilters,
@@ -60,15 +56,19 @@ export const CatalogCategory: React.FC = () => {
   const isAnyFilterActive = filters.sortByName || filters.sortByRating || filters.sortByNewest;
 
   return (
-    <CategoryPage
-      apps={filteredApps}
-      FilterDrawerComponent={FilterModalComponent}
-      filtersValue={filters}
-      isAnyFilterActive={isAnyFilterActive}
-      title={data?.categories[0].title}
-      onAppClick={handleAppClick}
-      onChangeRotateFilter={handleChangeFiltersDirection}
-      onPromptFilterDrawer={promptFilterModal}
-    />
+    <>
+      <ScrollToTopOnMount />
+      <CategoryPage
+        apps={filteredApps}
+        FilterDrawerComponent={FilterModalComponent}
+        filtersValue={filters}
+        isAnyFilterActive={isAnyFilterActive}
+        isLoading={isLoading}
+        title={data?.categories?.[0]?.title ?? ""}
+        onAppClick={handleAppClick}
+        onChangeRotateFilter={handleChangeFiltersDirection}
+        onPromptFilterDrawer={promptFilterModal}
+      />
+    </>
   );
 };

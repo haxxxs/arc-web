@@ -33,7 +33,10 @@ export interface MainPageProps {
   categories: CategoryItem[];
   topApps: AppItem[];
 
-  isLoading: boolean;
+  isCategoriesLoading: boolean;
+  isMarketingsLoading: boolean;
+  isTopAppsLoading: boolean;
+
   displayCategoryLink: boolean;
 
   tabs: { label: string; value: string }[];
@@ -52,7 +55,10 @@ export const MainPage: React.FC<MainPageProps> = ({
   categories,
   topApps,
 
-  isLoading,
+  isCategoriesLoading,
+  isMarketingsLoading,
+  isTopAppsLoading,
+
   displayCategoryLink,
 
   tabs,
@@ -95,19 +101,19 @@ export const MainPage: React.FC<MainPageProps> = ({
       <TabGroup items={tabs} size="md" value={activeTab} onSelect={onSelectTab} />
 
       <div className="-ml-4 mb-1 w-[calc(100%+2rem)]">
-        <Marketings marketings={marketings} />
+        <Marketings isLoading={isMarketingsLoading} marketings={marketings} />
       </div>
 
       {activeTab === "Categories" && categories && (
         <Categories
           categories={categories}
-          isLoading={isLoading}
+          isLoading={isCategoriesLoading}
           onAppClick={onAppClick}
           onSeeAllClick={displayCategoryLink ? onCategoryClick : undefined}
         />
       )}
 
-      {activeTab === "Top" && <TopApps items={topApps} onAppClick={onAppClick} />}
+      {activeTab === "Top" && <TopApps isLoading={isTopAppsLoading} items={topApps} onAppClick={onAppClick} />}
     </section>
   );
 };

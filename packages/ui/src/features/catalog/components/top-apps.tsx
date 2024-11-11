@@ -3,6 +3,7 @@ import { getImageUrl } from "@/utils/get-image-url";
 import { getIndent } from "@/utils/get-intend";
 
 import { AppItem } from "./app-item";
+import { AppsListSkeleton } from "./apps-list-skeleton";
 
 interface App {
   id: string;
@@ -13,29 +14,34 @@ interface App {
 }
 
 interface TopAppsProps {
+  isLoading: boolean;
   items: App[];
   onAppClick: (appId: string) => void;
 }
 
-export const TopApps = ({ items, onAppClick }: TopAppsProps) => (
+export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => (
   <div className="pb-4">
-    <div className="my-4 flex">
+    <div className="mb-2 flex">
       <h1 className="text-title-1">Top Rated</h1>
     </div>
 
-    <List>
-      {items?.map((app, idx) => (
-        <AppItem
-          key={app.id}
-          icon={getImageUrl(app.icon)}
-          indent={getIndent(items.length)}
-          index={idx}
-          isPartner={app.isPartner}
-          subtitle={app.subtitle}
-          title={app.title}
-          onClick={() => onAppClick?.(app.id)}
-        />
-      ))}
-    </List>
+    {isLoading || !items ? (
+      <AppsListSkeleton />
+    ) : (
+      <List>
+        {items?.map((app, idx) => (
+          <AppItem
+            key={app.id}
+            icon={getImageUrl(app.icon)}
+            indent={getIndent(items.length)}
+            index={idx}
+            isPartner={app.isPartner}
+            subtitle={app.subtitle}
+            title={app.title}
+            onClick={() => onAppClick?.(app.id)}
+          />
+        ))}
+      </List>
+    )}
   </div>
 );

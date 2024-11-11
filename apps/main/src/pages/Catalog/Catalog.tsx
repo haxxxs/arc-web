@@ -15,9 +15,12 @@ const categories = [
 ];
 
 export const Catalog: React.FC = () => {
+  const navigate = useNavigate();
+
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
   });
+
   const [searchValue, setSearchValue] = useQueryState("search", {
     defaultValue: "",
     throttleMs: 340,
@@ -25,13 +28,14 @@ export const Catalog: React.FC = () => {
 
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
-  const navigate = useNavigate();
+  const { data: marketings, isLoading: isMarketingsLoading } = useMarketings();
 
-  const { data: marketings } = useMarketings();
+  const { data, isPending: isCategoriesLoading } = useApps({
+    search: debouncedSearchValue,
+    enabled: activeCategory === "Categories",
+  });
 
-  const { data, isPending } = useApps({ search: debouncedSearchValue, enabled: activeCategory === "Categories" });
-
-  const { data: topApps } = useTopApps();
+  const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
   const handleCategoryClick = (categoryId: string) => {
     navigate(`/catalog/category/${categoryId}`);
@@ -58,7 +62,9 @@ export const Catalog: React.FC = () => {
       activeTab={activeCategory}
       categories={data?.categories ?? []}
       displayCategoryLink={!searchValue}
-      isLoading={isPending}
+      isCategoriesLoading={isCategoriesLoading}
+      isMarketingsLoading={isMarketingsLoading}
+      isTopAppsLoading={isTopAppsLoading}
       marketings={marketings ?? []}
       searchValue={searchValue}
       tabs={categories}
