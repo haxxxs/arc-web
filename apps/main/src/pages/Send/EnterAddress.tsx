@@ -10,6 +10,8 @@ import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
   const navigate = useNavigate();
@@ -29,7 +31,9 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
     <ShowMainButton
       hidden={!isValidAddress()}
       title="Continue"
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${address}`)}
+      onClick={() => {
+        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
+      }}
     >
       <AddressInput onAddressChange={setAddress} onScan={() => {}} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />

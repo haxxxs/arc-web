@@ -7,9 +7,11 @@ import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress: string }) => {
   const { data: asset } = useAssetDetails(assetAddress);
@@ -50,7 +52,9 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
     <ShowMainButton
       hidden={!isEnoughBalance || !amount || amount === "0"}
       title="Continue"
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${toAddress}&amount=${amount}`)}
+      onClick={() => {
+        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount })}`);
+      }}
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">

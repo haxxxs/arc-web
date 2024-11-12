@@ -27,7 +27,7 @@ export const SendRoutes = () => {
   }, [showMenu]);
 
   if (!assetAddress) {
-    return <ChooseAsset />;
+    return <ChooseAsset toAddress={toAddress} />;
   }
 
   if (!toAddress) {
