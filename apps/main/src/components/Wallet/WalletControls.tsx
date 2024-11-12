@@ -1,17 +1,19 @@
 import { memo, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
 
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDownIcon } from "@arc/ui/icons/arrow-circle-down";
 import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
-import { Setting2Icon } from "@arc/ui/icons/setting-2";
 
+import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
+import { isValidAddress } from "@/utils/isValidAddress";
 
 import { WalletsListModal } from "./WalletsListModal";
 
@@ -21,9 +23,29 @@ interface WalletControlsProps {
 }
 
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
+  const lp = useLaunchParams();
   const haptic = useHapticFeedback();
+  const qrScanner = useQRScanner();
+  const navigate = useNavigate();
+
   const [isOpen, setIsOpen] = useState(false);
   const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
+
+  const handleQRScan = async () => {
+    const result = await qrScanner.open();
+
+    if (!result) {
+      toast.error("You cancelled the scan");
+      return;
+    }
+
+    if (!isValidAddress(result)) {
+      toast.error("Scanned QR code is not a valid TON address");
+      return;
+    }
+
+    navigate(`${AppRoute.send}?toAddress=${result}`);
+  };
 
   const handleCopyAddress = () => {
     if (walletAddress) {
@@ -37,9 +59,11 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
   };
 
+  const platformSupportsQRScan = lp.platform === "android" || lp.platform === "ios" || lp.platform === "android_x";
+
   return (
     <>
-      <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] p-5">
+      <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] bg-right bg-no-repeat p-5">
         {walletAddress && (
           <div className="mb-4 flex items-center justify-between">
             <button className="flex items-center" type="button" onClick={() => setIsOpen(true)}>
@@ -49,8 +73,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
               />
             </button>
             <div className="flex items-center gap-2">
-              <ScannerIcon className="stroke-text h-6 w-6 fill-none" />
-              <Setting2Icon className="stroke-text h-6 w-6 fill-none" />
+              {platformSupportsQRScan && (
+                <ScannerIcon className="stroke-text h-6 w-6 fill-none" onClick={handleQRScan} />
+              )}
             </div>
           </div>
         )}
