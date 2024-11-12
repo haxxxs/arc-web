@@ -97,7 +97,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         <div className="flex w-full flex-col justify-around">
           <div className="flex min-h-24 flex-col">
             <span className="text-text mt-2 flex font-medium">
-              <span className="text-title-1 max-w-[calc(100%-24px)] [word-break:break-word]">
+              <span className="text-title-1 text-text max-w-[calc(100%-24px)] [word-break:break-word]">
                 {data.title}
                 {data.isPartner && (
                   <span className="ml-1 inline-flex">
@@ -151,7 +151,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
       )}
 
       <div className="mt-5 flex flex-col gap-3">
-        <h2 className="text-title-2 font-medium">Take part in competition</h2>
+        <h2 className="text-title-2 text-text font-medium">Take part in competition</h2>
         <div className="bg-background-secondary text-text rounded-2xl p-4">
           <p>
             Become a participant in weekly prize distribution! Each week, you stand a chance to win exciting prizes just
@@ -169,7 +169,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
       {data.description && (
         <div className="mt-6">
-          <h2 className="text-title-2 font-medium">Description</h2>
+          <h2 className="text-title-2 text-text font-medium">Description</h2>
           <div className="bg-background-secondary text-text relative mt-4 rounded-2xl p-4">
             <p
               className={cn("relative line-clamp-5 overflow-hidden text-ellipsis whitespace-pre-wrap transition-all", {
@@ -193,7 +193,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
       )}
 
       <div>
-        <h2 className="text-title-2 mt-5 font-medium">Ratings</h2>
+        <h2 className="text-title-2 text-text mt-5 font-medium">Ratings</h2>
         <List className="mb-4 mt-2" withGap>
           <ListItem
             leftIcon={<CrownIcon className="fill-accent h-4 w-4" />}
@@ -233,7 +233,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
       {data.resources.length > 0 && (
         <div>
-          <h2 className="text-title-2 mt-5 font-medium">Project Resources</h2>
+          <h2 className="text-title-2 text-text mt-5 font-medium">Project Resources</h2>
           <List className="mb-4 mt-2" withGap>
             {data.resources.map((item) => (
               <ListItem

@@ -39,7 +39,7 @@ export const Welcome = () => {
         navigate(AppRoute.catalog);
       }}
     >
-      <h1 className="text-title-1 mb-5 mt-4 font-medium">
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">
         Welcome to <span className="text-accent">Architec.TON</span>
       </h1>
 

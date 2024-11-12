@@ -52,7 +52,7 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
       {isLoading ? (
         <Skeleton className="w-32" rounded="lg" size="title-1" />
       ) : (
-        <h1 className="text-title-1 flex">{title}</h1>
+        <h1 className="text-title-1 text-text flex">{title}</h1>
       )}
       <div className="flex">
         {isAnyFilterActive && (

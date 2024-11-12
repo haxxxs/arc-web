@@ -1,5 +1,8 @@
+import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useUtils } from "@telegram-apps/sdk-react";
+import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
 import { MainPage } from "@arc/ui/features/catalog/main-page";
@@ -7,6 +10,7 @@ import { MainPage } from "@arc/ui/features/catalog/main-page";
 import { useApps } from "@/api/catalog/useApps";
 import { useMarketings } from "@/api/catalog/useMarketings";
 import { useTopApps } from "@/api/catalog/useTopApps";
+import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { useDebounce } from "@/utils/hooks/useDebounce";
 
 const categories = [
@@ -16,6 +20,8 @@ const categories = [
 
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
+  const utils = useUtils();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
@@ -37,25 +43,48 @@ export const Catalog: React.FC = () => {
 
   const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
-  const handleCategoryClick = (categoryId: string) => {
-    navigate(`/catalog/category/${categoryId}`);
-  };
+  const handleCategoryClick = useCallback(
+    (categoryId: string) => {
+      navigate(`/catalog/category/${categoryId}`);
+    },
+    [navigate],
+  );
 
-  const handleAppClick = (gameId: string) => {
-    navigate(`/catalog/${gameId}`);
-  };
+  const handleAppClick = useCallback(
+    (gameId: string) => {
+      navigate(`/catalog/${gameId}`);
+    },
+    [navigate],
+  );
 
-  const handleSearchChange = (value: string) => {
-    setSearchValue(value);
-    if (activeCategory !== "Categories") {
-      setActiveCategory("Categories");
-    }
-  };
+  const handleAdClick = useCallback(
+    (url: string) => {
+      if (isTma) {
+        utils.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    },
+    [isTma, utils],
+  );
 
-  const handleSelectTab = (tab: string) => {
-    setActiveCategory(tab);
-    setSearchValue("");
-  };
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchValue(value);
+      if (activeCategory !== "Categories") {
+        setActiveCategory("Categories");
+      }
+    },
+    [setActiveCategory, setSearchValue, activeCategory],
+  );
+
+  const handleSelectTab = useCallback(
+    (tab: string) => {
+      setActiveCategory(tab);
+      setSearchValue("");
+    },
+    [setActiveCategory, setSearchValue],
+  );
 
   return (
     <MainPage
@@ -69,6 +98,7 @@ export const Catalog: React.FC = () => {
       searchValue={searchValue}
       tabs={categories}
       topApps={topApps?.items ?? []}
+      onAdClick={handleAdClick}
       onAppClick={handleAppClick}
       onCategoryClick={handleCategoryClick}
       onSearchChange={handleSearchChange}

@@ -13,25 +13,36 @@ interface MarketingItem {
   url: string;
 }
 
-export const Marketings: React.FC<{ marketings?: MarketingItem[]; isLoading: boolean }> = ({
-  marketings,
-  isLoading,
-}) => {
+interface MarketingsProps {
+  marketings?: MarketingItem[];
+  isLoading: boolean;
+  onAdClick?: (url: string) => void;
+}
+
+export const Marketings: React.FC<MarketingsProps> = ({ marketings, isLoading, onAdClick }) => {
   if (isLoading || !marketings) return <MarketingsSkeleton />;
 
   return (
     <HorizontalScroller<MarketingItem>
       items={marketings ?? []}
       renderItem={({ item, isSnapPoint }) => (
-        <li
+        <button
           key={item.id}
           className={cn(
-            "flex h-[28svh] w-full flex-shrink-0 items-center justify-center rounded-2xl px-4",
+            "flex h-[28svh] w-full flex-shrink-0 items-center justify-center rounded-2xl px-4 outline-none",
             isSnapPoint && "snap-start",
           )}
+          type="button"
+          onClick={() => {
+            onAdClick?.(item.url);
+          }}
         >
-          <img alt="" className="h-full w-full rounded-2xl object-fill object-center" src={getImageUrl(item.image)} />
-        </li>
+          <img
+            alt={item.title}
+            className="h-full w-full rounded-2xl object-fill object-center"
+            src={getImageUrl(item.image)}
+          />
+        </button>
       )}
       showDots={marketings ? marketings.length > 1 : false}
     />

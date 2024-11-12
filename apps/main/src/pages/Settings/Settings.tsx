@@ -14,7 +14,7 @@ export const Settings: React.FC = () => {
 
   return (
     <div>
-      <h1 className="text-title-1 mb-3 mt-4 font-medium">Settings</h1>
+      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Settings</h1>
 
       <List withGap>
         <ListItem

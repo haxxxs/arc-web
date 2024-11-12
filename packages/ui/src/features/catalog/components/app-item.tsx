@@ -29,10 +29,10 @@ export const AppItem: React.FC<AppItemProps> = ({
     className="h-[82px] w-full"
     leftBottomText={<div className="line-clamp-2">{subtitle}</div>}
     leftIcon={
-      <div className="flex items-center gap-3">
+      <div className="text-text-secondary flex items-center gap-3">
         {index !== undefined && (
           <div
-            className={cn("text-text-secondary text-headline text-center", {
+            className={cn("text-headline text-center", {
               "w-[24px]": indent === "sm",
               "w-[30px]": indent === "md",
               "w-[36px]": indent === "lg",

@@ -101,7 +101,7 @@ export const DepositExternal = () => {
   return (
     <ShowMainButton title="Copy address" onClick={copyAddress}>
       <div className="mx-auto flex w-min flex-col items-center gap-3">
-        <h1 className="text-title-1 mb-3 mt-4 font-medium">Your Address</h1>
+        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Your Address</h1>
         <div className="text-text text-center text-base">
           Deposits should be made exclusively through the <span className="text-accent font-medium">TON</span> network
         </div>

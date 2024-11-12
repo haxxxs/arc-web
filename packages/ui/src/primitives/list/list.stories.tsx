@@ -33,7 +33,7 @@ export const Default: Story = {
 export const History: Story = {
   render: (args) => (
     <div className="pb-6">
-      <h1 className="text-title-1 mt-4 font-medium">History</h1>
+      <h1 className="text-title-1 text-text mt-4 font-medium">History</h1>
       <div>
         <h2 className="mb-2 mt-5 text-lg font-semibold">Today</h2>
         <List className="p-0">

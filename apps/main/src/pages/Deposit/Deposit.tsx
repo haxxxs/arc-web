@@ -15,7 +15,7 @@ export const Deposit = () => {
 
   return (
     <div className="min-h-full">
-      <h1 className="text-title-1 my-4 font-medium">How do you want to add crypto?</h1>
+      <h1 className="text-title-1 text-text my-4 font-medium">How do you want to add crypto?</h1>
       <div className="space-y-3">
         <List withGap>
           <ListItem

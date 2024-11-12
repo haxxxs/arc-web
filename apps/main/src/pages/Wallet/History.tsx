@@ -51,7 +51,7 @@ export const History = () => {
 
   return (
     <div className="pb-6">
-      <h1 className="text-title-1 mt-4 font-medium">History</h1>
+      <h1 className="text-title-1 text-text mt-4 font-medium">History</h1>
 
       {data?.length === 0 && <div className="text-text-secondary mt-5">Empty transaction history</div>}
 

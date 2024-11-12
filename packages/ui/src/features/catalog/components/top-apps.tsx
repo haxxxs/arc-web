@@ -22,7 +22,7 @@ interface TopAppsProps {
 export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => (
   <div className="pb-4">
     <div className="mb-2 flex">
-      <h1 className="text-title-1">Top Rated</h1>
+      <h1 className="text-title-1 text-text">Top Rated</h1>
     </div>
 
     {isLoading || !items ? (

@@ -89,14 +89,14 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
             {isLoading ? (
               <div className="inline-flex h-9 w-20 animate-pulse rounded-xl bg-black/10 dark:bg-white/10" />
             ) : (
-              <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+              <h2 className="text-text overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
                 $ {formatCurrency(totalBalance)}
               </h2>
             )}
           </div>
         ) : (
           <div className="mb-7 mt-3">
-            <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+            <h2 className="text-text overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
               $ {formatCurrency(0)}
             </h2>
           </div>

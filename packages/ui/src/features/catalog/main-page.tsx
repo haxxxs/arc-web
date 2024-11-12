@@ -48,6 +48,7 @@ export interface MainPageProps {
   onSelectTab: (category: string) => void;
   onCategoryClick: (categoryId: string) => void;
   onAppClick: (gameId: string) => void;
+  onAdClick: (url: string) => void;
 }
 
 export const MainPage: React.FC<MainPageProps> = ({
@@ -70,6 +71,7 @@ export const MainPage: React.FC<MainPageProps> = ({
   onSelectTab,
   onCategoryClick,
   onAppClick,
+  onAdClick,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
   const handleSearchChange = (value: string) => {
@@ -101,7 +103,7 @@ export const MainPage: React.FC<MainPageProps> = ({
       <TabGroup items={tabs} size="md" value={activeTab} onSelect={onSelectTab} />
 
       <div className="-ml-4 mb-1 w-[calc(100%+2rem)]">
-        <Marketings isLoading={isMarketingsLoading} marketings={marketings} />
+        <Marketings isLoading={isMarketingsLoading} marketings={marketings} onAdClick={onAdClick} />
       </div>
 
       {activeTab === "Categories" && categories && (

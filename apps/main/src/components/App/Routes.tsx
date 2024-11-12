@@ -58,7 +58,6 @@ export const MainRoutes = () => {
   useStartParamsParser(lp);
 
   const startPath = useMemo(() => {
-    console.log(onboardingCompleted);
     if (!onboardingCompleted) return AppRoute.welcome;
     if (!activeWallet) return AppRoute.catalog;
 

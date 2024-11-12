@@ -37,7 +37,7 @@ export const Categories: React.FC<{
     return (
       <div key={category.id} className="-ml-4 mb-5 w-[calc(100%+2rem)]">
         <div className="mb-2 flex items-end justify-between px-4">
-          <h3 className="text-title-1">{category.title}</h3>
+          <h3 className="text-title-1 text-text">{category.title}</h3>
           {!!onSeeAllClick && category.apps.length > 3 && (
             <button
               className="text-accent text-headline whitespace-nowrap py-1"
