@@ -14,6 +14,7 @@ import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
 import { isValidAddress } from "@/utils/isValidAddress";
+import { serializeSendParams } from "@/utils/serialize";
 
 import { WalletsListModal } from "./WalletsListModal";
 
@@ -44,7 +45,10 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       return;
     }
 
-    navigate(`${AppRoute.send}?toAddress=${result}`);
+    console.info("scanned", result);
+    console.info("walletAddress", `${AppRoute.send}${serializeSendParams({ toAddress: result })}`);
+
+    navigate(`${AppRoute.send}${serializeSendParams({ toAddress: result })}`);
   };
 
   const handleCopyAddress = () => {
