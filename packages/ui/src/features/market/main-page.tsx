@@ -4,7 +4,7 @@ import { AddIcon } from "@/assets/icons/add";
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { ArrowUpIcon } from "@/assets/icons/arrow-up";
 import { MessageQuestionIcon } from "@/assets/icons/message-question";
-import { Box } from "@/primitives/box/box";
+import { Box } from "@/primitives/box";
 import { Dropdown } from "@/primitives/dropdown";
 import { DropdownItem } from "@/primitives/dropdown-item";
 import { IconButton } from "@/primitives/icon-button";
@@ -16,19 +16,34 @@ interface MainPageProps {
   onSellClick: () => void;
   onSupportClick: () => void;
   onOrderCreate: () => void;
+  onHistoryChange: (k: "active" | "history") => void;
+  ordersListType: DropdownFilterKeyType;
+  children: React.ReactNode;
 }
+
+type DropdownFilterKeyType = "active" | "history";
 
 const historyDropdownData = [
   { key: "active", value: "Active" },
   { key: "history", value: "History" },
 ];
 
-export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick, onOrderCreate }) => {
+export const MainPage: React.FC<MainPageProps> = ({
+  onBuyClick,
+  onSellClick,
+  onSupportClick,
+  onOrderCreate,
+  onHistoryChange,
+  ordersListType,
+  children,
+}) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
+  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
 
-  const dropDownHandler = () => {
-    setIsOpen((prev) => !prev);
+  const dropdownHandler = () => {
+    if (!isOpen) {
+      setIsOpen(true);
+    }
   };
 
   const closeDropdown = () => {
@@ -36,7 +51,8 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
   };
 
   const onChange = useCallback((k: string | number) => {
-    setDropdownSelectedKey(k as string);
+    setDropdownSelectedKey(k as DropdownFilterKeyType);
+    onHistoryChange(k as DropdownFilterKeyType);
     setIsOpen(false);
   }, []);
 
@@ -68,14 +84,14 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
         </div>
       </section>
       <section className="mt-4">
-        <div className="flex items-center justify-between">
+        <div className="mb-1.5 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
-            className="right-0 w-[106px] drop-shadow-xl"
+            className="right-0 z-10 w-[106px] drop-shadow-xl"
             isOpen={isOpen}
             placehodler={dropdownSelectedData?.value}
             onBlur={closeDropdown}
-            onClick={dropDownHandler}
+            onClick={dropdownHandler}
           >
             {historyDropdownData.map((dropdownData) => (
               <DropdownItem
@@ -88,9 +104,7 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             ))}
           </Dropdown>
         </div>
-        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-          Your orders will apear here
-        </Box>
+        {children}
       </section>
     </>
   );
