@@ -13,7 +13,8 @@ import { ScannerIcon } from "@arc/ui/icons/scanner";
 import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
-import { isValidAddress } from "@/utils/isValidAddress";
+import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
+import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
 
 import { WalletsListModal } from "./WalletsListModal";
@@ -27,28 +28,28 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const lp = useLaunchParams();
   const haptic = useHapticFeedback();
   const qrScanner = useQRScanner();
+
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
   const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
 
   const handleQRScan = async () => {
-    const result = await qrScanner.open();
+    const scanResult = await qrScanner.open({ text: "Scan TON address" });
 
-    if (!result) {
+    if (!scanResult) {
       toast.error("You cancelled the scan");
       return;
     }
 
-    if (!isValidAddress(result)) {
+    const parsedResult = parseTonTransferQRCode(scanResult);
+
+    if (!parsedResult) {
       toast.error("Scanned QR code is not a valid TON address");
       return;
     }
 
-    console.info("scanned", result);
-    console.info("walletAddress", `${AppRoute.send}${serializeSendParams({ toAddress: result })}`);
-
-    navigate(`${AppRoute.send}${serializeSendParams({ toAddress: result })}`);
+    navigate(`${AppRoute.send}${serializeSendParams({ toAddress: parsedResult })}`);
   };
 
   const handleCopyAddress = () => {
@@ -63,7 +64,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
   };
 
-  const platformSupportsQRScan = lp.platform === "android" || lp.platform === "ios" || lp.platform === "android_x";
+  const showScanner = platformSupportsQRScan(lp.platform);
 
   return (
     <>
@@ -77,9 +78,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
               />
             </button>
             <div className="flex items-center gap-2">
-              {platformSupportsQRScan && (
-                <ScannerIcon className="stroke-text h-6 w-6 fill-none" onClick={handleQRScan} />
-              )}
+              {showScanner && <ScannerIcon className="stroke-text h-6 w-6 fill-none" onClick={handleQRScan} />}
             </div>
           </div>
         )}
