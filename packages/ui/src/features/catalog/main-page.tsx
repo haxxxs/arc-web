@@ -1,8 +1,8 @@
-import React, { memo, useRef } from "react";
+import React, { memo } from "react";
 
-import { SearchNormalIcon } from "@/assets/icons/search-normal";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
 import { List } from "@/primitives/list";
+import { SearchBlock } from "@/primitives/search-block";
 import { TabGroup } from "@/primitives/tab-group";
 import { chunkArray } from "@/utils/chunk-array";
 import { cn } from "@/utils/cn";
@@ -64,32 +64,9 @@ export const MainPage: React.FC<MainPageProps> = ({
   onCategoryClick,
   onAppClick,
 }) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const handleSearchChange = (value: string) => {
-    onSearchChange(value);
-  };
-
-  const handleSearchFocus = () => {
-    inputRef.current?.focus();
-  };
-
   return (
     <section className="flex flex-col gap-3">
-      <div
-        className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base"
-        role="presentation"
-        onClick={handleSearchFocus}
-      >
-        <SearchNormalIcon className="stroke-text-secondary h-6 w-6" />
-
-        <input
-          ref={inputRef}
-          className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 outline-none"
-          placeholder="Search"
-          value={searchValue}
-          onChange={(e) => handleSearchChange(e.target.value)}
-        />
-      </div>
+      <SearchBlock value={searchValue} onChange={onSearchChange} />
 
       <TabGroup items={tabs} size="md" value={activeTab} onSelect={onSelectTab} />
 

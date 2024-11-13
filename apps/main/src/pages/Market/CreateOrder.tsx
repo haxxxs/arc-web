@@ -1,7 +1,8 @@
-import React, { ChangeEvent, useCallback, useState } from "react";
+import React, { ChangeEvent, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { cn } from "@arc/ui/cn";
+import { AssetIcon } from "@arc/ui/features/market/asset-icon";
 import { ReceiveSquare2Icon } from "@arc/ui/icons/receive-square-2";
 import { SendSquare2Icon } from "@arc/ui/icons/send-square-2";
 import { List } from "@arc/ui/list";
@@ -9,9 +10,8 @@ import { Section } from "@arc/ui/section";
 import SelectButton from "@arc/ui/select-button";
 import { TabGroup } from "@arc/ui/tab-group";
 
-const AssetIcon: React.FC<{ src: string | null; className: string }> = ({ src, className }) => {
-  return <img src={src as string} alt="" className={className} />;
-};
+import { ShowMainButton } from "@/components/MainButton";
+import { useAssetsModal } from "@/components/Market/useAssetsModal";
 
 const fromAsset = {
   amount: 0,
@@ -19,6 +19,7 @@ const fromAsset = {
     name: "Ton",
     imageData: null,
     decimals: 9,
+    address: "ton address",
     image:
       "https://asset.ston.fi/img/EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c/4ecd4687e0b5b8ff21a7fbe03f9d281c26a2dc13eac7b7d16048cc693fe0ec39",
   },
@@ -27,6 +28,7 @@ const toAsset = {
   amount: 0,
   meta: {
     name: "BNK",
+    address: "bnk address",
     imageData: null,
     decimals: 0,
     image:
@@ -44,6 +46,7 @@ export const CreateOrder: React.FC = () => {
   const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
   const [fromValue, setFromValue] = useState<string>("");
   const [toValue, setToValue] = useState<string>("");
+  const assetsModal = useAssetsModal();
 
   const orderTypes = [
     { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: "buy" },
@@ -73,7 +76,9 @@ export const CreateOrder: React.FC = () => {
     }
   };
 
-  const onFromAssetClick = useCallback(() => {}, []);
+  const onFromAssetClick = useCallback(() => {
+    assetsModal.open({ assets: [fromAsset, toAsset], nfts: [] });
+  }, []);
 
   const onToAssetClick = useCallback(() => {}, []);
 
@@ -111,8 +116,23 @@ export const CreateOrder: React.FC = () => {
     setToValue("");
   }, []);
 
+  const isValid = useMemo(() => {
+    if (fromAsset && toAsset) {
+      return orderMode === MarketMode.SELL
+        ? Number(fromValue) > 0 && Number(fromValue) <= fromAsset.amount && Number(toValue) > 0
+        : Number(toValue) > 0 && Number(toValue) <= toAsset.amount && Number(fromValue) > 0;
+    }
+    return false;
+  }, [fromAsset, toAsset, fromValue, toValue]);
+
   return (
-    <>
+    <ShowMainButton
+      hidden={!isValid}
+      title={t("MARKET.CREATE_AD")}
+      onClick={() => {
+        console.log("create transaction");
+      }}
+    >
       <Section title={t("MARKET.ORDER.CREATE", { defaultValue: "Create an Order" })} className="market-order-form">
         <List className="p-0">
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
@@ -146,10 +166,8 @@ export const CreateOrder: React.FC = () => {
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
-              src={
-                fromAsset?.meta?.image ||
-                (fromAsset?.meta?.imageData && `data:image/png;base64, ${fromAsset?.meta?.imageData}`)
-              }
+              image={fromAsset?.meta?.image}
+              imageData={fromAsset?.meta?.imageData}
               className="h-12 w-12 rounded-full"
             />
             <div className="grow text-xl">{fromAsset?.meta?.name}</div>
@@ -183,10 +201,8 @@ export const CreateOrder: React.FC = () => {
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
-              src={
-                toAsset?.meta?.image ||
-                (toAsset?.meta?.imageData && `data:image/png;base64, ${toAsset?.meta?.imageData}`)
-              }
+              image={toAsset?.meta?.image}
+              imageData={toAsset?.meta?.imageData}
               className="h-12 w-12 rounded-full"
             />
             <div className="grow">{toAsset?.meta?.name}</div>
@@ -213,6 +229,7 @@ export const CreateOrder: React.FC = () => {
           </div>
         </List>
       </Section>
+      {assetsModal.AssetsModalComponent}
       {
         //   showAssetsModal && (
         //   <AssetsModal
@@ -223,6 +240,6 @@ export const CreateOrder: React.FC = () => {
         //   />
         // )
       }
-    </>
+    </ShowMainButton>
   );
 };
