@@ -59,7 +59,7 @@ export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLoc
           </button>
         ) : (
           <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
-            {timerData[0]}:${String(timerData[1]).padStart(2, "0")}
+            {`${timerData[0]}:${String(timerData[1]).padStart(2, "0")}`}
           </div>
         )
       ) : (
