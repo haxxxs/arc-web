@@ -50,7 +50,7 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
       return;
     }
 
-    navigate(`${AppRoute.send}${serializeSendParams({ toAddress: parsedResult })}`);
+    navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: parsedResult })}`);
   };
 
   return (
