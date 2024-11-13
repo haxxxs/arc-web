@@ -56,6 +56,7 @@ export default defineConfig({
         "./src/utils/cn.ts",
         "./src/assets/icons/*.tsx",
         "./src/features/*/*.tsx",
+        "./src/features/**/*.tsx",
       ]),
     },
   },

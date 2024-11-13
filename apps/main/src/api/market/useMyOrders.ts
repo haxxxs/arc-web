@@ -94,18 +94,30 @@ export interface OrderTxParams {
   bodyHash: string;
 }
 
+export interface MyOrder extends MarketOrderDTO {
+  date: string;
+  time: string;
+  formatedFromValue: string;
+  formatedToValue: string;
+  remainingTime: number;
+}
+
 export type MyOrdersStatusType = "active" | "history";
 
 export const useMyOrders = (status: MyOrdersStatusType) => {
-  // const status = useAtomValue(myOrdersListTypeAtom);
   const authToken = useAtomValue(authTokenAtom);
 
-  return useQuery<MarketOrdersDTO>({
+  return useQuery<MarketOrdersDTO | undefined>({
     queryKey: ["myOrders", authToken, status],
     queryFn: async () => {
+      if (!authToken) {
+        return;
+      }
       const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
       return response.data;
     },
     enabled: !!status && !!authToken,
+    staleTime: 0,
+    refetchInterval: 30 * 1000,
   });
 };
