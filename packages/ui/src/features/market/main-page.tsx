@@ -11,14 +11,20 @@ import { IconButton } from "@/primitives/icon-button";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 
+import { OrderCard } from "./components/order-card";
+import { MyOrder } from "./types";
+
 interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
-  onSupportClick: () => void;
+  onSupportLinkClick: () => void;
   onOrderCreate: () => void;
   onHistoryChange: (k: "active" | "history") => void;
+  onUUIDCopy: (uuid: string) => void;
   ordersListType: DropdownFilterKeyType;
-  children: React.ReactNode;
+  orders: MyOrder[];
+  isLoading: boolean;
+  isPending: boolean;
 }
 
 type DropdownFilterKeyType = "active" | "history";
@@ -31,11 +37,14 @@ const historyDropdownData = [
 export const MainPage: React.FC<MainPageProps> = ({
   onBuyClick,
   onSellClick,
-  onSupportClick,
+  onSupportLinkClick,
   onOrderCreate,
   onHistoryChange,
+  onUUIDCopy,
   ordersListType,
-  children,
+  orders,
+  isLoading,
+  isPending,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
@@ -78,7 +87,7 @@ export const MainPage: React.FC<MainPageProps> = ({
               leftTopText="Need Help"
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               withSeparator
-              onClick={onSupportClick}
+              onClick={onSupportLinkClick}
             />
           </List>
         </div>
@@ -104,7 +113,16 @@ export const MainPage: React.FC<MainPageProps> = ({
             ))}
           </Dropdown>
         </div>
-        {children}
+        {(isLoading || isPending) && <Box className="animate-pulse px-3 py-20" />}
+        {!orders?.length && (
+          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+            Your orders will apear here
+          </Box>
+        )}
+        {!!orders?.length &&
+          orders.map((order) => (
+            <OrderCard key={order.uuid} order={order} onCancel={() => {}} onUUIDCopy={onUUIDCopy} />
+          ))}
       </section>
     </>
   );

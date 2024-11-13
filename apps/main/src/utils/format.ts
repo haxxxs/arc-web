@@ -1,8 +1,8 @@
 export const formatDate = (
   date: Date | undefined,
   detailed: boolean = true,
+  customOptions: Intl.DateTimeFormatOptions = {},
   lang: string = "en-US",
-  dopOptions: Intl.DateTimeFormatOptions = {},
 ) => {
   if (!date) return "";
 
@@ -23,8 +23,8 @@ export const formatDate = (
     return detailed ? `Yesterday, ${date.toLocaleTimeString(lang, options)}` : "Yesterday";
   } else {
     return detailed
-      ? `${date.toLocaleDateString(lang, { day: "numeric", month: "long", ...dopOptions })}, ${date.toLocaleTimeString(lang, options)}`
-      : date.toLocaleDateString(lang, { day: "numeric", month: "long", ...dopOptions });
+      ? `${date.toLocaleDateString(lang, { day: "numeric", month: "long", ...customOptions })}, ${date.toLocaleTimeString(lang, options)}`
+      : date.toLocaleDateString(lang, { day: "numeric", month: "long", ...customOptions });
   }
 };
 

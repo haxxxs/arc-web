@@ -15,7 +15,7 @@ export const useFormatter = () => {
         formatFromNano(value, decimals),
       formatToNano: (value: string | number | undefined, decimals: number = 9) => formatToNano(value, decimals),
       formatDate: (date: Date | undefined, detailed: boolean = true, options: Intl.DateTimeFormatOptions = {}) =>
-        formatDate(date, detailed, language, options),
+        formatDate(date, detailed, options, language),
       formatTime: (date: Date | undefined, options: Intl.DateTimeFormatOptions = {}) =>
         formatTime(date, options, language),
     }),

@@ -12,11 +12,5 @@
     }
   },
 
-  "include": [
-    "src",
-    "../../packages/ui/src/features/market/order-asset.tsx",
-    "../../packages/ui/src/features/market/order-info.tsx",
-    "../../packages/ui/src/features/market/order-status-action.tsx",
-    "../../packages/ui/src/features/market/order-status-label.tsx"
-  ]
+  "include": ["src"]
 }
