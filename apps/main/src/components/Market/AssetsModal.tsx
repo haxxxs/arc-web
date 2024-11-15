@@ -62,7 +62,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   };
 
   return (
-    <Drawer fullHeight isOpen={isOpen} onClose={closeHandler} title={title}>
+    <Drawer height="full" isOpen={isOpen} onClose={closeHandler} title={title}>
       <Section className="mx-4 mt-4">
         <SearchBlock value={searchValue} onChange={setSearchValue} />
         {tabs && (
