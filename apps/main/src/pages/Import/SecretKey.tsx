@@ -77,7 +77,7 @@ export const SecretKey = () => {
 
   return (
     <ShowMainButton title={hideMainButton ? undefined : "Next"} onClick={hideMainButton ? undefined : handleSubmit}>
-      <h1 className="text-title-1 mb-5 mt-4 font-medium">Your secret key</h1>
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">Your secret key</h1>
 
       {/* TODO: skeleton */}
       {!mnemonicExists ? (

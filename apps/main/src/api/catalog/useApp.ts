@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import axiosInstance from "@/api/architecton";
+import catalogAxiosInstance from "@/api/catalog";
 import { authTokenAtom } from "@/atoms/user";
 
 interface Resource {
@@ -10,7 +10,7 @@ interface Resource {
   icon: string;
 }
 
-export interface AppDetailsDTO {
+export interface AppDTO {
   id: string;
   title: string;
   subtitle: string;
@@ -21,16 +21,19 @@ export interface AppDetailsDTO {
   url: string;
   gallery: string[];
   resources: Resource[];
+  ratings: {
+    numberOfVotes: number;
+  };
   slug: string;
 }
 
-export const useAppDetails = (appId: string) => {
+export const useApp = (appId?: string) => {
   const authToken = useAtomValue(authTokenAtom);
 
-  return useQuery<AppDetailsDTO>({
-    queryKey: ["appDetails", appId],
+  return useQuery<AppDTO>({
+    queryKey: ["catalog/app", appId],
     queryFn: async () => {
-      const response = await axiosInstance.get<AppDetailsDTO>(`/app/${appId}`);
+      const response = await catalogAxiosInstance.get<AppDTO>(`/app/${appId}`);
       return response.data;
     },
     staleTime: 120000,

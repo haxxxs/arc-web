@@ -14,6 +14,7 @@ import { Menu } from "@arc/ui/menu";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
+import { SCROLL_CONTAINER_ID } from "@/constants/ui";
 
 import BackButton from "./BackButton";
 import { MainButton } from "./MainButton";
@@ -38,9 +39,10 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
         haptic.impactOccurred("medium");
         navigate(AppRoute.wallet);
       },
-      active: !([AppRoute.catalog, AppRoute.market, AppRoute.news, AppRoute.settings] as string[]).includes(
-        location.pathname,
-      ),
+      active:
+        location.pathname.startsWith(AppRoute.wallet) ||
+        location.pathname.startsWith(AppRoute.send) ||
+        location.pathname.startsWith(AppRoute.deposit),
       disabled: location.pathname === AppRoute.wallet,
     },
     {
@@ -63,7 +65,6 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       active: location.pathname.startsWith(AppRoute.market),
       disabled: location.pathname === AppRoute.market,
     },
-
     {
       label: "Account",
       icon: <UserIcon />,
@@ -79,7 +80,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className="flex-grow overflow-y-auto">
+      <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,

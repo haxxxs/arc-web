@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import { useTonWallet } from "@arc/sdk";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
-import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 
 export const useAssetBalance = (assetAddress: string | undefined) => {
   const wallet = useTonWallet();

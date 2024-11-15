@@ -45,7 +45,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onFil
   };
 
   return (
-    <Drawer isOpen={isOpen} title="Filter settings" onClose={onClose}>
+    <Drawer height="md" isOpen={isOpen} title="Filter settings" onClose={onClose}>
       <div className="h-full w-full px-4 py-2">
         <List withGap>
           <ListItem

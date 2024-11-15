@@ -42,7 +42,7 @@ export const WalletHistory = () => {
       {history.length === 0 && <div className="text-text-secondary">Empty transaction history</div>}
 
       <List
-        className={history.length <= 1 ? "p-0" : undefined}
+        className={history.length <= 1 ? "p-0" : "pt-1"}
         onExpand={history.length > 0 ? () => navigate(AppRoute.history) : undefined}
       >
         {history.slice(0, 4).map((tx) => (

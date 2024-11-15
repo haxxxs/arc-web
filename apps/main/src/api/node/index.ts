@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export const ARCHITECTON_NODE_TESTNET_API_FQDN = "https://dev.architecton.site";
-export const ARCHITECTON_NODE_MAINNET_API_FQDN = import.meta.env.DEV ? "/api" : "https://tonb.architecton.site";
+export const ARCHITECTON_NODE_MAINNET_API_FQDN = "https://tonb.architecton.site";
 
 const nodeAxiosInstance = axios.create({
   headers: {

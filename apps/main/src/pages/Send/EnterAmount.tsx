@@ -7,9 +7,11 @@ import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress: string }) => {
   const { data: asset } = useAssetDetails(assetAddress);
@@ -50,7 +52,9 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
     <ShowMainButton
       hidden={!isEnoughBalance || !amount || amount === "0"}
       title="Continue"
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${toAddress}&amount=${amount}`)}
+      onClick={() => {
+        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount })}`);
+      }}
     >
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">
@@ -104,14 +108,15 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
 interface TokenAmountInputProps {
   className?: string;
+  disableStyle?: boolean;
   onChange: (value: string) => void;
   value: string;
   decimals?: number;
   placeholder?: string;
 }
 
-const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
-  ({ className, onChange, value, decimals = 9, placeholder }, ref) => {
+export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
+  ({ className, disableStyle = false, onChange, value, decimals = 9, placeholder }, ref) => {
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       let newValue = event.target.value;
 
@@ -125,6 +130,8 @@ const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputEl
     };
 
     const style = useMemo(() => {
+      if (disableStyle) return {};
+
       const fontSize = value.length < 10 ? 40 : 40 - (value.length - 10);
 
       return {
@@ -132,7 +139,7 @@ const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputEl
         lineHeight: 1,
         fontSize: fontSize > 30 ? fontSize : "30px",
       };
-    }, [value]);
+    }, [value, disableStyle]);
 
     return (
       <input

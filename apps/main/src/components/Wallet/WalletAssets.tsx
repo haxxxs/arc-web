@@ -7,9 +7,9 @@ import { ListItem } from "@arc/ui/list-item";
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { AppRoute } from "@/constants/routes";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { formatFromNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";
 

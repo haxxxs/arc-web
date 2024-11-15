@@ -85,7 +85,7 @@ export const Existing = () => {
       onClick={handleSubmit}
     >
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-title-1 mb-5 mt-4 font-medium">{t("REGISTER.EXISTING")}</h1>
+        <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("REGISTER.EXISTING")}</h1>
 
         <TabGroup
           items={WALLET_VERSIONS.map((version) => ({ label: WALLET_VERSIONS_MAP[version], value: version }))}

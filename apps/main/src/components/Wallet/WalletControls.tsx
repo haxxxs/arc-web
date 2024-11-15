@@ -1,17 +1,21 @@
 import { memo, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
 
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDownIcon } from "@arc/ui/icons/arrow-circle-down";
 import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
-import { Setting2Icon } from "@arc/ui/icons/setting-2";
 
+import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
+import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
+import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
+import { serializeSendParams } from "@/utils/serialize";
 
 import { WalletsListModal } from "./WalletsListModal";
 
@@ -21,9 +25,32 @@ interface WalletControlsProps {
 }
 
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
+  const lp = useLaunchParams();
   const haptic = useHapticFeedback();
+  const qrScanner = useQRScanner();
+
+  const navigate = useNavigate();
+
   const [isOpen, setIsOpen] = useState(false);
   const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
+
+  const handleQRScan = async () => {
+    const scanResult = await qrScanner.open({ text: "Scan TON address" });
+
+    if (!scanResult) {
+      toast.error("You cancelled the scan");
+      return;
+    }
+
+    const parsedResult = parseTonTransferQRCode(scanResult);
+
+    if (!parsedResult) {
+      toast.error("Scanned QR code is not a valid TON address");
+      return;
+    }
+
+    navigate(`${AppRoute.send}${serializeSendParams({ toAddress: parsedResult })}`);
+  };
 
   const handleCopyAddress = () => {
     if (walletAddress) {
@@ -37,9 +64,11 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
   };
 
+  const showScanner = platformSupportsQRScan(lp.platform);
+
   return (
     <>
-      <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] p-5">
+      <div className="bg-background-secondary mb-4 rounded-2xl bg-[url('/images/balance-bg.svg')] bg-right bg-no-repeat p-5">
         {walletAddress && (
           <div className="mb-4 flex items-center justify-between">
             <button className="flex items-center" type="button" onClick={() => setIsOpen(true)}>
@@ -49,8 +78,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
               />
             </button>
             <div className="flex items-center gap-2">
-              <ScannerIcon className="stroke-text h-6 w-6 fill-none" />
-              <Setting2Icon className="stroke-text h-6 w-6 fill-none" />
+              {showScanner && <ScannerIcon className="stroke-text h-6 w-6 fill-none" onClick={handleQRScan} />}
             </div>
           </div>
         )}
@@ -60,14 +88,14 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
             {isLoading ? (
               <div className="inline-flex h-9 w-20 animate-pulse rounded-xl bg-black/10 dark:bg-white/10" />
             ) : (
-              <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+              <h2 className="text-text overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
                 $ {formatCurrency(totalBalance)}
               </h2>
             )}
           </div>
         ) : (
           <div className="mb-7 mt-3">
-            <h2 className="overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
+            <h2 className="text-text overflow-hidden text-ellipsis whitespace-nowrap text-3xl font-bold">
               $ {formatCurrency(0)}
             </h2>
           </div>

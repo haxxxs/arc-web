@@ -15,7 +15,7 @@ export const AddWallet = () => {
 
   return (
     <>
-      <h1 className="text-title-1 mb-5 mt-4 font-medium">Add wallet</h1>
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">Add wallet</h1>
 
       <List withGap>
         <ListItem

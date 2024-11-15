@@ -18,7 +18,7 @@ export const List = forwardRef<Ref, ListProps & HTMLAttributes<HTMLDivElement>>(
   ({ children, withGap = false, onExpand, expandText = "See All", className, ...otherProps }, ref) => (
     <div
       ref={ref}
-      className={cn("flex flex-col", withGap ? "gap-3" : "bg-background-secondary rounded-2xl pt-1", className)}
+      className={cn("flex flex-col", withGap ? "gap-3" : "bg-background-secondary rounded-2xl", className)}
       {...otherProps}
     >
       {children}
