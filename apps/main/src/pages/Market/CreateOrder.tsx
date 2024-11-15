@@ -2,13 +2,14 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
 import { CoinDTO, useWalletsInfo } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
 import { createOrderAtom } from "@/atoms/market";
+import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
@@ -20,6 +21,7 @@ export const MarketMode = {
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 export const CreateOrder: React.FC = () => {
+  const showMenu = useSetAtom(showMenuAtom);
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
@@ -38,6 +40,14 @@ export const CreateOrder: React.FC = () => {
       setWalletAssets(walletsInfo.wallets[walletsInfo.currentWallet]?.assets || []);
     }
   }, [walletsInfo]);
+
+  useEffect(() => {
+    showMenu(false);
+
+    return () => {
+      showMenu(true);
+    };
+  }, [showMenu]);
 
   useEffect(() => {
     if (!loading && walletAssets && assetsData?.assets) {
