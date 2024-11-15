@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { cn } from "@arc/ui/cn";
 import { AddIcon } from "@arc/ui/icons/add";
 import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
-import { MinusIcon } from "@arc/ui/icons/minus";
+import { MinusIcon } from "@arc/ui/icons/minus2";
 
 import { TokenAmountInput } from "@/pages/Send/EnterAmount";
 

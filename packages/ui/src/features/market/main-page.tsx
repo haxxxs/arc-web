@@ -4,31 +4,55 @@ import { AddIcon } from "@/assets/icons/add";
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { ArrowUpIcon } from "@/assets/icons/arrow-up";
 import { MessageQuestionIcon } from "@/assets/icons/message-question";
-import { Box } from "@/primitives/box/box";
+import { Box } from "@/primitives/box";
 import { Dropdown } from "@/primitives/dropdown";
 import { DropdownItem } from "@/primitives/dropdown-item";
 import { IconButton } from "@/primitives/icon-button";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 
+import { OrderCard } from "./components/order-card";
+import { MyOrder } from "./types";
+
 interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
-  onSupportClick: () => void;
+  onSupportLinkClick: () => void;
   onOrderCreate: () => void;
+  onHistoryChange: (k: "active" | "history") => void;
+  onUUIDCopy: (uuid: string) => void;
+  ordersListType: DropdownFilterKeyType;
+  orders: MyOrder[];
+  isLoading: boolean;
+  isPending: boolean;
 }
+
+type DropdownFilterKeyType = "active" | "history";
 
 const historyDropdownData = [
   { key: "active", value: "Active" },
   { key: "history", value: "History" },
 ];
 
-export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onSupportClick, onOrderCreate }) => {
+export const MainPage: React.FC<MainPageProps> = ({
+  onBuyClick,
+  onSellClick,
+  onSupportLinkClick,
+  onOrderCreate,
+  onHistoryChange,
+  onUUIDCopy,
+  ordersListType,
+  orders,
+  isLoading,
+  isPending,
+}) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<string>("active");
+  const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
 
-  const dropDownHandler = () => {
-    setIsOpen((prev) => !prev);
+  const dropdownHandler = () => {
+    if (!isOpen) {
+      setIsOpen(true);
+    }
   };
 
   const closeDropdown = () => {
@@ -36,7 +60,8 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
   };
 
   const onChange = useCallback((k: string | number) => {
-    setDropdownSelectedKey(k as string);
+    setDropdownSelectedKey(k as DropdownFilterKeyType);
+    onHistoryChange(k as DropdownFilterKeyType);
     setIsOpen(false);
   }, []);
 
@@ -62,20 +87,20 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
               leftTopText="Need Help"
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               withSeparator
-              onClick={onSupportClick}
+              onClick={onSupportLinkClick}
             />
           </List>
         </div>
       </section>
       <section className="mt-4">
-        <div className="flex items-center justify-between">
+        <div className="mb-1.5 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">My Orders</h2>
           <Dropdown
-            className="right-0 w-[106px] drop-shadow-xl"
+            className="right-0 z-10 w-[106px] drop-shadow-xl"
             isOpen={isOpen}
             placehodler={dropdownSelectedData?.value}
             onBlur={closeDropdown}
-            onClick={dropDownHandler}
+            onClick={dropdownHandler}
           >
             {historyDropdownData.map((dropdownData) => (
               <DropdownItem
@@ -88,9 +113,16 @@ export const MainPage: React.FC<MainPageProps> = ({ onBuyClick, onSellClick, onS
             ))}
           </Dropdown>
         </div>
-        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-          Your orders will apear here
-        </Box>
+        {(isLoading || isPending) && <Box className="animate-pulse px-3 py-20" />}
+        {!orders?.length && (
+          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+            Your orders will apear here
+          </Box>
+        )}
+        {!!orders?.length &&
+          orders.map((order) => (
+            <OrderCard key={order.uuid} order={order} onCancel={() => {}} onUUIDCopy={onUUIDCopy} />
+          ))}
       </section>
     </>
   );
