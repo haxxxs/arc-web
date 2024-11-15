@@ -43,7 +43,7 @@ export const Market: React.FC = () => {
 
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
-      return myOrders.items.reduce((acc, currentOrder) => {
+      return myOrders.items.map((currentOrder) => {
         const createdAtDate = new Date(currentOrder.createdAt);
         const timeDelta = Date.now() - createdAtDate.valueOf();
         const fromValue = formatTokenValue(currentOrder.fromValue);
@@ -58,9 +58,8 @@ export const Market: React.FC = () => {
           time: formatTime(createdAtDate),
           remainingTime: Math.floor((ORDER_EXPIRED_TIME - timeDelta) / 1000),
         };
-        acc.push(order);
-        return acc;
-      }, [] as MyOrder[]);
+        return order;
+      });
     }
     return [];
   }, [myOrders, isLoading, isPending]);
