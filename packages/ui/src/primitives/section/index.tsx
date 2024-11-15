@@ -26,6 +26,6 @@ export const Section = ({ children, title, rightButton, leftIcon, className, onR
         )}
       </div>
     )}
-    <div className="section__body">{children}</div>
+    <div>{children}</div>
   </section>
 );
