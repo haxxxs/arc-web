@@ -33,6 +33,17 @@
   },
 
   "MARKET": {
-    "CREATE_AD": "Create Ad"
+    "CREATE_AD": "Create Ad",
+    "ORDER_CONFIRM": {
+      "YOU_SELL": "You Sell",
+      "YOU_BUY": "You Buy",
+      "YOU_GIVE": "You Give",
+      "YOU_RECEIVE": "You Receive",
+      "INFO": "Info",
+      "GAS": "Gas",
+      "COMMISSION": "Commission",
+      "LOCK_TIME": "Order Lock Cancel Time",
+      "MINUTES_SHORT": "{{minutes}} min"
+    }
   }
 }

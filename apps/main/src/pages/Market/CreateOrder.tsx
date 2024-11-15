@@ -13,7 +13,7 @@ import { ShowMainButton } from "@/components/MainButton";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
 
-const MarketMode = {
+export const MarketMode = {
   BUY: "buy",
   SELL: "sell",
 } as const;
@@ -139,7 +139,7 @@ export const CreateOrder: React.FC = () => {
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
   return (
-    <ShowMainButton hidden={!isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
+    <ShowMainButton hidden={isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
         fromAsset={fromAsset}
         toAsset={toAsset}
