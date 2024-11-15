@@ -112,7 +112,7 @@ export const PincodeModal = memo(
     };
 
     return (
-      <Drawer fullHeight isOpen={isOpen} onClose={onClose}>
+      <Drawer height="full" isOpen={isOpen} onClose={onClose}>
         <div className="bg-background flex h-full flex-col items-center justify-center p-4">
           <h1 className="text-title-1 text-text mb-8 font-medium">{getTitle()}</h1>
 

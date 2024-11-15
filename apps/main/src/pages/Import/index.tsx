@@ -18,11 +18,9 @@ export const ImportRoutes = () => {
 
   useEffect(() => {
     showMenu(false);
-
     return () => {
       showMenu(true);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (mode === "add-wallet") {

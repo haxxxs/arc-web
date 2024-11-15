@@ -4,14 +4,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+import { useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
+import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
+import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
+  const lp = useLaunchParams();
+  const qrScanner = useQRScanner();
+
   const navigate = useNavigate();
 
   const [address, setAddress] = useState("");
@@ -25,13 +33,35 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
     }
   }, [address]);
 
+  const showScanner = platformSupportsQRScan(lp.platform);
+
+  const handleQRScan = async () => {
+    const scanResult = await qrScanner.open({ text: "Scan TON address" });
+
+    if (!scanResult) {
+      toast.error("You cancelled the scan");
+      return;
+    }
+
+    const parsedResult = parseTonTransferQRCode(scanResult);
+
+    if (!parsedResult) {
+      toast.error("Scanned QR code is not a valid TON address");
+      return;
+    }
+
+    navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: parsedResult })}`);
+  };
+
   return (
     <ShowMainButton
       hidden={!isValidAddress()}
       title="Continue"
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${address}`)}
+      onClick={() => {
+        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
+      }}
     >
-      <AddressInput onAddressChange={setAddress} onScan={() => {}} />
+      <AddressInput onAddressChange={setAddress} onScan={showScanner ? handleQRScan : undefined} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
       <h3 className="text-title-2 text-text mb-2 font-medium">Recent</h3>
       <div className="text-text-secondary">
@@ -49,6 +79,7 @@ interface AddressInputProps {
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+
   const [isFocused, setIsFocused] = useState(false);
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress(e.target.value);
@@ -111,7 +142,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
         <button
           aria-label="Refresh"
           className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
-          disabled
+          disabled={!onScan}
           type="button"
           onClick={handleScan}
         >

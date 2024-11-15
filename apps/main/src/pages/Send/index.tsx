@@ -24,11 +24,10 @@ export const SendRoutes = () => {
     return () => {
       showMenu(true);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [showMenu]);
 
   if (!assetAddress) {
-    return <ChooseAsset />;
+    return <ChooseAsset toAddress={toAddress} />;
   }
 
   if (!toAddress) {

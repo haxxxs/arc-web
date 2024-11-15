@@ -1,7 +1,7 @@
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { atom } from "jotai";
 
-export const showMenuAtom = atom(false);
+export const showMenuAtom = atom(true);
 
 export const isTmaEnvironmentAtom = atom(() => {
   try {

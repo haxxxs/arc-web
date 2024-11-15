@@ -1,12 +1,11 @@
-import React, { Suspense, useEffect, useMemo } from "react";
+import React, { Suspense, useMemo } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useLaunchParams } from "@telegram-apps/sdk-react";
-import { useAtomValue, useSetAtom } from "jotai/react";
+import { useAtomValue } from "jotai/react";
 
 import { useTonWallet } from "@arc/sdk";
 
-import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
 import { AppRoute, BankRoute, CatalogRoute, DepositRoute, MarketRoute, SettingsRoute } from "@/constants/routes";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
@@ -52,7 +51,6 @@ const appRoutes = {
 
 export const MainRoutes = () => {
   const lp = useLaunchParams();
-  const showMenu = useSetAtom(showMenuAtom);
 
   const onboardingCompleted = useAtomValue(onboardingCompletedAtom);
   const activeWallet = useTonWallet();
@@ -65,11 +63,6 @@ export const MainRoutes = () => {
 
     return AppRoute.wallet;
   }, [onboardingCompleted, activeWallet]);
-
-  useEffect(() => {
-    showMenu(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <Routes>

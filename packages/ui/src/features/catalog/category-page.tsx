@@ -2,10 +2,12 @@ import { FilterDownIcon } from "@/assets/icons/filter-down";
 import { FilterSquare } from "@/assets/icons/filter-square";
 import { FilterUpIcon } from "@/assets/icons/filter-up";
 import { List } from "@/primitives/list";
+import { Skeleton } from "@/primitives/skeleton";
 import { getImageUrl } from "@/utils/get-image-url";
 import { getIndent } from "@/utils/get-intend";
 
-import { AppItem } from "./app-item";
+import { AppItem } from "./components/app-item";
+import { AppsListSkeleton } from "./components/apps-list-skeleton";
 
 interface App {
   id: string;
@@ -25,7 +27,7 @@ interface Filters {
 interface CategoryPageProps {
   title: string;
   apps: App[] | undefined;
-
+  isLoading: boolean;
   FilterDrawerComponent: JSX.Element;
   isAnyFilterActive: boolean;
   filtersValue: Filters;
@@ -36,6 +38,7 @@ interface CategoryPageProps {
 
 export const CategoryPage: React.FC<CategoryPageProps> = ({
   title,
+  isLoading,
   onAppClick,
   filtersValue,
   isAnyFilterActive,
@@ -45,8 +48,12 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
   FilterDrawerComponent,
 }) => (
   <div className="pb-4">
-    <div className="my-4 flex items-end justify-between">
-      <h1 className="text-title-1">{title}</h1>
+    <div className="my-2 flex items-center justify-between">
+      {isLoading ? (
+        <Skeleton className="w-32" rounded="lg" size="title-1" />
+      ) : (
+        <h1 className="text-title-1 text-text flex">{title}</h1>
+      )}
       <div className="flex">
         {isAnyFilterActive && (
           <button type="button" onClick={onChangeRotateFilter}>
@@ -63,20 +70,24 @@ export const CategoryPage: React.FC<CategoryPageProps> = ({
       </div>
     </div>
 
-    <List>
-      {apps?.map((app, idx) => (
-        <AppItem
-          key={app.id}
-          icon={getImageUrl(app.icon)}
-          indent={getIndent(apps.length)}
-          index={idx}
-          isPartner={app.isPartner}
-          subtitle={app.subtitle}
-          title={app.title}
-          onClick={() => onAppClick?.(app.id)}
-        />
-      ))}
-    </List>
+    {isLoading ? (
+      <AppsListSkeleton />
+    ) : (
+      <List>
+        {apps?.map((app, idx) => (
+          <AppItem
+            key={app.id}
+            icon={getImageUrl(app.icon)}
+            indent={getIndent(apps.length)}
+            index={idx}
+            isPartner={app.isPartner}
+            subtitle={app.subtitle}
+            title={app.title}
+            onClick={() => onAppClick?.(app.id)}
+          />
+        ))}
+      </List>
+    )}
 
     {FilterDrawerComponent}
   </div>

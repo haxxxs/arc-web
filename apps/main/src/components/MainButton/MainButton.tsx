@@ -91,9 +91,9 @@ export const MainButton = memo(() => {
       <>
         <div className="h-20" />
 
-        <div className="border-separator fixed bottom-0 left-0 right-0 border-t-2 p-4">
+        <div className="border-separator fixed bottom-0 left-0 right-0 z-50 border-t-2 p-4">
           <button
-            className={cn("bg-accent w-full rounded-2xl p-3 text-white", disabled && "opacity-50")}
+            className={cn("bg-accent w-full rounded-2xl p-3 text-white disabled:opacity-50")}
             disabled={loading || disabled}
             type="button"
             onClick={onClick}

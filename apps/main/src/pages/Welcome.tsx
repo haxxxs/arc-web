@@ -9,7 +9,7 @@ import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useApps } from "@/api/architecton/useApps";
+import { useApps } from "@/api/catalog/useApps";
 import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
 import { ShowMainButton } from "@/components/MainButton";
@@ -20,7 +20,7 @@ export const Welcome = () => {
 
   const navigate = useNavigate();
   const setOnboardingCompleted = useSetAtom(onboardingCompletedAtom);
-  useApps(); // prefetch for best new users experience
+  useApps();
 
   useEffect(() => {
     showMenu(false);
@@ -39,7 +39,7 @@ export const Welcome = () => {
         navigate(AppRoute.catalog);
       }}
     >
-      <h1 className="text-title-1 mb-5 mt-4 font-medium">
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">
         Welcome to <span className="text-accent">Architec.TON</span>
       </h1>
 
