@@ -1,4 +1,4 @@
-const MarketMode = {
+export const MarketMode = {
   SELL: "sell",
   BUY: "buy",
 } as const;

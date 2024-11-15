@@ -1,5 +1,3 @@
-import type { Address } from "@ton/core";
-
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
@@ -87,7 +85,7 @@ export interface CreateOrderDTO {
 }
 
 export interface OrderTxParams {
-  to: Address;
+  to: string;
   body: string;
   value: bigint;
   mode: number;

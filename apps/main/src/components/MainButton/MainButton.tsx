@@ -83,8 +83,8 @@ export const MainButton = memo(() => {
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
-  // if (isTma && window.location.hostname !== "localhost")
-  //   return <MainButtonTMA disabled={disabled} hidden={hidden} loading={loading} title={title} onClick={onClick} />;
+  if (isTma && window.location.hostname !== "localhost")
+    return <MainButtonTMA disabled={disabled} hidden={hidden} loading={loading} title={title} onClick={onClick} />;
 
   return (
     showButton && (
