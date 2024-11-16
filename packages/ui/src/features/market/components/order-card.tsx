@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { MouseEventHandler, useMemo } from "react";
 
 import { CopyIcon } from "@/assets/icons/copy";
 import { Minus2Icon } from "@/assets/icons/minus2";
@@ -20,6 +20,11 @@ interface OrderCardProps {
 export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy }) => {
   const { time, timerData } = useOrderCancelCountdown(order.remainingTime);
 
+  const onOrderCancel: MouseEventHandler<HTMLButtonElement> = (e) => {
+    e.stopPropagation();
+    onCancel(order.uuid);
+  };
+
   const partialUUID = useMemo(() => {
     return order.uuid.includes("-") ? order.uuid.split("-")[0] : order.uuid.slice(0, 8);
   }, [order.uuid]);
@@ -36,12 +41,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             </div>
           </div>
           <div>
-            <StatusLabel
-              order={order}
-              timerData={timerData}
-              isLocked={time > 0}
-              onCancel={() => onCancel(order.uuid)}
-            />
+            <StatusLabel order={order} timerData={timerData} isLocked={time > 0} onCancel={onOrderCancel} />
           </div>
         </div>
       </div>

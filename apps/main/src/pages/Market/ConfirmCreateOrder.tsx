@@ -1,14 +1,11 @@
 import type { MarketModeType } from "@/api/market/useMyOrders";
 
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
-import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { ConfirmCreateOrderPage } from "@arc/ui/features/market/confirm-create-order-page";
 
 import { useCreateOrderMutation } from "@/api/market/useCreateOrderMutation";
@@ -18,19 +15,19 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
+import { useTransaction } from "@/hooks/useTransaction";
 
 import { MarketMode } from "./CreateOrder";
 
 export const ConfirmCreateOrder: React.FC = () => {
   const showMenu = useSetAtom(showMenuAtom);
   const navigate = useNavigate();
-  const activeWallet = useTonWallet();
-  const send = useSendTransaction();
   const { t } = useTranslation();
   const { fromAsset, toAsset, fromValue, toValue, type: orderMode } = useAtomValue(orderDataAtom);
   const { mutateAsync: confirmOrder } = useCreateOrderMutation();
 
-  const { promptPincode, PincodeModalComponent } = usePincodeModal();
+  const { sendTransaction } = useTransaction();
+  const { PincodeModalComponent } = usePincodeModal();
 
   const [isShowMainButton, setIsShowMainButton] = useState(true);
 
@@ -63,57 +60,25 @@ export const ConfirmCreateOrder: React.FC = () => {
     };
 
     const order = await confirmOrder(data);
-    if (order && order.rawTxn) {
-      if (!activeWallet) {
-        toast.error("No wallet connected");
-        return;
-      }
-
-      try {
-        const mnemonics = await promptPincode("decode");
-        const tx = order.rawTxn;
-        if (mnemonics) {
-          const promise = send.mutateAsync({
-            publicKey: activeWallet.publicKey,
-            mnemonics,
-            walletVersion: activeWallet.walletVersion,
-
-            value: BigInt(tx.value),
-            to: Address.parse(tx.to),
-            body: tx.body,
-            mode: tx.mode,
-          });
-
-          toast.promise(promise, {
-            loading: "Sending transaction",
-            success: "Transaction sent successfully",
-            error: "Transaction failed. Please try again.",
-          });
-
-          return;
-        } else {
-          toast.error("You are cancelling the transaction");
-        }
-      } catch (error) {
-        toast.error("Transaction failed. Please try again.", { id: "error-send-transaction" });
-      }
-    }
+    await sendTransaction(order?.rawTxn);
     navigate("/market", { replace: true });
   };
 
   return (
-    <ShowMainButton hidden={!isShowMainButton} title={t("MARKET.CREATE_AD")} onClick={onConfirmClick}>
-      <ConfirmCreateOrderPage
-        orderMode={orderMode}
-        fromAsset={fromAsset}
-        toAsset={toAsset}
-        fromValue={fromValue}
-        toValue={toValue}
-        orderExpiredTime={ORDER_EXPIRED_TIME}
-        textContents={textContents}
-        pincodeModalComponent={PincodeModalComponent}
-        translate={t}
-      />
-    </ShowMainButton>
+    <>
+      <ShowMainButton hidden={!isShowMainButton} title={t("MARKET.CREATE_AD")} onClick={onConfirmClick}>
+        <ConfirmCreateOrderPage
+          orderMode={orderMode}
+          fromAsset={fromAsset}
+          toAsset={toAsset}
+          fromValue={fromValue}
+          toValue={toValue}
+          orderExpiredTime={ORDER_EXPIRED_TIME}
+          textContents={textContents}
+          translate={t}
+        />
+      </ShowMainButton>
+      {PincodeModalComponent}
+    </>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { EventHandler, MouseEventHandler } from "react";
 
 import { CloseCircleIcon } from "@/assets/icons/close-circle";
 import { LoaderIcon } from "@/assets/icons/loader";
@@ -38,7 +38,7 @@ const statusInfo: Record<OrderStatusType, StatusInfo | undefined> = {
 
 interface StatusLabelProps {
   order: MyOrder;
-  onCancel: () => void;
+  onCancel: MouseEventHandler<HTMLButtonElement>;
   isLocked: boolean;
   timerData: string[];
 }

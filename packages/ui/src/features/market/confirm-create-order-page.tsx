@@ -18,7 +18,6 @@ interface ConfirmCreateOrderPageProps {
   fromValue: string | undefined;
   toValue: string | undefined;
   orderExpiredTime: number;
-  pincodeModalComponent: React.ReactNode;
   textContents: {
     primaryTitle: string;
     secondaryTitle: string;
@@ -34,7 +33,6 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
   toValue,
   orderExpiredTime,
   textContents,
-  pincodeModalComponent,
   translate,
 }) => {
   return (
@@ -103,7 +101,6 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
           </div>
         </List>
       </Section>
-      {pincodeModalComponent}
     </>
   );
 };
