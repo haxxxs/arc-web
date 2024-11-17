@@ -6,27 +6,19 @@ import { authTokenAtom } from "@/atoms/user";
 import { ORDERS_LIST_PAGE_SIZE } from "@/constants/market";
 
 import marketAxiosInstance from ".";
-import { MarketOrderDTO } from "./useMyOrders";
-
-interface OrdersAllDTO {
-  items: MarketOrderDTO[];
-  total: number;
-  page: number;
-  size: number;
-  pages: number;
-}
+import { MarketOrderDTO, MarketOrdersDTO } from "./useMyOrders";
 
 export const useInfinityOrders = (orderType: string = "buy") => {
   const authToken = useAtomValue(authTokenAtom);
   const queryParams = useAtomValue(ordersQueryParamsAtom);
 
-  return useInfiniteQuery<OrdersAllDTO | undefined>({
+  return useInfiniteQuery<MarketOrdersDTO | undefined>({
     queryKey: ["orders-list", authToken, orderType],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
       }
-      const response = await marketAxiosInstance.get<OrdersAllDTO>("/orders/all", {
+      const response = await marketAxiosInstance.get<MarketOrdersDTO>("/orders/all", {
         params: {
           from_asset: queryParams.fromAsset?.type === "ton" ? "ton" : queryParams.fromAsset?.meta?.address,
           to_asset: queryParams.toAsset?.type === "ton" ? "ton" : queryParams.toAsset?.meta?.address,

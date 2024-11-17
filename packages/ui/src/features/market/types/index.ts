@@ -111,3 +111,8 @@ export interface MyOrder extends MarketOrderDTO {
   formatedToValue: string;
   remainingTime: number;
 }
+
+export interface InfiniteData<TData, TPageParam = unknown> {
+  pages: Array<TData>;
+  pageParams: Array<TPageParam>;
+}
