@@ -15,6 +15,7 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
+import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 
 import { MarketMode } from "./CreateOrder";
@@ -61,7 +62,7 @@ export const ConfirmCreateOrder: React.FC = () => {
 
     const order = await confirmOrder(data);
     await sendTransaction(order?.rawTxn);
-    navigate("/market", { replace: true });
+    navigate(MarketRoute.index, { replace: true });
   };
 
   return (
