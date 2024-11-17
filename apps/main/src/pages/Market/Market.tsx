@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
@@ -9,11 +10,13 @@ import { MainPage } from "@arc/ui/features/market/main-page";
 import { MyOrder, MyOrdersStatusType, useMyOrders } from "@/api/market/useMyOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
+import { MarketRoute } from "@/constants/routes";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
+  const navigate = useNavigate();
   const { formatDate, formatTime, formatTokenValue } = useFormatter();
   const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
   const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
@@ -66,8 +69,8 @@ export const Market: React.FC = () => {
 
   return (
     <MainPage
-      onBuyClick={() => {}}
-      onSellClick={() => {}}
+      onBuyClick={() => navigate(MarketRoute.list, { state: { mode: "buy" } })}
+      onSellClick={() => navigate(MarketRoute.list, { state: { mode: "sell" } })}
       onSupportLinkClick={onSupportLinkClick}
       onOrderCreate={() => {}}
       onHistoryChange={onHistoryChange}

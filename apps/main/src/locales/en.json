@@ -30,5 +30,24 @@
     "INVALID_CLIPBOARD": "Clipboard does not contain 24 words",
     "COMPLETED": "Registration is сompleted",
     "LETSGO": "Let's go"
+  },
+
+  "MARKET": {
+    "ORDERS_LIST": {
+      "BUYING": "Buying",
+      "BUYING_ASSET": "Buying Asset",
+      "GIVEN_ASSET": "Given Asset",
+      "BUY": "Buy",
+      "SELLER": "Seller",
+      "STATS": "Stats",
+      "SELLING": "Selling",
+      "SELLING_ASSET": "Selling Asset",
+      "RECEIVING_ASSET": "Receiving Asset",
+      "BUYER": "Buyer",
+      "SELL": "Sell",
+      "ALL": "All",
+      "AMOUNT": "Amount",
+      "STATS_VALUE": "{{total}} trades"
+    }
   }
 }
