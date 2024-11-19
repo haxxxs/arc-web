@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 
 import { Drawer } from "@arc/ui/drawer";
@@ -28,20 +28,19 @@ const DEFAULT_FILTERS: FilterOptions = {
 export const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onFilterChange }) => {
   const [filters, setFilters] = React.useState<FilterOptions>(DEFAULT_FILTERS);
 
+  useEffect(() => {
+    onFilterChange(filters);
+  }, [filters, onFilterChange]);
+
   const toggleFilter = (filterKey: keyof FilterOptions) => {
-    setFilters((oldFilters) => {
-      const newFilters = {
-        ...oldFilters,
-        [filterKey]: !oldFilters[filterKey],
-      };
-      onFilterChange(newFilters);
-      return newFilters;
-    });
+    setFilters((oldFilters) => ({
+      ...oldFilters,
+      [filterKey]: !oldFilters[filterKey],
+    }));
   };
 
   const clearFilters = () => {
     setFilters(DEFAULT_FILTERS);
-    onFilterChange(DEFAULT_FILTERS);
   };
 
   return (
