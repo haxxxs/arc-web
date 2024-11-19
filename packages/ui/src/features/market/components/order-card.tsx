@@ -3,6 +3,7 @@ import type { MyOrder } from "../types";
 import React, { useMemo } from "react";
 
 import { CopyIcon } from "@/assets/icons/copy";
+import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
 import { Box } from "@/primitives/box";
