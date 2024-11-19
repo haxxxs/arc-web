@@ -1,12 +1,13 @@
+import type { MyOrder } from "../types";
+
 import React, { useMemo } from "react";
 
 import { CopyIcon } from "@/assets/icons/copy";
-import { Minus2Icon } from "@/assets/icons/minus2";
 import { PlusIcon } from "@/assets/icons/plus";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
 import { Box } from "@/primitives/box";
 
-import { MyOrder, OrderStatus } from "../types";
+import { OrderStatus } from "../types";
 import { OrderAsset } from "./order-asset";
 import { OrderInfo } from "./order-info";
 import { StatusLabel } from "./order-status-label";
@@ -20,9 +21,10 @@ interface OrderCardProps {
 export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy }) => {
   const { time, timerData } = useOrderCancelCountdown(order.remainingTime);
 
-  const partialUUID = useMemo(() => {
-    return order.uuid.includes("-") ? order.uuid.split("-")[0] : order.uuid.slice(0, 8);
-  }, [order.uuid]);
+  const partialUUID = useMemo(
+    () => (order.uuid.includes("-") ? order.uuid.split("-")[0] : order.uuid.slice(0, 8)),
+    [order.uuid],
+  );
 
   return (
     <Box className="mb-1 mt-2 py-4">
@@ -31,15 +33,15 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
             <div>Order</div>
             <div className="text-text w-auto text-nowrap">{`#${partialUUID}`}</div>
-            <div onClick={() => onUUIDCopy(order.uuid)} role="presentation">
+            <div role="presentation" onClick={() => onUUIDCopy(order.uuid)}>
               <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
             </div>
           </div>
           <div>
             <StatusLabel
+              isLocked={time > 0}
               order={order}
               timerData={timerData}
-              isLocked={time > 0}
               onCancel={() => onCancel(order.uuid)}
             />
           </div>
@@ -48,20 +50,21 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="text-title-2 flex grow flex-col gap-2 font-medium">
           <OrderAsset
+            icon={<PlusIcon className="stroke-text" />}
             image={order.toAsset.meta?.image}
             imageData={order.toAsset.meta?.imageData}
             name={order.toAsset.meta?.name}
             symbol={order.toAsset.meta?.symbol}
             value={order.formatedToValue}
-            icon={<PlusIcon className="stroke-text" />}
           />
+
           <OrderAsset
+            icon={<MinusIcon className="stroke-text" />}
             image={order.fromAsset.meta?.image}
             imageData={order.fromAsset.meta?.imageData}
             name={order.fromAsset.meta?.name}
             symbol={order.fromAsset.meta?.symbol}
             value={order.formatedFromValue}
-            icon={<Minus2Icon className="stroke-text" />}
           />
         </div>
       </div>

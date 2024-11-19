@@ -33,19 +33,15 @@ export const CatalogCategory: React.FC = () => {
   const filteredApps = useMemo(() => {
     if (!data) return [];
 
-    const apps = data.categories[0]?.apps ?? [];
-
-    const sortedApps = [...apps];
+    const apps = data.categories[0]?.apps || [];
 
     if (filters.sortByName) {
-      sortedApps.sort((a, b) =>
-        sortOrder === "asc"
-          ? a.title.localeCompare(b.title)
-          : b.title.localeCompare(a.title)
+      return apps.sort((a, b) =>
+        sortOrder === "asc" ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title),
       );
     }
 
-    return sortedApps;
+    return apps;
   }, [data, filters.sortByName, sortOrder]);
 
   const handleChangeFiltersDirection = () => {
