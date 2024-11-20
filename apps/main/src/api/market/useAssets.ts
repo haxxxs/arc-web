@@ -24,7 +24,6 @@ export const useAssets = () => {
       return response.data;
     },
     enabled: !!authToken,
-    staleTime: 0,
-    refetchInterval: 30 * 1000,
+    staleTime: Infinity,
   });
 };

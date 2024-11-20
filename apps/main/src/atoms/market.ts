@@ -3,13 +3,13 @@ import { atom } from "jotai";
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 import { type MarketModeType } from "@/api/market/useMyOrders";
 
-type OrderDataProps = {
+interface OrderDataProps {
   fromAsset?: CoinDTO;
   toAsset?: CoinDTO;
   fromValue?: string;
   toValue?: string;
   type?: MarketModeType;
-};
+}
 
 export const orderDataAtom = atom<OrderDataProps>({});
 export const createOrderAtom = atom(

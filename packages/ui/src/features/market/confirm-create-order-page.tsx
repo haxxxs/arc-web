@@ -23,6 +23,7 @@ interface ConfirmCreateOrderPageProps {
     secondaryTitle: string;
   };
   translate: (key: string, options?: any) => string;
+  formatTokenValue: (value: number | bigint | undefined) => string;
 }
 
 export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
@@ -34,6 +35,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
   orderExpiredTime,
   textContents,
   translate,
+  formatTokenValue,
 }) => (
   <>
     <Section
@@ -46,7 +48,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       }
       title={textContents.primaryTitle}
     >
-      <Box className="py-3 pl-5 pr-4">
+      <Box className="my-0 py-3 pl-5 pr-4">
         <div className="flex w-full items-center gap-3">
           {fromAsset && (
             <AssetIcon
@@ -56,7 +58,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
             />
           )}
           <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
-          <div>{fromValue}</div>
+          <div>{formatTokenValue(Number(fromValue))}</div>
         </div>
       </Box>
     </Section>
@@ -71,7 +73,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       }
       title={textContents.secondaryTitle}
     >
-      <Box className="py-3 pl-5 pr-4">
+      <Box className="my-0 py-3 pl-5 pr-4">
         <div className="flex w-full items-center gap-3">
           <AssetIcon
             className="h-12 w-12 rounded-full"
@@ -79,7 +81,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
             imageData={toAsset?.meta?.imageData}
           />
           <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
-          <div>{toValue}</div>
+          <div>{formatTokenValue(Number(toValue))}</div>
         </div>
       </Box>
     </Section>

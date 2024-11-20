@@ -186,17 +186,13 @@ export const CreateOrder: React.FC = () => {
         assetLabels={assetLabels}
         assetsModalComponent={assetsModal.AssetsModalComponent}
         fromAsset={fromAsset}
-        fromValue={fromValue}
         orderMode={orderMode}
         orderTypes={orderTypes}
         toAsset={toAsset}
-        toValue={toValue}
         translate={t}
         formatTokenValue={formatTokenValue}
-        onFromAssetChange={onFromAssetChange}
         onFromAssetClick={onFromAssetClick}
         onSelectTab={onSelectTab}
-        onToAssetChange={onToAssetChange}
         onToAssetClick={onToAssetClick}
         toAssetTokenInput={
           <TokenAmountInput

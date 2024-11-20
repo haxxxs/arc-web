@@ -16,6 +16,7 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
+import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { MarketMode } from "./CreateOrder";
 
@@ -23,6 +24,7 @@ export const ConfirmCreateOrder: React.FC = () => {
   const showMenu = useSetAtom(showMenuAtom);
   const navigate = useNavigate();
   const { t } = useTranslation();
+  const { formatTokenValue } = useFormatter();
   const { fromAsset, toAsset, fromValue, toValue, type: orderMode } = useAtomValue(orderDataAtom);
   const { mutateAsync: confirmOrder } = useCreateOrderMutation();
 
@@ -81,6 +83,7 @@ export const ConfirmCreateOrder: React.FC = () => {
           textContents={textContents}
           toAsset={toAsset}
           toValue={toValue}
+          formatTokenValue={formatTokenValue}
           translate={t}
         />
       </ShowMainButton>

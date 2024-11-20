@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 
+import { Box } from "@arc/ui/box";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
@@ -97,22 +98,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
           </List>
         )}
         {currentTab === "NFT" && nfts && (
-          <List className="">
-            {nfts.map((asset: any) => (
-              <div
-                key={asset.meta?.address}
-                className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
-                onClick={() => onNFTSelect(asset)}
-              >
-                <AssetIcon
-                  className="h-12 w-12 rounded-lg"
-                  image={asset.meta?.image as string}
-                  imageData={asset.meta?.imageData as string}
-                />
-                <span className="text-base">{asset.meta?.name}</span>
-              </div>
-            ))}
-          </List>
+          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">Comming Soon</Box>
         )}
       </Section>
     </Drawer>
