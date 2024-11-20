@@ -69,12 +69,41 @@ export const useTonWallets = () => {
     [wallets.length, walletsCounter],
   );
 
+  const _forceAddWallet = useCallback(
+    async (wallet: {
+      privateKey: string;
+      publicKey: string;
+      address: string;
+      walletVersion: "V4" | "V5R1";
+      walletName: string;
+    }) => {
+      const id = crypto.randomUUID();
+      setWalletsCounter((prev) => prev + 1);
+
+      const newWallet = {
+        id,
+        address: wallet.address,
+        publicKey: wallet.publicKey,
+        encodedMnemonics: wallet.privateKey,
+        walletVersion: wallet.walletVersion,
+        walletName: wallet.walletName,
+      };
+
+      selectWallet(id);
+
+      setWallets((prev) => [...prev, newWallet]);
+    },
+    [],
+  );
+
   return useMemo(
     () => ({
       disconnectWallet,
       selectWallet,
       addWallet,
       list: wallets,
+
+      _forceAddWallet,
     }),
     [disconnectWallet, selectWallet, addWallet, wallets],
   );
