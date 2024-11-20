@@ -98,20 +98,21 @@ export const Market: React.FC = () => {
   }, [myOrders, isLoading, isPending]);
 
   return (
-    <MainPage
-      onBuyClick={() => navigate(MarketRoute.list, { state: { mode: "buy" } })}
-      onSellClick={() => navigate(MarketRoute.list, { state: { mode: "sell" } })}
-      onSupportLinkClick={onSupportLinkClick}
-      onOrderCancel={onOrderCancel}
-      onOrderCreate={() => navigate(MarketRoute.create)}
-      onHistoryChange={onHistoryChange}
-      onUUIDCopy={handleCopyAddress}
-      ordersListType={ordersListType}
-      orders={orders}
-      isLoading={isLoading}
-      isPending={isPending}
-    >
+    <>
+      <MainPage
+        onBuyClick={() => navigate(MarketRoute.list, { state: { mode: "buy" } })}
+        onSellClick={() => navigate(MarketRoute.list, { state: { mode: "sell" } })}
+        onSupportLinkClick={onSupportLinkClick}
+        onOrderCancel={onOrderCancel}
+        onOrderCreate={() => navigate(MarketRoute.create)}
+        onHistoryChange={onHistoryChange}
+        onUUIDCopy={handleCopyAddress}
+        ordersListType={ordersListType}
+        orders={orders}
+        isLoading={isLoading}
+        isPending={isPending}
+      />
       {PincodeModalComponent}
-    </MainPage>
+    </>
   );
 };
