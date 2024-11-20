@@ -9,7 +9,8 @@ interface AssetsModalInitialProps {
   nfts?: any[];
   title: string;
   hidden?: boolean;
-  onSelect: (asset: CoinDTO) => void;
+  showResetButton?: boolean;
+  onSelect: (asset: CoinDTO | undefined) => void;
 }
 
 export const useAssetsModal = () => {
@@ -36,7 +37,7 @@ export const useAssetsModal = () => {
   };
 
   const onAssetSelect = useCallback(
-    (asset: CoinDTO) => {
+    (asset: CoinDTO | undefined) => {
       setCurrentAsset(asset);
       initData?.onSelect(asset);
       setIsOpen(false);
@@ -73,6 +74,7 @@ export const useAssetsModal = () => {
         isOpen={isOpen}
         nfts={initData?.nfts}
         title={initData?.title}
+        showResetButton={initData?.showResetButton}
         onAssetSelect={onAssetSelect}
         onClose={closeModal}
         onNFTSelect={onNFTSelect}

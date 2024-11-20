@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
@@ -14,9 +15,10 @@ interface AssetsModalProps {
   nfts?: any;
   isOpen: boolean;
   title: string;
+  showResetButton?: boolean;
   onClose: () => void;
   onSearch: (v: string) => void;
-  onAssetSelect: (v: CoinDTO) => void;
+  onAssetSelect: (v: CoinDTO | undefined) => void;
   onNFTSelect: (v: any) => void;
 }
 
@@ -27,11 +29,13 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   nfts,
   isOpen,
   title,
+  showResetButton,
   onClose,
   onSearch,
   onAssetSelect,
   onNFTSelect,
 }) => {
+  const { t } = useTranslation();
   const [tabs, setTabs] = useState<TabType[]>([]);
   const [searchValue, setSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
@@ -80,6 +84,14 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
         )}
         {currentTab === "Assets" && assets && (
           <List className="">
+            {showResetButton && (
+              <div
+                className="text-accent flex items-center gap-2 border-b border-b-black/5 px-4 py-3 text-base"
+                onClick={() => onAssetSelect(undefined)}
+              >
+                {t("MARKET.ORDERS_LIST.CLEAR_FILTER")}
+              </div>
+            )}
             {assets.map((asset: any) => (
               <div
                 key={asset.meta?.address}

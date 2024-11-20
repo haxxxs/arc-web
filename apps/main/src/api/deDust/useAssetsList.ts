@@ -17,7 +17,7 @@ export const useAssetsList = (walletAddress: string | undefined) =>
   useQuery<DeDustAsset[]>({
     queryKey: ["assetsList", walletAddress],
     queryFn: async () => {
-      const response = await dedustAxiosInstance.get<DeDustAsset[]>(`/accounts/${walletAddress}/assets`);
+      const response = await dedustAxiosInstance.get<DeDustAsset[]>(`accounts/${walletAddress}/assets`);
 
       return response.data;
     },

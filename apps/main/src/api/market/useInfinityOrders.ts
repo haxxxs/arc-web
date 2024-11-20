@@ -13,7 +13,7 @@ export const useInfinityOrders = (orderType: string = "buy") => {
   const queryParams = useAtomValue(ordersQueryParamsAtom);
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["orders-list", authToken, orderType],
+    queryKey: ["orders-list", authToken, orderType, queryParams],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
@@ -22,7 +22,7 @@ export const useInfinityOrders = (orderType: string = "buy") => {
         params: {
           from_asset: queryParams.fromAsset?.type === "ton" ? "ton" : queryParams.fromAsset?.meta?.address,
           to_asset: queryParams.toAsset?.type === "ton" ? "ton" : queryParams.toAsset?.meta?.address,
-          from_value: queryParams.fromValue,
+          from_amount: !!queryParams.fromValue ? queryParams.fromValue : undefined,
           page: pageParam,
           size: ORDERS_LIST_PAGE_SIZE,
         },

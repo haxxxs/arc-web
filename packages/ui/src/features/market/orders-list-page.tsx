@@ -4,42 +4,39 @@ import { Minus2Icon } from "@/assets/icons/minus2";
 import { PlusIcon } from "@/assets/icons/plus";
 import { List } from "@/primitives/list";
 
+import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
 import { CoinDTO, InfiniteData, MarketOrdersDTO, OrderStatus } from "./types";
 
 interface OrdersListPageProps {
+  assetsModalComponent: React.ReactNode;
   fromAsset?: CoinDTO;
   toAsset?: CoinDTO;
-  fromValue?: string;
   textData?: any;
   orders?: InfiniteData<MarketOrdersDTO | undefined, unknown>;
   mode?: string;
   buyingAssetHandler: () => void;
   givingAssetHandler: () => void;
-  onFromAssetSelect: () => void;
-  onToAssetSelect: () => void;
-  amountChangeHandler: ChangeEventHandler<HTMLInputElement>;
   orderClickHandler: (uuid: string) => void;
   formatTokenValue: (value: number | bigint | undefined) => string;
   loaderComponent: React.ReactNode;
+  filterTokenAmountInput: React.ReactNode;
   translate: (key: string, options?: any) => string;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
+  assetsModalComponent,
   fromAsset,
   toAsset,
-  fromValue,
   textData,
   orders,
   mode,
   buyingAssetHandler,
   givingAssetHandler,
-  onFromAssetSelect,
-  onToAssetSelect,
-  amountChangeHandler,
   orderClickHandler,
   formatTokenValue,
   loaderComponent,
+  filterTokenAmountInput,
   translate,
 }) => {
   return (
@@ -48,14 +45,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
       <div className="flex items-stretch gap-2">
         <OrderFilter
           title={textData?.primaryAssetLabel}
-          value={fromAsset?.meta?.name.toUpperCase() || translate("MARKET.ORDERS_LIST.ALL")}
+          value={fromAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
           onClick={buyingAssetHandler}
           className="my-0 text-nowrap"
           withIcon
         />
         <OrderFilter
           title={textData?.secondaryAssetLabel}
-          value={toAsset?.meta?.name.toUpperCase() || translate("MARKET.ORDERS_LIST.ALL")}
+          value={toAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
           onClick={givingAssetHandler}
           className="my-0 text-nowrap"
           withIcon
@@ -68,17 +65,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
               tabIndex={0}
               onClick={() => {}}
             >
-              <input
-                className="text-title-2 absolute bottom-0 w-full bg-transparent text-left text-transparent caret-current outline-none"
-                type="text"
-                value={fromValue}
-                onChange={amountChangeHandler}
-                placeholder="0"
-                inputMode="numeric"
-              />
-              <div className="text-text-secondary text-title-2">
-                {(fromValue !== "" && formatTokenValue(Number(fromValue))) || "0"}
-              </div>
+              {filterTokenAmountInput}
             </div>
           </div>
         </OrderFilter>
@@ -90,23 +77,16 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
             {page?.items.map((order) => (
               <List key={order.uuid} className="mb-3">
                 <div className="flex items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
-                  <div className="relative">
-                    <img
-                      src={
-                        order.fromAsset?.meta?.image ||
-                        (order.fromAsset?.meta?.imageData &&
-                          `data:image/png;base64, ${order.fromAsset?.meta?.imageData}`)
-                      }
-                      alt=""
+                  <div className="relative h-[54px] w-[54px]">
+                    <AssetIcon
                       className="h-12 w-12 rounded-full"
+                      image={order.fromAsset?.meta?.image}
+                      imageData={order.fromAsset?.meta?.imageData}
                     />
-                    <img
-                      src={
-                        order.toAsset?.meta?.image ||
-                        (order.toAsset?.meta?.imageData && `data:image/png;base64, ${order.toAsset?.meta?.imageData}`)
-                      }
-                      alt=""
+                    <AssetIcon
                       className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
+                      image={order.toAsset?.meta?.image}
+                      imageData={order.toAsset?.meta?.imageData}
                     />
                   </div>
                   <div className="flex grow flex-col">
@@ -116,14 +96,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                           <PlusIcon className="stroke-current" />
                           <div className="flex items-end gap-1">
                             <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                            <div className="pb-0">{order.fromAsset.meta?.name}</div>
+                            <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
                           </div>
                         </div>
                         <div className="text-text-secondary flex items-center gap-1 text-sm">
                           <Minus2Icon className="stroke-current" />
                           <div className="flex items-end gap-1">
                             <div>{formatTokenValue(order.toValue)}</div>
-                            <div className="pb-[1px] text-xs">{order.toAsset.meta?.name}</div>
+                            <div className="pb-[1px] text-xs">{order.toAsset.meta?.symbol}</div>
                           </div>
                         </div>
                       </>
@@ -134,14 +114,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                           <Minus2Icon className="stroke-current" />
                           <div className="flex items-end gap-1">
                             <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                            <div className="pb-0">{order.fromAsset.meta?.name}</div>
+                            <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
                           </div>
                         </div>
                         <div className="text-text-secondary flex items-center gap-1 text-sm">
                           <PlusIcon className="stroke-current" />
                           <div className="flex items-end gap-1">
                             <div>{formatTokenValue(order.toValue)}</div>
-                            <div className="pb-[1px] text-xs">{order.toAsset.meta?.name}</div>
+                            <div className="pb-[1px] text-xs">{order.toAsset.meta?.symbol}</div>
                           </div>
                         </div>
                       </>
@@ -170,6 +150,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
           </React.Fragment>
         ))}
         {loaderComponent}
+        {assetsModalComponent}
       </div>
     </div>
   );

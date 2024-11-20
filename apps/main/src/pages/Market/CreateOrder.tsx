@@ -111,7 +111,7 @@ export const CreateOrder: React.FC = () => {
     setOrderMode(value as MarketModeType);
   };
 
-  const showAssetsModal = (assets: CoinDTO[], title: string, onSelect: (asset: CoinDTO) => void) => {
+  const showAssetsModal = (assets: CoinDTO[], title: string, onSelect: (asset?: CoinDTO) => void) => {
     assetsModal.init({
       assets,
       nfts: [],

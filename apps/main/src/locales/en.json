@@ -47,7 +47,8 @@
       "SELL": "Sell",
       "ALL": "All",
       "AMOUNT": "Amount",
-      "STATS_VALUE": "{{total}} trades"
+      "STATS_VALUE": "{{total}} trades",
+      "CLEAR_FILTER": "Clear Filter"
     },
     "CREATE_AD": "Create Ad",
     "ORDER_CONFIRM": {

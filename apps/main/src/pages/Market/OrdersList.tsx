@@ -8,24 +8,38 @@ import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 import { useInfinityScroll } from "@arc/ui/hooks/useInfinityScroll";
 
 import { CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { createOrdersQueryParamsAtom } from "@/atoms/market";
+import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+
+import { TokenAmountInput } from "../Send/EnterAmount";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
   const { t } = useTranslation();
   const { formatTokenValue } = useFormatter();
+  const { data: assetsData } = useAssets();
+  const assetsModal = useAssetsModal();
 
   const [{ fromAsset, toAsset, fromValue }, setOrdersQueryParams] = useAtom(createOrdersQueryParamsAtom);
 
   const { data: orders, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityOrders(state.mode);
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
-  const [showPrimaryAssetModal, setShowPrimaryAssetModal] = useState<boolean>();
-  const [showSecondaryAssetModal, setShowSecondaryAssetModal] = useState<boolean>();
   const [textData, setTextData] = useState<any>();
+
+  useEffect(() => {
+    return () => {
+      setOrdersQueryParams({
+        fromAsset: undefined,
+        toAsset: undefined,
+        fromValue: "",
+      });
+    };
+  }, []);
 
   useEffect(() => {
     const textData =
@@ -49,33 +63,49 @@ export const OrdersList = () => {
     setTextData(textData);
   }, [state.mode]);
 
-  const buyingAssetHandler = () => {
-    setShowPrimaryAssetModal(!showPrimaryAssetModal);
-  };
+  const buyingAssetHandler = useCallback(() => {
+    if (assetsData) {
+      assetsModal.init({
+        assets: assetsData?.assets,
+        nfts: [],
+        title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
+        hidden: false,
+        showResetButton: true,
+        onSelect: onFromAssetSelect,
+      });
+    }
+  }, [assetsData]);
 
-  const givingAssetHandler = () => {
-    setShowSecondaryAssetModal(!showSecondaryAssetModal);
-  };
+  const givingAssetHandler = useCallback(() => {
+    console.log("buyingHandler");
+    if (assetsData) {
+      assetsModal.init({
+        assets: assetsData?.assets,
+        nfts: [],
+        title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
+        hidden: false,
+        showResetButton: true,
+        onSelect: onToAssetSelect,
+      });
+    }
+  }, [assetsData]);
 
   const onFromAssetSelect = useCallback((fromAsset?: CoinDTO) => {
     setOrdersQueryParams({ fromAsset });
-    setShowPrimaryAssetModal(false);
   }, []);
 
   const onToAssetSelect = useCallback((toAsset?: CoinDTO) => {
     setOrdersQueryParams({ toAsset });
-    setShowSecondaryAssetModal(false);
   }, []);
 
-  const amountChangeHandler: ChangeEventHandler<HTMLInputElement> = (e) => {
-    const value = e.currentTarget.value;
+  const amountChangeHandler = useCallback((value: string) => {
     const _v = Number(value);
     if (!isNaN(_v) && _v >= 0) {
       setOrdersQueryParams({ fromValue: value.toString() });
     } else {
       setOrdersQueryParams({ fromValue: "" });
     }
-  };
+  }, []);
 
   const orderClickHandler = useCallback((uuid: string) => {
     navigate(uuid);
@@ -85,19 +115,24 @@ export const OrdersList = () => {
     <OrdersListPage
       fromAsset={fromAsset}
       toAsset={toAsset}
-      fromValue={fromValue}
       textData={textData}
       orders={orders}
       buyingAssetHandler={buyingAssetHandler}
       givingAssetHandler={givingAssetHandler}
-      onFromAssetSelect={onFromAssetSelect}
-      onToAssetSelect={onToAssetSelect}
-      amountChangeHandler={amountChangeHandler}
       orderClickHandler={orderClickHandler}
       formatTokenValue={formatTokenValue}
       loaderComponent={LoaderComponent}
       translate={t}
       mode={state.mode}
+      assetsModalComponent={assetsModal.AssetsModalComponent}
+      filterTokenAmountInput={
+        <TokenAmountInput
+          onChange={amountChangeHandler}
+          value={fromValue as string}
+          className="text-text w-full border-none bg-transparent p-0 text-left text-base outline-none"
+          disableStyle
+        />
+      }
     />
   );
 };
