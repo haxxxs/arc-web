@@ -28,13 +28,9 @@ interface CreateOrderProps {
   assetLabels: any;
   fromAsset?: CoinDTO;
   toAsset?: CoinDTO;
-  fromValue: string;
-  toValue: string;
   onSelectTab: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
-  onFromAssetChange: (value: string) => void;
-  onToAssetChange: (value: string) => void;
   translate: (key: string, options?: any) => string;
   formatTokenValue: (value: number | bigint | undefined) => string;
 }
@@ -48,17 +44,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   assetLabels,
   fromAsset,
   toAsset,
-  fromValue,
-  toValue,
   onSelectTab,
   onFromAssetClick,
   onToAssetClick,
-  onFromAssetChange,
-  onToAssetChange,
   translate,
   formatTokenValue,
 }) => {
-  if (!fromAsset || !toAsset) {
+  if (!fromAsset || !toAsset || true) {
     return <CreateOrderSkeleton />;
   }
 
