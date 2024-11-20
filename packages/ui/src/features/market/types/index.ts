@@ -1,4 +1,4 @@
-const MarketMode = {
+export const MarketMode = {
   SELL: "sell",
   BUY: "buy",
 } as const;
@@ -64,18 +64,6 @@ export interface CreateOrderRequestQuery {
   toValue: number;
 }
 
-export interface CreateOrderDTO {
-  type: MarketModeType;
-  createdAt: string;
-  status: OrderStatusType;
-  fromValue: number;
-  toValue: number;
-  uuid: string;
-  fromAsset: CoinDTO;
-  toAsset: CoinDTO;
-  rawTxn: OrderTxParams;
-}
-
 export interface OrderTxParams {
   to: string;
   body: string;
@@ -115,4 +103,15 @@ export interface MyOrder extends MarketOrderDTO {
 export interface InfiniteData<TData, TPageParam = unknown> {
   pages: Array<TData>;
   pageParams: Array<TPageParam>;
+}
+export interface CreateOrderDTO {
+  type: MarketModeType;
+  createdAt: string;
+  status: OrderStatusType;
+  fromValue: number;
+  toValue: number;
+  uuid: string;
+  fromAsset: CoinDTO;
+  toAsset: CoinDTO;
+  rawTxn: OrderTxParams;
 }

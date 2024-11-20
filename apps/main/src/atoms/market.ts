@@ -1,6 +1,7 @@
 import { atom } from "jotai";
 
-import { CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type MarketModeType } from "@/api/market/useMyOrders";
 
 type OrdersQueryParamsProps = {
   fromAsset?: CoinDTO;
@@ -17,5 +18,21 @@ export const createOrdersQueryParamsAtom = atom(
   (get) => get(ordersQueryParamsAtom),
   (_, set, action: Partial<OrdersQueryParamsProps>) => {
     set(ordersQueryParamsAtom, (data) => ({ ...data, ...action }));
+  },
+);
+
+type OrderDataProps = {
+  fromAsset?: CoinDTO;
+  toAsset?: CoinDTO;
+  fromValue?: string;
+  toValue?: string;
+  type?: MarketModeType;
+};
+
+export const orderDataAtom = atom<OrderDataProps>({});
+export const createOrderAtom = atom(
+  (get) => get(orderDataAtom),
+  (_, set, action: Partial<OrderDataProps>) => {
+    set(orderDataAtom, (data) => ({ ...data, ...action }));
   },
 );

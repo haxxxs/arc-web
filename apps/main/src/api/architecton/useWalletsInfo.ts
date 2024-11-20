@@ -4,7 +4,7 @@ import { useAtomValue } from "jotai";
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
 
-interface CoinMetaDTO {
+export interface CoinMetaDTO {
   name: string;
   description: string;
   address?: string;
