@@ -107,12 +107,12 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
               image={fromAsset?.meta?.image}
               imageData={fromAsset?.meta?.imageData}
             />
-            <div className="grow text-nowrap text-xl">{fromAsset?.meta?.symbol}</div>
+            <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
             <div className="text-text-secondary">{fromAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
             <div>{translate("MARKET.YOUR-BALANCE", { defaultValue: "Your Balance" })}</div>
-            <div>{formatTokenValue(fromAsset?.amount) || 0}</div>
+            <div>{(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}</div>
           </div>
         </List>
       </Section>
@@ -134,12 +134,12 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
               imageData={toAsset?.meta?.imageData}
             />
 
-            <div className="grow text-nowrap text-xl">{toAsset?.meta?.symbol}</div>
+            <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
             <div className="text-text-secondary">{toAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
             <div>{translate("MARKET.YOUR-BALANCE", { defaultValue: "Your Balance" })}</div>
-            <div>{formatTokenValue(toAsset?.amount) || 0}</div>
+            <div>{(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}</div>
           </div>
         </List>
       </Section>

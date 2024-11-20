@@ -55,7 +55,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
               imageData={fromAsset.meta?.imageData}
             />
           )}
-          <div className="grow text-nowrap text-xl">{fromAsset?.meta?.symbol}</div>
+          <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
           <div>{fromValue}</div>
         </div>
       </Box>
@@ -78,7 +78,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
             image={toAsset?.meta?.image}
             imageData={toAsset?.meta?.imageData}
           />
-          <div className="grow text-nowrap text-xl">{toAsset?.meta?.symbol}</div>
+          <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
           <div>{toValue}</div>
         </div>
       </Box>
