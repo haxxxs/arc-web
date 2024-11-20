@@ -64,18 +64,6 @@ export interface CreateOrderRequestQuery {
   toValue: number;
 }
 
-export interface CreateOrderDTO {
-  type: MarketModeType;
-  createdAt: string;
-  status: OrderStatusType;
-  fromValue: number;
-  toValue: number;
-  uuid: string;
-  fromAsset: CoinDTO;
-  toAsset: CoinDTO;
-  rawTxn: OrderTxParams;
-}
-
 export interface OrderTxParams {
   to: string;
   body: string;
@@ -110,4 +98,16 @@ export interface MyOrder extends MarketOrderDTO {
   formatedFromValue: string;
   formatedToValue: string;
   remainingTime: number;
+}
+
+export interface CreateOrderDTO {
+  type: MarketModeType;
+  createdAt: string;
+  status: OrderStatusType;
+  fromValue: number;
+  toValue: number;
+  uuid: string;
+  fromAsset: CoinDTO;
+  toAsset: CoinDTO;
+  rawTxn: OrderTxParams;
 }

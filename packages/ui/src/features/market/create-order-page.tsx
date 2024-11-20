@@ -9,7 +9,8 @@ import { TabGroup } from "@/primitives/tab-group";
 import { cn } from "@/utils/cn";
 
 import { AssetIcon } from "./components/asset-icon";
-import { CoinDTO } from "./types";
+import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
+import { type CoinDTO } from "./types";
 
 const MarketMode = {
   BUY: "buy",
@@ -20,6 +21,8 @@ type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 interface CreateOrderProps {
   assetsModalComponent: React.ReactNode;
+  toAssetTokenInput: React.ReactNode;
+  fromAssetTokenInput: React.ReactNode;
   orderMode: MarketModeType;
   orderTypes: { label: string; value: MarketModeType }[];
   assetLabels: any;
@@ -33,10 +36,13 @@ interface CreateOrderProps {
   onFromAssetChange: (value: string) => void;
   onToAssetChange: (value: string) => void;
   translate: (key: string, options?: any) => string;
+  formatTokenValue: (value: number | bigint | undefined) => string;
 }
 
 export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   assetsModalComponent,
+  toAssetTokenInput,
+  fromAssetTokenInput,
   orderMode,
   orderTypes,
   assetLabels,
@@ -50,118 +56,90 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   onFromAssetChange,
   onToAssetChange,
   translate,
+  formatTokenValue,
 }) => {
+  if (!fromAsset || !toAsset) {
+    return <CreateOrderSkeleton />;
+  }
+
   return (
     <>
-      <Section
-        title={translate("MARKET.ORDER.CREATE", { defaultValue: "Create an Order" })}
-        className="market-order-form"
-      >
+      <Section title={translate("MARKET.ORDER.CREATE", { defaultValue: "Create an Order" })}>
         <List className="p-0">
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
             <div>{translate("MARKET.WANT-TO", { defaultValue: "I want to" })}</div>
             <TabGroup
-              items={orderTypes}
-              value={orderMode}
-              size="xs"
-              onSelect={onSelectTab}
               className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
+              items={orderTypes}
+              size="xs"
+              value={orderMode}
+              onSelect={onSelectTab}
             />
           </div>
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
             <div>{assetLabels[orderMode]["sell-asset"]}</div>
-            <SelectButton className="text-accent uppercase" onClick={onFromAssetClick} placeholder="Select">
-              {fromAsset?.meta?.name}
+            <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
+              {fromAsset?.meta?.symbol}
             </SelectButton>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3">
             <div>{assetLabels[orderMode]["receive-asset"]}</div>
-            <SelectButton className="text-accent uppercase" onClick={onToAssetClick} placeholder="Select">
-              {toAsset?.meta?.name}
+            <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
+              {toAsset?.meta?.symbol}
             </SelectButton>
           </div>
         </List>
       </Section>
       <Section
-        title={assetLabels[orderMode]["sell-amount"]}
         leftIcon={
           orderMode === MarketMode.BUY ? (
-            <ReceiveSquare2Icon className="stroke-accent" />
+            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
           ) : (
-            <SendSquare2Icon className="stroke-accent" />
+            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
+        title={assetLabels[orderMode]["sell-amount"]}
       >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
+              className="h-12 w-12 rounded-full"
               image={fromAsset?.meta?.image}
               imageData={fromAsset?.meta?.imageData}
-              className="h-12 w-12 rounded-full"
             />
-            <div className="grow text-nowrap text-xl">{fromAsset?.meta?.name}</div>
-            <div className="text-text-secondary">
-              <input
-                className={cn(
-                  "text-text-secondary w-full border-none bg-transparent p-0 text-right text-xl outline-none",
-                  {
-                    "text-red-600": orderMode == MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
-                  },
-                )}
-                type="text"
-                inputMode="decimal"
-                pattern="[0-9.,]"
-                value={fromValue}
-                placeholder="0"
-                onChange={(e) => onFromAssetChange(e.currentTarget.value)}
-              />
-            </div>
+            <div className="grow text-nowrap text-xl">{fromAsset?.meta?.symbol}</div>
+            <div className="text-text-secondary">{fromAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
             <div>{translate("MARKET.YOUR-BALANCE", { defaultValue: "Your Balance" })}</div>
-            <div>{fromAsset?.amount || 0}</div>
+            <div>{formatTokenValue(fromAsset?.amount) || 0}</div>
           </div>
         </List>
       </Section>
       <Section
-        title={assetLabels[orderMode]["receive-amount"]}
         leftIcon={
           orderMode === MarketMode.BUY ? (
-            <SendSquare2Icon className="stroke-accent" />
+            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
           ) : (
-            <ReceiveSquare2Icon className="stroke-accent" />
+            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
+        title={assetLabels[orderMode]["receive-amount"]}
       >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
+              className="h-12 w-12 rounded-full"
               image={toAsset?.meta?.image}
               imageData={toAsset?.meta?.imageData}
-              className="h-12 w-12 rounded-full"
             />
 
-            <div className="grow text-nowrap">{toAsset?.meta?.name}</div>
-            <div className="text-text-secondary">
-              <input
-                className={cn(
-                  "text-text-secondary w-full border-none bg-transparent p-0 text-right text-xl outline-none",
-                  {
-                    "text-red-600": orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
-                  },
-                )}
-                type="text"
-                inputMode="decimal"
-                pattern="[0-9.,]"
-                value={toValue}
-                placeholder="0"
-                onChange={(e) => onToAssetChange(e.currentTarget.value)}
-              />
-            </div>
+            <div className="grow text-nowrap text-xl">{toAsset?.meta?.symbol}</div>
+            <div className="text-text-secondary">{toAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
             <div>{translate("MARKET.YOUR-BALANCE", { defaultValue: "Your Balance" })}</div>
-            <div>{toAsset?.amount || 0}</div>
+            <div>{formatTokenValue(toAsset?.amount) || 0}</div>
           </div>
         </List>
       </Section>

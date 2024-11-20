@@ -1,4 +1,4 @@
-import type { MarketModeType } from "./types";
+import type { CoinDTO, MarketModeType } from "./types";
 
 import React from "react";
 
@@ -9,7 +9,7 @@ import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
 import { AssetIcon } from "./components/asset-icon";
-import { CoinDTO, MarketMode } from "./types";
+import { MarketMode } from "./types";
 
 interface ConfirmCreateOrderPageProps {
   orderMode: MarketModeType | undefined;
@@ -34,73 +34,72 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
   orderExpiredTime,
   textContents,
   translate,
-}) => {
-  return (
-    <>
-      <Section
-        title={textContents.primaryTitle}
-        className="market-order-asset"
-        leftIcon={
-          orderMode === MarketMode.SELL ? (
-            <SendSquare2Icon className="stroke-accent" />
-          ) : (
-            <ReceiveSquare2Icon className="stroke-accent" />
-          )
-        }
-      >
-        <Box className="py-3 pl-5 pr-4">
-          <div className="flex w-full items-center gap-3">
-            {fromAsset && (
-              <AssetIcon
-                image={fromAsset.meta?.image}
-                imageData={fromAsset.meta?.imageData}
-                className="h-12 w-12 rounded-full"
-              />
-            )}
-            <div className="grow">{fromAsset?.meta?.name}</div>
-            <div>{fromValue}</div>
-          </div>
-        </Box>
-      </Section>
-      <Section
-        title={textContents.secondaryTitle}
-        className="market-order-asset"
-        leftIcon={
-          orderMode === MarketMode.SELL ? (
-            <ReceiveSquare2Icon className="stroke-accent" />
-          ) : (
-            <SendSquare2Icon className="stroke-accent" />
-          )
-        }
-      >
-        <Box className="py-3 pl-5 pr-4">
-          <div className="flex w-full items-center gap-3">
+}) => (
+  <>
+    <Section
+      leftIcon={
+        orderMode === MarketMode.SELL ? (
+          <SendSquare2Icon className="stroke-accent fill-icon-fill" />
+        ) : (
+          <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
+        )
+      }
+      title={textContents.primaryTitle}
+    >
+      <Box className="py-3 pl-5 pr-4">
+        <div className="flex w-full items-center gap-3">
+          {fromAsset && (
             <AssetIcon
-              image={toAsset?.meta?.image}
-              imageData={toAsset?.meta?.imageData}
               className="h-12 w-12 rounded-full"
+              image={fromAsset.meta?.image}
+              imageData={fromAsset.meta?.imageData}
             />
-            <div className="grow">{toAsset?.meta?.name}</div>
-            <div>{toValue}</div>
+          )}
+          <div className="grow text-nowrap text-xl">{fromAsset?.meta?.symbol}</div>
+          <div>{fromValue}</div>
+        </div>
+      </Box>
+    </Section>
+    <Section
+      className="market-order-asset"
+      leftIcon={
+        orderMode === MarketMode.SELL ? (
+          <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
+        ) : (
+          <SendSquare2Icon className="stroke-accent fill-icon-fill" />
+        )
+      }
+      title={textContents.secondaryTitle}
+    >
+      <Box className="py-3 pl-5 pr-4">
+        <div className="flex w-full items-center gap-3">
+          <AssetIcon
+            className="h-12 w-12 rounded-full"
+            image={toAsset?.meta?.image}
+            imageData={toAsset?.meta?.imageData}
+          />
+          <div className="grow text-nowrap text-xl">{toAsset?.meta?.symbol}</div>
+          <div>{toValue}</div>
+        </div>
+      </Box>
+    </Section>
+    <Section title={translate("MARKET.ORDER_CONFIRM.INFO")}>
+      <List>
+        <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3 text-base">
+          <div className="grow">{translate("MARKET.ORDER_CONFIRM.COMMISSION")}</div>
+          <div className="font-medium">0.01 TON</div>
+        </div>
+        <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3 text-base">
+          <div className="grow">{translate("MARKET.ORDER_CONFIRM.GAS")}</div>
+          <div className="font-medium">~ 0.14 TON</div>
+        </div>
+        <div className="flex w-full items-center justify-between px-4 py-3 text-base">
+          <div className="grow">{translate("MARKET.ORDER_CONFIRM.LOCK_TIME")}</div>
+          <div className="font-medium">
+            {translate("MARKET.ORDER_CONFIRM.MINUTES_SHORT", { minutes: orderExpiredTime / 1000 / 60 })}
           </div>
-        </Box>
-      </Section>
-      <Section title={translate("MARKET.ORDER_CONFIRM.INFO")}>
-        <List>
-          <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
-            <div className="grow">{translate("MARKET.ORDER_CONFIRM.COMMISSION")}</div>
-            <div>0.01 TON</div>
-          </div>
-          <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
-            <div className="grow">{translate("MARKET.ORDER_CONFIRM.GAS")}</div>
-            <div>~ 0.14 TON</div>
-          </div>
-          <div className="flex w-full items-center justify-between px-4 py-3">
-            <div className="grow">{translate("MARKET.ORDER_CONFIRM.LOCK_TIME")}</div>
-            <div>{translate("MARKET.ORDER_CONFIRM.MINUTES_SHORT", { minutes: orderExpiredTime / 1000 / 60 })}</div>
-          </div>
-        </List>
-      </Section>
-    </>
-  );
-};
+        </div>
+      </List>
+    </Section>
+  </>
+);

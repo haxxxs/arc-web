@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 
 type SectionProps = {
   children: React.ReactNode;
-  title?: string;
+  title?: string | React.ReactNode;
   className?: string;
   rightButton?: string | React.ReactNode;
   leftIcon?: React.ReactNode;
@@ -15,12 +15,12 @@ export const Section = ({ children, title, rightButton, leftIcon, className, onR
   <section className={cn("mb-4 flex flex-col", className)}>
     {(title || rightButton || leftIcon) && (
       <div className="mb-[14px] flex items-center justify-between">
-        <div className="flex items-center justify-start gap-1">
+        <div className="flex items-center justify-start gap-2">
           {leftIcon}
           {title && <h2 className="text-title-1 font-medium">{title}</h2>}
         </div>
         {rightButton && (
-          <span onClick={onRightButtonClick} className="text-base">
+          <span className="text-base" onClick={onRightButtonClick}>
             {rightButton}
           </span>
         )}

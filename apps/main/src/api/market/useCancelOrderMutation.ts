@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
-import { TxParams } from "@/hooks/useTransaction";
+import { type TxParams } from "@/hooks/useTransaction";
 
 import marketAxiosInstance from ".";
 

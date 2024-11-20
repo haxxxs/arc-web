@@ -12,8 +12,9 @@ import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 
 import { OrderCard } from "./components/order-card";
-import { MyOrder } from "./types";
+import { type MyOrder } from "./types";
 
+type DropdownFilterKeyType = "active" | "history";
 interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
@@ -27,8 +28,6 @@ interface MainPageProps {
   isLoading: boolean;
   isPending: boolean;
 }
-
-type DropdownFilterKeyType = "active" | "history";
 
 const historyDropdownData = [
   { key: "active", value: "Active" },
@@ -116,7 +115,7 @@ export const MainPage: React.FC<MainPageProps> = ({
           </Dropdown>
         </div>
         {(isLoading || isPending) && <Box className="animate-pulse px-3 py-20" />}
-        {!orders?.length && (
+        {!orders?.length && !isLoading && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
             Your orders will apear here
           </Box>

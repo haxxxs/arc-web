@@ -30,7 +30,6 @@ export const TabGroup = memo(
     <div className={cn(tabGroupVariants({ size }), className)}>
       {items.map((item) => (
         <button
-          type="button"
           key={item.value}
           className={cn({
             "text-text-secondary flex flex-1 items-center justify-center rounded-xl px-2 py-1": true,
@@ -38,6 +37,7 @@ export const TabGroup = memo(
             "px-5 py-2.5 font-medium": size === "md",
             "rounded-lg px-4 py-1 font-medium": size === "xs",
           })}
+          type="button"
           onClick={() => onSelect(item.value)}
         >
           {item.label}

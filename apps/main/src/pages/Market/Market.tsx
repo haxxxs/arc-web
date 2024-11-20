@@ -1,3 +1,5 @@
+import type { MyOrder, MyOrdersStatusType } from "@/api/market/useMyOrders";
+
 import React, { useCallback, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
@@ -9,7 +11,7 @@ import { useAtomValue } from "jotai";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
 import { useCancelOrderMutation } from "@/api/market/useCancelOrderMutation";
-import { MyOrder, MyOrdersStatusType, useMyOrders } from "@/api/market/useMyOrders";
+import { useMyOrders } from "@/api/market/useMyOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
@@ -98,17 +100,17 @@ export const Market: React.FC = () => {
   return (
     <>
       <MainPage
-        onBuyClick={() => {}}
-        onSellClick={() => {}}
-        onSupportLinkClick={onSupportLinkClick}
-        onOrderCreate={() => navigate(MarketRoute.create)}
-        onHistoryChange={onHistoryChange}
-        onUUIDCopy={handleCopyAddress}
-        onOrderCancel={onOrderCancel}
-        ordersListType={ordersListType}
-        orders={orders}
         isLoading={isLoading}
         isPending={isPending}
+        orders={orders}
+        ordersListType={ordersListType}
+        onBuyClick={() => {}}
+        onHistoryChange={onHistoryChange}
+        onOrderCancel={onOrderCancel}
+        onOrderCreate={() => navigate(MarketRoute.create)}
+        onSellClick={() => {}}
+        onSupportLinkClick={onSupportLinkClick}
+        onUUIDCopy={handleCopyAddress}
       />
       {PincodeModalComponent}
     </>

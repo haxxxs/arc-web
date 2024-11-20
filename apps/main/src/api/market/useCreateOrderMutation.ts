@@ -6,7 +6,7 @@ import { useAtomValue } from "jotai";
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
-import { CreateOrderDTO, CreateOrderRequestQuery } from "./useMyOrders";
+import { type CreateOrderDTO, type CreateOrderRequestQuery } from "./useMyOrders";
 
 export const useCreateOrderMutation = () => {
   const authToken = useAtomValue(authTokenAtom);

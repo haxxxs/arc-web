@@ -1,7 +1,7 @@
 import { atom } from "jotai";
 
-import { CoinDTO } from "@/api/architecton/useWalletsInfo";
-import { MarketModeType } from "@/api/market/useMyOrders";
+import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type MarketModeType } from "@/api/market/useMyOrders";
 
 type OrderDataProps = {
   fromAsset?: CoinDTO;

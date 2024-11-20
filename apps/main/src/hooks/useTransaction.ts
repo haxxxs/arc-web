@@ -51,8 +51,6 @@ export const useTransaction = () => {
           success: t("TRANSACTION.TOAST.SUCCESS"),
           error: t("TRANSACTION.TOAST.ERROR"),
         });
-
-        return;
       } else {
         toast.error(t("TRANSACTION.TOAST.CANCEL"));
       }

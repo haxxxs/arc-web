@@ -1,18 +1,24 @@
+import type { CoinDTO, CoinMetaDTO } from "@/api/architecton/useWalletsInfo";
+
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useAtom, useSetAtom } from "jotai";
 
+import { cn } from "@arc/ui/cn";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
-import { CoinDTO, useWalletsInfo } from "@/api/architecton/useWalletsInfo";
+import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
 import { createOrderAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
+import { useFormatter } from "@/utils/hooks/useFormatter";
+
+import { TokenAmountInput } from "../Send/EnterAmount";
 
 export const MarketMode = {
   BUY: "buy",
@@ -24,6 +30,7 @@ export const CreateOrder: React.FC = () => {
   const showMenu = useSetAtom(showMenuAtom);
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { formatTokenValue } = useFormatter();
   const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
   const [fromValue, setFromValue] = useState<string>("");
   const [toValue, setToValue] = useState<string>("");
@@ -33,7 +40,7 @@ export const CreateOrder: React.FC = () => {
   const [{ fromAsset, toAsset }, setOrderAtom] = useAtom(createOrderAtom);
   const [walletAssets, setWalletAssets] = useState<CoinDTO[]>([]);
 
-  const loading = isAssetsLoading || isWalletsInfoLoading;
+  const isLoading = isAssetsLoading || isWalletsInfoLoading;
 
   useEffect(() => {
     if (walletsInfo?.wallets) {
@@ -49,13 +56,36 @@ export const CreateOrder: React.FC = () => {
     };
   }, [showMenu]);
 
+  const sincedAssetsData = useMemo(() => {
+    if (walletAssets && assetsData) {
+      const assets = assetsData.assets.map((asset) => {
+        const walletAsset = walletAssets.find((wAsset) => wAsset.meta?.address === asset.meta?.address);
+        if (walletAsset) {
+          return {
+            ...asset,
+            amount: walletAsset.amount,
+            usdPrice: walletAsset.usdPrice,
+            meta: {
+              ...asset.meta,
+              image: walletAsset.meta?.image,
+              imageData: walletAsset.meta?.imageData,
+            } as CoinMetaDTO,
+          } satisfies CoinDTO;
+        }
+        return asset;
+      });
+      return assets;
+    }
+    return assetsData?.assets;
+  }, [walletAssets, assetsData]);
+
   useEffect(() => {
-    if (!loading && walletAssets && assetsData?.assets) {
+    if (!isLoading && walletAssets && sincedAssetsData) {
       const fromAsset = walletAssets.find((asset) => asset.meta?.address === null);
-      const toAsset = assetsData.assets.find((asset) => asset.meta?.address !== fromAsset?.meta?.address);
+      const toAsset = sincedAssetsData.find((asset) => asset.meta?.address !== fromAsset?.meta?.address);
       setOrderAtom({ fromAsset, toAsset });
     }
-  }, [loading, walletAssets, assetsData]);
+  }, [isLoading, walletAssets, sincedAssetsData]);
 
   const orderTypes = [
     { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: MarketMode.BUY },
@@ -92,14 +122,14 @@ export const CreateOrder: React.FC = () => {
   };
 
   const onFromAssetClick = useCallback(() => {
-    if (walletAssets && assetsData?.assets) {
+    if (walletAssets && sincedAssetsData) {
       showAssetsModal(
-        orderMode === MarketMode.SELL ? walletAssets : assetsData?.assets,
+        orderMode === MarketMode.SELL ? walletAssets : sincedAssetsData,
         assetLabels[orderMode]["sell-asset"],
         (fromAsset) => setOrderAtom({ fromAsset }),
       );
     }
-  }, [orderMode, assetsData, walletAssets]);
+  }, [orderMode, sincedAssetsData, walletAssets]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && assetsData?.assets) {
@@ -112,12 +142,13 @@ export const CreateOrder: React.FC = () => {
   }, [orderMode, assetsData, walletAssets]);
 
   const getAssetValue = (assetValue: string, decimals: number) => {
+    if (assetValue === "") return assetValue;
     if (assetValue.match(/[,\.]$/gm)) {
       return assetValue;
     }
     const value = Number(assetValue.replace(",", "."));
     if (!isNaN(value)) {
-      const decimalsLength = Math.pow(10, decimals);
+      const decimalsLength = 10 ** decimals;
       return (Math.round(value * decimalsLength) / decimalsLength).toString();
     }
     return "";
@@ -143,28 +174,54 @@ export const CreateOrder: React.FC = () => {
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
   const isValid = useMemo(() => {
-    const fromAmountValid = Number(fromValue) > 0 && Number(fromValue) <= (fromAsset?.amount || 0);
-    const toAmountValid = Number(toValue) > 0 && Number(toValue) <= (toAsset?.amount || 0);
+    const fromAmountValid =
+      Number(fromValue) > 0 && Number(fromValue) <= (fromAsset?.amount || 0) && Number(toValue) > 0;
+    const toAmountValid = Number(toValue) > 0 && Number(toValue) <= (toAsset?.amount || 0) && Number(fromValue) > 0;
     return fromAsset && toAsset && (orderMode === MarketMode.SELL ? fromAmountValid : toAmountValid);
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
   return (
     <ShowMainButton hidden={!isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
-        fromAsset={fromAsset}
-        toAsset={toAsset}
-        fromValue={fromValue}
-        toValue={toValue}
-        onSelectTab={onSelectTab}
-        onFromAssetClick={onFromAssetClick}
-        onToAssetClick={onToAssetClick}
-        onFromAssetChange={onFromAssetChange}
-        onToAssetChange={onToAssetChange}
         assetLabels={assetLabels}
+        assetsModalComponent={assetsModal.AssetsModalComponent}
+        fromAsset={fromAsset}
+        fromValue={fromValue}
         orderMode={orderMode}
         orderTypes={orderTypes}
-        assetsModalComponent={assetsModal.AssetsModalComponent}
+        toAsset={toAsset}
+        toValue={toValue}
         translate={t}
+        formatTokenValue={formatTokenValue}
+        onFromAssetChange={onFromAssetChange}
+        onFromAssetClick={onFromAssetClick}
+        onSelectTab={onSelectTab}
+        onToAssetChange={onToAssetChange}
+        onToAssetClick={onToAssetClick}
+        toAssetTokenInput={
+          <TokenAmountInput
+            onChange={onToAssetChange}
+            value={toValue}
+            decimals={toAsset?.meta?.decimals}
+            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+              "text-negative placeholder:text-negative":
+                orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
+            })}
+            disableStyle
+          />
+        }
+        fromAssetTokenInput={
+          <TokenAmountInput
+            onChange={onFromAssetChange}
+            value={fromValue}
+            decimals={fromAsset?.meta?.decimals}
+            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+              "text-negative placeholder:text-negative":
+                orderMode == MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
+            })}
+            disableStyle
+          />
+        }
       />
     </ShowMainButton>
   );

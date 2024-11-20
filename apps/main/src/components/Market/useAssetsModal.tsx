@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 
 import { AssetsModal } from "./AssetsModal";
 
@@ -53,9 +53,7 @@ export const useAssetsModal = () => {
     [initData],
   );
 
-  const data = useMemo(() => {
-    return { currentAsset, currentNFT };
-  }, [currentAsset, currentNFT]);
+  const data = useMemo(() => ({ currentAsset, currentNFT }), [currentAsset, currentNFT]);
 
   const onSearch = useCallback(
     (value: string) => {
@@ -71,14 +69,14 @@ export const useAssetsModal = () => {
     openModal,
     AssetsModalComponent: (
       <AssetsModal
-        isOpen={isOpen}
         assets={filteredAssets}
+        isOpen={isOpen}
         nfts={initData?.nfts}
-        onClose={closeModal}
-        onSearch={onSearch}
-        onAssetSelect={onAssetSelect}
-        onNFTSelect={onNFTSelect}
         title={initData?.title}
+        onAssetSelect={onAssetSelect}
+        onClose={closeModal}
+        onNFTSelect={onNFTSelect}
+        onSearch={onSearch}
       />
     ),
     data,

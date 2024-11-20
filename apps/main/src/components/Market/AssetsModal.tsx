@@ -4,10 +4,10 @@ import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
 import { List } from "@arc/ui/list";
-import { SearchBlock } from "@arc/ui/primitives/search-block";
+import { SearchBlock } from "@arc/ui/search-block";
 import { Section } from "@arc/ui/section";
 
-import { CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 
 interface AssetsModalProps {
   assets: any;
@@ -51,7 +51,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
     if (tabs?.length <= 1 || currentTab === tab) {
       return;
     }
-    const sortedTabs = tabs.sort((a, b) => (a === tab ? -1 : 1));
+    const sortedTabs = tabs.sort((a) => (a === tab ? -1 : 1));
     setCurrentTab(tab);
     setTabs(sortedTabs);
   };
@@ -62,7 +62,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   };
 
   return (
-    <Drawer height="full" isOpen={isOpen} onClose={closeHandler} title={title}>
+    <Drawer height="full" isOpen={isOpen} title={title} onClose={closeHandler}>
       <Section className="mx-4 mt-4">
         <SearchBlock value={searchValue} onChange={setSearchValue} />
         {tabs && (
@@ -87,9 +87,9 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                 onClick={() => onAssetSelect(asset)}
               >
                 <AssetIcon
+                  className="h-8 w-8 rounded-full"
                   image={asset.meta?.image as string}
                   imageData={asset.meta?.imageData as string}
-                  className="h-8 w-8 rounded-full"
                 />
                 <span className="text-base">{asset.meta?.name}</span>
               </div>
@@ -105,9 +105,9 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                 onClick={() => onNFTSelect(asset)}
               >
                 <AssetIcon
+                  className="h-12 w-12 rounded-lg"
                   image={asset.meta?.image as string}
                   imageData={asset.meta?.imageData as string}
-                  className="h-12 w-12 rounded-lg"
                 />
                 <span className="text-base">{asset.meta?.name}</span>
               </div>

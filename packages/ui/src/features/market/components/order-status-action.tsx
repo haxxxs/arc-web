@@ -24,8 +24,8 @@ export const OrderStatusAction: React.FC<OrderStatusActionProps> = ({
       {isCancelable && !isLocked ? (
         <button
           className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
-          onClick={onCancel}
           disabled={isDisabled}
+          onClick={onCancel}
         >
           Cancel
         </button>

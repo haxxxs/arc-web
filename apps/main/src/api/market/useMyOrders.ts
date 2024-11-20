@@ -4,7 +4,7 @@ import { useAtomValue } from "jotai";
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
-import { CoinDTO } from "../architecton/useWalletsInfo";
+import { type CoinDTO } from "../architecton/useWalletsInfo";
 
 const MarketMode = {
   SELL: "sell",

@@ -1,4 +1,4 @@
-import type { MarketModeType } from "@/api/market/useMyOrders";
+import type { CreateOrderRequestQuery, MarketModeType } from "@/api/market/useMyOrders";
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +9,6 @@ import { useAtomValue, useSetAtom } from "jotai";
 import { ConfirmCreateOrderPage } from "@arc/ui/features/market/confirm-create-order-page";
 
 import { useCreateOrderMutation } from "@/api/market/useCreateOrderMutation";
-import { CreateOrderRequestQuery } from "@/api/market/useMyOrders";
 import { orderDataAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -45,6 +44,12 @@ export const ConfirmCreateOrder: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (![fromAsset, toAsset, fromValue, toValue, orderMode].every((item) => !!item)) {
+      navigate(MarketRoute.create);
+    }
+  }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
+
   const onConfirmClick = async (): Promise<any> => {
     setIsShowMainButton(false);
     const _fromAsset = orderMode === MarketMode.BUY ? toAsset : fromAsset;
@@ -69,13 +74,13 @@ export const ConfirmCreateOrder: React.FC = () => {
     <>
       <ShowMainButton hidden={!isShowMainButton} title={t("MARKET.CREATE_AD")} onClick={onConfirmClick}>
         <ConfirmCreateOrderPage
-          orderMode={orderMode}
           fromAsset={fromAsset}
-          toAsset={toAsset}
           fromValue={fromValue}
-          toValue={toValue}
           orderExpiredTime={ORDER_EXPIRED_TIME}
+          orderMode={orderMode}
           textContents={textContents}
+          toAsset={toAsset}
+          toValue={toValue}
           translate={t}
         />
       </ShowMainButton>
