@@ -6,7 +6,7 @@ import { List } from "@/primitives/list";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
-import { CoinDTO, InfiniteData, MarketOrdersDTO, OrderStatus } from "./types";
+import { CoinDTO, InfiniteData, MarketOrderDTO, MarketOrdersDTO, OrderStatus } from "./types";
 
 interface OrdersListPageProps {
   assetsModalComponent: React.ReactNode;
@@ -17,7 +17,7 @@ interface OrdersListPageProps {
   mode?: string;
   buyingAssetHandler: () => void;
   givingAssetHandler: () => void;
-  orderClickHandler: (uuid: string) => void;
+  orderClickHandler: (order: MarketOrderDTO) => void;
   formatTokenValue: (value: number | bigint | undefined) => string;
   loaderComponent: React.ReactNode;
   filterTokenAmountInput: React.ReactNode;
@@ -129,7 +129,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                   </div>
                   <button
                     className="bg-accent rounded-2xl px-4 py-1 text-white disabled:opacity-50"
-                    onClick={() => orderClickHandler(order.uuid)}
+                    onClick={() => orderClickHandler(order)}
                     disabled={order.status !== OrderStatus.ACTIVE}
                   >
                     {textData?.buttonText}

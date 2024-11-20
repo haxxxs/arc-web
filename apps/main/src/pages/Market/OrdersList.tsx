@@ -10,6 +10,7 @@ import { useInfinityScroll } from "@arc/ui/hooks/useInfinityScroll";
 import { CoinDTO } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
+import { MarketOrderDTO } from "@/api/market/useMyOrders";
 import { createOrdersQueryParamsAtom } from "@/atoms/market";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { useFormatter } from "@/utils/hooks/useFormatter";
@@ -107,8 +108,13 @@ export const OrdersList = () => {
     }
   }, []);
 
-  const orderClickHandler = useCallback((uuid: string) => {
-    navigate(uuid);
+  const orderClickHandler = useCallback((order: MarketOrderDTO) => {
+    navigate(order.uuid, {
+      state: {
+        mode: state.mode,
+        order,
+      },
+    });
   }, []);
 
   return (

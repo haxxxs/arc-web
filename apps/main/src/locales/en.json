@@ -56,11 +56,18 @@
       "YOU_BUY": "You Buy",
       "YOU_GIVE": "You Give",
       "YOU_RECEIVE": "You Receive",
+      "YOU_PAY": "You Pay",
       "INFO": "Info",
       "GAS": "Gas",
       "COMMISSION": "Commission",
       "LOCK_TIME": "Order Lock Cancel Time",
       "MINUTES_SHORT": "{{minutes}} min"
+    },
+    "ORDER": {
+      "USERNAME": "Username",
+      "TOTAL_TRADES": "Total trades",
+      "COMMISSION": "Commission",
+      "GAS": "Gas"
     }
   },
 
