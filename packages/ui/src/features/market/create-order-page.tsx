@@ -50,7 +50,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   translate,
   formatTokenValue,
 }) => {
-  if (!fromAsset || !toAsset || true) {
+  if (!fromAsset || !toAsset) {
     return <CreateOrderSkeleton />;
   }
 
