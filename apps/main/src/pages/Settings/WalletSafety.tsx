@@ -4,10 +4,10 @@ import toast from "react-hot-toast";
 import { useSetAtom } from "jotai";
 
 import { useTonWallets } from "@arc/sdk";
-import { CopyIcon } from "@arc/ui/assets/icons/copy";
-import { FingerScanIcon } from "@arc/ui/assets/icons/finger-scan";
-import { KeyIcon } from "@arc/ui/assets/icons/key";
-import { Lock1Icon } from "@arc/ui/assets/icons/lock-1";
+import { CopyIcon } from "@arc/ui/icons/copy";
+import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
+import { KeyIcon } from "@arc/ui/icons/key";
+import { Lock1Icon } from "@arc/ui/icons/lock-1";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 

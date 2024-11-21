@@ -5,13 +5,13 @@ import { useNavigate } from "react-router-dom";
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 
 import { useNetwork } from "@arc/sdk";
-import { ArrowRightIcon } from "@arc/ui/assets/icons/arrow-right";
-import { CoinIcon } from "@arc/ui/assets/icons/coin";
-import { Lock1Icon } from "@arc/ui/assets/icons/lock-1";
-import { LogoFillIcon } from "@arc/ui/assets/icons/logo-fill";
-import { NotificationIcon } from "@arc/ui/assets/icons/notification";
-import { ShieldTickIcon } from "@arc/ui/assets/icons/shield-tick";
-import { TranslateIcon } from "@arc/ui/assets/icons/translate";
+import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
+import { CoinIcon } from "@arc/ui/icons/coin";
+import { Lock1Icon } from "@arc/ui/icons/lock-1";
+import { LogoFillIcon } from "@arc/ui/icons/logo-fill";
+import { NotificationIcon } from "@arc/ui/icons/notification";
+import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
+import { TranslateIcon } from "@arc/ui/icons/translate";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
