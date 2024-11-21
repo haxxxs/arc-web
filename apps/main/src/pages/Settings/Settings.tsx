@@ -100,7 +100,7 @@ export const Settings: React.FC = () => {
         </div>
         <div>Architec.TON </div>
         <div>
-          {__APP_VERSION__} at {__COMMIT_HASH__}
+          v{__APP_VERSION__} at {__COMMIT_HASH__}
         </div>
       </code>
     </>
