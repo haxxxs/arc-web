@@ -5,7 +5,7 @@ import { decodePrivateKeyByPin, useTonWallet, useTonWallets } from "@arc/sdk";
 
 import { PincodeModal } from "./PincodeModal";
 
-export type ModalMode = "set" | "get" | "decode";
+export type ModalMode = "set" | "get" | "decode" | "change";
 
 export const usePincodeModal = (initialMode: ModalMode = "get") => {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,7 +55,7 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
           console.error("Error unhashing or sending:", err);
           setError(true);
         }
-      } else if (mode === "get") {
+      } else if (mode === "get" || mode === "change") {
         // NOTE: берем первый, так как по дефолту общий пароль для всех
         // также пока не будет "set" хоть раз (list[0]), "get" не будет работать
         if (!list?.[0]) {

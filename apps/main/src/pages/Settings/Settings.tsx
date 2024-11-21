@@ -1,37 +1,108 @@
 import React from "react";
+import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
+import { useLaunchParams } from "@telegram-apps/sdk-react";
 
 import { useNetwork } from "@arc/sdk";
+import { ArrowRightIcon } from "@arc/ui/assets/icons/arrow-right";
+import { CoinIcon } from "@arc/ui/assets/icons/coin";
+import { Lock1Icon } from "@arc/ui/assets/icons/lock-1";
+import { LogoFillIcon } from "@arc/ui/assets/icons/logo-fill";
+import { NotificationIcon } from "@arc/ui/assets/icons/notification";
+import { ShieldTickIcon } from "@arc/ui/assets/icons/shield-tick";
+import { TranslateIcon } from "@arc/ui/assets/icons/translate";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
-import { TabGroup } from "@arc/ui/tab-group";
 
-const networks = ["mainnet", "testnet"] as const;
-
-const networksMap = networks.map((network) => ({ label: network.toUpperCase(), value: network }));
+import { SettingsRoute } from "@/constants/routes";
 
 export const Settings: React.FC = () => {
+  const navigate = useNavigate();
   const { network, switchNetwork } = useNetwork();
+  const lp = useLaunchParams();
+
+  const handleComingFeatureClick = () => {
+    toast("Feature will be available soon", {
+      icon: <Lock1Icon className="fill-accent h-5 w-5" />,
+    });
+  };
+
+  const handleWalletSafetyClick = () => {
+    navigate(SettingsRoute.walletSafety);
+  };
 
   return (
-    <div>
-      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Settings</h1>
+    <>
+      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Account</h1>
+      <ListItem
+        leftBottomText="1 level"
+        leftIcon={
+          <img
+            alt={lp.initData?.user?.username}
+            className="h-[46px] w-[46px] rounded-full"
+            src={lp.initData?.user?.photoUrl}
+          />
+        }
+        leftTopText={lp.initData?.user?.username}
+        rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
+        onClick={handleComingFeatureClick}
+      />
+
+      <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">Settings</h1>
 
       <List withGap>
         <ListItem
-          leftTopText="App Network"
-          rightTopText={
-            <div className="flex items-center gap-2">
-              <TabGroup items={networksMap} value={network} onSelect={switchNetwork as (value: string) => void} />
-            </div>
-          }
+          leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6 fill-none" />}
+          leftTopText={<div className="text-text text-base">Wallet Safety</div>}
+          onClick={handleWalletSafetyClick}
+        />
+        <ListItem
+          className="opacity-50"
+          leftIcon={<TranslateIcon className="stroke-accent h-6 w-6 fill-none" />}
+          leftTopText={<div className="text-text text-base">Wallet Language</div>}
+          rightTopText={<div className="text-accent text-base">English</div>}
+          onClick={handleComingFeatureClick}
+        />
+        <ListItem
+          className="opacity-50"
+          leftIcon={<CoinIcon className="stroke-accent h-6 w-6 fill-none" />}
+          leftTopText={<div className="text-text text-base">Main Currency</div>}
+          rightTopText={<div className="text-accent text-base">USD</div>}
+          onClick={handleComingFeatureClick}
+        />
+        <ListItem
+          className="opacity-50"
+          leftIcon={<NotificationIcon className="stroke-accent h-6 w-6 fill-none" />}
+          leftTopText={<div className="text-text text-base">Notifications</div>}
+          rightTopText={<div className="text-accent text-base">ON</div>}
+          onClick={handleComingFeatureClick}
+        />
+
+        <ListItem
+          className="opacity-50"
+          leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
+          leftTopText={<div className="text-text text-base">Network</div>}
+          rightTopText={<div className="text-accent text-base capitalize">{network}</div>}
+          onClick={() => switchNetwork(network === "mainnet" ? "testnet" : "mainnet")}
         />
       </List>
 
       {network === "testnet" && (
-        <div className="text-negative text-headline p-2">
+        <div className="text-negative p-2 text-base">
           At this moment, assets and sending transactions are not available on testnet
         </div>
       )}
-    </div>
+
+      <code className="text-caption-1 text-text-secondary mt-auto flex flex-col items-center justify-center">
+        <div className="mb-1">
+          <LogoFillIcon className="fill-accent h-5 w-5" />
+        </div>
+        <div>Architec.TON </div>
+        <div>
+          v{__APP_VERSION__} at {__COMMIT_HASH__}
+        </div>
+      </code>
+    </>
   );
 };
