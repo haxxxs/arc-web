@@ -68,7 +68,10 @@
       "USERNAME": "Username",
       "TOTAL_TRADES": "Total trades",
       "COMMISSION": "Commission",
-      "GAS": "Gas"
+      "GAS": "Gas",
+      "CREATE": "Create an Order",
+      "WANT_TO": "I want to",
+      "YOUR_BALANCE": "Your Balance"
     }
   },
 

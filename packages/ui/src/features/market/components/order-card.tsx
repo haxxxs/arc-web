@@ -4,7 +4,7 @@ import type { MyOrder } from "../types";
 import React, { useMemo } from "react";
 
 import { CopyIcon } from "@/assets/icons/copy";
-import { Minus2Icon } from "@/assets/icons/minus2";
+import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
 import { Box } from "@/primitives/box";
@@ -59,8 +59,9 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             symbol={order.toAsset.meta?.symbol}
             value={order.formatedToValue}
           />
+
           <OrderAsset
-            icon={<Minus2Icon className="stroke-text" />}
+            icon={<MinusIcon className="stroke-text h-3 w-3" />}
             image={order.fromAsset.meta?.image}
             imageData={order.fromAsset.meta?.imageData}
             name={order.fromAsset.meta?.name}

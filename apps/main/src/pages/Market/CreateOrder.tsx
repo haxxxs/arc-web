@@ -43,10 +43,14 @@ export const CreateOrder: React.FC = () => {
   const isLoading = isAssetsLoading || isWalletsInfoLoading;
 
   useEffect(() => {
-    if (walletsInfo?.wallets) {
-      setWalletAssets(walletsInfo.wallets[walletsInfo.currentWallet]?.assets || []);
+    if (!isLoading) {
+      const walletInfoAssets = walletsInfo?.wallets[walletsInfo.currentWallet]?.assets || [];
+      const _walletAssets = walletInfoAssets.filter((wAsset) =>
+        assetsData?.assets.find((asset) => asset.meta?.address === wAsset.meta?.address),
+      );
+      setWalletAssets(_walletAssets);
     }
-  }, [walletsInfo]);
+  }, [isLoading, assetsData, walletsInfo]);
 
   useEffect(() => {
     showMenu(false);
@@ -56,7 +60,7 @@ export const CreateOrder: React.FC = () => {
     };
   }, [showMenu]);
 
-  const sincedAssetsData = useMemo(() => {
+  const syncedAssetsData = useMemo(() => {
     if (walletAssets && assetsData) {
       const assets = assetsData.assets.map((asset) => {
         const walletAsset = walletAssets.find((wAsset) => wAsset.meta?.address === asset.meta?.address);
@@ -80,12 +84,12 @@ export const CreateOrder: React.FC = () => {
   }, [walletAssets, assetsData]);
 
   useEffect(() => {
-    if (!isLoading && walletAssets && sincedAssetsData) {
+    if (!isLoading && walletAssets && syncedAssetsData) {
       const fromAsset = walletAssets.find((asset) => asset.meta?.address === null);
-      const toAsset = sincedAssetsData.find((asset) => asset.meta?.address !== fromAsset?.meta?.address);
+      const toAsset = syncedAssetsData.find((asset) => asset.meta?.address !== fromAsset?.meta?.address);
       setOrderAtom({ fromAsset, toAsset });
     }
-  }, [isLoading, walletAssets, sincedAssetsData]);
+  }, [isLoading, walletAssets, syncedAssetsData, setOrderAtom]);
 
   const orderTypes = [
     { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: MarketMode.BUY },
@@ -122,51 +126,38 @@ export const CreateOrder: React.FC = () => {
   };
 
   const onFromAssetClick = useCallback(() => {
-    if (walletAssets && sincedAssetsData) {
+    if (walletAssets && syncedAssetsData) {
       showAssetsModal(
-        orderMode === MarketMode.SELL ? walletAssets : sincedAssetsData,
+        orderMode === MarketMode.SELL ? walletAssets : syncedAssetsData,
         assetLabels[orderMode]["sell-asset"],
-        (fromAsset) => setOrderAtom({ fromAsset }),
+        (asset) => {
+          setOrderAtom({ fromAsset: asset });
+          setFromValue("");
+        },
       );
     }
-  }, [orderMode, sincedAssetsData, walletAssets]);
+  }, [orderMode, syncedAssetsData, walletAssets]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && assetsData?.assets) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? assetsData.assets : walletAssets,
         assetLabels[orderMode]["receive-asset"],
-        (toAsset) => setOrderAtom({ toAsset }),
+        (asset) => {
+          setOrderAtom({ toAsset: asset });
+          setToValue("");
+        },
       );
     }
   }, [orderMode, assetsData, walletAssets]);
 
-  const getAssetValue = (assetValue: string, decimals: number) => {
-    if (assetValue === "") return assetValue;
-    if (assetValue.match(/[,\.]$/gm)) {
-      return assetValue;
-    }
-    const value = Number(assetValue.replace(",", "."));
-    if (!isNaN(value)) {
-      const decimalsLength = 10 ** decimals;
-      return (Math.round(value * decimalsLength) / decimalsLength).toString();
-    }
-    return "";
-  };
+  const onFromAssetChange = useCallback((currentValue: string) => {
+    setFromValue(currentValue);
+  }, []);
 
-  const onFromAssetChange = useCallback(
-    (currentValue: string) => {
-      setFromValue(getAssetValue(currentValue, fromAsset?.meta?.decimals as number));
-    },
-    [fromAsset],
-  );
-
-  const onToAssetChange = useCallback(
-    (currentValue: string) => {
-      setToValue(getAssetValue(currentValue, toAsset?.meta?.decimals as number));
-    },
-    [toAsset],
-  );
+  const onToAssetChange = useCallback((currentValue: string) => {
+    setToValue(currentValue);
+  }, []);
 
   const onAdCreate = useCallback(() => {
     setOrderAtom({ fromAsset, toAsset, fromValue, toValue, type: orderMode });
@@ -185,39 +176,39 @@ export const CreateOrder: React.FC = () => {
       <CreateOrderPage
         assetLabels={assetLabels}
         assetsModalComponent={assetsModal.AssetsModalComponent}
+        formatTokenValue={formatTokenValue}
         fromAsset={fromAsset}
+        fromAssetTokenInput={
+          <TokenAmountInput
+            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+              "text-negative placeholder:text-negative":
+                orderMode === MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
+            })}
+            decimals={fromAsset?.meta?.decimals}
+            disableStyle
+            value={fromValue}
+            onChange={onFromAssetChange}
+          />
+        }
         orderMode={orderMode}
         orderTypes={orderTypes}
         toAsset={toAsset}
-        translate={t}
-        formatTokenValue={formatTokenValue}
-        onFromAssetClick={onFromAssetClick}
-        onSelectTab={onSelectTab}
-        onToAssetClick={onToAssetClick}
         toAssetTokenInput={
           <TokenAmountInput
-            onChange={onToAssetChange}
-            value={toValue}
-            decimals={toAsset?.meta?.decimals}
             className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
               "text-negative placeholder:text-negative":
                 orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
             })}
+            decimals={toAsset?.meta?.decimals}
             disableStyle
+            value={toValue}
+            onChange={onToAssetChange}
           />
         }
-        fromAssetTokenInput={
-          <TokenAmountInput
-            onChange={onFromAssetChange}
-            value={fromValue}
-            decimals={fromAsset?.meta?.decimals}
-            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-              "text-negative placeholder:text-negative":
-                orderMode == MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
-            })}
-            disableStyle
-          />
-        }
+        translate={t}
+        onFromAssetClick={onFromAssetClick}
+        onSelectTab={onSelectTab}
+        onToAssetClick={onToAssetClick}
       />
     </ShowMainButton>
   );

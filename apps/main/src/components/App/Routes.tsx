@@ -12,6 +12,7 @@ import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
 import { PageLoader } from "../Loader";
+import { InitWalletMigration } from "./InitWalletMigraton";
 
 // prettier-ignore
 const appRoutes = {
@@ -65,22 +66,26 @@ export const MainRoutes = () => {
   }, [onboardingCompleted, activeWallet]);
 
   return (
-    <Routes>
-      <Route element={<Layout platform={lp.platform} />}>
-        {Object.entries(appRoutes).map(([path, Component]) => (
-          <Route
-            key={path}
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <Component />
-              </Suspense>
-            }
-            path={path}
-          />
-        ))}
+    <>
+      <Routes>
+        <Route element={<Layout platform={lp.platform} />}>
+          {Object.entries(appRoutes).map(([path, Component]) => (
+            <Route
+              key={path}
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <Component />
+                </Suspense>
+              }
+              path={path}
+            />
+          ))}
 
-        <Route element={<Navigate to={startPath} />} path="*" />
-      </Route>
-    </Routes>
+          <Route element={<Navigate to={startPath} />} path="*" />
+        </Route>
+      </Routes>
+
+      <InitWalletMigration />
+    </>
   );
 };

@@ -8,7 +8,7 @@ import { type CoinDTO } from "../architecton/useWalletsInfo";
 
 interface AssetsDTO {
   assets: CoinDTO[];
-  nft: any[];
+  nft: string[];
 }
 
 export const useAssets = () => {
