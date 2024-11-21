@@ -11,14 +11,14 @@ import { Section } from "@arc/ui/section";
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 
 interface AssetsModalProps {
-  assets: any;
-  nfts?: any;
+  assets: CoinDTO[] | undefined;
+  nfts?: string[]; // TODO: исправить тип NFT при внедрении функционала по NFT
   isOpen: boolean;
   title: string;
   onClose: () => void;
   onSearch: (v: string) => void;
   onAssetSelect: (v: CoinDTO) => void;
-  onNFTSelect: (v: any) => void;
+  onNFTSelect?: (v: string) => void;
 }
 
 type TabType = "Assets" | "NFT";
@@ -31,22 +31,21 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   onClose,
   onSearch,
   onAssetSelect,
-  onNFTSelect,
 }) => {
   const [tabs, setTabs] = useState<TabType[]>([]);
   const [searchValue, setSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
 
   useEffect(() => {
-    const tabs: TabType[] = [];
-    if (assets) tabs.push("Assets");
-    if (nfts) tabs.push("NFT");
-    setTabs(tabs);
+    const _tabs: TabType[] = [];
+    if (assets) _tabs.push("Assets");
+    if (nfts) _tabs.push("NFT");
+    setTabs(_tabs);
   }, [assets, nfts]);
 
   useEffect(() => {
     onSearch(searchValue);
-  }, [searchValue]);
+  }, [searchValue, onSearch]);
 
   const tabHandler = (tab: "Assets" | "NFT") => {
     if (tabs?.length <= 1 || currentTab === tab) {
@@ -69,22 +68,24 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
         {tabs && (
           <div className="my-2 flex items-end gap-2">
             {tabs.map((tab) => (
-              <span
+              <button
                 key={tab}
                 className={cn("text-title-1", { "text-title-2 text-text-secondary": currentTab !== tab })}
+                type="button"
                 onClick={() => tabHandler(tab)}
               >
                 {tab}
-              </span>
+              </button>
             ))}
           </div>
         )}
         {currentTab === "Assets" && assets && (
           <List className="">
-            {assets.map((asset: any) => (
-              <div
+            {assets.map((asset: CoinDTO) => (
+              <button
                 key={asset.meta?.address}
                 className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
+                type="button"
                 onClick={() => onAssetSelect(asset)}
               >
                 <AssetIcon
@@ -93,7 +94,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                   imageData={asset.meta?.imageData as string}
                 />
                 <span className="text-base">{asset.meta?.name}</span>
-              </div>
+              </button>
             ))}
           </List>
         )}

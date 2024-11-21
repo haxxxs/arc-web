@@ -33,6 +33,11 @@
   },
 
   "MARKET": {
+    "ORDER": {
+      "CREATE": "Create an Order",
+      "WANT_TO": "I want to",
+      "YOUR_BALANCE": "Your Balance"
+    },
     "CREATE_AD": "Create Ad",
     "ORDER_CONFIRM": {
       "YOU_SELL": "You Sell",

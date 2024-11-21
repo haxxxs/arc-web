@@ -22,7 +22,7 @@ interface ConfirmCreateOrderPageProps {
     primaryTitle: string;
     secondaryTitle: string;
   };
-  translate: (key: string, options?: any) => string;
+  translate: (key: string, options?: Record<string, unknown>) => string;
   formatTokenValue: (value: number | bigint | undefined) => string;
 }
 

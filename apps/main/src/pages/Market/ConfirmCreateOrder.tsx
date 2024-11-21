@@ -52,7 +52,7 @@ export const ConfirmCreateOrder: React.FC = () => {
     }
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
-  const onConfirmClick = async (): Promise<any> => {
+  const onConfirmClick = async () => {
     setIsShowMainButton(false);
     const _fromAsset = orderMode === MarketMode.BUY ? toAsset : fromAsset;
     const _toAsset = orderMode === MarketMode.BUY ? fromAsset : toAsset;
@@ -76,6 +76,7 @@ export const ConfirmCreateOrder: React.FC = () => {
     <>
       <ShowMainButton hidden={!isShowMainButton} title={t("MARKET.CREATE_AD")} onClick={onConfirmClick}>
         <ConfirmCreateOrderPage
+          formatTokenValue={formatTokenValue}
           fromAsset={fromAsset}
           fromValue={fromValue}
           orderExpiredTime={ORDER_EXPIRED_TIME}
@@ -83,7 +84,6 @@ export const ConfirmCreateOrder: React.FC = () => {
           textContents={textContents}
           toAsset={toAsset}
           toValue={toValue}
-          formatTokenValue={formatTokenValue}
           translate={t}
         />
       </ShowMainButton>

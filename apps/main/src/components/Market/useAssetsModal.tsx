@@ -6,7 +6,7 @@ import { AssetsModal } from "./AssetsModal";
 
 interface AssetsModalInitialProps {
   assets?: CoinDTO[];
-  nfts?: any[];
+  nfts?: string[];
   title: string;
   hidden?: boolean;
   onSelect: (asset: CoinDTO) => void;
@@ -16,8 +16,8 @@ export const useAssetsModal = () => {
   const [initData, setInitData] = useState<AssetsModalInitialProps>({} as AssetsModalInitialProps);
   const [isOpen, setIsOpen] = useState(false);
   const [currentAsset, setCurrentAsset] = useState<CoinDTO>();
-  const [currentNFT, setCurrentNFT] = useState<any>();
-  const [filteredAssets, setFilteredAssets] = useState<any[]>();
+  const [currentNFT, setCurrentNFT] = useState<string>();
+  const [filteredAssets, setFilteredAssets] = useState<CoinDTO[]>();
 
   const init = (data: AssetsModalInitialProps) => {
     setInitData(data);
@@ -45,9 +45,8 @@ export const useAssetsModal = () => {
   );
 
   const onNFTSelect = useCallback(
-    (nft: any) => {
+    (nft: string) => {
       setCurrentNFT(nft);
-      initData?.onSelect(nft);
       setIsOpen(false);
     },
     [initData],
