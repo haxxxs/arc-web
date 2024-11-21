@@ -1,5 +1,6 @@
 import React from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 
@@ -14,7 +15,10 @@ import { TranslateIcon } from "@arc/ui/assets/icons/translate";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { SettingsRoute } from "@/constants/routes";
+
 export const Settings: React.FC = () => {
+  const navigate = useNavigate();
   const { network, switchNetwork } = useNetwork();
   const lp = useLaunchParams();
 
@@ -22,6 +26,10 @@ export const Settings: React.FC = () => {
     toast("Feature will be available soon", {
       icon: <Lock1Icon className="fill-accent h-5 w-5" />,
     });
+  };
+
+  const handleWalletSafetyClick = () => {
+    navigate(SettingsRoute.walletSafety);
   };
 
   return (
@@ -47,6 +55,7 @@ export const Settings: React.FC = () => {
         <ListItem
           leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6 fill-none" />}
           leftTopText={<div className="text-text text-base">Wallet Safety</div>}
+          onClick={handleWalletSafetyClick}
         />
         <ListItem
           className="opacity-50"

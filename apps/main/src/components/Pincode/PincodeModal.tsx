@@ -10,7 +10,7 @@ import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
 import { KeyboardDelIcon } from "@arc/ui/icons/keyboard-del";
 
 interface PincodeModalProps {
-  mode: "set" | "get" | "decode";
+  mode: "set" | "get" | "decode" | "change";
   topLevelError: boolean;
   isOpen: boolean;
   setTopLevelError: (error: boolean) => void;
@@ -29,6 +29,7 @@ export const PincodeModal = memo(
 
     const getTitle = () => {
       if (error || topLevelError) return "Wrong PIN code";
+      if (mode === "change") return "Enter current PIN code";
       if (isConfirming) return "Confirm PIN code";
 
       return "Enter PIN code";
