@@ -10,3 +10,12 @@ export const onboardingCompletedAtom = atomWithStorage<boolean>("@arc/main/onboa
 export const referrerAtom = atomWithStorage<string | null>("@arc/main/referrer", null, undefined, {
   getOnInit: true,
 });
+
+export const isWalletMigrationFinishedAtom = atomWithStorage<boolean>(
+  "@arc/main/isWalletMigrationFinished",
+  false,
+  undefined,
+  {
+    getOnInit: true,
+  },
+);

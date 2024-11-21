@@ -29,7 +29,7 @@ export const Marketings: React.FC<MarketingsProps> = ({ marketings, isLoading, o
         <button
           key={item.id}
           className={cn(
-            "flex h-[28svh] w-full flex-shrink-0 items-center justify-center rounded-2xl px-4 outline-none",
+            "flex h-[25svh] min-h-[200px] w-full flex-shrink-0 items-center justify-center rounded-2xl px-4 outline-none",
             isSnapPoint && "snap-start",
           )}
           type="button"
@@ -39,7 +39,7 @@ export const Marketings: React.FC<MarketingsProps> = ({ marketings, isLoading, o
         >
           <img
             alt={item.title}
-            className="h-full w-full rounded-2xl object-fill object-center"
+            className="h-full w-full rounded-2xl object-cover object-center"
             src={getImageUrl(item.image)}
           />
         </button>

@@ -89,11 +89,11 @@ export const MainPage: React.FC<MainPageProps> = ({
         role="presentation"
         onClick={handleSearchFocus}
       >
-        <SearchNormalIcon className="stroke-text-secondary h-6 w-6" />
+        <SearchNormalIcon className="stroke-text-secondary h-6 w-6 shrink-0" />
 
         <input
           ref={inputRef}
-          className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 grow outline-none"
+          className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
           placeholder="Search"
           value={searchValue}
           onChange={(e) => handleSearchChange(e.target.value)}

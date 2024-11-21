@@ -59,6 +59,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             symbol={order.toAsset.meta?.symbol}
             value={order.formatedToValue}
           />
+
           <OrderAsset
             icon={<MinusIcon className="stroke-text h-3 w-3" />}
             image={order.fromAsset.meta?.image}

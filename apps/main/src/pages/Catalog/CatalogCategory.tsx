@@ -16,6 +16,7 @@ export const CatalogCategory: React.FC = () => {
     sortByNewest: false,
     sortOrder: "asc",
   });
+  const [sortOrder, setSortOrder] = useState("asc");
 
   const handleFilterChange = (newFilters: typeof filters) => {
     setFilters(newFilters);
@@ -29,28 +30,22 @@ export const CatalogCategory: React.FC = () => {
 
   const { data, isLoading } = useApps({ categoryId: id });
 
-  const filteredApps = useMemo(
-    () =>
-      data?.categories[0]?.apps.sort((a, b) => {
-        if (filters.sortByName) {
-          return filters.sortOrder === "asc" ? b.title.localeCompare(a.title) : a.title.localeCompare(b.title);
-        }
-        // if (filters.sortByRating) {
-        //   return b.rating - a.rating;
-        // }
-        // if (filters.sortByNewest) {
-        //   return new Date(b.releaseDate).getTime() - new Date(a.releaseDate).getTime();
-        // }
-        return 0;
-      }),
-    [data, filters],
-  );
+  const filteredApps = useMemo(() => {
+    if (!data) return [];
+
+    const apps = data.categories[0]?.apps || [];
+
+    if (filters.sortByName) {
+      return apps.sort((a, b) =>
+        sortOrder === "asc" ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title),
+      );
+    }
+
+    return apps;
+  }, [data, filters.sortByName, sortOrder]);
 
   const handleChangeFiltersDirection = () => {
-    setFilters((prevFilters) => ({
-      ...prevFilters,
-      sortOrder: prevFilters.sortOrder === "asc" ? "desc" : "asc",
-    }));
+    setSortOrder((prevSortOrder) => (prevSortOrder === "asc" ? "desc" : "asc"));
   };
 
   const isAnyFilterActive = filters.sortByName || filters.sortByRating || filters.sortByNewest;
