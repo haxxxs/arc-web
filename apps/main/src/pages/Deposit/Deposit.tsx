@@ -8,33 +8,33 @@ import { ScanBarcodeIcon } from "@arc/ui/icons/scan-barcode";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { DepositRoute } from "@/routes";
+import { DepositRoute } from "@/constants/routes";
 
 export const Deposit = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-full">
-      <h1 className="text-title-1 my-4 font-medium">How do you want to add crypto?</h1>
+      <h1 className="text-title-1 text-text my-4 font-medium">How do you want to add crypto?</h1>
       <div className="space-y-3">
         <List withGap>
           <ListItem
             className="px-5 py-4"
-            leftIcon={<ScanBarcodeIcon className="stroke-accent fill-none" />}
-            leftIconClassName="self-start"
-            leftTopText={<div className="mt-0.5 text-base">External Wallet</div>}
             leftBottomText={
               <div className="text-caption-1 text-text-secondary text-left">Receive from another wallet</div>
             }
+            leftIcon={<ScanBarcodeIcon className="stroke-accent fill-none" />}
+            leftIconClassName="self-start"
+            leftTopText={<div className="mt-0.5 text-base">External Wallet</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() => navigate(DepositRoute.external)}
           />
           <ListItem
             className="px-5 py-4 opacity-50"
+            leftBottomText={<div className="text-caption-1 text-text-secondary text-left">Buy with your bank card</div>}
             leftIcon={<CardIcon className="stroke-accent fill-none" />}
             leftIconClassName="self-start"
             leftTopText={<div className="mt-0.5 text-base">Bank Card</div>}
-            leftBottomText={<div className="text-caption-1 text-text-secondary text-left">Buy with your bank card</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() =>
               toast.error(
@@ -44,12 +44,12 @@ export const Deposit = () => {
           />
           <ListItem
             className="px-5 py-4 opacity-50"
-            leftIcon={<EmptyWalletAddIcon className="stroke-accent fill-none" />}
-            leftIconClassName="self-start"
-            leftTopText={<div className="mt-0.5 text-base">P2P Market</div>}
             leftBottomText={
               <div className="text-caption-1 text-text-secondary text-left">Buy without intermediaries</div>
             }
+            leftIcon={<EmptyWalletAddIcon className="stroke-accent fill-none" />}
+            leftIconClassName="self-start"
+            leftTopText={<div className="mt-0.5 text-base">P2P Market</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() =>
               toast.error(

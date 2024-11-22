@@ -5,7 +5,7 @@ import { decodePrivateKeyByPin, useTonWallet, useTonWallets } from "@arc/sdk";
 
 import { PincodeModal } from "./PincodeModal";
 
-export type ModalMode = "set" | "get" | "decode";
+export type ModalMode = "set" | "get" | "decode" | "change";
 
 export const usePincodeModal = (initialMode: ModalMode = "get") => {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,22 +55,22 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
           console.error("Error unhashing or sending:", err);
           setError(true);
         }
-      } else if (mode === "get") {
+      } else if (mode === "get" || mode === "change") {
         // NOTE: берем первый, так как по дефолту общий пароль для всех
         // также пока не будет "set" хоть раз (list[0]), "get" не будет работать
         if (!list?.[0]) {
           return;
         }
 
-        let mnemonic: string[];
-
         try {
-          mnemonic = await decodePrivateKeyByPin(list[0].encodedMnemonics, pin);
+          // NOTE: вызов исключительно для проверки, если пинкод неверный, то будет ошибка
+          await decodePrivateKeyByPin(list[0].encodedMnemonics, pin);
 
           if (resolvePromise) {
-            resolvePromise(mnemonic);
+            resolvePromise(pin);
             setResolvePromise(null);
           }
+
           setIsOpen(false);
         } catch (err) {
           console.error("Error unhashing or sending:", err);
@@ -97,12 +97,12 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
 
   const PincodeModalComponent = (
     <PincodeModal
-      mode={mode}
-      topLevelError={error}
       isOpen={isOpen}
+      mode={mode}
       setTopLevelError={setError}
-      onPinComplete={handlePinComplete}
+      topLevelError={error}
       onClose={handleClose}
+      onPinComplete={handlePinComplete}
     />
   );
 

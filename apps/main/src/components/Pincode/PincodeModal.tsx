@@ -10,7 +10,7 @@ import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
 import { KeyboardDelIcon } from "@arc/ui/icons/keyboard-del";
 
 interface PincodeModalProps {
-  mode: "set" | "get" | "decode";
+  mode: "set" | "get" | "decode" | "change";
   topLevelError: boolean;
   isOpen: boolean;
   setTopLevelError: (error: boolean) => void;
@@ -29,6 +29,7 @@ export const PincodeModal = memo(
 
     const getTitle = () => {
       if (error || topLevelError) return "Wrong PIN code";
+      if (mode === "change") return "Enter current PIN code";
       if (isConfirming) return "Confirm PIN code";
 
       return "Enter PIN code";
@@ -108,11 +109,11 @@ export const PincodeModal = memo(
 
     const handleFingerprint = () => {
       // Implement fingerprint logic here
-      console.log("Fingerprint scan initiated");
+      console.info("Fingerprint scan initiated");
     };
 
     return (
-      <Drawer isOpen={isOpen} fullHeight onClose={onClose}>
+      <Drawer height="full" isOpen={isOpen} onClose={onClose}>
         <div className="bg-background flex h-full flex-col items-center justify-center p-4">
           <h1 className="text-title-1 text-text mb-8 font-medium">{getTitle()}</h1>
 
@@ -124,7 +125,7 @@ export const PincodeModal = memo(
             )}
           >
             {[0, 1, 2, 3].map((key) => (
-              <div className={cn(`p-2`)} key={key}>
+              <div key={key} className={cn(`p-2`)}>
                 <div
                   className={cn(
                     `bg-separator h-3 w-3 rounded-full`,
@@ -140,33 +141,33 @@ export const PincodeModal = memo(
           <div className="mt-12 grid grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((number) => (
               <button
-                type="button"
                 key={number}
-                onClick={() => handleNumberClick(number)}
                 className="text-text border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border text-2xl text-[36px] font-semibold"
+                type="button"
+                onClick={() => handleNumberClick(number)}
               >
                 {number}
               </button>
             ))}
             <button
-              type="button"
-              onClick={handleFingerprint}
               className="border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border disabled:opacity-50"
               disabled
+              type="button"
+              onClick={handleFingerprint}
             >
               <FingerScanIcon className="stroke-accent h-6 w-6 fill-none" />
             </button>
             <button
+              className="text-text border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border text-2xl text-[36px] font-semibold"
               type="button"
               onClick={() => handleNumberClick(0)}
-              className="text-text border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border text-2xl text-[36px] font-semibold"
             >
               0
             </button>
             <button
+              className="border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border"
               type="button"
               onClick={handleDelete}
-              className="border-separator flex h-[72px] w-[72px] items-center justify-center rounded-full border"
             >
               <KeyboardDelIcon className="fill-accent h-7 w-7" />
             </button>

@@ -1,13 +1,15 @@
 import { memo, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
+import { AppRoute } from "@/constants/routes";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { formatFromNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-import { NATIVE_TON_ADDRESS } from "@/utils/isNativeAddress";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";
 
@@ -29,8 +31,7 @@ const useAssetInfo = ({
   const balance = useMemo(() => {
     if (!data || isError || isLoading) return undefined;
 
-    const decimals = data.asset.decimals || 9;
-    const numBalance = formatFromNano(nanoBalance, decimals);
+    const numBalance = formatFromNano(nanoBalance, data.asset.decimals);
 
     return numBalance.toString();
   }, [nanoBalance, data, isError, isLoading]);
@@ -65,6 +66,7 @@ interface AssetItemProps {
 }
 
 const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
+  const navigate = useNavigate();
   const { assetName, assetIcon, priceUsd, fullPriceUsd, isLoading, isError, amount } = useAssetInfo({
     type,
     address,
@@ -77,15 +79,18 @@ const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
 
   return (
     <ListItem
-      leftIcon={<img className="h-11 w-11 rounded-full" src={assetIcon} alt={assetName} />}
-      leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
       leftBottomText={`$ ${priceUsd}`}
-      rightTopText={<p className="font-medium">{amount}</p>}
+      leftIcon={<img alt={assetName} className="h-11 w-11 rounded-full" src={assetIcon} />}
+      leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
       rightBottomText={`$ ${fullPriceUsd}`}
+      rightTopText={<p className="font-medium">{amount}</p>}
       withSeparator
+      onClick={() => navigate(`${AppRoute.send}?assetAddress=${type === "native" ? NATIVE_TON_ADDRESS : address}`)}
     />
   );
 });
+
+AssetItem.displayName = "AssetItem";
 
 // ---------------------------------------------------------------------------------------------------------------------
 interface WalletAssetsProps {
@@ -119,14 +124,12 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
         {assetsList.map((asset) => (
           <AssetItem
             key={asset.address}
-            type={asset.asset.type}
             address={asset.asset.address}
             nanoBalance={asset.balance}
+            type={asset.asset.type}
           />
         ))}
       </List>
     </div>
   );
 };
-
-AssetItem.displayName = "AssetItem";

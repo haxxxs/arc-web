@@ -84,19 +84,19 @@ export const MainButton = memo(() => {
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   if (isTma && window.location.hostname !== "localhost")
-    return <MainButtonTMA disabled={disabled} title={title} onClick={onClick} loading={loading} hidden={hidden} />;
+    return <MainButtonTMA disabled={disabled} hidden={hidden} loading={loading} title={title} onClick={onClick} />;
 
   return (
     showButton && (
       <>
         <div className="h-20" />
 
-        <div className="border-separator fixed bottom-0 left-0 right-0 border-t-2 p-4">
+        <div className="border-separator fixed bottom-0 left-0 right-0 z-50 border-t-2 p-4">
           <button
+            className={cn("bg-accent w-full rounded-2xl p-3 text-white disabled:opacity-50")}
             disabled={loading || disabled}
             type="button"
             onClick={onClick}
-            className={cn("bg-accent w-full rounded-2xl p-3 text-white", disabled && "opacity-50")}
           >
             {loading ? <Loader /> : title}
           </button>

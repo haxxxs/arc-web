@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { formatCurrency, formatDate, formatFromNano, formatTokenValue, formatToNano } from "@/utils/format";
+import { formatCurrency, formatDate, formatFromNano, formatTime, formatTokenValue, formatToNano } from "@/utils/format";
 
 export const useFormatter = () => {
   const { i18n } = useTranslation();
@@ -14,7 +14,10 @@ export const useFormatter = () => {
       formatFromNano: (value: string | bigint | number | undefined, decimals: number = 9) =>
         formatFromNano(value, decimals),
       formatToNano: (value: string | number | undefined, decimals: number = 9) => formatToNano(value, decimals),
-      formatDate: (date: Date | undefined, detailed: boolean = true) => formatDate(date, detailed, language),
+      formatDate: (date: Date | undefined, detailed: boolean = true, options: Intl.DateTimeFormatOptions = {}) =>
+        formatDate(date, detailed, options, language),
+      formatTime: (date: Date | undefined, options: Intl.DateTimeFormatOptions = {}) =>
+        formatTime(date, options, language),
     }),
     [language],
   );

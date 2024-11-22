@@ -1,4 +1,9 @@
-export const formatDate = (date: Date | undefined, detailed: boolean = true, lang: string = "en-US") => {
+export const formatDate = (
+  date: Date | undefined,
+  detailed: boolean = true,
+  customOptions: Intl.DateTimeFormatOptions = {},
+  lang: string = "en-US",
+) => {
   if (!date) return "";
 
   const now = new Date();
@@ -18,8 +23,8 @@ export const formatDate = (date: Date | undefined, detailed: boolean = true, lan
     return detailed ? `Yesterday, ${date.toLocaleTimeString(lang, options)}` : "Yesterday";
   } else {
     return detailed
-      ? `${date.toLocaleDateString(lang, { day: "numeric", month: "long" })}, ${date.toLocaleTimeString(lang, options)}`
-      : date.toLocaleDateString(lang, { day: "numeric", month: "long" });
+      ? `${date.toLocaleDateString(lang, { day: "numeric", month: "long", ...customOptions })}, ${date.toLocaleTimeString(lang, options)}`
+      : date.toLocaleDateString(lang, { day: "numeric", month: "long", ...customOptions });
   }
 };
 
@@ -121,4 +126,22 @@ export const formatToNano = (value: string | number | undefined, decimals: numbe
   const wholePart = `${integerPart}${paddedFractionalPart}`;
 
   return BigInt(wholePart);
+};
+
+export const formatTime = (
+  date: Date | undefined,
+  options: Intl.DateTimeFormatOptions = {},
+  lang: string = "en-US",
+) => {
+  if (!date) {
+    return "";
+  }
+
+  return date.toLocaleTimeString(lang, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+    ...options,
+  });
 };

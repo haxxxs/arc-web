@@ -47,10 +47,10 @@ export const WalletItem = memo(
 
     return (
       <ListItem
-        leftTopText={`${title} (${version})`}
         leftBottomText={trimmedAddress}
+        leftTopText={`${title} (${version})`}
+        rightIcon={<LogoutIcon className="stroke-negative fill-none" onClick={handleDisconnectWallet} />}
         rightTopText="&nbsp;" // можно баланс выводить
-        rightIcon={<LogoutIcon onClick={handleDisconnectWallet} className="stroke-negative fill-none" />}
         onClick={handleSelectWallet}
       />
     );

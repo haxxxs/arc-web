@@ -4,14 +4,22 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+import { useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
+import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
+import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
+  const lp = useLaunchParams();
+  const qrScanner = useQRScanner();
+
   const navigate = useNavigate();
 
   const [address, setAddress] = useState("");
@@ -25,13 +33,35 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
     }
   }, [address]);
 
+  const showScanner = platformSupportsQRScan(lp.platform);
+
+  const handleQRScan = async () => {
+    const scanResult = await qrScanner.open({ text: "Scan TON address" });
+
+    if (!scanResult) {
+      toast.error("You cancelled the scan");
+      return;
+    }
+
+    const parsedResult = parseTonTransferQRCode(scanResult);
+
+    if (!parsedResult) {
+      toast.error("Scanned QR code is not a valid TON address");
+      return;
+    }
+
+    navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: parsedResult })}`);
+  };
+
   return (
     <ShowMainButton
-      onClick={() => navigate(`/send?assetAddress=${assetAddress}&toAddress=${address}`)}
-      title="Continue"
       hidden={!isValidAddress()}
+      title="Continue"
+      onClick={() => {
+        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
+      }}
     >
-      <AddressInput onAddressChange={setAddress} onScan={() => {}} />
+      <AddressInput onAddressChange={setAddress} onScan={showScanner ? handleQRScan : undefined} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
       <h3 className="text-title-2 text-text mb-2 font-medium">Recent</h3>
       <div className="text-text-secondary">
@@ -49,6 +79,7 @@ interface AddressInputProps {
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+
   const [isFocused, setIsFocused] = useState(false);
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress(e.target.value);
@@ -81,39 +112,39 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
 
   return (
     <div
-      role="presentation"
       className={cn(
         "bg-background-secondary flex items-center rounded-2xl border-2 border-transparent px-4 py-2.5 transition-all duration-200 ease-in-out focus:outline-none",
         isFocused && "border-accent",
       )}
+      role="presentation"
       onClick={() => inputRef.current?.focus()}
     >
       <input
         ref={inputRef}
-        type="text"
+        className="text-text placeholder-text-secondary w-full flex-grow bg-transparent text-base outline-none"
         placeholder="Address"
+        type="text"
         value={address}
-        onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
         onChange={handleAddressChange}
-        className="text-text placeholder-text-secondary w-full flex-grow bg-transparent text-base outline-none"
+        onFocus={() => setIsFocused(true)}
       />
 
       <div className="ml-4 flex flex-shrink-0 items-center space-x-2">
         <button
+          className="text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out"
           type="button"
           onClick={handlePaste}
-          className="text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out"
         >
           Paste
         </button>
 
         <button
+          aria-label="Refresh"
+          className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
+          disabled={!onScan}
           type="button"
           onClick={handleScan}
-          className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
-          aria-label="Refresh"
-          disabled
         >
           <ScannerIcon className="stroke-accent h-6 w-6 fill-none" />
         </button>

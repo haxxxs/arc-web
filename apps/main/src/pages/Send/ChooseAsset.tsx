@@ -5,9 +5,11 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { SkeletonListItem } from "@/components/Skeleton/ListItem";
+import { AppRoute } from "@/constants/routes";
 import { useWalletAssets } from "@/hooks/useWalletAssets";
+import { serializeSendParams } from "@/utils/serialize";
 
-export const ChooseAsset = () => {
+export const ChooseAsset = ({ toAddress }: { toAddress: string | null }) => {
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
   const { assets, isLoading } = useWalletAssets(activeWallet?.address);
@@ -15,7 +17,7 @@ export const ChooseAsset = () => {
   return (
     <>
       <h1 className="text-title-1 text-text my-4">Choose asset to send</h1>
-      <List className={assets.length <= 1 ? "p-0" : undefined}>
+      <List className={assets.length <= 1 ? "p-0" : "pt-1"}>
         {isLoading ? (
           <>
             <SkeletonListItem />
@@ -26,13 +28,13 @@ export const ChooseAsset = () => {
           assets.map((asset) => (
             <ListItem
               key={asset.address}
-              leftIcon={<img className="h-11 w-11 rounded-full" src={asset.image} alt={asset.name} />}
-              leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
               leftBottomText={asset.balance}
-              onClick={() => {
-                navigate(`/send?assetAddress=${asset.address}`);
-              }}
+              leftIcon={<img alt={asset.name} className="h-11 w-11 rounded-full" src={asset.image} />}
+              leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
               withSeparator
+              onClick={() => {
+                navigate(`${AppRoute.send}${serializeSendParams({ assetAddress: asset.address, toAddress })}`);
+              }}
             />
           ))
         )}

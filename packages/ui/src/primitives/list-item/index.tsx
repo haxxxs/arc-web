@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
 
 import { cn } from "@/utils/cn";
 
-const listItemVariants = cva("flex items-center justify-between bg-background-secondary rounded-2xl px-4 py-3 ", {
+const listItemVariants = cva("bg-background-secondary flex items-center justify-between rounded-2xl px-4 py-3", {
   variants: {
     fullWidth: {
       true: "w-full",
@@ -66,14 +66,14 @@ export const ListItem: React.FC<ListItemProps> = ({
         "focus:bg-background-secondary/70 rounded-b-none border-b border-black/5 last:rounded-b-2xl last:border-b-0 focus:outline-none dark:border-white/5",
       className,
     )}
+    role="button"
+    tabIndex={0}
     onClick={onClick}
     onKeyDown={(e) => {
       if (e.key === "Enter") {
         onClick?.();
       }
     }}
-    role="button"
-    tabIndex={0}
   >
     <div className="flex items-center gap-3">
       {!!leftIcon && <div className={cn("flex-shrink-0", leftIconClassName)}>{leftIcon}</div>}
@@ -85,11 +85,13 @@ export const ListItem: React.FC<ListItemProps> = ({
       </div>
     </div>
     <div className="flex items-center gap-3">
-      <div className="flex flex-col gap-0.5 text-right">
-        {!!rightTopText && <span className="text-text text-headline">{rightTopText}</span>}
+      {(!!rightTopText || !!rightBottomText) && (
+        <div className="flex flex-col gap-0.5 text-right">
+          {!!rightTopText && <span className="text-text text-headline">{rightTopText}</span>}
 
-        {!!rightBottomText && <span className="text-text-secondary text-subhead">{rightBottomText}</span>}
-      </div>
+          {!!rightBottomText && <span className="text-text-secondary text-subhead">{rightBottomText}</span>}
+        </div>
+      )}
 
       {rightIcon && <div className={cn("flex-shrink-0", rightIconClassName)}>{rightIcon}</div>}
     </div>

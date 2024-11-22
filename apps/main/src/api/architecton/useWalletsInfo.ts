@@ -15,7 +15,7 @@ interface CoinMetaDTO {
   symbol?: string;
 }
 
-interface CoinDTO {
+export interface CoinDTO {
   type: string;
   amount: number;
   usdPrice: number;
@@ -60,6 +60,7 @@ export const useWalletsInfo = () => {
     },
     staleTime: 60000, // Данные считаются свежими в течение 1 минуты
     gcTime: 300000, // Данные хранятся в кэше 5 минут
+    refetchInterval: 10000,
     enabled: !!authToken,
   });
 };

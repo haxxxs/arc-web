@@ -53,3 +53,7 @@ playwright/.cache/
 
 # SSL
 apps/main/cert
+.trunk/*
+
+# IDE
+.vscode

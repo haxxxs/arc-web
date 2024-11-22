@@ -36,5 +36,5 @@ export const Link: FC<LinkProps> = ({ className, onClick: propsOnClick, to, ...r
     [to, propsOnClick, utils],
   );
 
-  return <RouterLink {...rest} to={to} onClick={onClick} className={classNames(className, "link")} />;
+  return <RouterLink {...rest} className={classNames(className, "link")} to={to} onClick={onClick} />;
 };

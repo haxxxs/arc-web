@@ -1,3 +1,7 @@
 {
-  "extends": ["@arc/eslint-config/react"]
+  "extends": ["@arc/eslint-config/react"],
+  "globals": {
+    "__APP_VERSION__": "readonly",
+    "__COMMIT_HASH__": "readonly"
+  }
 }

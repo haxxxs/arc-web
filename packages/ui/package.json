@@ -22,6 +22,11 @@
       "types": "./dist/assets/icons/*.d.ts",
       "require": "./dist/assets/icons/*.cjs",
       "default": "./dist/assets/icons/*.js"
+    },
+    "./features/*": {
+      "types": "./dist/features/*.d.ts",
+      "require": "./dist/features/*.cjs",
+      "default": "./dist/features/*.js"
     }
   },
   "files": [
@@ -39,10 +44,6 @@
   },
   "dependencies": {
     "@radix-ui/colors": "^3.0.0",
-    "@radix-ui/react-context-menu": "^2.2.1",
-    "@radix-ui/react-dialog": "^1.1.1",
-    "@radix-ui/react-icons": "^1.3.0",
-    "@radix-ui/react-slot": "^1.1.0",
     "@storybook/addon-a11y": "^8.2.9",
     "@storybook/addon-essentials": "^8.2.9",
     "@storybook/addon-interactions": "^8.2.9",
@@ -55,11 +56,11 @@
     "@storybook/react-vite": "^8.2.9",
     "@storybook/theming": "^8.2.9",
     "@storybook/types": "^8.2.9",
-    "@telegram-apps/telegram-ui": "^2.1.8",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-snap-carousel": "^0.5.0",
     "storybook": "^8.2.9"
   },
   "devDependencies": {

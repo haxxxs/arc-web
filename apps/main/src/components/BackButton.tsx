@@ -5,16 +5,15 @@ import { useBackButton } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { AppRoute, RegisterRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 
 const backButtonExclude: string[] = [
-  AppRoute.home,
+  AppRoute.wallet,
   AppRoute.catalog,
   AppRoute.news,
   AppRoute.market,
   AppRoute.settings,
-  RegisterRoute.index,
-  RegisterRoute.completed,
+  AppRoute.welcome,
 ];
 
 const BackButtonTMA = () => {

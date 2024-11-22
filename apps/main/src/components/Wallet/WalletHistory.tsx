@@ -8,7 +8,7 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
-import { AppRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";
@@ -42,12 +42,13 @@ export const WalletHistory = () => {
       {history.length === 0 && <div className="text-text-secondary">Empty transaction history</div>}
 
       <List
-        className={history.length <= 1 ? "p-0" : undefined}
+        className={history.length <= 1 ? "p-0" : "pt-1"}
         onExpand={history.length > 0 ? () => navigate(AppRoute.history) : undefined}
       >
         {history.slice(0, 4).map((tx) => (
           <ListItem
-            key={tx.utime}
+            key={tx.utime + tx.type}
+            leftBottomText={trimAddress(tx.type === "in" ? tx.addressFrom : tx.addressTo)}
             leftIcon={
               tx.type === "in" ? (
                 <ArrowCircleDown2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
@@ -56,13 +57,12 @@ export const WalletHistory = () => {
               )
             }
             leftTopText={<p className="font-normal">{tx.type === "in" ? "Received" : "Sent"}</p>}
-            leftBottomText={trimAddress(tx.type === "in" ? tx.addressFrom : tx.addressTo)}
+            rightBottomText={formatDate(new Date(tx.utime * 1000))}
             rightTopText={
               <p
                 className={cn("font-medium", tx.type === "in" && "text-positive")}
               >{`${tx.type === "in" ? "+" : "-"}${formatTokenValue(tx.value)} ${tx.symbol}`}</p>
             }
-            rightBottomText={formatDate(new Date(tx.utime * 1000))}
             withSeparator
           />
         ))}

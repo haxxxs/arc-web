@@ -7,7 +7,7 @@ import { useAtom } from "jotai";
 
 import { activeWalletIdAtom, storedWalletsAtom, walletsCounterAtom } from "../state/keys";
 import { getWalletContract } from "../utils/getWalletContract";
-import { encodePrivateKeyByPin } from "../utils/pincode";
+import { decodePrivateKeyByPin, encodePrivateKeyByPin } from "../utils/pincode";
 
 export const useTonWallets = () => {
   const [wallets, setWallets] = useAtom(storedWalletsAtom);
@@ -69,12 +69,56 @@ export const useTonWallets = () => {
     [wallets.length, walletsCounter],
   );
 
+  const updatePin = useCallback(
+    (oldPin: string, newPin: string) => {
+      const newWallets = wallets.map((wallet) => {
+        const mnemonic = decodePrivateKeyByPin(wallet.encodedMnemonics, oldPin);
+        const newEncodedMnemonics = encodePrivateKeyByPin(mnemonic, newPin);
+
+        return { ...wallet, encodedMnemonics: newEncodedMnemonics };
+      });
+
+      setWallets(newWallets);
+    },
+    [wallets],
+  );
+
+  const _forceAddWallet = useCallback(
+    async (wallet: {
+      privateKey: string;
+      publicKey: string;
+      address: string;
+      walletVersion: "V4" | "V5R1";
+      walletName: string;
+    }) => {
+      const id = crypto.randomUUID();
+      setWalletsCounter((prev) => prev + 1);
+
+      const newWallet = {
+        id,
+        address: wallet.address,
+        publicKey: wallet.publicKey,
+        encodedMnemonics: wallet.privateKey,
+        walletVersion: wallet.walletVersion,
+        walletName: wallet.walletName,
+      };
+
+      selectWallet(id);
+
+      setWallets((prev) => [...prev, newWallet]);
+    },
+    [],
+  );
+
   return useMemo(
     () => ({
       disconnectWallet,
       selectWallet,
       addWallet,
+      updatePin,
       list: wallets,
+
+      _forceAddWallet,
     }),
     [disconnectWallet, selectWallet, addWallet, wallets],
   );

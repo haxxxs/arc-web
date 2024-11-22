@@ -1,24 +1,45 @@
 import { memo } from "react";
 
+import { cva } from "class-variance-authority";
+
+import { cn } from "@/utils/cn";
+
 interface TabGroupProps<T extends string> {
   items: { label: string; value: T }[];
   value: T;
+  size?: "sm" | "md";
   onSelect: (value: T) => void;
 }
 
-export const TabGroup = memo(<T extends string>({ items, value, onSelect }: TabGroupProps<T>) => (
-  <div className="bg-background-secondary flex gap-2 rounded-xl p-2">
+const tabGroupVariants = cva("bg-background-secondary flex gap-2 rounded-2xl p-2", {
+  variants: {
+    size: {
+      sm: "text-caption-1",
+      md: "text-headline",
+    },
+  },
+  defaultVariants: {
+    size: "sm",
+  },
+});
+
+export const TabGroup = memo(<T extends string>({ items, value, size = "sm", onSelect }: TabGroupProps<T>) => (
+  <div className={cn(tabGroupVariants({ size }))}>
     {items.map((item) => (
       <button
-        type="button"
         key={item.value}
-        className={`text-caption-1 text-text-secondary rounded-lg px-2 py-1 ${value === item.value && "bg-accent text-white"}`}
+        className={cn({
+          "text-text-secondary flex flex-1 items-center justify-center rounded-xl px-2 py-1": true,
+          "bg-background text-accent": value === item.value,
+          "px-5 py-2.5 font-medium": size === "md",
+        })}
+        type="button"
         onClick={() => onSelect(item.value)}
       >
         {item.label}
       </button>
     ))}
   </div>
-)) as <T extends string>(props: TabGroupProps<T>) => JSX.Element;
+));
 
 TabGroup.displayName = "TabGroup";

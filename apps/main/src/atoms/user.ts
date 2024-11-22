@@ -1,8 +1,21 @@
+import { atomWithStorage } from "jotai/utils";
 import { atom } from "jotai/vanilla";
 
-// user: in our backend, has wallets
-
-// wallets of user = [wallet1, wallet2, wallet3]
-// wallet: {connectionType, network, address, publickKey, privateKey}
-
 export const authTokenAtom = atom<string | null>(null);
+
+export const onboardingCompletedAtom = atomWithStorage<boolean>("@arc/main/onboardingCompleted", false, undefined, {
+  getOnInit: true,
+});
+
+export const referrerAtom = atomWithStorage<string | null>("@arc/main/referrer", null, undefined, {
+  getOnInit: true,
+});
+
+export const isWalletMigrationFinishedAtom = atomWithStorage<boolean>(
+  "@arc/main/isWalletMigrationFinished",
+  false,
+  undefined,
+  {
+    getOnInit: true,
+  },
+);

@@ -6,7 +6,6 @@ import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { cn } from "@arc/ui/cn";
-import { BookIcon } from "@arc/ui/icons/book";
 import { BriefcaseIcon } from "@arc/ui/icons/briefcase";
 import { Convert3DCubeIcon } from "@arc/ui/icons/convert-3d-cube";
 import { UserIcon } from "@arc/ui/icons/user";
@@ -14,7 +13,8 @@ import { Wallet2Icon } from "@arc/ui/icons/wallet-2";
 import { Menu } from "@arc/ui/menu";
 
 import { showMenuAtom } from "@/atoms/ui";
-import { AppRoute } from "@/routes";
+import { AppRoute } from "@/constants/routes";
+import { SCROLL_CONTAINER_ID } from "@/constants/ui";
 
 import BackButton from "./BackButton";
 import { MainButton } from "./MainButton";
@@ -37,12 +37,13 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       icon: <Wallet2Icon />,
       onClick: () => {
         haptic.impactOccurred("medium");
-        navigate(AppRoute.home);
+        navigate(AppRoute.wallet);
       },
-      active: !([AppRoute.catalog, AppRoute.market, AppRoute.news, AppRoute.settings] as string[]).includes(
-        location.pathname,
-      ),
-      disabled: location.pathname === AppRoute.home,
+      active:
+        location.pathname.startsWith(AppRoute.wallet) ||
+        location.pathname.startsWith(AppRoute.send) ||
+        location.pathname.startsWith(AppRoute.deposit),
+      disabled: location.pathname === AppRoute.wallet,
     },
     {
       label: "Apps",
@@ -65,16 +66,6 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.market,
     },
     {
-      label: "News",
-      icon: <BookIcon />,
-      onClick: () => {
-        haptic.impactOccurred("medium");
-        navigate(AppRoute.news);
-      },
-      active: location.pathname.startsWith(AppRoute.news),
-      disabled: location.pathname === AppRoute.news,
-    },
-    {
       label: "Account",
       icon: <UserIcon />,
       onClick: () => {
@@ -89,7 +80,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className="flex-grow overflow-y-auto">
+      <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
@@ -99,7 +90,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
         </div>
       </div>
 
-      {showMenu && <Menu standalone={platform === "ios"} items={items} />}
+      {showMenu && <Menu items={items} standalone={platform === "ios"} />}
 
       <MainButton />
       <BackButton />

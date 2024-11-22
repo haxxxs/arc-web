@@ -29,6 +29,8 @@ export const DepositExternal = () => {
   const showMenu = useSetAtom(showMenuAtom);
 
   const createQRCode = useCallback(async () => {
+    if (!wallet?.address) return;
+
     setLoading(true);
     setError(null);
     try {
@@ -37,7 +39,7 @@ export const DepositExternal = () => {
       if (!qrCodeRef.current) {
         // Add this check
         qrCodeRef.current = new QRCodeStyling({
-          data: wallet?.address,
+          data: `ton://transfer/${wallet.address}`,
           width: 220,
           height: 220,
           dotsOptions: {
@@ -99,21 +101,21 @@ export const DepositExternal = () => {
   }, [showMenu]);
 
   return (
-    <ShowMainButton onClick={copyAddress} title="Copy address">
+    <ShowMainButton title="Copy address" onClick={copyAddress}>
       <div className="mx-auto flex w-min flex-col items-center gap-3">
-        <h1 className="text-title-1 mb-3 mt-4 font-medium">Your Address</h1>
+        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Your Address</h1>
         <div className="text-text text-center text-base">
           Deposits should be made exclusively through the <span className="text-accent font-medium">TON</span> network
         </div>
         <div
+          aria-label="Copy address"
           className="bg-background-secondary flex w-min flex-col gap-4 rounded-2xl p-4"
+          role="button"
+          tabIndex={0}
           onClick={copyAddress}
           onKeyDown={(e) => e.key === "Enter" && copyAddress()}
-          tabIndex={0}
-          role="button"
-          aria-label="Copy address"
         >
-          <div className={cn("h-56 w-56", loading ? "bg-text-secondary animate-pulse rounded-2xl" : "")} ref={qrRef}>
+          <div ref={qrRef} className={cn("h-56 w-56", loading ? "bg-text-secondary animate-pulse rounded-2xl" : "")}>
             {error && (
               <div className="flex flex-col items-center">
                 <div className="text-negative my-auto text-center text-base">{error}</div>
