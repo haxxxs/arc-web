@@ -52,7 +52,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
         <div className="flex w-full items-center gap-3">
           {fromAsset && (
             <AssetIcon
-              className="h-12 w-12 rounded-full"
+              className="h-[46px] w-[46px] rounded-full"
               image={fromAsset.meta?.image}
               imageData={fromAsset.meta?.imageData}
             />
@@ -76,7 +76,7 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       <Box className="my-0 py-3 pl-5 pr-4">
         <div className="flex w-full items-center gap-3">
           <AssetIcon
-            className="h-12 w-12 rounded-full"
+            className="h-[46px] w-[46px] rounded-full"
             image={toAsset?.meta?.image}
             imageData={toAsset?.meta?.imageData}
           />
