@@ -72,8 +72,8 @@ export const useAssetsModal = () => {
         assets={filteredAssets}
         isOpen={isOpen}
         nfts={initData?.nfts}
-        title={initData?.title}
         showResetButton={initData?.showResetButton}
+        title={initData?.title}
         onAssetSelect={onAssetSelect}
         onClose={closeModal}
         onNFTSelect={onNFTSelect}
