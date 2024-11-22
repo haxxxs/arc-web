@@ -72,6 +72,14 @@ export interface CreateOrderRequestQuery {
   toValue: number;
 }
 
+export interface OrderTxParams {
+  to: string;
+  body: string;
+  value: bigint;
+  mode: number;
+  bodyHash: string;
+}
+
 export interface CreateOrderDTO {
   type: MarketModeType;
   createdAt: string;
@@ -82,14 +90,6 @@ export interface CreateOrderDTO {
   fromAsset: CoinDTO;
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
-}
-
-export interface OrderTxParams {
-  to: string;
-  body: string;
-  value: bigint;
-  mode: number;
-  bodyHash: string;
 }
 
 export interface MyOrder extends MarketOrderDTO {

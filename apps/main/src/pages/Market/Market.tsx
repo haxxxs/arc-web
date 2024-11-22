@@ -13,7 +13,6 @@ import { MainPage } from "@arc/ui/features/market/main-page";
 import { useCancelOrderMutation } from "@/api/market/useCancelOrderMutation";
 import { useMyOrders } from "@/api/market/useMyOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
@@ -29,8 +28,7 @@ export const Market: React.FC = () => {
   const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
   const { data: myOrders, isLoading, isPending, refetch: refetchMyOrders } = useMyOrders(ordersListType);
   const haptic = useHapticFeedback();
-  const { sendTransaction } = useTransaction();
-  const { PincodeModalComponent } = usePincodeModal();
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
   const { mutateAsync: cancelOrderApi } = useCancelOrderMutation();
 
   const handleCopyAddress = useCallback((uuid: string) => {
@@ -55,24 +53,29 @@ export const Market: React.FC = () => {
     setOrdersListType(k);
   };
 
-  const onOrderCancel = useCallback((uuid: string) => {
-    popup
-      .open({
-        message: t("cancel-popup-message"),
-        buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("cancel-confirm") }],
-      })
-      .then((buttonId) => {
-        if (buttonId === "confirm") {
-          sendCancelTransaction(uuid);
-        }
-      });
-  }, []);
-
   const sendCancelTransaction = async (uuid: string) => {
     const tx = await cancelOrderApi(uuid);
     await sendTransaction(tx);
     refetchMyOrders();
   };
+
+  const onOrderCancel = useCallback((uuid: string) => {
+    console.log("isTma", isTma);
+    if (!isTma) {
+      popup
+        .open({
+          message: t("MARKET.POPUP.CANCEL_MESSAGE"),
+          buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("MARKET.POPUP.CONFIRM") }],
+        })
+        .then((buttonId) => {
+          if (buttonId === "confirm") {
+            sendCancelTransaction(uuid);
+          }
+        });
+    } else {
+      sendCancelTransaction(uuid);
+    }
+  }, []);
 
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {

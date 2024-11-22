@@ -54,18 +54,20 @@ export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLoc
         {statusInfo[order.status]?.icon}
       </div>
     )}
-    {order.status === OrderStatus.ACTIVE || order.status === OrderStatus.CREATED ? (
-      !isLocked ? (
-        <button className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50" onClick={onCancel}>
-          Cancel
-        </button>
-      ) : (
-        <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
-          {`${timerData[0]}:${String(timerData[1]).padStart(2, "0")}`}
-        </div>
-      )
-    ) : (
-      ""
-    )}
+    {order.status === OrderStatus.ACTIVE || order.status === OrderStatus.CREATED
+      ? (!isLocked && (
+          <button
+            className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
+            type="button"
+            onClick={onCancel}
+          >
+            Cancel
+          </button>
+        )) || (
+          <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
+            {`${timerData[0]}:${String(timerData[1]).padStart(2, "0")}`}
+          </div>
+        )
+      : null}
   </>
 );

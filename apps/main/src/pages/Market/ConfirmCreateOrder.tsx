@@ -1,6 +1,7 @@
 import type { CreateOrderRequestQuery, MarketModeType } from "@/api/market/useMyOrders";
 
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -12,7 +13,6 @@ import { useCreateOrderMutation } from "@/api/market/useCreateOrderMutation";
 import { orderDataAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
@@ -28,8 +28,7 @@ export const ConfirmCreateOrder: React.FC = () => {
   const { fromAsset, toAsset, fromValue, toValue, type: orderMode } = useAtomValue(orderDataAtom);
   const { mutateAsync: confirmOrder } = useCreateOrderMutation();
 
-  const { sendTransaction } = useTransaction();
-  const { PincodeModalComponent } = usePincodeModal();
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
 
   const [isShowMainButton, setIsShowMainButton] = useState(true);
 
@@ -47,13 +46,16 @@ export const ConfirmCreateOrder: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (![fromAsset, toAsset, fromValue, toValue, orderMode].every((item) => !!item)) {
+    if ([fromAsset, toAsset, fromValue, toValue, orderMode].some((item) => !item)) {
       navigate(MarketRoute.create);
     }
-  }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
+  }, [fromAsset, toAsset, fromValue, toValue, orderMode, navigate]);
 
   const onConfirmClick = async () => {
     setIsShowMainButton(false);
+    if (!fromAsset || !toAsset) {
+      return;
+    }
     const _fromAsset = orderMode === MarketMode.BUY ? toAsset : fromAsset;
     const _toAsset = orderMode === MarketMode.BUY ? fromAsset : toAsset;
     const _fromValue = orderMode === MarketMode.BUY ? toValue : fromValue;
@@ -61,15 +63,23 @@ export const ConfirmCreateOrder: React.FC = () => {
 
     const data: CreateOrderRequestQuery = {
       type: orderMode as MarketModeType,
-      fromAsset: { type: _fromAsset?.type as string, address: _fromAsset?.meta?.address as string },
-      toAsset: { type: _toAsset?.type as string, address: _toAsset?.meta?.address as string },
+      fromAsset: { type: _fromAsset.type, address: _fromAsset.meta?.address || "" },
+      toAsset: { type: _toAsset.type, address: _toAsset.meta?.address || "" },
       fromValue: Number(_fromValue),
       toValue: Number(_toValue),
     };
 
-    const order = await confirmOrder(data);
-    await sendTransaction(order?.rawTxn);
-    navigate(MarketRoute.index, { replace: true });
+    const orderPromise = confirmOrder(data);
+    toast
+      .promise(orderPromise, {
+        loading: t("MARKET.ORDER_CONFIRM.LOADING"),
+        error: t("MARKET.ORDER_CONFIRM.ERROR"),
+        success: t("MARKET.ORDER_CONFIRM.SUCCESS"),
+      })
+      .then((order) => sendTransaction(order?.rawTxn))
+      .finally(() => {
+        navigate(MarketRoute.index, { replace: true });
+      });
   };
 
   return (
