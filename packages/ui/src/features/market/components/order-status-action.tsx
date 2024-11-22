@@ -19,21 +19,18 @@ export const OrderStatusAction: React.FC<OrderStatusActionProps> = ({
     return null;
   }
 
-  return (
-    <>
-      {isCancelable && !isLocked ? (
-        <button
-          className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
-          disabled={isDisabled}
-          onClick={onCancel}
-        >
-          Cancel
-        </button>
-      ) : (
-        <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
-          {isLocked ? `${timerData[0]}:${String(timerData[1]).padStart(2, "0")}` : "Ready"}
-        </div>
-      )}
-    </>
+  return !isLocked ? (
+    <button
+      className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
+      disabled={isDisabled}
+      type="button"
+      onClick={onCancel}
+    >
+      Cancel
+    </button>
+  ) : (
+    <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
+      {isLocked ? `${timerData[0]}:${String(timerData[1]).padStart(2, "0")}` : "Ready"}
+    </div>
   );
 };

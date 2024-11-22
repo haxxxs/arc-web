@@ -34,7 +34,7 @@ export const CreateOrder: React.FC = () => {
   const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
   const [fromValue, setFromValue] = useState<string>("");
   const [toValue, setToValue] = useState<string>("");
-  const { data: assetsData, isLoading: isAssetsLoading } = useAssets();
+  const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
   const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
   const assetsModal = useAssetsModal();
   const [{ fromAsset, toAsset }, setOrderAtom] = useAtom(createOrderAtom);
@@ -46,11 +46,11 @@ export const CreateOrder: React.FC = () => {
     if (!isLoading) {
       const walletInfoAssets = walletsInfo?.wallets[walletsInfo.currentWallet]?.assets || [];
       const _walletAssets = walletInfoAssets.filter((wAsset) =>
-        assetsData?.assets.find((asset) => asset.meta?.address === wAsset.meta?.address),
+        marketSupportedAssets?.assets.find((asset) => asset.meta?.address === wAsset.meta?.address),
       );
       setWalletAssets(_walletAssets);
     }
-  }, [isLoading, assetsData, walletsInfo]);
+  }, [isLoading, marketSupportedAssets, walletsInfo]);
 
   useEffect(() => {
     showMenu(false);
@@ -61,8 +61,8 @@ export const CreateOrder: React.FC = () => {
   }, [showMenu]);
 
   const syncedAssetsData = useMemo(() => {
-    if (walletAssets && assetsData) {
-      const assets = assetsData.assets.map((asset) => {
+    if (walletAssets && marketSupportedAssets) {
+      const assets = marketSupportedAssets.assets.map((asset) => {
         const walletAsset = walletAssets.find((wAsset) => wAsset.meta?.address === asset.meta?.address);
         if (walletAsset) {
           return {
@@ -80,8 +80,8 @@ export const CreateOrder: React.FC = () => {
       });
       return assets;
     }
-    return assetsData?.assets;
-  }, [walletAssets, assetsData]);
+    return marketSupportedAssets?.assets;
+  }, [walletAssets, marketSupportedAssets]);
 
   useEffect(() => {
     if (!isLoading && walletAssets && syncedAssetsData) {
@@ -139,9 +139,9 @@ export const CreateOrder: React.FC = () => {
   }, [orderMode, syncedAssetsData, walletAssets]);
 
   const onToAssetClick = useCallback(() => {
-    if (walletAssets && assetsData?.assets) {
+    if (walletAssets && marketSupportedAssets?.assets) {
       showAssetsModal(
-        orderMode === MarketMode.SELL ? assetsData.assets : walletAssets,
+        orderMode === MarketMode.SELL ? marketSupportedAssets.assets : walletAssets,
         assetLabels[orderMode]["receive-asset"],
         (asset) => {
           setOrderAtom({ toAsset: asset });
@@ -149,7 +149,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [orderMode, assetsData, walletAssets]);
+  }, [orderMode, marketSupportedAssets, walletAssets]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);

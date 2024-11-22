@@ -62,7 +62,10 @@
       "GAS": "Gas",
       "COMMISSION": "Commission",
       "LOCK_TIME": "Order Lock Cancel Time",
-      "MINUTES_SHORT": "{{minutes}} min"
+      "MINUTES_SHORT": "{{minutes}} min",
+      "LOADING": "Generating...",
+      "SUCCESS": "Generated!",
+      "ERROR": "Error, can't generate"
     },
     "ORDER": {
       "USERNAME": "Username",
@@ -72,6 +75,10 @@
       "CREATE": "Create an Order",
       "WANT_TO": "I want to",
       "YOUR_BALANCE": "Your Balance"
+    },
+    "POPUP": {
+      "CANCEL_MESSAGE": "Are you sure want to cancel order?",
+      "CONFIRM": "Confirm"
     }
   },
 
