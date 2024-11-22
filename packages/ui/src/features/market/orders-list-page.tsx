@@ -8,7 +8,7 @@ import { List } from "@/primitives/list";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
-import { OrderStatus } from "./types";
+import { MarketMode, OrderStatus } from "./types";
 
 interface OrdersListTextData {
   pageTitle: string;
@@ -51,7 +51,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   translate,
 }) => (
   <div className="flex flex-col gap-4">
-    <div className="text-title-1">{textData?.pageTitle}</div>
+    <div className="text-title-1 font-medium">{textData?.pageTitle}</div>
     <div className="flex items-stretch gap-2">
       <OrderFilter
         className="my-0 text-nowrap"
@@ -67,7 +67,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
         withIcon
         onClick={givingAssetHandler}
       />
-      <OrderFilter className="min-w-17 my-0 w-fit pr-3" title={translate("MARKET.ORDERS_LIST.AMOUNT")}>
+      <OrderFilter className="my-0 pr-3" title={translate("MARKET.ORDERS_LIST.AMOUNT")}>
         <div className="flex items-end gap-1">
           <button
             className="relative flex min-w-5 max-w-44 items-stretch justify-stretch overflow-hidden overflow-x-auto"
@@ -100,7 +100,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                   />
                 </div>
                 <div className="flex grow flex-col">
-                  {mode === "buy" && (
+                  {mode === MarketMode.BUY && (
                     <>
                       <div className="flex items-center gap-1 text-sm">
                         <PlusIcon className="stroke-current" />
@@ -118,7 +118,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                       </div>
                     </>
                   )}
-                  {mode === "sell" && (
+                  {mode === MarketMode.SELL && (
                     <>
                       <div className="flex items-center gap-1 text-sm">
                         <MinusIcon className="h-3 w-3 stroke-current" />
@@ -138,7 +138,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                   )}
                 </div>
                 <button
-                  className="bg-accent rounded-2xl px-4 py-1 text-white disabled:opacity-50"
+                  className="bg-accent text-headline rounded-2xl px-4 py-1 text-white disabled:opacity-50"
                   disabled={order.status !== OrderStatus.ACTIVE}
                   type="button"
                   onClick={() => orderClickHandler(order)}

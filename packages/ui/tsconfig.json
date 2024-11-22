@@ -7,6 +7,6 @@
       "@arc/*": ["packages/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx", "**/*.js", ".storybook/**/*"],
+  "include": ["**/*.ts", "**/*.tsx", "**/*.js", ".storybook/**/*", "../../apps/main/src/hooks/useInfinityScroll.tsx"],
   "exclude": ["node_modules", "dist", "storybook-static"]
 }

@@ -1,3 +1,7 @@
+/* eslint-disable import/order */
+
+import type { MarketOrderDTO, MarketOrdersDTO } from "./useMyOrders";
+
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
@@ -6,7 +10,6 @@ import { authTokenAtom } from "@/atoms/user";
 import { ORDERS_LIST_PAGE_SIZE } from "@/constants/market";
 
 import marketAxiosInstance from ".";
-import { MarketOrderDTO, MarketOrdersDTO } from "./useMyOrders";
 
 export const useInfinityOrders = (orderType: string = "buy") => {
   const authToken = useAtomValue(authTokenAtom);
@@ -22,7 +25,7 @@ export const useInfinityOrders = (orderType: string = "buy") => {
         params: {
           from_asset: queryParams.fromAsset?.type === "ton" ? "ton" : queryParams.fromAsset?.meta?.address,
           to_asset: queryParams.toAsset?.type === "ton" ? "ton" : queryParams.toAsset?.meta?.address,
-          from_amount: !!queryParams.fromValue ? queryParams.fromValue : undefined,
+          from_amount: Number(queryParams.fromValue) ? queryParams.fromValue : undefined,
           page: pageParam,
           size: ORDERS_LIST_PAGE_SIZE,
         },
@@ -54,7 +57,6 @@ export const useInfinityOrders = (orderType: string = "buy") => {
       if (nextPage <= pages) {
         return nextPage;
       }
-      return;
     },
   });
 };

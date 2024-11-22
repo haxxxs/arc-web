@@ -6,23 +6,23 @@ import { Section } from "@/primitives/section";
 
 interface OrderAssetSectionProps {
   isFromAsset?: boolean;
-  title: string;
+  title?: string;
   children: React.ReactNode;
+  className?: string;
 }
 
-export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({ isFromAsset, title, children }) => {
-  return (
-    <Section
-      leftIcon={
-        isFromAsset ? (
-          <SendSquare2Icon className="stroke-accent fill-icon-fill" />
-        ) : (
-          <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
-        )
-      }
-      title={title}
-    >
-      {children}
-    </Section>
-  );
-};
+export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({ isFromAsset, title, children, className }) => (
+  <Section
+    className={className}
+    leftIcon={
+      isFromAsset ? (
+        <SendSquare2Icon className="stroke-accent fill-icon-fill" />
+      ) : (
+        <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
+      )
+    }
+    title={title}
+  >
+    {children}
+  </Section>
+);

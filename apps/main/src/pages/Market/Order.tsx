@@ -1,4 +1,7 @@
+import type { MarketModeType, MarketOrderDTO } from "@/api/market/useMyOrders";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
+import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -7,7 +10,6 @@ import { useSetAtom } from "jotai";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
-import { MarketModeType, MarketOrderDTO } from "@/api/market/useMyOrders";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { MarketRoute } from "@/constants/routes";
@@ -55,15 +57,23 @@ export const Order: React.FC = () => {
           };
     }
     return {};
-  }, [mode]);
+  }, [mode, t]);
 
   const onConfirmClick = useCallback(async () => {
     if (order) {
-      const txData = await executeOrder(order.uuid);
-      await sendTransaction(txData);
-      navigate(MarketRoute.index, { replace: true });
+      const executePromise = executeOrder(order.uuid);
+      toast
+        .promise(executePromise, {
+          loading: t("MARKET.ORDER.EXECUTE.LOADING"),
+          success: t("MARKET.ORDER.EXECUTE.SUCCESS"),
+          error: t("MARKET.ORDER.EXECUTE.ERROR"),
+        })
+        .then((txData) => sendTransaction(txData))
+        .finally(() => {
+          navigate(MarketRoute.index, { replace: true });
+        });
     }
-  }, [order]);
+  }, [order, executeOrder, t, sendTransaction, navigate]);
 
   if (!order || !mode) {
     return null;
@@ -71,7 +81,7 @@ export const Order: React.FC = () => {
 
   return (
     <ShowMainButton hidden={false} title={t("MARKET.CONFIRM")} onClick={onConfirmClick}>
-      <OrderPage translate={t} formatTokenValue={formatTokenValue} textData={textData} order={order} mode={mode} />
+      <OrderPage formatTokenValue={formatTokenValue} mode={mode} order={order} textData={textData} translate={t} />
     </ShowMainButton>
   );
 };

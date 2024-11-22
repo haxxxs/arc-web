@@ -92,22 +92,22 @@ export const CreateOrder: React.FC = () => {
   }, [isLoading, walletAssets, syncedAssetsData, setOrderAtom]);
 
   const orderTypes = [
-    { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: MarketMode.BUY },
-    { label: t("MARKET.TYPE.SELL", { defaultValue: "Sell" }), value: MarketMode.SELL },
+    { label: t("MARKET.TYPE.BUY"), value: MarketMode.BUY },
+    { label: t("MARKET.TYPE.SELL"), value: MarketMode.SELL },
   ];
 
   const assetLabels = {
     sell: {
-      "sell-asset": t("MARKET.SELL-ASSET", { defaultValue: "Sell Asset" }),
-      "receive-asset": t("MARKET.RECEIVE-ASSET", { defaultValue: "Receive Asset" }),
-      "sell-amount": t("MARKET.SELL-AMOUNT", { defaultValue: "Sell Amount" }),
-      "receive-amount": t("MARKET.RECEIVE-AMOUNT", { defaultValue: "Receive Amount" }),
+      "sell-asset": t("MARKET.ORDER.SELL_ASSET"),
+      "receive-asset": t("MARKET.ORDER.RECEIVE_ASSET"),
+      "sell-amount": t("MARKET.ORDER.SELL_AMOUNT"),
+      "receive-amount": t("MARKET.ORDER.RECEIVE_AMOUNT"),
     },
     buy: {
-      "sell-asset": t("MARKET.BUY-ASSET", { defaultValue: "Buy Asset" }),
-      "receive-asset": t("MARKET.GIVEN-ASSET", { defaultValue: "Given Asset" }),
-      "sell-amount": t("MARKET.PURCHASE-AMOUNT", { defaultValue: "Purchase Amount" }),
-      "receive-amount": t("MARKET-GIVEN-AMOUNT", { defaultValue: "Given Amount" }),
+      "sell-asset": t("MARKET.ORDER.BUY_ASSET"),
+      "receive-asset": t("MARKET.ORDER.GIVEN_ASSET"),
+      "sell-amount": t("MARKET.ORDER.PURCHASE_AMOUNT"),
+      "receive-amount": t("MARKET.ORDER.GIVEN_AMOUNT"),
     },
   };
 

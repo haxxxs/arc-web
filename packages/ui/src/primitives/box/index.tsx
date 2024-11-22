@@ -1,4 +1,6 @@
-import React, { HTMLAttributes } from "react";
+import type { HTMLAttributes } from "react";
+
+import React from "react";
 
 import { cn } from "@/utils/cn";
 

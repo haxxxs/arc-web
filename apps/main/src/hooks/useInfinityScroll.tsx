@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
-import { LoaderIcon } from "@/assets/icons/loader";
+import { LoaderIcon } from "@arc/ui/icons/loader";
 
 interface InfinityScrollParams {
   hasNextPage: boolean;
@@ -11,6 +11,7 @@ interface InfinityScrollParams {
 export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPage }: InfinityScrollParams) => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
+  // eslint-disable-next-line no-undef
   const handleObserver: IntersectionObserverCallback = useCallback(
     (entries) => {
       const target = entries[0];
@@ -34,7 +35,7 @@ export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPa
         observer.disconnect();
       };
     }
-    return;
+    return undefined;
   }, [handleObserver]);
 
   return {

@@ -74,11 +74,28 @@
       "GAS": "Gas",
       "CREATE": "Create an Order",
       "WANT_TO": "I want to",
-      "YOUR_BALANCE": "Your Balance"
+      "YOUR_BALANCE": "Your Balance",
+      "SELL_ASSET": "Sell Asset",
+      "RECEIVE_ASSET": "Receive Asset",
+      "SELL_AMOUNT": "Sell Amount",
+      "RECEIVE_AMOUNT": "Receive Amount",
+      "BUY_ASSET": "Buy Asset",
+      "GIVEN_ASSET": "Given Asset",
+      "PURCHASE_AMOUNT": "Purchase Amount",
+      "GIVEN_AMOUNT": "Given Amount",
+      "EXECUTE": {
+        "LOADING": "Executing...",
+        "SUCCESS": "Executed!",
+        "ERROR": "Error, can't execute"
+      }
     },
     "POPUP": {
       "CANCEL_MESSAGE": "Are you sure want to cancel order?",
       "CONFIRM": "Confirm"
+    },
+    "TYPE": {
+      "BUY": "Buy",
+      "SELL": "Sell"
     }
   },
 

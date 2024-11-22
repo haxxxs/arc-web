@@ -8,12 +8,12 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useAtom } from "jotai";
 
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
-import { useInfinityScroll } from "@arc/ui/hooks/useInfinityScroll";
 
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { createOrdersQueryParamsAtom } from "@/atoms/market";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { TokenAmountInput } from "../Send/EnterAmount";
@@ -144,7 +144,7 @@ export const OrdersList = () => {
         <TokenAmountInput
           className="text-text w-full border-none bg-transparent p-0 text-left text-base outline-none"
           disableStyle
-          value={fromValue as string}
+          value={`${fromValue}`}
           onChange={amountChangeHandler}
         />
       }
