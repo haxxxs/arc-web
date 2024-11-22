@@ -16,7 +16,7 @@ export const useWalletTotalBalance = (walletAddress: string | undefined) => {
       queryResults.map((assetQuery, index) => {
         if (assetQuery.isSuccess && assetQuery.data) {
           const assetPrice = assetQuery.data.asset.dex_price_usd || assetQuery.data.asset.third_party_price_usd || 0;
-          const assetBalanceInNano = assetsData?.[index]?.balance as string;
+          const assetBalanceInNano = assetsData?.[index]?.balance;
           const balanceInUnits = formatFromNano(assetBalanceInNano, assetQuery.data.asset.decimals);
           const amountInDollars = Number(balanceInUnits) * Number(assetPrice);
           return amountInDollars;
