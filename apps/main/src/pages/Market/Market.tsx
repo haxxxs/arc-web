@@ -60,7 +60,6 @@ export const Market: React.FC = () => {
   };
 
   const onOrderCancel = useCallback((uuid: string) => {
-    console.log("isTma", isTma);
     if (!isTma) {
       popup
         .open({

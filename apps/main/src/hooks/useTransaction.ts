@@ -34,9 +34,7 @@ export const useTransaction = () => {
       }
 
       try {
-        console.log("before mnemonics");
         const mnemonics = await promptPincode("decode");
-        console.log("mnemonics", mnemonics);
         if (mnemonics) {
           const promise = send.mutateAsync({
             publicKey: activeWallet.publicKey,
