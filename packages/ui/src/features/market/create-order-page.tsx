@@ -101,7 +101,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
-              className="h-12 w-12 rounded-full"
+              className="h-[46px] w-[46px] rounded-full"
               image={fromAsset?.meta?.image}
               imageData={fromAsset?.meta?.imageData}
             />
@@ -127,7 +127,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
             <AssetIcon
-              className="h-12 w-12 rounded-full"
+              className="h-[46px] w-[46px] rounded-full"
               image={toAsset?.meta?.image}
               imageData={toAsset?.meta?.imageData}
             />

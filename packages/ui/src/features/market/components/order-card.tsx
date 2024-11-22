@@ -34,7 +34,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
   );
 
   return (
-    <Box className="mb-1 mt-2 py-4">
+    <Box className="my-2 py-3">
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="flex grow items-center justify-between">
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
@@ -61,7 +61,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           />
 
           <OrderAsset
-            icon={<MinusIcon className="stroke-text h-3 w-3" />}
+            icon={<MinusIcon className="fill-text stroke-text h-3 w-3" />}
             image={order.fromAsset.meta?.image}
             imageData={order.fromAsset.meta?.imageData}
             name={order.fromAsset.meta?.name}

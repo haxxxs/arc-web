@@ -24,7 +24,7 @@ export const CreateOrderSkeleton = () => (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Skeleton className="h-12 w-12" rounded="full" />
+              <Skeleton className="h-[46px] w-[46px]" rounded="full" />
               <Skeleton className="w-24" rounded="md" size="title-2" />
             </div>
             <Skeleton className="w-12" rounded="md" size="title-2" />
@@ -41,7 +41,7 @@ export const CreateOrderSkeleton = () => (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Skeleton className="h-12 w-12" rounded="full" />
+              <Skeleton className="h-[46px] w-[46px]" rounded="full" />
               <Skeleton className="w-24" rounded="md" size="title-2" />
             </div>
             <Skeleton className="w-12" rounded="md" size="title-2" />
