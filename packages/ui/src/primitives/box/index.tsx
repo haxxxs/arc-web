@@ -7,4 +7,6 @@ interface BoxProps {
   children?: React.ReactNode;
 }
 
-export const Box: React.FC<BoxProps> = ({ className, children }) => <div className={cn("bg-background-secondary my-2 rounded-2xl", className)}>{children}</div>;
+export const Box: React.FC<BoxProps> = ({ className, children }) => (
+  <div className={cn("bg-background-secondary my-2 rounded-2xl", className)}>{children}</div>
+);

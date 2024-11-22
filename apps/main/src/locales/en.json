@@ -30,5 +30,42 @@
     "INVALID_CLIPBOARD": "Clipboard does not contain 24 words",
     "COMPLETED": "Registration is сompleted",
     "LETSGO": "Let's go"
+  },
+
+  "MARKET": {
+    "ORDER": {
+      "CREATE": "Create an Order",
+      "WANT_TO": "I want to",
+      "YOUR_BALANCE": "Your Balance"
+    },
+    "CREATE_AD": "Create Ad",
+    "ORDER_CONFIRM": {
+      "YOU_SELL": "You Sell",
+      "YOU_BUY": "You Buy",
+      "YOU_GIVE": "You Give",
+      "YOU_RECEIVE": "You Receive",
+      "INFO": "Info",
+      "GAS": "Gas",
+      "COMMISSION": "Commission",
+      "LOCK_TIME": "Order Lock Cancel Time",
+      "MINUTES_SHORT": "{{minutes}} min",
+      "LOADING": "Generating...",
+      "SUCCESS": "Generated!",
+      "ERROR": "Error, can't generate"
+    },
+    "POPUP": {
+      "CANCEL_MESSAGE": "Are you sure want to cancel order?",
+      "CONFIRM": "Confirm"
+    }
+  },
+
+  "TRANSACTION": {
+    "TOAST": {
+      "LOADING": "Sending transaction",
+      "SUCCESS": "Transaction sent successfully",
+      "ERROR": "Transaction failed. Please try again",
+      "CANCEL": "You are cancelling the transaction",
+      "NO_WALLET_CONNECTED": "No wallet connected"
+    }
   }
 }

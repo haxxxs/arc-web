@@ -12,8 +12,9 @@ import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 
 import { OrderCard } from "./components/order-card";
-import { MyOrder } from "./types";
+import { type MyOrder } from "./types";
 
+type DropdownFilterKeyType = "active" | "history";
 interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
@@ -21,13 +22,12 @@ interface MainPageProps {
   onOrderCreate: () => void;
   onHistoryChange: (k: "active" | "history") => void;
   onUUIDCopy: (uuid: string) => void;
+  onOrderCancel: (uuid: string) => void;
   ordersListType: DropdownFilterKeyType;
   orders: MyOrder[];
   isLoading: boolean;
   isPending: boolean;
 }
-
-type DropdownFilterKeyType = "active" | "history";
 
 const historyDropdownData = [
   { key: "active", value: "Active" },
@@ -41,6 +41,7 @@ export const MainPage: React.FC<MainPageProps> = ({
   onOrderCreate,
   onHistoryChange,
   onUUIDCopy,
+  onOrderCancel,
   ordersListType,
   orders,
   isLoading,
@@ -114,14 +115,14 @@ export const MainPage: React.FC<MainPageProps> = ({
           </Dropdown>
         </div>
         {(isLoading || isPending) && <Box className="animate-pulse px-3 py-20" />}
-        {!orders?.length && (
+        {!orders?.length && !isLoading && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
             Your orders will apear here
           </Box>
         )}
         {!!orders?.length &&
           orders.map((order) => (
-            <OrderCard key={order.uuid} order={order} onCancel={() => {}} onUUIDCopy={onUUIDCopy} />
+            <OrderCard key={order.uuid} order={order} onCancel={onOrderCancel} onUUIDCopy={onUUIDCopy} />
           ))}
       </section>
     </>

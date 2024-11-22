@@ -1,3 +1,4 @@
+import type { MouseEventHandler } from "react";
 import type { MyOrder } from "../types";
 
 import React, { useMemo } from "react";
@@ -22,13 +23,18 @@ interface OrderCardProps {
 export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy }) => {
   const { time, timerData } = useOrderCancelCountdown(order.remainingTime);
 
+  const onOrderCancel: MouseEventHandler<HTMLButtonElement> = (e) => {
+    e.stopPropagation();
+    onCancel(order.uuid);
+  };
+
   const partialUUID = useMemo(
     () => (order.uuid.includes("-") ? order.uuid.split("-")[0] : order.uuid.slice(0, 8)),
     [order.uuid],
   );
 
   return (
-    <Box className="mb-1 mt-2 py-4">
+    <Box className="my-2 py-3">
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="flex grow items-center justify-between">
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
@@ -39,12 +45,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             </div>
           </div>
           <div>
-            <StatusLabel
-              isLocked={time > 0}
-              order={order}
-              timerData={timerData}
-              onCancel={() => onCancel(order.uuid)}
-            />
+            <StatusLabel isLocked={time > 0} order={order} timerData={timerData} onCancel={onOrderCancel} />
           </div>
         </div>
       </div>
@@ -60,7 +61,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           />
 
           <OrderAsset
-            icon={<MinusIcon className="stroke-text" />}
+            icon={<MinusIcon className="fill-text stroke-text h-3 w-3" />}
             image={order.fromAsset.meta?.image}
             imageData={order.fromAsset.meta?.imageData}
             name={order.fromAsset.meta?.name}

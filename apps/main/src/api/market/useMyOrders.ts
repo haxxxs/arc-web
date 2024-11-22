@@ -1,12 +1,10 @@
-import type { Address } from "@ton/core";
-
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
-import { CoinDTO } from "../architecton/useWalletsInfo";
+import { type CoinDTO } from "../architecton/useWalletsInfo";
 
 const MarketMode = {
   SELL: "sell",
@@ -74,6 +72,14 @@ export interface CreateOrderRequestQuery {
   toValue: number;
 }
 
+export interface OrderTxParams {
+  to: string;
+  body: string;
+  value: bigint;
+  mode: number;
+  bodyHash: string;
+}
+
 export interface CreateOrderDTO {
   type: MarketModeType;
   createdAt: string;
@@ -84,14 +90,6 @@ export interface CreateOrderDTO {
   fromAsset: CoinDTO;
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
-}
-
-export interface OrderTxParams {
-  to: Address;
-  body: string;
-  value: bigint;
-  mode: number;
-  bodyHash: string;
 }
 
 export interface MyOrder extends MarketOrderDTO {
