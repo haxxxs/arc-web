@@ -5,32 +5,45 @@ import type { MarketOrderDTO, MarketOrdersDTO } from "./useMyOrders";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { ordersQueryParamsAtom } from "@/atoms/market";
 import { authTokenAtom } from "@/atoms/user";
 import { ORDERS_LIST_PAGE_SIZE } from "@/constants/market";
+import { isNativeAddress } from "@/utils/isNativeAddress";
 
 import marketAxiosInstance from ".";
 
-export const useInfinityOrders = (orderType: string = "buy") => {
+export const useInfinityOrders = ({
+  orderType = undefined,
+  fromAsset = null,
+  toAsset = null,
+  fromAmount = "",
+}: {
+  orderType?: string;
+  fromAsset?: string | null;
+  toAsset?: string | null;
+  fromAmount?: string;
+}) => {
   const authToken = useAtomValue(authTokenAtom);
-  const queryParams = useAtomValue(ordersQueryParamsAtom);
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["orders-list", authToken, orderType, queryParams],
+    queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
       }
+
       const response = await marketAxiosInstance.get<MarketOrdersDTO>("/orders/all", {
         params: {
-          from_asset: queryParams.fromAsset?.type === "ton" ? "ton" : queryParams.fromAsset?.meta?.address,
-          to_asset: queryParams.toAsset?.type === "ton" ? "ton" : queryParams.toAsset?.meta?.address,
-          from_amount: Number(queryParams.fromValue) ? queryParams.fromValue : undefined,
+          order_type: orderType,
+          from_asset: isNativeAddress(fromAsset) ? "ton" : fromAsset,
+          to_asset: isNativeAddress(toAsset) ? "ton" : toAsset,
+          from_amount: Number(fromAmount) ? fromAmount : undefined,
           page: pageParam,
           size: ORDERS_LIST_PAGE_SIZE,
         },
       });
+
       let transformedOrders: MarketOrderDTO[] = [];
+
       if (orderType === "sell") {
         response.data.items.reduce((acc, currentOrder: MarketOrderDTO) => {
           acc.push({
@@ -52,11 +65,15 @@ export const useInfinityOrders = (orderType: string = "buy") => {
       if (!lastPage) {
         return;
       }
+
       const { page, pages } = lastPage;
+
       const nextPage = page + 1;
       if (nextPage <= pages) {
         return nextPage;
       }
+
+      return undefined;
     },
   });
 };

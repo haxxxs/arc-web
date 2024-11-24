@@ -6,12 +6,7 @@ import { authTokenAtom } from "@/atoms/user";
 import marketAxiosInstance from ".";
 import { type CoinDTO } from "../architecton/useWalletsInfo";
 
-const MarketMode = {
-  SELL: "sell",
-  BUY: "buy",
-} as const;
-
-export type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
+export type MarketModeType = "buy" | "sell";
 
 export const OrderStatus = {
   CREATED: "created",

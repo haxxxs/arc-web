@@ -14,7 +14,7 @@ interface OrderFilterProps {
 }
 
 export const OrderFilter: React.FC<OrderFilterProps> = ({ title, value, onClick, withIcon, className, children }) => (
-  <Box className={cn("py-2 pl-3 pr-1", className)} onClick={onClick}>
+  <Box className={cn("pb-1 pl-3 pr-2 pt-1.5", className)} onClick={onClick}>
     <div className="flex items-center gap-2">
       <div className="flex flex-col gap-0">
         <div className="text-text-secondary text-caption-3">{title}</div>
@@ -24,7 +24,7 @@ export const OrderFilter: React.FC<OrderFilterProps> = ({ title, value, onClick,
         </div>
       </div>
       {withIcon && (
-        <div className="p2p-filter__block_icon">
+        <div>
           <ArrowDropdownIcon className="stroke-current" />
         </div>
       )}

@@ -113,11 +113,11 @@ export const Market: React.FC = () => {
         isPending={isPending}
         orders={orders}
         ordersListType={ordersListType}
-        onBuyClick={() => navigate(MarketRoute.list, { state: { mode: "buy" } })}
+        onBuyClick={() => navigate(`${MarketRoute.list}?mode=buy`)}
         onHistoryChange={onHistoryChange}
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
-        onSellClick={() => navigate(MarketRoute.list, { state: { mode: "sell" } })}
+        onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
         onSupportLinkClick={onSupportLinkClick}
         onUUIDCopy={handleCopyAddress}
       />

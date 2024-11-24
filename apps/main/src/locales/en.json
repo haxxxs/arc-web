@@ -84,9 +84,9 @@
       "PURCHASE_AMOUNT": "Purchase Amount",
       "GIVEN_AMOUNT": "Given Amount",
       "EXECUTE": {
-        "LOADING": "Executing...",
-        "SUCCESS": "Executed!",
-        "ERROR": "Error, can't execute"
+        "LOADING": "Order processing...",
+        "SUCCESS": "Transaction sent successfully",
+        "ERROR": "Transaction failed. Please try again"
       }
     },
     "POPUP": {

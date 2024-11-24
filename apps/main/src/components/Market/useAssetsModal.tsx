@@ -45,13 +45,10 @@ export const useAssetsModal = () => {
     [initData],
   );
 
-  const onNFTSelect = useCallback(
-    (nft: string) => {
-      setCurrentNFT(nft);
-      setIsOpen(false);
-    },
-    [initData],
-  );
+  const onNFTSelect = useCallback((nft: string) => {
+    setCurrentNFT(nft);
+    setIsOpen(false);
+  }, []);
 
   const data = useMemo(() => ({ currentAsset, currentNFT }), [currentAsset, currentNFT]);
 

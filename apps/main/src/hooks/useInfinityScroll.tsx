@@ -14,11 +14,11 @@ export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPa
   const handleObserver: IntersectionObserverCallback = useCallback(
     (entries) => {
       const target = entries[0];
-      if (target?.isIntersecting && hasNextPage) {
+      if (target?.isIntersecting && hasNextPage && !isFetchingNextPage) {
         fetchNextPage();
       }
     },
-    [fetchNextPage, hasNextPage],
+    [fetchNextPage, hasNextPage, isFetchingNextPage],
   );
 
   useEffect(() => {

@@ -1,6 +1,4 @@
-import type { MarketModeType, MarketOrderDTO } from "@/api/market/useMyOrders";
-
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -22,13 +20,15 @@ export const Order: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+
   const showMenu = useSetAtom(showMenuAtom);
+
   const { formatTokenValue } = useFormatter();
-  const { sendTransaction } = useTransaction();
+
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
   const { mutateAsync: executeOrder } = useExecuteOrderMutation();
 
-  const [mode, setMode] = useState<MarketModeType>();
-  const [order, setOrder] = useState<MarketOrderDTO | undefined>();
+  const { mode, order } = location.state;
 
   useEffect(() => {
     showMenu(false);
@@ -37,12 +37,6 @@ export const Order: React.FC = () => {
       showMenu(true);
     };
   }, [showMenu]);
-
-  useEffect(() => {
-    const { order, mode } = location.state;
-    setOrder(order);
-    setMode(mode);
-  }, []);
 
   const textData = useMemo(() => {
     if (mode) {
@@ -61,17 +55,21 @@ export const Order: React.FC = () => {
 
   const onConfirmClick = useCallback(async () => {
     if (order) {
-      const executePromise = executeOrder(order.uuid);
-      toast
-        .promise(executePromise, {
-          loading: t("MARKET.ORDER.EXECUTE.LOADING"),
-          success: t("MARKET.ORDER.EXECUTE.SUCCESS"),
-          error: t("MARKET.ORDER.EXECUTE.ERROR"),
-        })
-        .then((txData) => sendTransaction(txData))
-        .finally(() => {
-          navigate(MarketRoute.index, { replace: true });
-        });
+      try {
+        toast.loading(t("MARKET.ORDER.EXECUTE.LOADING"), { id: "execute-order" });
+
+        const txData = await executeOrder(order.uuid);
+
+        toast("Order has been reserved", { id: "execute-order" });
+
+        if (!txData) throw new Error("data is undefined");
+
+        await sendTransaction(txData);
+
+        navigate(MarketRoute.index, { replace: true });
+      } catch {
+        toast.error(t("MARKET.ORDER.EXECUTE.ERROR"), { id: "execute-order" });
+      }
     }
   }, [order, executeOrder, t, sendTransaction, navigate]);
 
@@ -82,6 +80,7 @@ export const Order: React.FC = () => {
   return (
     <ShowMainButton hidden={false} title={t("MARKET.CONFIRM")} onClick={onConfirmClick}>
       <OrderPage formatTokenValue={formatTokenValue} mode={mode} order={order} textData={textData} translate={t} />
+      {PincodeModalComponent}
     </ShowMainButton>
   );
 };

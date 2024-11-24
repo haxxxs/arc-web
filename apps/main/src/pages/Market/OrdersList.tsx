@@ -1,61 +1,76 @@
 import type { CoinDTO } from "@/api/architecton/useWalletsInfo";
 import type { MarketOrderDTO } from "@/api/market/useMyOrders";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import { useAtom } from "jotai";
+import { useQueryState } from "nuqs";
 
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
-import { createOrdersQueryParamsAtom } from "@/atoms/market";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { TokenAmountInput } from "../Send/EnterAmount";
 
-interface OrdersListTextData {
-  pageTitle: string;
-  primaryAssetLabel: string;
-  secondaryAssetLabel: string;
-  buttonText: string;
-  ownerLabel: string;
-  stats: string;
-}
-
 export const OrdersList = () => {
   const navigate = useNavigate();
-  const { state } = useLocation();
   const { t } = useTranslation();
   const { formatTokenValue } = useFormatter();
-  const { data: assetsData } = useAssets();
+  const { data: marketSupportedAssetsRaw } = useAssets();
   const assetsModal = useAssetsModal();
 
-  const [{ fromAsset, toAsset, fromValue }, setOrdersQueryParams] = useAtom(createOrdersQueryParamsAtom);
+  const marketSupportedAssets = useMemo(() => {
+    const assetsArray = marketSupportedAssetsRaw?.assets.map((asset) => {
+      if (asset.type === "ton") {
+        return { ...asset, meta: { ...asset.meta, address: NATIVE_TON_ADDRESS } };
+      }
 
-  const { data: orders, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityOrders(state.mode);
+      return asset;
+    });
+
+    return {
+      assets: assetsArray as CoinDTO[],
+      nfts: marketSupportedAssetsRaw?.nft,
+    };
+  }, [marketSupportedAssetsRaw]);
+
+  const [mode] = useQueryState("mode", {
+    defaultValue: "buy",
+  });
+
+  const [fromAsset, setFromAsset] = useQueryState<string | null>("fromAsset", {
+    defaultValue: null,
+    parse: (value) => value || null,
+  });
+
+  const [toAsset, setToAsset] = useQueryState<string | null>("toAsset", {
+    defaultValue: null,
+    parse: (value) => value || null,
+  });
+
+  const [fromAmount, setfromAmount] = useQueryState("fromAmount", {
+    defaultValue: "",
+    throttleMs: 340,
+  });
+
+  const {
+    data: orders,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfinityOrders({ orderType: mode, fromAsset, toAsset, fromAmount });
+
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
-  const [textData, setTextData] = useState<OrdersListTextData>();
-
-  useEffect(
-    () => () => {
-      setOrdersQueryParams({
-        fromAsset: undefined,
-        toAsset: undefined,
-        fromValue: "",
-      });
-    },
-    [setOrdersQueryParams],
-  );
-
-  useEffect(() => {
-    const _textData =
-      state.mode === "buy"
+  const textData = useMemo(
+    () =>
+      mode === "buy"
         ? {
             pageTitle: t("MARKET.ORDERS_LIST.BUYING"),
             primaryAssetLabel: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
@@ -71,93 +86,96 @@ export const OrdersList = () => {
             buttonText: t("MARKET.ORDERS_LIST.SELL"),
             ownerLabel: t("MARKET.ORDERS_LIST.BUYER"),
             stats: t("MARKET.ORDERS_LIST.STATS"),
-          };
-    setTextData(_textData);
-  }, [state.mode, t]);
+          },
+    [mode, t],
+  );
 
   const onFromAssetSelect = useCallback(
     (_fromAsset?: CoinDTO) => {
-      setOrdersQueryParams({ fromAsset: _fromAsset });
+      setFromAsset(_fromAsset?.meta?.address || null);
     },
-    [setOrdersQueryParams],
+    [setFromAsset],
   );
 
   const onToAssetSelect = useCallback(
     (_toAsset?: CoinDTO) => {
-      setOrdersQueryParams({ toAsset: _toAsset });
+      setToAsset(_toAsset?.meta?.address || null);
     },
-    [setOrdersQueryParams],
+    [setToAsset],
   );
 
-  const getAssetModalInitData = () => ({
-    assets: assetsData?.assets,
-    nfts: [],
-    title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
-    hidden: false,
-    showResetButton: true,
-  });
+  const assetModalInitData = useMemo(
+    () => ({
+      assets: marketSupportedAssets?.assets,
+      nfts: [],
+      title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
+      hidden: false,
+      showResetButton: true,
+    }),
+    [marketSupportedAssets, t],
+  );
 
-  const buyingAssetHandler = useCallback(() => {
-    if (assetsData) {
+  const handleChangeBuyingAsset = useCallback(() => {
+    if (marketSupportedAssets) {
       assetsModal.init({
-        ...getAssetModalInitData(),
+        ...assetModalInitData,
         onSelect: onFromAssetSelect,
+        showResetButton: fromAsset !== null,
       });
     }
-  }, [assetsData, assetsModal, onFromAssetSelect]);
+  }, [marketSupportedAssets, assetsModal, onFromAssetSelect, assetModalInitData, fromAsset]);
 
-  const givingAssetHandler = useCallback(() => {
-    if (assetsData) {
+  const handleChangeGivenAsset = useCallback(() => {
+    if (marketSupportedAssets) {
       assetsModal.init({
-        ...getAssetModalInitData(),
+        ...assetModalInitData,
         onSelect: onToAssetSelect,
+        showResetButton: toAsset !== null,
       });
     }
-  }, [assetsData, assetsModal, onToAssetSelect]);
+  }, [marketSupportedAssets, assetsModal, onToAssetSelect, assetModalInitData, toAsset]);
 
-  const amountChangeHandler = useCallback((value: string) => {
-    const _v = Number(value);
-    if (!Number.isNaN(_v) && _v >= 0) {
-      setOrdersQueryParams({ fromValue: value.toString() });
-    } else {
-      setOrdersQueryParams({ fromValue: "" });
-    }
-  }, []);
+  const handleChangeAmount = useCallback(
+    (value: string) => {
+      setfromAmount(value);
+    },
+    [setfromAmount],
+  );
 
-  const orderClickHandler = useCallback(
+  const handleOrderClick = useCallback(
     (order: MarketOrderDTO) => {
       navigate(order.uuid, {
         state: {
-          mode: state.mode,
+          mode,
           order,
         },
       });
     },
-    [state.mode, navigate],
+    [navigate, mode],
   );
 
   return (
     <OrdersListPage
       assetsModalComponent={assetsModal.AssetsModalComponent}
-      buyingAssetHandler={buyingAssetHandler}
       filterTokenAmountInput={
         <TokenAmountInput
-          className="text-text w-full border-none bg-transparent p-0 text-left text-base outline-none"
+          className="text-text w-full min-w-[3ch] border-none bg-transparent p-0 text-left text-base outline-none"
           disableStyle
-          value={`${fromValue}`}
-          onChange={amountChangeHandler}
+          value={`${fromAmount}`}
+          onChange={handleChangeAmount}
         />
       }
       formatTokenValue={formatTokenValue}
-      fromAsset={fromAsset}
-      givingAssetHandler={givingAssetHandler}
+      fromAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === fromAsset)}
       loaderComponent={LoaderComponent}
-      mode={state.mode}
-      orderClickHandler={orderClickHandler}
+      mode={mode}
       orders={orders}
       textData={textData}
-      toAsset={toAsset}
+      toAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === toAsset)}
       translate={t}
+      onChangeBuyingAsset={handleChangeBuyingAsset}
+      onChangeGivenAsset={handleChangeGivenAsset}
+      onOrderClick={handleOrderClick}
     />
   );
 };
