@@ -28,6 +28,7 @@ export const useTransaction = () => {
         toast.error(t("TRANSACTION.TOAST.ERROR"));
         return;
       }
+
       if (!activeWallet) {
         toast.error(t("TRANSACTION.TOAST.NO_WALLET_CONNECTED"));
         return;
@@ -35,26 +36,28 @@ export const useTransaction = () => {
 
       try {
         const mnemonics = await promptPincode("decode");
-        if (mnemonics) {
-          const promise = send.mutateAsync({
-            publicKey: activeWallet.publicKey,
-            mnemonics,
-            walletVersion: activeWallet.walletVersion,
 
-            value: BigInt(tx.value),
-            to: Address.parse(tx.to),
-            body: tx.body,
-            mode: tx.mode,
-          });
-
-          toast.promise(promise, {
-            loading: t("TRANSACTION.TOAST.LOADING"),
-            success: t("TRANSACTION.TOAST.SUCCESS"),
-            error: t("TRANSACTION.TOAST.ERROR"),
-          });
-        } else {
+        if (!mnemonics) {
           toast.error(t("TRANSACTION.TOAST.CANCEL"));
+          return;
         }
+
+        const promise = send.mutateAsync({
+          publicKey: activeWallet.publicKey,
+          mnemonics,
+          walletVersion: activeWallet.walletVersion,
+
+          value: BigInt(tx.value),
+          to: Address.parse(tx.to),
+          body: tx.body,
+          mode: tx.mode,
+        });
+
+        toast.promise(promise, {
+          loading: t("TRANSACTION.TOAST.LOADING"),
+          success: t("TRANSACTION.TOAST.SUCCESS"),
+          error: t("TRANSACTION.TOAST.ERROR"),
+        });
       } catch {
         toast.error(t("TRANSACTION.TOAST.ERROR"), { id: "error-send-transaction" });
       }
@@ -62,5 +65,6 @@ export const useTransaction = () => {
     [activeWallet, promptPincode, send, t],
   );
 
+  // TODO: придумать как уйти от этого, может всегда показывать модалку пинкода на уровне App?
   return { sendTransaction, PincodeModalComponent };
 };

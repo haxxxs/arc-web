@@ -106,7 +106,7 @@ export const useMyOrders = (status: MyOrdersStatusType) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["myOrders", authToken, status],
+    queryKey: ["my-orders-list", authToken, status],
     queryFn: async () => {
       if (!authToken) {
         return;

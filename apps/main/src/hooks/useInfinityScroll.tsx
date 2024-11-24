@@ -11,7 +11,6 @@ interface InfinityScrollParams {
 export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPage }: InfinityScrollParams) => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
-  // eslint-disable-next-line no-undef
   const handleObserver: IntersectionObserverCallback = useCallback(
     (entries) => {
       const target = entries[0];
