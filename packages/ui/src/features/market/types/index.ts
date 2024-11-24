@@ -22,6 +22,25 @@ export type CreateOrderAsset = {
   address: string;
 };
 
+interface CoinMetaDTO {
+  name: string;
+  description: string;
+  address?: string;
+  url?: string;
+  image?: string;
+  imageData?: string;
+  decimals?: number;
+  symbol?: string;
+}
+
+export interface CoinDTO {
+  type: string;
+  amount: number;
+  usdPrice: number;
+  changePrice: number;
+  meta?: CoinMetaDTO;
+}
+
 export interface MarketOrderDTO {
   type: MarketModeType;
   createdAt: string;
@@ -73,24 +92,6 @@ export interface OrderTxParams {
 }
 
 export type MyOrdersStatusType = "active" | "history";
-interface CoinMetaDTO {
-  name: string;
-  description: string;
-  address?: string;
-  url?: string;
-  image?: string;
-  imageData?: string;
-  decimals?: number;
-  symbol?: string;
-}
-
-export interface CoinDTO {
-  type: string;
-  amount: number;
-  usdPrice: number;
-  changePrice: number;
-  meta?: CoinMetaDTO;
-}
 
 export interface MyOrder extends MarketOrderDTO {
   date: string;
@@ -98,6 +99,11 @@ export interface MyOrder extends MarketOrderDTO {
   formatedFromValue: string;
   formatedToValue: string;
   remainingTime: number;
+}
+
+export interface InfiniteData<TData, TPageParam = unknown> {
+  pages: Array<TData>;
+  pageParams: Array<TPageParam>;
 }
 
 export interface CreateOrderDTO {

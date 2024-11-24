@@ -19,27 +19,33 @@ import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const utils = useUtils();
-  const popup = usePopup();
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { formatDate, formatTime, formatTokenValue } = useFormatter();
-  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
-  const { data: myOrders, isLoading, isPending, refetch: refetchMyOrders } = useMyOrders(ordersListType);
   const haptic = useHapticFeedback();
-  const { sendTransaction, PincodeModalComponent } = useTransaction();
-  const { mutateAsync: cancelOrderApi } = useCancelOrderMutation();
 
-  const handleCopyAddress = useCallback((uuid: string) => {
-    haptic.impactOccurred("light");
-    const promise = navigator.clipboard.writeText(uuid);
-    toast.promise(promise, {
-      loading: "Copying...",
-      success: "Successfully copied!",
-      error: "Failed to copy",
-    });
-  }, []);
+  const utils = useUtils();
+  const popup = usePopup();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
+
+  const { formatDate, formatTime, formatTokenValue } = useFormatter();
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
+
+  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
+  const { mutateAsync: sendOrderCancelRequest } = useCancelOrderMutation();
+
+  const handleCopyAddress = useCallback(
+    (uuid: string) => {
+      haptic.impactOccurred("light");
+      const promise = navigator.clipboard.writeText(uuid);
+      toast.promise(promise, {
+        loading: "Copying...",
+        success: "Successfully copied!",
+        error: "Failed to copy",
+      });
+    },
+    [haptic],
+  );
 
   const onSupportLinkClick = useCallback(() => {
     if (isTma) {
@@ -53,14 +59,16 @@ export const Market: React.FC = () => {
     setOrdersListType(k);
   };
 
-  const sendCancelTransaction = async (uuid: string) => {
-    const tx = await cancelOrderApi(uuid);
-    await sendTransaction(tx);
-    refetchMyOrders();
-  };
+  const sendCancelTransaction = useCallback(
+    async (uuid: string) => {
+      const tx = await sendOrderCancelRequest(uuid);
+      await sendTransaction(tx);
+    },
+    [sendOrderCancelRequest, sendTransaction],
+  );
 
-  const onOrderCancel = useCallback((uuid: string) => {
-    if (!isTma) {
+  const onOrderCancel = useCallback(
+    (uuid: string) => {
       popup
         .open({
           message: t("MARKET.POPUP.CANCEL_MESSAGE"),
@@ -71,10 +79,9 @@ export const Market: React.FC = () => {
             sendCancelTransaction(uuid);
           }
         });
-    } else {
-      sendCancelTransaction(uuid);
-    }
-  }, []);
+    },
+    [popup, sendCancelTransaction, t],
+  );
 
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
@@ -97,7 +104,7 @@ export const Market: React.FC = () => {
       });
     }
     return [];
-  }, [myOrders, isLoading, isPending]);
+  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime]);
 
   return (
     <>
@@ -106,14 +113,15 @@ export const Market: React.FC = () => {
         isPending={isPending}
         orders={orders}
         ordersListType={ordersListType}
-        onBuyClick={() => {}}
+        onBuyClick={() => navigate(`${MarketRoute.list}?mode=buy`)}
         onHistoryChange={onHistoryChange}
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
-        onSellClick={() => {}}
+        onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
         onSupportLinkClick={onSupportLinkClick}
         onUUIDCopy={handleCopyAddress}
       />
+
       {PincodeModalComponent}
     </>
   );

@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
@@ -8,9 +8,10 @@ import marketAxiosInstance from ".";
 
 export const useCancelOrderMutation = () => {
   const authToken = useAtomValue(authTokenAtom);
+  const queryClient = useQueryClient();
 
   return useMutation<TxParams | undefined, undefined, string>({
-    mutationKey: ["order-confirm", authToken],
+    mutationKey: ["cancel-order", authToken],
     mutationFn: async (uuid) => {
       if (!authToken) {
         return;
@@ -20,5 +21,8 @@ export const useCancelOrderMutation = () => {
     },
     gcTime: 0,
     retry: 3,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["my-orders-list"] });
+    },
   });
 };

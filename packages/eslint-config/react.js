@@ -91,6 +91,7 @@ module.exports = {
     ],
     "no-else-return": "off",
     "no-shadow": "warn",
+    "no-undef": "off",
     "no-console": [
       "warn",
       {

@@ -114,8 +114,8 @@ export const MainPage: React.FC<MainPageProps> = ({
             ))}
           </Dropdown>
         </div>
-        {(isLoading || isPending) && <Box className="animate-pulse px-3 py-20" />}
-        {!orders?.length && !isLoading && (
+
+        {(!orders?.length || isLoading || isPending) && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
             Your orders will apear here
           </Box>

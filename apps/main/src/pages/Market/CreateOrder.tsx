@@ -27,18 +27,22 @@ export const MarketMode = {
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 export const CreateOrder: React.FC = () => {
-  const showMenu = useSetAtom(showMenuAtom);
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { formatTokenValue } = useFormatter();
+
+  const showMenu = useSetAtom(showMenuAtom);
+  // TODO: move to navigate state?
+  const [{ fromAsset, toAsset }, setOrderAtom] = useAtom(createOrderAtom);
+
   const [orderMode, setOrderMode] = useState<MarketModeType>(MarketMode.BUY);
   const [fromValue, setFromValue] = useState<string>("");
   const [toValue, setToValue] = useState<string>("");
+  const [walletAssets, setWalletAssets] = useState<CoinDTO[]>([]);
+
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
   const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
   const assetsModal = useAssetsModal();
-  const [{ fromAsset, toAsset }, setOrderAtom] = useAtom(createOrderAtom);
-  const [walletAssets, setWalletAssets] = useState<CoinDTO[]>([]);
 
   const isLoading = isAssetsLoading || isWalletsInfoLoading;
 
@@ -92,38 +96,44 @@ export const CreateOrder: React.FC = () => {
   }, [isLoading, walletAssets, syncedAssetsData, setOrderAtom]);
 
   const orderTypes = [
-    { label: t("MARKET.TYPE.BUY", { defaultValue: "Buy" }), value: MarketMode.BUY },
-    { label: t("MARKET.TYPE.SELL", { defaultValue: "Sell" }), value: MarketMode.SELL },
+    { label: t("MARKET.TYPE.BUY"), value: MarketMode.BUY },
+    { label: t("MARKET.TYPE.SELL"), value: MarketMode.SELL },
   ];
 
-  const assetLabels = {
-    sell: {
-      "sell-asset": t("MARKET.SELL-ASSET", { defaultValue: "Sell Asset" }),
-      "receive-asset": t("MARKET.RECEIVE-ASSET", { defaultValue: "Receive Asset" }),
-      "sell-amount": t("MARKET.SELL-AMOUNT", { defaultValue: "Sell Amount" }),
-      "receive-amount": t("MARKET.RECEIVE-AMOUNT", { defaultValue: "Receive Amount" }),
-    },
-    buy: {
-      "sell-asset": t("MARKET.BUY-ASSET", { defaultValue: "Buy Asset" }),
-      "receive-asset": t("MARKET.GIVEN-ASSET", { defaultValue: "Given Asset" }),
-      "sell-amount": t("MARKET.PURCHASE-AMOUNT", { defaultValue: "Purchase Amount" }),
-      "receive-amount": t("MARKET-GIVEN-AMOUNT", { defaultValue: "Given Amount" }),
-    },
-  };
+  const assetLabels = useMemo(
+    () => ({
+      sell: {
+        "sell-asset": t("MARKET.ORDER.SELL_ASSET"),
+        "receive-asset": t("MARKET.ORDER.RECEIVE_ASSET"),
+        "sell-amount": t("MARKET.ORDER.SELL_AMOUNT"),
+        "receive-amount": t("MARKET.ORDER.RECEIVE_AMOUNT"),
+      },
+      buy: {
+        "sell-asset": t("MARKET.ORDER.BUY_ASSET"),
+        "receive-asset": t("MARKET.ORDER.GIVEN_ASSET"),
+        "sell-amount": t("MARKET.ORDER.PURCHASE_AMOUNT"),
+        "receive-amount": t("MARKET.ORDER.GIVEN_AMOUNT"),
+      },
+    }),
+    [t],
+  );
 
-  const onSelectTab = (value: string) => {
+  const onSelectTab = useCallback((value: string) => {
     setOrderMode(value as MarketModeType);
-  };
+  }, []);
 
-  const showAssetsModal = (assets: CoinDTO[], title: string, onSelect: (asset: CoinDTO) => void) => {
-    assetsModal.init({
-      assets,
-      nfts: [],
-      title,
-      hidden: false,
-      onSelect,
-    });
-  };
+  const showAssetsModal = useCallback(
+    (assets: CoinDTO[], title: string, onSelect: (asset?: CoinDTO) => void) => {
+      assetsModal.init({
+        assets,
+        nfts: [],
+        title,
+        hidden: false,
+        onSelect,
+      });
+    },
+    [assetsModal],
+  );
 
   const onFromAssetClick = useCallback(() => {
     if (walletAssets && syncedAssetsData) {
@@ -136,7 +146,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [orderMode, syncedAssetsData, walletAssets]);
+  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && marketSupportedAssets?.assets) {
@@ -149,7 +159,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [orderMode, marketSupportedAssets, walletAssets]);
+  }, [walletAssets, marketSupportedAssets, showAssetsModal, orderMode, assetLabels, setOrderAtom]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);
@@ -162,7 +172,7 @@ export const CreateOrder: React.FC = () => {
   const onAdCreate = useCallback(() => {
     setOrderAtom({ fromAsset, toAsset, fromValue, toValue, type: orderMode });
     navigate(MarketRoute.confirm);
-  }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
+  }, [setOrderAtom, fromAsset, toAsset, fromValue, toValue, orderMode, navigate]);
 
   const isValid = useMemo(() => {
     const fromAmountValid =

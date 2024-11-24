@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { Box } from "@arc/ui/box";
 import { cn } from "@arc/ui/cn";
@@ -15,9 +16,10 @@ interface AssetsModalProps {
   nfts?: string[]; // TODO: исправить тип NFT при внедрении функционала по NFT
   isOpen: boolean;
   title: string;
+  showResetButton?: boolean;
   onClose: () => void;
   onSearch: (v: string) => void;
-  onAssetSelect: (v: CoinDTO) => void;
+  onAssetSelect: (v: CoinDTO | undefined) => void;
   onNFTSelect?: (v: string) => void;
 }
 
@@ -28,10 +30,12 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   nfts,
   isOpen,
   title,
+  showResetButton,
   onClose,
   onSearch,
   onAssetSelect,
 }) => {
+  const { t } = useTranslation();
   const [tabs, setTabs] = useState<TabType[]>([]);
   const [searchValue, setSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
@@ -80,7 +84,16 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
           </div>
         )}
         {currentTab === "Assets" && assets && (
-          <List className="">
+          <List>
+            {showResetButton && (
+              <button
+                className="text-accent flex items-center gap-2 border-b border-b-black/5 px-4 py-3 text-base"
+                type="button"
+                onClick={() => onAssetSelect(undefined)}
+              >
+                {t("MARKET.ORDERS_LIST.CLEAR_FILTER")}
+              </button>
+            )}
             {assets.map((asset: CoinDTO) => (
               <button
                 key={asset.meta?.address}

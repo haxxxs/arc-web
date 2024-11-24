@@ -9,7 +9,8 @@ interface AssetsModalInitialProps {
   nfts?: string[];
   title: string;
   hidden?: boolean;
-  onSelect: (asset: CoinDTO) => void;
+  showResetButton?: boolean;
+  onSelect: (asset: CoinDTO | undefined) => void;
 }
 
 export const useAssetsModal = () => {
@@ -36,7 +37,7 @@ export const useAssetsModal = () => {
   };
 
   const onAssetSelect = useCallback(
-    (asset: CoinDTO) => {
+    (asset: CoinDTO | undefined) => {
       setCurrentAsset(asset);
       initData?.onSelect(asset);
       setIsOpen(false);
@@ -44,13 +45,10 @@ export const useAssetsModal = () => {
     [initData],
   );
 
-  const onNFTSelect = useCallback(
-    (nft: string) => {
-      setCurrentNFT(nft);
-      setIsOpen(false);
-    },
-    [initData],
-  );
+  const onNFTSelect = useCallback((nft: string) => {
+    setCurrentNFT(nft);
+    setIsOpen(false);
+  }, []);
 
   const data = useMemo(() => ({ currentAsset, currentNFT }), [currentAsset, currentNFT]);
 
@@ -71,6 +69,7 @@ export const useAssetsModal = () => {
         assets={filteredAssets}
         isOpen={isOpen}
         nfts={initData?.nfts}
+        showResetButton={initData?.showResetButton}
         title={initData?.title}
         onAssetSelect={onAssetSelect}
         onClose={closeModal}

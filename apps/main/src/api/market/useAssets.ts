@@ -1,7 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { useAtomValue } from "jotai";
-
-import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
 import { type CoinDTO } from "../architecton/useWalletsInfo";
@@ -11,19 +8,13 @@ interface AssetsDTO {
   nft: string[];
 }
 
-export const useAssets = () => {
-  const authToken = useAtomValue(authTokenAtom);
-
-  return useQuery<AssetsDTO | undefined>({
-    queryKey: ["p2pAssets", authToken],
+export const useAssets = () =>
+  useQuery<AssetsDTO | undefined>({
+    queryKey: ["market-assets"],
     queryFn: async () => {
-      if (!authToken) {
-        return;
-      }
       const response = await marketAxiosInstance.get<AssetsDTO>(`/assets`);
       return response.data;
     },
-    enabled: !!authToken,
+
     staleTime: Infinity,
   });
-};
