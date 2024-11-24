@@ -104,7 +104,7 @@
       "LOADING": "Sending transaction",
       "SUCCESS": "Transaction sent successfully",
       "ERROR": "Transaction failed. Please try again",
-      "CANCEL": "You are cancelling the transaction",
+      "CANCEL": "You are canceled operation",
       "NO_WALLET_CONNECTED": "No wallet connected"
     }
   }
