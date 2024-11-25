@@ -1,10 +1,10 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
-import { useAtomValue } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
 
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
@@ -12,7 +12,7 @@ import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
-import { isTmaEnvironmentAtom } from "@/atoms/ui";
+import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
@@ -22,6 +22,7 @@ export const CatalogDetail: React.FC = () => {
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
+  const showMenu = useSetAtom(showMenuAtom);
 
   const { data, isLoading, isError } = useApp(id);
 
@@ -33,6 +34,18 @@ export const CatalogDetail: React.FC = () => {
   const send = useSendTransaction();
 
   const takeParticipation = useTakeParticipationMutation();
+
+  useEffect(() => {
+    if (isVoteModalOpen) {
+      showMenu(false);
+    } else {
+      showMenu(true);
+    }
+
+    return () => {
+      showMenu(true);
+    };
+  }, [showMenu, isVoteModalOpen]);
 
   const appOpeningHandler = useCallback(
     (url: string) => {
