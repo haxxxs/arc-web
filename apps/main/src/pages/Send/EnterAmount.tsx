@@ -67,7 +67,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
         <div className="flex h-16 max-w-full gap-3 pb-2 pt-3">
           <TokenAmountInput
-            className={cn("text-text bg-background w-0 min-w-[1ch] text-[40px] font-medium outline-none", {
+            className={cn("text-text bg-background w-0 text-[40px] font-medium outline-none", {
               "text-negative placeholder:text-negative": !isEnoughBalance,
             })}
             decimals={asset?.asset.decimals}
@@ -146,7 +146,7 @@ export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTML
         ref={ref}
         autoComplete="off"
         autoCorrect="off"
-        className={className}
+        className={cn("min-w-[1ch]", className)}
         inputMode="decimal"
         placeholder={placeholder ?? "0"}
         spellCheck="false"

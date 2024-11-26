@@ -25,9 +25,10 @@ const appRoutes = {
 
   [BankRoute.index]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.Bank }))),
   [BankRoute.tasks]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankTasks }))),
-  [BankRoute.stake]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankStake }))),
+  [BankRoute.stake]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankStaking }))),
   [BankRoute.buy]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankBuy }))),
   [BankRoute.history]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankHistory }))),
+  [BankRoute.referrals]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankReferrals }))),
 
   [DepositRoute.index]: React.lazy(() => import("@/pages/Deposit").then((module) => ({ default: module.Deposit }))),
   [DepositRoute.external]: React.lazy(() => import("@/pages/Deposit").then((module) => ({ default: module.DepositExternal })),),

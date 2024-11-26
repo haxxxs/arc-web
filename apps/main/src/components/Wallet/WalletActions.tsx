@@ -23,7 +23,7 @@ export const WalletActions = () => {
       />
       <IconButton disabled={!activeWallet} icon={ArrowUpIcon} label="Send" onClick={() => navigate(AppRoute.send)} />
       <IconButton disabled icon={ArrowSwapHorizontalIcon} label="Swap" onClick={() => navigate(AppRoute.swap)} />
-      <IconButton disabled icon={BankIcon} label="Bank" onClick={() => navigate(AppRoute.bank)} />
+      <IconButton disabled={!activeWallet} icon={BankIcon} label="Bank" onClick={() => navigate(AppRoute.bank)} />
     </div>
   );
 };

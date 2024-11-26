@@ -86,7 +86,7 @@ export const Market: React.FC = () => {
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
       return myOrders.items.map((currentOrder) => {
-        const createdAtDate = new Date(currentOrder.createdAt);
+        const createdAtDate = new Date(currentOrder.finishedAt || currentOrder.createdAt);
         const timeDelta = Date.now() - createdAtDate.valueOf();
         const fromValue = formatTokenValue(currentOrder.fromValue);
         const toValue = formatTokenValue(currentOrder.toValue);
@@ -104,7 +104,7 @@ export const Market: React.FC = () => {
       });
     }
     return [];
-  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime]);
+  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime, ordersListType]);
 
   return (
     <>
