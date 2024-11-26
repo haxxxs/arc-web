@@ -56,6 +56,7 @@ export interface MarketOrderDTO {
   executedByAddress?: string;
   executedByTgId?: string;
   executedByUsername?: string;
+  finishedAt: string | null;
 }
 
 export interface MarketOrdersDTO {

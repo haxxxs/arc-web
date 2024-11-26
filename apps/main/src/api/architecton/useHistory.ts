@@ -8,7 +8,7 @@ import { useTonWallet } from "@arc/sdk";
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
 
-export type HistoryResponse = Array<{
+export type HistoryItemDTO = Array<{
   type: string;
   utime: number;
   addressFrom: string;
@@ -27,11 +27,11 @@ export const useHistory = () => {
     throw new Error("Wallet not connected");
   }
 
-  return useQuery<HistoryResponse>({
-    queryKey: ["history", wallet.address],
+  return useQuery<HistoryItemDTO>({
+    queryKey: ["history", authToken],
     queryFn: async () => {
       try {
-        const response = await axiosInstance.get<HistoryResponse>("/history");
+        const response = await axiosInstance.get<HistoryItemDTO>("/history");
 
         return response.data;
       } catch (error) {
