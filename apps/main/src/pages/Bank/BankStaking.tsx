@@ -20,9 +20,8 @@ export const BankStaking = () => {
 
   const activeWallet = useTonWallet();
 
-  const { stakedAmount, calculatedAmount, stakedTime, stake, unstake, claim, PincodeModalComponent } = useBankContracts(
-    activeWallet?.address,
-  );
+  const { isLoading, stakedAmount, calculatedAmount, stakedTime, stake, unstake, claim, PincodeModalComponent } =
+    useBankContracts(activeWallet?.address);
   const { data: banksInfo, isPending } = useBanksInfo();
 
   const [inputValue, setInputValue] = useState<string>("");
@@ -84,7 +83,7 @@ export const BankStaking = () => {
 
   const isUnstakeMode = stakedAmount ? stakedAmount > 0 : false;
 
-  if (isPending) return <PageLoader />;
+  if (isPending || isLoading) return <PageLoader />;
 
   return (
     <ShowMainButton

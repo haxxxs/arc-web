@@ -53,6 +53,7 @@ export const useBankContracts = (walletAddress?: string) => {
   const [stakedAmount, setStakedAmount] = useState<bigint | undefined>(undefined);
   const [calculatedAmount, setCalculatedAmount] = useState<bigint | undefined>(undefined);
   const [stakedTime, setStakedTime] = useState<bigint | undefined>(undefined);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!bankJettonMaster || !walletAddress) return;
@@ -67,11 +68,16 @@ export const useBankContracts = (walletAddress?: string) => {
 
     const unwrappedStakeStorage = await bankStakeStorage;
 
-    const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
-
-    setStakedAmount(res?.stakedAmount);
-    setCalculatedAmount(res?.calculatedAmount);
-    setStakedTime(res?.time);
+    try {
+      const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
+      setStakedAmount(res?.stakedAmount);
+      setCalculatedAmount(res?.calculatedAmount);
+      setStakedTime(res?.time);
+    } catch (e) {
+      console.debug({ e });
+    } finally {
+      setIsLoading(false);
+    }
   }, [bankStakeStorage, walletAddress]);
 
   const getStakeAddress = useCallback(async () => {
@@ -247,5 +253,5 @@ export const useBankContracts = (walletAddress?: string) => {
     });
   };
 
-  return { stakedAmount, calculatedAmount, stakedTime, buy, stake, unstake, claim, PincodeModalComponent };
+  return { isLoading, stakedAmount, calculatedAmount, stakedTime, buy, stake, unstake, claim, PincodeModalComponent };
 };
