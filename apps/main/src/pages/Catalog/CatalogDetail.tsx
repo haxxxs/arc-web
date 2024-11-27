@@ -48,8 +48,8 @@ export const CatalogDetail: React.FC = () => {
   }, [showMenu, isVoteModalOpen]);
 
   const appOpeningHandler = useCallback(
-    (url: string) => {
-      if (isTma) {
+    (url: string, isTelegramHost: boolean = true) => {
+      if (isTma && isTelegramHost) {
         utils.openTelegramLink(url);
       } else {
         window.open(url, "_blank");

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 
 import { AddCircleIcon } from "@/assets/icons/add-circle";
+import { CoinIcon } from "@/assets/icons/coin";
 import { CrownIcon } from "@/assets/icons/crown";
 import { CupIcon } from "@/assets/icons/cup";
 import { GhostIcon } from "@/assets/icons/ghost";
+import { GlobalIcon } from "@/assets/icons/global";
 import { Lock1Icon } from "@/assets/icons/lock-1";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
 import { LogoOutlineIcon } from "@/assets/icons/logo-outline";
@@ -20,7 +22,7 @@ import AppIcon from "./components/app-icon";
 import { DetailSkeleton } from "./components/detail-skeleton";
 
 interface Resource {
-  type: "telegram" | "jetton" | "web";
+  type: "telegram" | "jetton" | "website";
   title: string;
   icon: string;
   url?: string;
@@ -45,7 +47,7 @@ interface DetailPageProps {
   data: App | undefined;
   isError: boolean;
   isLoading: boolean;
-  onResourceClick: (url: string) => void;
+  onResourceClick: (url: string, isTelegramHost?: boolean) => void;
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
   onTakeParticipationClick: () => void;
@@ -54,7 +56,7 @@ interface DetailPageProps {
 const resourceTypesMap = {
   telegram: "Telegram",
   jetton: "Jetton",
-  web: "Web Page",
+  website: "Web Page",
 };
 
 export const DetailPage: React.FC<DetailPageProps> = ({
@@ -238,15 +240,19 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             {data.resources.map((item) => (
               <ListItem
                 key={item.title}
-                leftBottomText={<p className="text-text text-base">{item.title}</p>}
+                leftBottomText={
+                  <p className="text-text text-base">{(item.type === "website" && item.url) || item.title}</p>
+                }
                 leftIcon={<img alt={item.title} className="h-12 w-12 rounded-full" src={getImageUrl(item.icon)} />}
                 leftTopText={
                   <div className="flex items-center gap-1">
                     {item.type === "telegram" && <Send2Icon className="stroke-accent" />}
+                    {item.type === "website" && <GlobalIcon className="stroke-accent" />}
+                    {item.type === "jetton" && <CoinIcon className="stroke-accent" />}
                     <p className="text-subhead text-accent">{resourceTypesMap[item.type]}</p>
                   </div>
                 }
-                onClick={() => item.url && onResourceClick(item.url)}
+                onClick={() => item.url && onResourceClick(item.url, item.type === "telegram")}
               />
             ))}
           </List>

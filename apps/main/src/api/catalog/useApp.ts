@@ -5,7 +5,7 @@ import catalogAxiosInstance from "@/api/catalog";
 import { authTokenAtom } from "@/atoms/user";
 
 interface Resource {
-  type: "telegram" | "jetton" | "web";
+  type: "telegram" | "jetton" | "website";
   title: string;
   icon: string;
 }
