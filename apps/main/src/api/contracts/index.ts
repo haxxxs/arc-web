@@ -4,20 +4,23 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
 import { Address, beginCell, toNano } from "@ton/core";
+import { useAtomValue } from "jotai";
 
 import { useSendTransaction, useTonClient, useTonWallet } from "@arc/sdk";
 
+import { referrerAtom } from "@/atoms/user";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { isValidAddress } from "@/utils/isValidAddress";
 
 // prettier-ignore
-import { BankJetton, type Stake, storeStake } from "./tact_BankJetton";
+import { type Stake, BankJetton, storeStake } from "./tact_BankJetton";
+// prettier-ignore
+import { type ReferralAddress, storeReferralAddress } from "./tact_BanksCrowdSaleV3";
 
 import { StakeStorage } from "./tact_StakeStorage";
 
-// prettier-ignore-end
-
 const BANK_JETTON_MASTER_ADDRESS = "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQCQAD";
-// const BANK_CROWDSALE_ADDRESS = "EQDe0iw9l9-pyNmoS5eKnCc0dOTvKeW99CHw1P2mPe119nsZ";
+const BANK_CROWDSALE_ADDRESS = "EQDe0iw9l9-pyNmoS5eKnCc0dOTvKeW99CHw1P2mPe119nsZ";
 const BANK_GAS_AMOUNT = 0.07;
 
 export const useBankContracts = (walletAddress?: string) => {
@@ -25,6 +28,7 @@ export const useBankContracts = (walletAddress?: string) => {
   const sendTransaction = useSendTransaction();
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const activeWallet = useTonWallet();
+  const referrerAddress = useAtomValue(referrerAtom);
 
   const [jettonWalletAddress, setJettonWalletAddress] = useState<string | undefined>(undefined);
   const [stakeAddress, setStakeAddress] = useState<string | undefined>(undefined);
@@ -37,15 +41,6 @@ export const useBankContracts = (walletAddress?: string) => {
     return tonClient.open(contract) as OpenedContract<BankJetton>;
   }, [tonClient]);
 
-  // const bankJettonWallet = useMemo(() => {
-  //   if (!tonClient || !walletAddress) {
-  //     return;
-  //   }
-
-  //   const contract = BankJettonWallet.fromAddress(Address.parse(walletAddress));
-  //   return tonClient.open(contract) as OpenedContract<BankJettonWallet>;
-  // }, [tonClient, walletAddress]);
-
   const bankStakeStorage = useMemo(() => {
     if (!tonClient || !bankJettonMaster || !stakeAddress) {
       return;
@@ -55,21 +50,10 @@ export const useBankContracts = (walletAddress?: string) => {
     return tonClient.open(contract) as OpenedContract<StakeStorage>;
   }, [tonClient, bankJettonMaster, stakeAddress]);
 
-  // const bankCrowdsale = useMemo(() => {
-  //   if (!tonClient) {
-  //     return;
-  //   }
-
-  //   const contract = BanksCrowdSaleV3.fromAddress(Address.parse(BANK_CROWDSALE_ADDRESS));
-  //   return tonClient.open(contract) as OpenedContract<BanksCrowdSaleV3>;
-  // }, [tonClient]);
-
   const [stakedAmount, setStakedAmount] = useState<bigint | undefined>(undefined);
   const [calculatedAmount, setCalculatedAmount] = useState<bigint | undefined>(undefined);
   const [stakedTime, setStakedTime] = useState<bigint | undefined>(undefined);
-
-  // const buy = () => {}; // bankCrowdsale
-  // const buyWithReferral = () => {}; // bankCrowdsale
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     if (!bankJettonMaster || !walletAddress) return;
@@ -84,11 +68,16 @@ export const useBankContracts = (walletAddress?: string) => {
 
     const unwrappedStakeStorage = await bankStakeStorage;
 
-    const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
-
-    setStakedAmount(res?.stakedAmount);
-    setCalculatedAmount(res?.calculatedAmount);
-    setStakedTime(res?.time);
+    try {
+      const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
+      setStakedAmount(res?.stakedAmount);
+      setCalculatedAmount(res?.calculatedAmount);
+      setStakedTime(res?.time);
+    } catch (e) {
+      console.debug({ e });
+    } finally {
+      setIsLoading(false);
+    }
   }, [bankStakeStorage, walletAddress]);
 
   const getStakeAddress = useCallback(async () => {
@@ -120,7 +109,7 @@ export const useBankContracts = (walletAddress?: string) => {
 
     const mnemonics = await promptPincode("decode");
     if (!mnemonics) {
-      toast.error("Unstake cancelled");
+      toast.error("Stake cancelled");
       return;
     }
 
@@ -161,7 +150,7 @@ export const useBankContracts = (walletAddress?: string) => {
     }
 
     if (!activeWallet) {
-      toast.error("No connected wallet found, please try again");
+      toast.error("No wallet found, please try again");
       return;
     }
 
@@ -191,7 +180,7 @@ export const useBankContracts = (walletAddress?: string) => {
 
   const claim = async () => {
     if (!activeWallet) {
-      toast.error("No connected wallet found, please try again");
+      toast.error("No wallet found, please try again");
       return;
     }
 
@@ -219,5 +208,50 @@ export const useBankContracts = (walletAddress?: string) => {
     });
   };
 
-  return { stakedAmount, calculatedAmount, stakedTime, stake, unstake, claim, PincodeModalComponent };
+  const buy = async (amount: bigint) => {
+    if (!activeWallet) {
+      toast.error("No wallet found, please try again");
+      return;
+    }
+
+    const mnemonics = await promptPincode("decode");
+    if (!mnemonics) {
+      toast.error("Buy cancelled");
+      return;
+    }
+
+    const { publicKey, walletVersion } = activeWallet;
+
+    let body = beginCell().storeUint(0, 32).storeStringTail("buyBank").endCell().toBoc().toString("base64");
+
+    if (referrerAddress && isValidAddress(referrerAddress)) {
+      body = beginCell()
+        .store(
+          storeReferralAddress({
+            $$type: "ReferralAddress",
+            referral: Address.parse(referrerAddress),
+          } as ReferralAddress),
+        )
+        .endCell()
+        .toBoc()
+        .toString("base64");
+    }
+
+    const promise = sendTransaction.mutateAsync({
+      mnemonics,
+      publicKey,
+      walletVersion,
+      to: Address.parse(BANK_CROWDSALE_ADDRESS),
+      value: amount + toNano(BANK_GAS_AMOUNT),
+      body,
+    });
+
+    toast.promise(promise, {
+      loading: "Sending buy transaction...",
+      success: "Buy transaction sent",
+      error: "Buy failed, please try again",
+    });
+  };
+
+  return { isLoading, stakedAmount, calculatedAmount, stakedTime, buy, stake, unstake, claim, PincodeModalComponent };
 };

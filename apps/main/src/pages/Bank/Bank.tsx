@@ -11,7 +11,6 @@ import { BankMainPage } from "@arc/ui/features/bank/main-page";
 import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
-import { PageLoader } from "@/components/Loader";
 import { BankRoute } from "@/constants/routes";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
@@ -27,7 +26,7 @@ export const Bank: React.FC = () => {
   const { formatDate, formatTokenValue, formatFromNano } = useFormatter();
   const headerBgPic = "/images/balance-bg.svg";
 
-  const { stakedAmount, calculatedAmount } = useBankContracts(activeWallet?.address);
+  const { isLoading, stakedAmount, calculatedAmount } = useBankContracts(activeWallet?.address);
 
   const { data: banksInfo, isPending } = useBanksInfo();
 
@@ -93,8 +92,6 @@ export const Bank: React.FC = () => {
 
   const isUnstakeMode = stakedAmount ? stakedAmount > 0 : false;
 
-  if (isPending) return <PageLoader />;
-
   return (
     <BankMainPage
       arcAmount={totalArcAmount}
@@ -105,6 +102,7 @@ export const Bank: React.FC = () => {
       history={formattedHistory}
       holdersAmount={formatTokenValue(banksInfo?.bankers)}
       isHideBuyButton={lp.platform === "ios" || lp.platform === "macos"}
+      isLoading={isPending || isLoading}
       referralsAmount={formatTokenValue(banksInfo?.referrals)}
       stakingLabel={isUnstakeMode ? "Unstake" : "Stake"}
       walletAddress={trimAddress(activeWallet?.address)}

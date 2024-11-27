@@ -109,14 +109,15 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 interface TokenAmountInputProps {
   className?: string;
   disableStyle?: boolean;
-  onChange: (value: string) => void;
   value: string;
   decimals?: number;
   placeholder?: string;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
 }
 
 export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
-  ({ className, disableStyle = false, onChange, value, decimals = 9, placeholder }, ref) => {
+  ({ className, disableStyle = false, onChange, value, decimals = 9, placeholder, onBlur }, ref) => {
     const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       let newValue = event.target.value;
 
@@ -153,6 +154,7 @@ export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTML
         style={style}
         type="text"
         value={value}
+        onBlur={onBlur}
         onChange={handleInputChange}
       />
     );
