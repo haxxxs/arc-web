@@ -4,26 +4,20 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
 import { Address, beginCell, toNano } from "@ton/core";
+import { useAtomValue } from "jotai";
 
 import { useSendTransaction, useTonClient, useTonWallet } from "@arc/sdk";
 
-import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-
-// prettier-ignore
 import { referrerAtom } from "@/atoms/user";
-
-import type { Stake } from "./tact_BankJetton";
-import type { ReferralAddress } from "./tact_BanksCrowdSaleV3";
-
-import { useAtomValue } from "jotai";
-
+import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { isValidAddress } from "@/utils/isValidAddress";
 
-import { BankJetton, storeStake } from "./tact_BankJetton";
-import { storeReferralAddress } from "./tact_BanksCrowdSaleV3";
-import { StakeStorage } from "./tact_StakeStorage";
+// prettier-ignore
+import { type Stake, BankJetton, storeStake } from "./tact_BankJetton";
+// prettier-ignore
+import { type ReferralAddress, storeReferralAddress } from "./tact_BanksCrowdSaleV3";
 
-// prettier-ignore-end
+import { StakeStorage } from "./tact_StakeStorage";
 
 const BANK_JETTON_MASTER_ADDRESS = "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQCQAD";
 const BANK_CROWDSALE_ADDRESS = "EQDe0iw9l9-pyNmoS5eKnCc0dOTvKeW99CHw1P2mPe119nsZ";
