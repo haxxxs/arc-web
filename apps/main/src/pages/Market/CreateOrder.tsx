@@ -89,11 +89,11 @@ export const CreateOrder: React.FC = () => {
 
   useEffect(() => {
     if (!isLoading && walletAssets && syncedAssetsData) {
-      const fromAsset = walletAssets.find((asset) => asset.meta?.address === null);
-      const toAsset = syncedAssetsData.find((asset) => asset.meta?.address !== fromAsset?.meta?.address);
-      setOrderAtom({ fromAsset, toAsset });
+      const _fromAsset = fromAsset ?? walletAssets.find((asset) => asset.meta?.address === null);
+      const _toAsset = toAsset ?? syncedAssetsData.find((asset) => asset.meta?.address !== null);
+      setOrderAtom({ fromAsset: _fromAsset, toAsset: _toAsset });
     }
-  }, [isLoading, walletAssets, syncedAssetsData, setOrderAtom]);
+  }, [isLoading, walletAssets, syncedAssetsData, fromAsset, toAsset, setOrderAtom]);
 
   const orderTypes = [
     { label: t("MARKET.TYPE.BUY"), value: MarketMode.BUY },
@@ -178,7 +178,8 @@ export const CreateOrder: React.FC = () => {
     const fromAmountValid =
       Number(fromValue) > 0 && Number(fromValue) <= (fromAsset?.amount || 0) && Number(toValue) > 0;
     const toAmountValid = Number(toValue) > 0 && Number(toValue) <= (toAsset?.amount || 0) && Number(fromValue) > 0;
-    return fromAsset && toAsset && (orderMode === MarketMode.SELL ? fromAmountValid : toAmountValid);
+    const isSameAssets = fromAsset?.meta?.address === toAsset?.meta?.address;
+    return fromAsset && toAsset && !isSameAssets && (orderMode === MarketMode.SELL ? fromAmountValid : toAmountValid);
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
   return (
