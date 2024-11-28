@@ -1,5 +1,7 @@
 import React from "react";
 
+import { getImageUrl } from "@/utils/get-image-url";
+
 interface OrderAssetProps {
   image?: string;
   imageData?: string;
@@ -14,7 +16,7 @@ export const OrderAsset: React.FC<OrderAssetProps> = ({ image, imageData, name, 
     <img
       alt={name}
       className="h-8 w-8 rounded-2xl"
-      src={(image && image.toString()) || (imageData && `data:image/png;base64, ${imageData}`)}
+      src={(image && getImageUrl(image)) || (imageData && `data:image/png;base64, ${imageData}`)}
     />
     <div className="flex grow items-end gap-1">
       <div className="flex items-center gap-1">
