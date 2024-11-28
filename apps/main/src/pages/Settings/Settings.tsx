@@ -2,7 +2,7 @@ import React from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams } from "@telegram-apps/sdk-react";
+import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 
 import { useNetwork } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
@@ -19,8 +19,9 @@ import { SettingsRoute } from "@/constants/routes";
 
 export const Settings: React.FC = () => {
   const navigate = useNavigate();
-  const { network, switchNetwork } = useNetwork();
+  const { network } = useNetwork();
   const lp = useLaunchParams();
+  const utils = useUtils();
 
   const handleComingFeatureClick = () => {
     toast("Feature will be available soon", {
@@ -79,12 +80,19 @@ export const Settings: React.FC = () => {
           onClick={handleComingFeatureClick}
         />
 
-        <ListItem
+        {/* <ListItem
           className="opacity-50"
           leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
           leftTopText={<div className="text-text text-base">Network</div>}
           rightTopText={<div className="text-accent text-base capitalize">{network}</div>}
           onClick={() => switchNetwork(network === "mainnet" ? "testnet" : "mainnet")}
+        /> */}
+
+        <ListItem
+          className="py-3.5"
+          leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
+          leftTopText={<div className="text-text text-base">Open Previous Wallet Version</div>}
+          onClick={() => utils.openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
         />
       </List>
 

@@ -4,6 +4,8 @@ import { Drawer } from "@arc/ui/drawer";
 
 import { MigrationResults } from "@/utils/hooks/useWalletMigration";
 
+import { ShowMainButton } from "../MainButton";
+
 export const WalletMigrationModal = ({
   mode,
   isOpen,
@@ -13,41 +15,38 @@ export const WalletMigrationModal = ({
   isOpen: boolean;
   onClose: () => void;
 }) => (
-  <Drawer
-    height={mode === MigrationResults.SUCCESS ? "md" : "lg"}
-    isOpen={isOpen}
-    title="Welcome to Wallet V2 🎉"
-    onClose={onClose}
-  >
-    <div className="p-4">
-      {mode === MigrationResults.SUCCESS && (
-        <div className="text-headline text-center">
-          <div>Your data has been successfully transferred. Enjoy an enhanced experience!</div>
-          <br />
-          <div className="text-center text-[40px]">🌞</div>
-        </div>
-      )}
+  <ShowMainButton hidden={!isOpen} title={mode === MigrationResults.SUCCESS ? "Woo hoo" : "Okay"} onClick={onClose}>
+    <Drawer
+      height={mode === MigrationResults.SUCCESS ? "sm" : "md"}
+      isOpen={isOpen}
+      title={mode === MigrationResults.SUCCESS ? "Welcome to Wallet V2 🎉" : "Welcome to Wallet V2"}
+      onClose={onClose}
+    >
+      <div className="p-4">
+        {mode === MigrationResults.SUCCESS && (
+          <div className="text-headline text-center">
+            <div>Your data has been successfully transferred. Enjoy an enhanced experience!</div>
+            <br />
+          </div>
+        )}
 
-      {mode === MigrationResults.TONCONNECT && (
-        <div className="text-headline">
-          <div>
-            We&apos;re sorry, but support for TonConnect wallets has been discontinued. You can create a new wallet in
-            the wallet menu or import your seed phrase from your old wallet.
+        {mode === MigrationResults.TONCONNECT && (
+          <div className="text-headline">
+            <div>
+              We regret to inform you that support for TonConnect has been discontinued.
+              <br />
+              <br />
+              You can create a new wallet within our Mini App or import an existing seed phrase from the Architec.ton
+              wallet.
+              <br />
+              <br />
+              If needed, you can access the previous version of the Mini App with TonConnect support in the
+              &quot;Settings&quot; section.
+            </div>
+            <br />
           </div>
-          <br />
-          <div>
-            If you wish to continue using TonConnect, you can access our previous application (Wallet V1) via link in
-            our group.
-          </div>
-          <br />
-          <div>
-            In the future, we plan to introduce new dApp services, such as a catalog and marketplace on the web with
-            TonConnect login.
-          </div>
-          <br />
-          <div className="text-center text-[40px]">🥺👉👈</div>
-        </div>
-      )}
-    </div>
-  </Drawer>
+        )}
+      </div>
+    </Drawer>
+  </ShowMainButton>
 );
