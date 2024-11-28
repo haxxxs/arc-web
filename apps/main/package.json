@@ -19,7 +19,7 @@
     "@ton/crypto": "^3.3.0",
     "@ton/ton": "^15.0.0",
     "axios": "^1.7.7",
-    "eruda": "^3.3.0",
+    "eruda": "^3.4.1",
     "i18next": "^23.15.1",
     "i18next-browser-languagedetector": "^8.0.0",
     "i18next-resources-to-backend": "^1.2.1",
