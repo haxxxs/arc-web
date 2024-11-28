@@ -1,4 +1,4 @@
-const MarketMode = {
+export const MarketMode = {
   SELL: "sell",
   BUY: "buy",
 } as const;
@@ -22,6 +22,25 @@ export type CreateOrderAsset = {
   address: string;
 };
 
+interface CoinMetaDTO {
+  name: string;
+  description: string;
+  address?: string;
+  url?: string;
+  image?: string;
+  imageData?: string;
+  decimals?: number;
+  symbol?: string;
+}
+
+export interface CoinDTO {
+  type: string;
+  amount: number;
+  usdPrice: number;
+  changePrice: number;
+  meta?: CoinMetaDTO;
+}
+
 export interface MarketOrderDTO {
   type: MarketModeType;
   createdAt: string;
@@ -37,6 +56,7 @@ export interface MarketOrderDTO {
   executedByAddress?: string;
   executedByTgId?: string;
   executedByUsername?: string;
+  finishedAt: string | null;
 }
 
 export interface MarketOrdersDTO {
@@ -64,6 +84,29 @@ export interface CreateOrderRequestQuery {
   toValue: number;
 }
 
+export interface OrderTxParams {
+  to: string;
+  body: string;
+  value: bigint;
+  mode: number;
+  bodyHash: string;
+}
+
+export type MyOrdersStatusType = "active" | "history";
+
+export interface MyOrder extends MarketOrderDTO {
+  date: string;
+  time: string;
+  formatedFromValue: string;
+  formatedToValue: string;
+  remainingTime: number;
+}
+
+export interface InfiniteData<TData, TPageParam = unknown> {
+  pages: Array<TData>;
+  pageParams: Array<TPageParam>;
+}
+
 export interface CreateOrderDTO {
   type: MarketModeType;
   createdAt: string;
@@ -74,40 +117,4 @@ export interface CreateOrderDTO {
   fromAsset: CoinDTO;
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
-}
-
-export interface OrderTxParams {
-  to: string;
-  body: string;
-  value: bigint;
-  mode: number;
-  bodyHash: string;
-}
-
-export type MyOrdersStatusType = "active" | "history";
-interface CoinMetaDTO {
-  name: string;
-  description: string;
-  address?: string;
-  url?: string;
-  image?: string;
-  imageData?: string;
-  decimals?: number;
-  symbol?: string;
-}
-
-export interface CoinDTO {
-  type: string;
-  amount: number;
-  usdPrice: number;
-  changePrice: number;
-  meta?: CoinMetaDTO;
-}
-
-export interface MyOrder extends MarketOrderDTO {
-  date: string;
-  time: string;
-  formatedFromValue: string;
-  formatedToValue: string;
-  remainingTime: number;
 }

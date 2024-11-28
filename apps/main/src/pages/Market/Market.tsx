@@ -1,33 +1,51 @@
+import type { MyOrder, MyOrdersStatusType } from "@/api/market/useMyOrders";
+
 import React, { useCallback, useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback, useUtils } from "@telegram-apps/sdk-react";
+import { useHapticFeedback, usePopup, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { MyOrder, MyOrdersStatusType, useMyOrders } from "@/api/market/useMyOrders";
+import { useCancelOrderMutation } from "@/api/market/useCancelOrderMutation";
+import { useMyOrders } from "@/api/market/useMyOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
+import { MarketRoute } from "@/constants/routes";
+import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const utils = useUtils();
-  const { formatDate, formatTime, formatTokenValue } = useFormatter();
-  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
-  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const haptic = useHapticFeedback();
 
-  const handleCopyAddress = useCallback((uuid: string) => {
-    haptic.impactOccurred("light");
-    const promise = navigator.clipboard.writeText(uuid);
-    toast.promise(promise, {
-      loading: "Copying...",
-      success: "Successfully copied!",
-      error: "Failed to copy",
-    });
-  }, []);
+  const utils = useUtils();
+  const popup = usePopup();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
+
+  const { formatDate, formatTime, formatTokenValue } = useFormatter();
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
+
+  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
+  const { mutateAsync: sendOrderCancelRequest } = useCancelOrderMutation();
+
+  const handleCopyAddress = useCallback(
+    (uuid: string) => {
+      haptic.impactOccurred("light");
+      const promise = navigator.clipboard.writeText(uuid);
+      toast.promise(promise, {
+        loading: "Copying...",
+        success: "Successfully copied!",
+        error: "Failed to copy",
+      });
+    },
+    [haptic],
+  );
 
   const onSupportLinkClick = useCallback(() => {
     if (isTma) {
@@ -41,10 +59,34 @@ export const Market: React.FC = () => {
     setOrdersListType(k);
   };
 
+  const sendCancelTransaction = useCallback(
+    async (uuid: string) => {
+      const tx = await sendOrderCancelRequest(uuid);
+      await sendTransaction(tx);
+    },
+    [sendOrderCancelRequest, sendTransaction],
+  );
+
+  const onOrderCancel = useCallback(
+    (uuid: string) => {
+      popup
+        .open({
+          message: t("MARKET.POPUP.CANCEL_MESSAGE"),
+          buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("MARKET.POPUP.CONFIRM") }],
+        })
+        .then((buttonId) => {
+          if (buttonId === "confirm") {
+            sendCancelTransaction(uuid);
+          }
+        });
+    },
+    [popup, sendCancelTransaction, t],
+  );
+
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
       return myOrders.items.map((currentOrder) => {
-        const createdAtDate = new Date(currentOrder.createdAt);
+        const createdAtDate = new Date(currentOrder.finishedAt || currentOrder.createdAt);
         const timeDelta = Date.now() - createdAtDate.valueOf();
         const fromValue = formatTokenValue(currentOrder.fromValue);
         const toValue = formatTokenValue(currentOrder.toValue);
@@ -62,20 +104,25 @@ export const Market: React.FC = () => {
       });
     }
     return [];
-  }, [myOrders, isLoading, isPending]);
+  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime, ordersListType]);
 
   return (
-    <MainPage
-      onBuyClick={() => {}}
-      onSellClick={() => {}}
-      onSupportLinkClick={onSupportLinkClick}
-      onOrderCreate={() => {}}
-      onHistoryChange={onHistoryChange}
-      onUUIDCopy={handleCopyAddress}
-      ordersListType={ordersListType}
-      orders={orders}
-      isLoading={isLoading}
-      isPending={isPending}
-    />
+    <>
+      <MainPage
+        isLoading={isLoading}
+        isPending={isPending}
+        orders={orders}
+        ordersListType={ordersListType}
+        onBuyClick={() => navigate(`${MarketRoute.list}?mode=buy`)}
+        onHistoryChange={onHistoryChange}
+        onOrderCancel={onOrderCancel}
+        onOrderCreate={() => navigate(MarketRoute.create)}
+        onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
+        onSupportLinkClick={onSupportLinkClick}
+        onUUIDCopy={handleCopyAddress}
+      />
+
+      {PincodeModalComponent}
+    </>
   );
 };

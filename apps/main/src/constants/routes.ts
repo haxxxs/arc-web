@@ -31,6 +31,7 @@ export const BankRoute = {
   stake: `${AppRoute.bank}/stake`,
   buy: `${AppRoute.bank}/buy`,
   history: `${AppRoute.bank}/stake/history`,
+  referrals: `${AppRoute.bank}/referrals`,
 } as const;
 
 export const MarketRoute = {

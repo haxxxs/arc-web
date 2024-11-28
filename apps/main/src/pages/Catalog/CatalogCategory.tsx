@@ -36,7 +36,7 @@ export const CatalogCategory: React.FC = () => {
     const apps = data.categories[0]?.apps || [];
 
     if (filters.sortByName) {
-      return apps.sort((a, b) =>
+      return [...apps].sort((a, b) =>
         sortOrder === "asc" ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title),
       );
     }
