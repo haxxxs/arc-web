@@ -65,7 +65,7 @@ export const CreateOrder: React.FC = () => {
   }, [showMenu]);
 
   const syncedAssetsData = useMemo(() => {
-    if (walletAssets && marketSupportedAssets) {
+    if (walletAssets && walletAssets.length && marketSupportedAssets) {
       const assets = marketSupportedAssets.assets.map((asset) => {
         const walletAsset = walletAssets.find((wAsset) => wAsset.meta?.address === asset.meta?.address);
         if (walletAsset) {
@@ -84,7 +84,7 @@ export const CreateOrder: React.FC = () => {
       });
       return assets;
     }
-    return marketSupportedAssets?.assets;
+    return undefined;
   }, [walletAssets, marketSupportedAssets]);
 
   useEffect(() => {
