@@ -156,8 +156,6 @@ export const OrdersList = () => {
     [navigate, mode],
   );
 
-  console.log("orders", orders);
-
   return (
     <OrdersListPage
       assetsModalComponent={assetsModal.AssetsModalComponent}

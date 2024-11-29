@@ -21,20 +21,20 @@ try {
 export default defineConfig({
   plugins: [
     react(),
-    // basicSsl({
-    //   /** name of certification */
-    //   name: "test",
-    //   /** custom trust domains */
-    //   domains: ["*.local"],
-    //   /** custom certification directory */
-    //   certDir: "./cert",
-    // }),
+    basicSsl({
+      /** name of certification */
+      name: "test",
+      /** custom trust domains */
+      domains: ["*.local"],
+      /** custom certification directory */
+      certDir: "./cert",
+    }),
     nodePolyfills(),
     tsconfigPaths(),
   ],
 
   server: {
-    // host: "architecton.local",
+    host: "architecton.local",
     port: 1111,
   },
   css: {
