@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { useHapticFeedback, usePopup, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
 import { useCancelOrderMutation } from "@/api/market/useCancelOrderMutation";
@@ -22,6 +23,7 @@ export const Market: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const haptic = useHapticFeedback();
+  const activeWallet = useTonWallet();
 
   const utils = useUtils();
   const popup = usePopup();
@@ -111,6 +113,7 @@ export const Market: React.FC = () => {
       <MainPage
         isLoading={isLoading}
         isPending={isPending}
+        isWalletConnected={!!activeWallet}
         orders={orders}
         ordersListType={ordersListType}
         onBuyClick={() => navigate(`${MarketRoute.list}?mode=buy`)}

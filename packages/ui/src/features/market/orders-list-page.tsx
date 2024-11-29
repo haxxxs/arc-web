@@ -4,10 +4,12 @@ import React from "react";
 
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
+import { Box } from "@/primitives/box";
 import { List } from "@/primitives/list";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
+import { OrdersListSkeleton } from "./components/orders-list-skeleton";
 import { MarketMode, OrderStatus } from "./types";
 
 interface OrdersListTextData {
@@ -34,6 +36,7 @@ interface OrdersListPageProps {
   onChangeBuyingAsset: () => void;
   onChangeGivenAsset: () => void;
   onOrderClick: (order: MarketOrderDTO) => void;
+  isWalletConnected?: boolean;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -52,12 +55,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   onChangeBuyingAsset,
   onChangeGivenAsset,
   onOrderClick,
+  isWalletConnected,
 }) => (
   <div className="flex flex-col gap-4">
     <div className="text-title-1 font-medium">{textData?.pageTitle}</div>
     <div className="flex items-stretch gap-2">
       <OrderFilter
         className="my-0 text-nowrap"
+        disabled={!isWalletConnected}
         title={textData?.primaryAssetLabel}
         value={fromAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
         withIcon
@@ -65,6 +70,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
       />
       <OrderFilter
         className="my-0 text-nowrap"
+        disabled={!isWalletConnected}
         title={textData?.secondaryAssetLabel}
         value={toAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
         withIcon
@@ -77,6 +83,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
     </div>
 
     <div className="flex flex-col">
+      {!orders && <OrdersListSkeleton />}
       {orders?.pages.map((page, idx) => (
         <React.Fragment key={page?.page || idx}>
           {page?.items.map((order) => (
@@ -155,7 +162,16 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
           ))}
         </React.Fragment>
       ))}
-      {orders?.pages.length === 0 && <div className="text-text-secondary text-center">No orders found</div>}
+      {orders?.pages[0]?.items.length === 0 && isWalletConnected && (
+        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+          {translate("MARKET.ORDERS_LIST.NO_ORDERS_FOUND")}
+        </Box>
+      )}
+      {orders && !isWalletConnected && (
+        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+          {translate("MARKET.ORDERS_LIST.NO_WALLET_CONNECTED")}
+        </Box>
+      )}
       {LoaderComponent}
       {AssetsModalComponent}
     </div>

@@ -48,7 +48,9 @@
       "ALL": "All",
       "AMOUNT": "Amount",
       "STATS_VALUE": "{{total}} trades",
-      "CLEAR_FILTER": "Clear Filter"
+      "CLEAR_FILTER": "Clear Filter",
+      "NO_ORDERS_FOUND": "No orders found",
+      "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders"
     },
     "CREATE_AD": "Create Ad",
     "CONFIRM": "Confirm",

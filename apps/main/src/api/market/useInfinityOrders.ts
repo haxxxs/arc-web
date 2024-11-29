@@ -5,6 +5,8 @@ import type { MarketOrderDTO, MarketOrdersDTO } from "./useMyOrders";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
+
 import { authTokenAtom } from "@/atoms/user";
 import { ORDERS_LIST_PAGE_SIZE } from "@/constants/market";
 import { isNativeAddress } from "@/utils/isNativeAddress";
@@ -23,12 +25,16 @@ export const useInfinityOrders = ({
   fromAmount?: string;
 }) => {
   const authToken = useAtomValue(authTokenAtom);
+  const wallet = useTonWallet();
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
     queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount],
     queryFn: async ({ pageParam }) => {
-      if (!authToken) {
+      if (!authToken || !wallet) {
         return;
+      }
+      if (!wallet) {
+        throw new Error("no wallet connected");
       }
 
       const response = await marketAxiosInstance.get<MarketOrdersDTO>("/orders/all", {
