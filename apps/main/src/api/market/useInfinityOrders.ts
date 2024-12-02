@@ -30,7 +30,7 @@ export const useInfinityOrders = ({
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
     queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount],
     queryFn: async ({ pageParam }) => {
-      if (!authToken || !wallet) {
+      if (!authToken) {
         return;
       }
       if (!wallet) {
