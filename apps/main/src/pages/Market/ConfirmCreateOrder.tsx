@@ -46,8 +46,12 @@ export const ConfirmCreateOrder: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if ([fromAsset, toAsset, fromValue, toValue, orderMode].some((item) => !item)) {
-      navigate(MarketRoute.create);
+    if (fromAsset && toAsset) {
+      const _fromValue = fromAsset?.type === "nft" || fromValue;
+      const _toValue = toAsset?.type === "nft" || toValue;
+      if ([fromAsset, toAsset, _fromValue, _toValue, orderMode].some((item) => !item)) {
+        navigate(MarketRoute.create);
+      }
     }
   }, [fromAsset, toAsset, fromValue, toValue, orderMode, navigate]);
 

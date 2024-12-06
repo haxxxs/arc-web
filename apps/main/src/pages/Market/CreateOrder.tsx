@@ -1,4 +1,5 @@
 import type { CoinDTO, CoinMetaDTO } from "@/api/architecton/useWalletsInfo";
+import type { NFTDTO } from "@/api/market/useNFTs";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,6 +12,7 @@ import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
 import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
+import { useNFTs } from "@/api/market/useNFTs";
 import { createOrderAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -42,9 +44,10 @@ export const CreateOrder: React.FC = () => {
 
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
   const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
+  const { data: walletNFTs, isLoading: isNFTsLoading } = useNFTs();
   const assetsModal = useAssetsModal();
 
-  const isLoading = isAssetsLoading || isWalletsInfoLoading;
+  const isLoading = isAssetsLoading || isWalletsInfoLoading || isNFTsLoading;
 
   useEffect(() => {
     if (!isLoading) {
@@ -87,6 +90,14 @@ export const CreateOrder: React.FC = () => {
     return undefined;
   }, [walletAssets, marketSupportedAssets]);
 
+  const resetForm = useCallback(() => {
+    if (walletAssets && syncedAssetsData) {
+      const _fromAsset = walletAssets.find((asset) => asset.meta?.address === null);
+      const _toAsset = syncedAssetsData.find((asset) => asset.meta?.address !== null);
+      setOrderAtom({ fromAsset: _fromAsset, toAsset: _toAsset });
+    }
+  }, [walletAssets, syncedAssetsData, setOrderAtom]);
+
   useEffect(() => {
     if (!isLoading && walletAssets && syncedAssetsData) {
       const _fromAsset = fromAsset ?? walletAssets.find((asset) => asset.meta?.address === null);
@@ -118,15 +129,19 @@ export const CreateOrder: React.FC = () => {
     [t],
   );
 
-  const onSelectTab = useCallback((value: string) => {
-    setOrderMode(value as MarketModeType);
-  }, []);
+  const onSelectTab = useCallback(
+    (value: string) => {
+      setOrderMode(value as MarketModeType);
+      resetForm();
+    },
+    [resetForm],
+  );
 
   const showAssetsModal = useCallback(
-    (assets: CoinDTO[], title: string, onSelect: (asset?: CoinDTO) => void) => {
+    (assets: CoinDTO[], nfts: NFTDTO[] | undefined, title: string, onSelect: (asset?: CoinDTO | NFTDTO) => void) => {
       assetsModal.init({
         assets,
-        nfts: [],
+        nfts,
         title,
         hidden: false,
         onSelect,
@@ -139,6 +154,7 @@ export const CreateOrder: React.FC = () => {
     if (walletAssets && syncedAssetsData) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? walletAssets : syncedAssetsData,
+        orderMode === MarketMode.SELL ? walletNFTs?.nfts : undefined,
         assetLabels[orderMode]["sell-asset"],
         (asset) => {
           setOrderAtom({ fromAsset: asset });
@@ -146,12 +162,13 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets]);
+  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets, walletNFTs]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && marketSupportedAssets?.assets) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? marketSupportedAssets.assets : walletAssets,
+        orderMode === MarketMode.SELL ? undefined : walletNFTs?.nfts,
         assetLabels[orderMode]["receive-asset"],
         (asset) => {
           setOrderAtom({ toAsset: asset });
@@ -159,7 +176,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [walletAssets, marketSupportedAssets, showAssetsModal, orderMode, assetLabels, setOrderAtom]);
+  }, [walletAssets, marketSupportedAssets, showAssetsModal, orderMode, assetLabels, setOrderAtom, walletNFTs]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);
@@ -176,8 +193,11 @@ export const CreateOrder: React.FC = () => {
 
   const isValid = useMemo(() => {
     const fromAmountValid =
-      Number(fromValue) > 0 && Number(fromValue) <= (fromAsset?.amount || 0) && Number(toValue) > 0;
-    const toAmountValid = Number(toValue) > 0 && Number(toValue) <= (toAsset?.amount || 0) && Number(fromValue) > 0;
+      fromAsset?.type === "nft" ||
+      (Number(fromValue) > 0 && Number(fromValue) <= (fromAsset?.amount || 0) && Number(toValue) > 0);
+    const toAmountValid =
+      toAsset?.type === "nft" ||
+      (Number(toValue) > 0 && Number(toValue) <= (toAsset?.amount || 0) && Number(fromValue) > 0);
     const isSameAssets = fromAsset?.meta?.address === toAsset?.meta?.address;
     return fromAsset && toAsset && !isSameAssets && (orderMode === MarketMode.SELL ? fromAmountValid : toAmountValid);
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
@@ -190,31 +210,35 @@ export const CreateOrder: React.FC = () => {
         formatTokenValue={formatTokenValue}
         fromAsset={fromAsset}
         fromAssetTokenInput={
-          <TokenAmountInput
-            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-              "text-negative placeholder:text-negative":
-                orderMode === MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
-            })}
-            decimals={fromAsset?.meta?.decimals}
-            disableStyle
-            value={fromValue}
-            onChange={onFromAssetChange}
-          />
+          fromAsset?.type !== "nft" && (
+            <TokenAmountInput
+              className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+                "text-negative placeholder:text-negative":
+                  orderMode === MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
+              })}
+              decimals={fromAsset?.meta?.decimals}
+              disableStyle
+              value={fromValue}
+              onChange={onFromAssetChange}
+            />
+          )
         }
         orderMode={orderMode}
         orderTypes={orderTypes}
         toAsset={toAsset}
         toAssetTokenInput={
-          <TokenAmountInput
-            className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-              "text-negative placeholder:text-negative":
-                orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
-            })}
-            decimals={toAsset?.meta?.decimals}
-            disableStyle
-            value={toValue}
-            onChange={onToAssetChange}
-          />
+          toAsset?.type !== "nft" && (
+            <TokenAmountInput
+              className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+                "text-negative placeholder:text-negative":
+                  orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
+              })}
+              decimals={toAsset?.meta?.decimals}
+              disableStyle
+              value={toValue}
+              onChange={onToAssetChange}
+            />
+          )
         }
         translate={t}
         onFromAssetClick={onFromAssetClick}

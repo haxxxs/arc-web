@@ -1,4 +1,4 @@
-import type { CoinDTO, MarketModeType } from "./types";
+import type { CoinDTO, MarketModeType, NFTDTO, XOR } from "./types";
 
 import React from "react";
 
@@ -9,12 +9,13 @@ import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
 import { AssetIcon } from "./components/asset-icon";
+import { CreateOrderNFT } from "./components/create-order-nft";
 import { MarketMode } from "./types";
 
 interface ConfirmCreateOrderPageProps {
   orderMode: MarketModeType | undefined;
-  fromAsset: CoinDTO | undefined;
-  toAsset: CoinDTO | undefined;
+  fromAsset?: XOR<CoinDTO, NFTDTO>;
+  toAsset?: XOR<CoinDTO, NFTDTO>;
   fromValue: string | undefined;
   toValue: string | undefined;
   orderExpiredTime: number;
@@ -49,17 +50,20 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       title={textContents.primaryTitle}
     >
       <Box className="my-0 py-3 pl-5 pr-4">
-        <div className="flex w-full items-center gap-3">
-          {fromAsset && (
-            <AssetIcon
-              className="h-[46px] w-[46px] rounded-full"
-              image={fromAsset.meta?.image}
-              imageData={fromAsset.meta?.imageData}
-            />
-          )}
-          <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
-          <div>{formatTokenValue(Number(fromValue))}</div>
-        </div>
+        {fromAsset?.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} />}
+        {fromAsset?.type !== "nft" && (
+          <div className="flex w-full items-center gap-3">
+            {fromAsset && (
+              <AssetIcon
+                className="h-[46px] w-[46px] rounded-full"
+                image={fromAsset.meta?.image}
+                imageData={fromAsset.meta?.imageData}
+              />
+            )}
+            <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
+            <div>{formatTokenValue(Number(fromValue))}</div>
+          </div>
+        )}
       </Box>
     </Section>
     <Section
@@ -74,15 +78,18 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       title={textContents.secondaryTitle}
     >
       <Box className="my-0 py-3 pl-5 pr-4">
-        <div className="flex w-full items-center gap-3">
-          <AssetIcon
-            className="h-[46px] w-[46px] rounded-full"
-            image={toAsset?.meta?.image}
-            imageData={toAsset?.meta?.imageData}
-          />
-          <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
-          <div>{formatTokenValue(Number(toValue))}</div>
-        </div>
+        {toAsset?.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} />}
+        {toAsset?.type !== "nft" && (
+          <div className="flex w-full items-center gap-3">
+            <AssetIcon
+              className="h-[46px] w-[46px] rounded-full"
+              image={toAsset?.meta?.image}
+              imageData={toAsset?.meta?.imageData}
+            />
+            <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
+            <div>{formatTokenValue(Number(toValue))}</div>
+          </div>
+        )}
       </Box>
     </Section>
     <Section title={translate("MARKET.ORDER_CONFIRM.INFO")}>

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Box } from "@arc/ui/box";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
@@ -10,20 +9,20 @@ import { SearchBlock } from "@arc/ui/search-block";
 import { Section } from "@arc/ui/section";
 
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { type NFTDTO } from "@/api/market/useNFTs";
 
+type TabType = "Assets" | "NFT";
 interface AssetsModalProps {
   assets: CoinDTO[] | undefined;
-  nfts?: string[]; // TODO: исправить тип NFT при внедрении функционала по NFT
+  nfts?: NFTDTO[];
   isOpen: boolean;
   title: string;
   showResetButton?: boolean;
   onClose: () => void;
-  onSearch: (v: string) => void;
+  onSearch: (v: string, currentTab: TabType) => void;
   onAssetSelect: (v: CoinDTO | undefined) => void;
-  onNFTSelect?: (v: string) => void;
+  onNFTSelect: (v: NFTDTO) => void;
 }
-
-type TabType = "Assets" | "NFT";
 
 export const AssetsModal: React.FC<AssetsModalProps> = ({
   assets,
@@ -34,11 +33,18 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   onClose,
   onSearch,
   onAssetSelect,
+  onNFTSelect,
 }) => {
   const { t } = useTranslation();
   const [tabs, setTabs] = useState<TabType[]>([]);
   const [searchValue, setSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
+
+  useEffect(() => {
+    if (!isOpen) {
+      setCurrentTab("Assets");
+    }
+  }, [isOpen]);
 
   useEffect(() => {
     const _tabs: TabType[] = [];
@@ -48,8 +54,8 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   }, [assets, nfts]);
 
   useEffect(() => {
-    onSearch(searchValue);
-  }, [searchValue, onSearch]);
+    onSearch(searchValue, currentTab);
+  }, [searchValue, onSearch, currentTab]);
 
   const tabHandler = (tab: "Assets" | "NFT") => {
     if (tabs?.length <= 1 || currentTab === tab) {
@@ -58,10 +64,12 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
     const sortedTabs = tabs.sort((a) => (a === tab ? -1 : 1));
     setCurrentTab(tab);
     setTabs(sortedTabs);
+    setSearchValue("");
   };
 
   const closeHandler = () => {
     setSearchValue("");
+    setCurrentTab("Assets");
     onClose();
   };
 
@@ -112,7 +120,19 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
           </List>
         )}
         {currentTab === "NFT" && nfts && (
-          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">Comming Soon</Box>
+          <List>
+            {nfts.map((nft: NFTDTO) => (
+              <button
+                key={nft.meta?.address}
+                className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
+                type="button"
+                onClick={() => onNFTSelect(nft)}
+              >
+                <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
+                <span className="text-base">{nft.meta?.name}</span>
+              </button>
+            ))}
+          </List>
         )}
       </Section>
     </Drawer>

@@ -11,6 +11,7 @@ import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
+import { type NFTDTO } from "@/api/market/useNFTs";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
@@ -91,14 +92,14 @@ export const OrdersList = () => {
   );
 
   const onFromAssetSelect = useCallback(
-    (_fromAsset?: CoinDTO) => {
+    (_fromAsset?: CoinDTO | NFTDTO) => {
       setFromAsset(_fromAsset?.meta?.address || null);
     },
     [setFromAsset],
   );
 
   const onToAssetSelect = useCallback(
-    (_toAsset?: CoinDTO) => {
+    (_toAsset?: CoinDTO | NFTDTO) => {
       setToAsset(_toAsset?.meta?.address || null);
     },
     [setToAsset],
@@ -107,7 +108,7 @@ export const OrdersList = () => {
   const assetModalInitData = useMemo(
     () => ({
       assets: marketSupportedAssets?.assets,
-      nfts: [],
+      // nfts: walletNFTs?.nfts,
       title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
       hidden: false,
       showResetButton: true,

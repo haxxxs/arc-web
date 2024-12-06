@@ -22,6 +22,9 @@ export type CreateOrderAsset = {
   address: string;
 };
 
+type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
+export type XOR<T, U> = T | U extends object ? (Without<T, U> & U) | (Without<U, T> & T) : T | U;
+
 interface CoinMetaDTO {
   name: string;
   description: string;
@@ -118,3 +121,19 @@ export interface CreateOrderDTO {
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
 }
+
+export interface NFTMetaDTO {
+  address: string;
+  verified: boolean;
+  name: string;
+  description: string;
+  image: string;
+  trust: string;
+}
+
+export interface NFTDTO {
+  type: string;
+  meta?: XOR<CoinMetaDTO, NFTMetaDTO>;
+}
+
+export type TranslateMethod = (key: string, options?: Record<string, unknown>) => string;
