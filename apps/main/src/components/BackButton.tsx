@@ -26,6 +26,11 @@ const BackButtonTMA = () => {
   }, [navigate]);
 
   useEffect(() => {
+    bb.hide();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (!backButtonExclude.includes(location.pathname)) {
       bb.on("click", handleBackClick);
       bb.show();
@@ -36,7 +41,7 @@ const BackButtonTMA = () => {
     return () => {
       bb.off("click", handleBackClick);
     };
-  }, [handleBackClick, bb, location.pathname]);
+  }, [handleBackClick, bb, location]);
 
   return null;
 };
