@@ -1,4 +1,4 @@
-import { List } from "@/primitives/list";
+import { Box } from "@/primitives/box";
 
 import { type CoinDTO, type TranslateMethod } from "../types";
 import { AssetIcon } from "./asset-icon";
@@ -11,7 +11,7 @@ interface CreateOrderAssetProps {
 }
 
 export const CreateOrderAsset: React.FC<CreateOrderAssetProps> = ({ asset, translate, assetTokenInput, amount }) => (
-  <List>
+  <Box>
     <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
       <AssetIcon
         className="h-[46px] w-[46px] rounded-full"
@@ -25,5 +25,5 @@ export const CreateOrderAsset: React.FC<CreateOrderAssetProps> = ({ asset, trans
       <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
       <div>{amount}</div>
     </div>
-  </List>
+  </Box>
 );

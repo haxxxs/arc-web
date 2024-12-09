@@ -1,4 +1,4 @@
-import { List } from "@/primitives/list";
+import { Box } from "@/primitives/box";
 
 import { type NFTDTO } from "../types";
 import { AssetIcon } from "./asset-icon";
@@ -8,7 +8,7 @@ interface CreateOrderNFTProps {
 }
 
 export const CreateOrderNFT: React.FC<CreateOrderNFTProps> = ({ asset }) => (
-  <List>
+  <Box>
     <div className="flex grow items-center gap-3 px-4 py-3">
       <AssetIcon
         className="h-[46px] w-[46px] rounded-xl"
@@ -17,5 +17,5 @@ export const CreateOrderNFT: React.FC<CreateOrderNFTProps> = ({ asset }) => (
       />
       <div className="text-title-2 grow text-nowrap">{asset?.meta?.symbol || asset.meta?.name}</div>
     </div>
-  </List>
+  </Box>
 );

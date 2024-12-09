@@ -202,6 +202,22 @@ export const CreateOrder: React.FC = () => {
     return fromAsset && toAsset && !isSameAssets && (orderMode === MarketMode.SELL ? fromAmountValid : toAmountValid);
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
+  const getTokenAmountInput = useCallback(
+    (asset: CoinDTO, value: string, onChange: (v: string) => void) => (
+      <TokenAmountInput
+        className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
+          "text-negative placeholder:text-negative":
+            orderMode === MarketMode.SELL && Number(value) > Number(asset?.amount || 0),
+        })}
+        decimals={asset?.meta?.decimals}
+        disableStyle
+        value={value}
+        onChange={onChange}
+      />
+    ),
+    [orderMode],
+  );
+
   return (
     <ShowMainButton hidden={!isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
@@ -210,36 +226,12 @@ export const CreateOrder: React.FC = () => {
         formatTokenValue={formatTokenValue}
         fromAsset={fromAsset}
         fromAssetTokenInput={
-          fromAsset?.type !== "nft" && (
-            <TokenAmountInput
-              className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-                "text-negative placeholder:text-negative":
-                  orderMode === MarketMode.SELL && Number(fromValue) > Number(fromAsset?.amount || 0),
-              })}
-              decimals={fromAsset?.meta?.decimals}
-              disableStyle
-              value={fromValue}
-              onChange={onFromAssetChange}
-            />
-          )
+          fromAsset?.type !== "nft" && getTokenAmountInput(fromAsset as CoinDTO, fromValue, onFromAssetChange)
         }
         orderMode={orderMode}
         orderTypes={orderTypes}
         toAsset={toAsset}
-        toAssetTokenInput={
-          toAsset?.type !== "nft" && (
-            <TokenAmountInput
-              className={cn("text-text w-full border-none bg-transparent p-0 text-right text-xl outline-none", {
-                "text-negative placeholder:text-negative":
-                  orderMode === MarketMode.BUY && Number(toValue) > Number(toAsset?.amount || 0),
-              })}
-              decimals={toAsset?.meta?.decimals}
-              disableStyle
-              value={toValue}
-              onChange={onToAssetChange}
-            />
-          )
-        }
+        toAssetTokenInput={toAsset?.type !== "nft" && getTokenAmountInput(toAsset as CoinDTO, toValue, onToAssetChange)}
         translate={t}
         onFromAssetClick={onFromAssetClick}
         onSelectTab={onSelectTab}

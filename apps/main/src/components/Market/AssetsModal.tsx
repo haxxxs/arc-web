@@ -42,6 +42,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) {
+      setSearchValue("");
       setCurrentTab("Assets");
     }
   }, [isOpen]);
@@ -67,14 +68,8 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
     setSearchValue("");
   };
 
-  const closeHandler = () => {
-    setSearchValue("");
-    setCurrentTab("Assets");
-    onClose();
-  };
-
   return (
-    <Drawer height="full" isOpen={isOpen} title={title} onClose={closeHandler}>
+    <Drawer height="full" isOpen={isOpen} title={title} onClose={onClose}>
       <Section className="mx-4 mt-4">
         <SearchBlock value={searchValue} onChange={setSearchValue} />
         {tabs && (
