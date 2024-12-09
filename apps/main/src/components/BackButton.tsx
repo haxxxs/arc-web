@@ -41,7 +41,7 @@ const BackButtonTMA = () => {
     return () => {
       bb.off("click", handleBackClick);
     };
-  }, [handleBackClick, bb, location]);
+  }, [handleBackClick, bb, location.pathname]);
 
   return null;
 };
