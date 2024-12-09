@@ -10,7 +10,7 @@ import { TabGroup } from "@/primitives/tab-group";
 import { CreateOrderAsset } from "./components/create-order-asset";
 import { CreateOrderNFT } from "./components/create-order-nft";
 import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
-import { type CoinDTO, type NFTDTO, type TranslateMethod, type XOR } from "./types";
+import { type CoinDTO, type NFTDTO, type XOR } from "./types";
 
 const MarketMode = {
   BUY: "buy",
@@ -38,7 +38,7 @@ interface CreateOrderProps {
   onSelectTab: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
-  translate: TranslateMethod;
+  translate: (key: string, options?: Record<string, unknown>) => string;
   formatTokenValue: (value: number | bigint | undefined) => string;
 }
 

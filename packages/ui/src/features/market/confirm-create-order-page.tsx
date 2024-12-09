@@ -49,9 +49,9 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       }
       title={textContents.primaryTitle}
     >
-      <Box className="my-0 py-3 pl-5 pr-4">
-        {fromAsset?.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} />}
-        {fromAsset?.type !== "nft" && (
+      {fromAsset?.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} className="pl-5" />}
+      {fromAsset?.type !== "nft" && (
+        <Box className="my-0 py-3 pl-5 pr-4">
           <div className="flex w-full items-center gap-3">
             {fromAsset && (
               <AssetIcon
@@ -63,11 +63,10 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
             <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
             <div>{formatTokenValue(Number(fromValue))}</div>
           </div>
-        )}
-      </Box>
+        </Box>
+      )}
     </Section>
     <Section
-      className="market-order-asset"
       leftIcon={
         orderMode === MarketMode.SELL ? (
           <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
@@ -77,9 +76,9 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
       }
       title={textContents.secondaryTitle}
     >
-      <Box className="my-0 py-3 pl-5 pr-4">
-        {toAsset?.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} />}
-        {toAsset?.type !== "nft" && (
+      {toAsset?.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} className="pl-5" />}
+      {toAsset?.type !== "nft" && (
+        <Box className="my-0 py-3 pl-5 pr-4">
           <div className="flex w-full items-center gap-3">
             <AssetIcon
               className="h-[46px] w-[46px] rounded-full"
@@ -89,8 +88,8 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
             <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
             <div>{formatTokenValue(Number(toValue))}</div>
           </div>
-        )}
-      </Box>
+        </Box>
+      )}
     </Section>
     <Section title={translate("MARKET.ORDER_CONFIRM.INFO")}>
       <List>

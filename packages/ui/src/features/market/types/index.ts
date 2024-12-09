@@ -135,5 +135,3 @@ export interface NFTDTO {
   type: string;
   meta?: XOR<CoinMetaDTO, NFTMetaDTO>;
 }
-
-export type TranslateMethod = (key: string, options?: Record<string, unknown>) => string;

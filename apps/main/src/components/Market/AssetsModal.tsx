@@ -48,11 +48,14 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   }, [isOpen]);
 
   useEffect(() => {
-    const _tabs: TabType[] = [];
-    if (assets) _tabs.push("Assets");
-    if (nfts) _tabs.push("NFT");
-    setTabs(_tabs);
-  }, [assets, nfts]);
+    if (isOpen) {
+      const _tabs: TabType[] = [];
+      if (assets) _tabs.push("Assets");
+      if (nfts) _tabs.push("NFT");
+      setTabs(_tabs);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   useEffect(() => {
     onSearch(searchValue, currentTab);
@@ -72,7 +75,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
     <Drawer height="full" isOpen={isOpen} title={title} onClose={onClose}>
       <Section className="mx-4 mt-4">
         <SearchBlock value={searchValue} onChange={setSearchValue} />
-        {tabs && (
+        {tabs.length && (
           <div className="my-2 flex items-end gap-2">
             {tabs.map((tab) => (
               <button

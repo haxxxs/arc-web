@@ -1,11 +1,11 @@
 import { Box } from "@/primitives/box";
 
-import { type CoinDTO, type TranslateMethod } from "../types";
+import { type CoinDTO } from "../types";
 import { AssetIcon } from "./asset-icon";
 
 interface CreateOrderAssetProps {
   asset: CoinDTO;
-  translate: TranslateMethod;
+  translate: (key: string, options?: Record<string, unknown>) => string;
   assetTokenInput: React.ReactNode;
   amount: string | number;
 }
