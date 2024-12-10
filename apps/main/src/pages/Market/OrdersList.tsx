@@ -7,7 +7,6 @@ import { useNavigate } from "react-router-dom";
 
 import { useQueryState } from "nuqs";
 
-import { useTonWallet } from "@arc/sdk";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
@@ -25,7 +24,6 @@ export const OrdersList = () => {
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssetsRaw } = useAssets();
   const assetsModal = useAssetsModal();
-  const activeWallet = useTonWallet();
 
   const marketSupportedAssets = useMemo(() => {
     const assetsArray = marketSupportedAssetsRaw?.assets.map((asset) => {
@@ -169,7 +167,6 @@ export const OrdersList = () => {
       }
       formatTokenValue={formatTokenValue}
       fromAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === fromAsset)}
-      isWalletConnected={!!activeWallet}
       loaderComponent={LoaderComponent}
       mode={mode}
       orders={orders}

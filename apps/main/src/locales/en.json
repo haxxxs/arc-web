@@ -88,7 +88,8 @@
       "EXECUTE": {
         "LOADING": "Order processing...",
         "SUCCESS": "Transaction sent successfully",
-        "ERROR": "Transaction failed. Please try again"
+        "ERROR": "Transaction failed. Please try again",
+        "NO_WALLET_ERROR": "To work with orders, <0>create</0> or <1>import</1> a wallet"
       }
     },
     "POPUP": {

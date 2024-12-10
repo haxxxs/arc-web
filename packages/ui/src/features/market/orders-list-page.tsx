@@ -32,11 +32,9 @@ interface OrdersListPageProps {
   loaderComponent: React.ReactNode;
   filterTokenAmountInput: React.ReactNode;
   translate: (key: string, options?: Record<string, unknown>) => string;
-
   onChangeBuyingAsset: () => void;
   onChangeGivenAsset: () => void;
   onOrderClick: (order: MarketOrderDTO) => void;
-  isWalletConnected?: boolean;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -51,18 +49,15 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   formatTokenValue,
   filterTokenAmountInput,
   translate,
-
   onChangeBuyingAsset,
   onChangeGivenAsset,
   onOrderClick,
-  isWalletConnected,
 }) => (
   <div className="flex flex-col gap-4">
     <div className="text-title-1 font-medium">{textData?.pageTitle}</div>
     <div className="flex items-stretch gap-2">
       <OrderFilter
         className="my-0 text-nowrap"
-        disabled={!isWalletConnected}
         title={textData?.primaryAssetLabel}
         value={fromAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
         withIcon
@@ -70,7 +65,6 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
       />
       <OrderFilter
         className="my-0 text-nowrap"
-        disabled={!isWalletConnected}
         title={textData?.secondaryAssetLabel}
         value={toAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
         withIcon
@@ -162,14 +156,9 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
           ))}
         </React.Fragment>
       ))}
-      {orders?.pages[0]?.items.length === 0 && isWalletConnected && (
+      {orders?.pages[0]?.items.length === 0 && (
         <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
           {translate("MARKET.ORDERS_LIST.NO_ORDERS_FOUND")}
-        </Box>
-      )}
-      {orders && !isWalletConnected && (
-        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-          {translate("MARKET.ORDERS_LIST.NO_WALLET_CONNECTED")}
         </Box>
       )}
       {LoaderComponent}
