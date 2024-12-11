@@ -1,9 +1,9 @@
 import toast from "react-hot-toast";
 
 import { trimAddress, useTonWallet } from "@arc/sdk";
-import { ArrowDropdownIcon } from "@arc/ui/assets/icons/arrow-dropdown";
-import { LogoFillIcon } from "@arc/ui/assets/icons/logo-fill";
 import { Drawer } from "@arc/ui/drawer";
+import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
+import { LogoFillIcon } from "@arc/ui/icons/logo-fill";
 import { ListItem } from "@arc/ui/list-item";
 import { Skeleton } from "@arc/ui/skeleton";
 

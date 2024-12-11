@@ -4,7 +4,7 @@ import { usePopup } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
-import { LogoutIcon } from "@arc/ui/assets/icons/logout";
+import { LogoutIcon } from "@arc/ui/icons/logout";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
