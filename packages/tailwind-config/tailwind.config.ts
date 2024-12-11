@@ -9,6 +9,10 @@ const config: Omit<Config, "content"> = {
         none: "0 0 #0000",
         md: "0px 4px 8px -2px #18181B0F",
         elevation3: "var(--shadow-elevation-3)",
+        "tonconnect-app-logo-light":
+          "0px 4px 4px 0px rgba(0, 0, 0, 0.04), 12px 12px 24px 0px rgba(7, 172, 255, 0.06), -8px 12px 24px 0px rgba(0, 82, 234, 0.08), 0px 4px 24px 0px rgba(98, 77, 227, 0.12)",
+        "tonconnect-app-logo-dark":
+          "0px 4px 4px 0px rgba(0, 0, 0, 0.04), 12px 12px 24px 0px rgba(7, 172, 255, 0.06), -8px 12px 24px 0px rgba(0, 82, 234, 0.08), 0px 4px 24px 0px rgba(98, 77, 227, 0.12)",
       },
 
       spacing: {
@@ -74,6 +78,10 @@ const config: Omit<Config, "content"> = {
       backgroundImage: {
         "partner-animation":
           "linear-gradient(135deg, rgba(247, 249, 251, 0) 0%, rgba(247, 249, 251, 0.25) 39.58%, rgba(247, 249, 251, 0.5) 52.08%, rgba(247, 249, 251, 0.25) 64.58%, rgba(247, 249, 251, 0) 100%)",
+        "tonconnect-app-logo-light":
+          "radial-gradient(70.71% 70.71% at 50% 50%, rgba(255, 255, 255, 0.30) 60.42%, rgba(106, 205, 255, 0.30) 100%)",
+        "tonconnect-app-logo-dark":
+          "radial-gradient(70.71% 70.71% at 50% 50%, rgba(255, 255, 255, 0.08) 60.42%, rgba(106, 205, 255, 0.08) 100%)",
       },
 
       keyframes: {
