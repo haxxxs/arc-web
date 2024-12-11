@@ -12,6 +12,8 @@ import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
 import { PageLoader } from "../Loader";
+import { InitTcConnectionsListener } from "./InitTcConnectionsListener";
+import { InitTcTransactionsRequestsListener } from "./InitTcTransactionsRequestsListener";
 import { InitWalletMigration } from "./InitWalletMigraton";
 
 // prettier-ignore
@@ -48,6 +50,7 @@ const appRoutes = {
 
   [SettingsRoute.index]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.Settings }))),
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
+  [SettingsRoute.connectedApps]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ConnectedApps }))),
 };
 // prettier-ignore-end
 
@@ -86,6 +89,8 @@ export const MainRoutes = () => {
         </Route>
       </Routes>
 
+      {activeWallet && <InitTcConnectionsListener />}
+      {activeWallet && <InitTcTransactionsRequestsListener />}
       <InitWalletMigration />
     </>
   );

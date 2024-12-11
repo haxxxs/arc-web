@@ -11,10 +11,11 @@ import { WalletItem } from "./WalletItem";
 
 interface WalletsListProps {
   isOpen: boolean;
+  hideButton?: boolean;
   onClose: () => void;
 }
 
-export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
+export const WalletsListModal = ({ isOpen, hideButton = false, onClose }: WalletsListProps) => {
   const navigate = useNavigate();
 
   const { list } = useTonWallets();
@@ -33,9 +34,13 @@ export const WalletsListModal = ({ isOpen, onClose }: WalletsListProps) => {
         className="m-4"
         expandText="Add new"
         withGap
-        onExpand={() => {
-          navigate(AppRoute.import);
-        }}
+        onExpand={
+          hideButton
+            ? undefined
+            : () => {
+                navigate(AppRoute.import);
+              }
+        }
       >
         {list.map((wallet) => (
           <WalletItem
