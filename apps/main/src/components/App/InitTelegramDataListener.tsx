@@ -1,18 +1,16 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
-import { useBackButton, useLaunchParams, useMainButton } from "@telegram-apps/sdk-react";
+import { useLaunchParams, useMainButton } from "@telegram-apps/sdk-react";
 
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
   const lp = useLaunchParams();
 
   const mb = useMainButton();
-  const backButton = useBackButton();
 
   useEffect(() => {
     mb.hide();
-    backButton.hide();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
