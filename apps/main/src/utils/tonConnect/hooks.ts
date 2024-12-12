@@ -78,7 +78,7 @@ export const useConnectionResponseMutation = () => {
           clientSessionId: params.clientSessionId,
         });
 
-        toast.error("Failed to connect");
+        toast.error("Connection cancelled");
       }
 
       return undefined;

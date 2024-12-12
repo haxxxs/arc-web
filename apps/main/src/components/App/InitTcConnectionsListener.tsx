@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import { postEvent } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
+
+import { useTonWallet } from "@arc/sdk";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { useConnectionResponseMutation } from "@/utils/tonConnect/hooks";
@@ -14,7 +17,18 @@ export const InitTcConnectionsListener = () => {
   const [params, setParams] = useAtom(tonConnectParamsAtom);
   const [walletsListIsOpen, setWalletsListIsOpen] = useState(false);
 
+  const activeWallet = useTonWallet();
+
   const { mutateAsync: handleTonConnect } = useConnectionResponseMutation();
+
+  useEffect(() => {
+    if (!params) return;
+
+    if (!activeWallet) {
+      toast.error("You need to create your wallet first", { duration: 8000 });
+      setParams(null);
+    }
+  }, [activeWallet, params, setParams]);
 
   const handleClose = async (replyItems?: ConnectItemReply[], manifest?: DAppManifest) => {
     if (!params) return;

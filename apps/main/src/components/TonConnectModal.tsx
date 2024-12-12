@@ -1,5 +1,3 @@
-import toast from "react-hot-toast";
-
 import { trimAddress, useTonWallet } from "@arc/sdk";
 import { Drawer } from "@arc/ui/drawer";
 import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
@@ -43,7 +41,6 @@ export const TonConnectModal = ({
     try {
       const mnemonic = await promptPincode("decode");
       if (!mnemonic) {
-        toast.error("Connection cancelled");
         onClose();
         return;
       }
