@@ -27,6 +27,7 @@ interface MainPageProps {
   orders: MyOrder[];
   isLoading: boolean;
   isPending: boolean;
+  isWalletConnected: boolean;
 }
 
 const historyDropdownData = [
@@ -46,6 +47,7 @@ export const MainPage: React.FC<MainPageProps> = ({
   orders,
   isLoading,
   isPending,
+  isWalletConnected,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
@@ -80,7 +82,12 @@ export const MainPage: React.FC<MainPageProps> = ({
             <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
             <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full" expandText="Create Order" onExpand={onOrderCreate}>
+          <List
+            className="my-2 w-full"
+            expandText="Create Order"
+            isExpandDisabled={!isWalletConnected}
+            onExpand={onOrderCreate}
+          >
             <ListItem
               leftBottomText="If you have questions about P2P market"
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}

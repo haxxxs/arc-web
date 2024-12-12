@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Trans, useTranslation } from "react-i18next";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
+import { KeySquareIcon } from "@arc/ui/assets/icons/key-square";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
@@ -20,6 +22,7 @@ export const Order: React.FC = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
+  const activeWallet = useTonWallet();
 
   const showMenu = useSetAtom(showMenuAtom);
 
@@ -54,6 +57,31 @@ export const Order: React.FC = () => {
   }, [mode, t]);
 
   const onConfirmClick = useCallback(async () => {
+    if (!activeWallet) {
+      toast(
+        <div>
+          <Trans
+            components={[
+              <Link
+                key="secret-key"
+                className="text-accent"
+                to="/import?mode=secret-key"
+                onClick={() => toast.dismiss("execute-order")}
+              />,
+              <Link
+                key="existing"
+                className="text-accent"
+                to="/import?mode=existing"
+                onClick={() => toast.dismiss("execute-order")}
+              />,
+            ]}
+            i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
+          />
+        </div>,
+        { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
+      );
+      return;
+    }
     if (order) {
       try {
         toast.loading(t("MARKET.ORDER.EXECUTE.LOADING"), { id: "execute-order" });
@@ -71,7 +99,7 @@ export const Order: React.FC = () => {
         toast.error(t("MARKET.ORDER.EXECUTE.ERROR"), { id: "execute-order" });
       }
     }
-  }, [order, executeOrder, t, sendTransaction, navigate]);
+  }, [order, executeOrder, t, sendTransaction, navigate, activeWallet]);
 
   if (!order || !mode) {
     return null;

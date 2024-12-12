@@ -4,10 +4,12 @@ import React from "react";
 
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
+import { Box } from "@/primitives/box";
 import { List } from "@/primitives/list";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
+import { OrdersListSkeleton } from "./components/orders-list-skeleton";
 import { MarketMode, OrderStatus } from "./types";
 
 interface OrdersListTextData {
@@ -30,7 +32,6 @@ interface OrdersListPageProps {
   loaderComponent: React.ReactNode;
   filterTokenAmountInput: React.ReactNode;
   translate: (key: string, options?: Record<string, unknown>) => string;
-
   onChangeBuyingAsset: () => void;
   onChangeGivenAsset: () => void;
   onOrderClick: (order: MarketOrderDTO) => void;
@@ -48,7 +49,6 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   formatTokenValue,
   filterTokenAmountInput,
   translate,
-
   onChangeBuyingAsset,
   onChangeGivenAsset,
   onOrderClick,
@@ -77,6 +77,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
     </div>
 
     <div className="flex flex-col">
+      {!orders && <OrdersListSkeleton />}
       {orders?.pages.map((page, idx) => (
         <React.Fragment key={page?.page || idx}>
           {page?.items.map((order) => (
@@ -155,7 +156,11 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
           ))}
         </React.Fragment>
       ))}
-      {orders?.pages.length === 0 && <div className="text-text-secondary text-center">No orders found</div>}
+      {orders?.pages[0]?.items.length === 0 && (
+        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+          {translate("MARKET.ORDERS_LIST.NO_ORDERS_FOUND")}
+        </Box>
+      )}
       {LoaderComponent}
       {AssetsModalComponent}
     </div>
