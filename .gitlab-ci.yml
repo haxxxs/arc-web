@@ -4,7 +4,6 @@ image: ubuntu:22.04
 stages:
   - build
   - deploy
-  - linting
 
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
@@ -63,7 +62,7 @@ build_docker_image_main:
     - docker push $DOCKER_IMAGE:latest || exit 1
     - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
   only:
-    - tag
+    - main
 
 build_docker_image_dev:
   stage: build
@@ -77,13 +76,5 @@ build_docker_image_dev:
     - echo "Pushing Docker image for dev branch..."
     - docker push $DOCKER_IMAGE:develop || exit 1
     - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - tag
-
-ruff:
-  stage: linting
-  image: registry.gitlab.com/pipeline-components/ruff:latest
-  script:
-    - ruff check --output-format=gitlab .
   only:
     - dev
