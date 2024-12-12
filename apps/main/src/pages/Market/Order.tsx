@@ -6,6 +6,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSetAtom } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
+import { KeySquareIcon } from "@arc/ui/assets/icons/key-square";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
@@ -77,7 +78,7 @@ export const Order: React.FC = () => {
             i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
           />
         </div>,
-        { id: "execute-order", duration: 10000 },
+        { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
       );
       return;
     }
