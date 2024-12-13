@@ -144,5 +144,7 @@ module.exports = {
     ],
 
     "react-hooks/exhaustive-deps": "warn",
+
+    "class-methods-use-this": "off",
   },
 };

@@ -2,18 +2,22 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { type LaunchParams } from "@telegram-apps/sdk-react";
-import { useAtom } from "jotai";
+import { useAtom, useSetAtom } from "jotai";
 
+import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { referrerAtom } from "@/atoms/user";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 
 import { isValidAddress } from "../isValidAddress";
+import { decodeTonConnectStartAppParams } from "../tonConnect/decodeTonConnectStartAppParams";
+import { parseTonConnectUrl } from "../tonConnect/parseTonConnect";
 
 export const useStartParamsParser = (lp: LaunchParams) => {
   const navigate = useNavigate();
 
   const [referrer, setReferrer] = useAtom(referrerAtom);
+  const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   // NOTE: Enable debug mode to see all the methods sent and events received.
   useEffect(() => {
@@ -22,6 +26,20 @@ export const useStartParamsParser = (lp: LaunchParams) => {
     }
 
     let startParamsString = lp.initData.startParam;
+
+    if (startParamsString.startsWith(StartParamsCodes.TON_CONNECT)) {
+      // NOTE: handle sign/send tx
+      if (startParamsString === "tonconnect-ret__back") {
+        return;
+      }
+
+      // NOTE: handle connect wallet
+      const decoded = decodeTonConnectStartAppParams(startParamsString);
+      const params = parseTonConnectUrl("?" + decoded.slice(StartParamsCodes.TON_CONNECT.length + 1));
+      setTonConnectParams(params);
+
+      return;
+    }
 
     if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
       import("eruda").then((lib) => lib.default.init());

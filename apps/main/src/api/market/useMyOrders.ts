@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
+
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
@@ -100,6 +102,7 @@ export type MyOrdersStatusType = "active" | "history";
 
 export const useMyOrders = (status: MyOrdersStatusType) => {
   const authToken = useAtomValue(authTokenAtom);
+  const wallet = useTonWallet();
 
   return useQuery<MarketOrdersDTO | undefined>({
     queryKey: ["my-orders-list", authToken, status],
@@ -107,6 +110,11 @@ export const useMyOrders = (status: MyOrdersStatusType) => {
       if (!authToken) {
         return;
       }
+
+      if (!wallet) {
+        throw new Error("no wallet connected");
+      }
+
       const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
       return response.data;
     },

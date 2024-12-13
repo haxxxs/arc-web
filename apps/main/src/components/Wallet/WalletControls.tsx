@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
+import { useSetAtom } from "jotai";
 
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
@@ -10,12 +11,14 @@ import { ArrowCircleDownIcon } from "@arc/ui/icons/arrow-circle-down";
 import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
+import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
+import { parseTonConnectUrl } from "@/utils/tonConnect/parseTonConnect";
 
 import { WalletsListModal } from "./WalletsListModal";
 
@@ -34,11 +37,26 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const [isOpen, setIsOpen] = useState(false);
   const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
 
+  const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
+
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: "Scan TON address" });
+    const scanResult = await qrScanner.open({ text: "Scan TON address or TonConnect QR code" });
 
     if (!scanResult) {
       toast.error("You cancelled the scan");
+      return;
+    }
+
+    if (scanResult.startsWith("tc://")) {
+      const parsed = parseTonConnectUrl(scanResult);
+
+      if (!parsed) {
+        toast.error("Scanned QR code is not a valid TonConnect link");
+        return;
+      }
+
+      setTonConnectParams(parsed);
+
       return;
     }
 
