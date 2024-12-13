@@ -30,7 +30,7 @@ const MenuButton: React.FC<MenuItem> = memo(({ label, icon, onClick, active, dis
     </div>
     <div
       className={clsx({
-        "text-caption-2 font-medium": true,
+        "text-caption-2 text-nowrap font-medium": true,
         "text-text-secondary": !active,
         "text-accent": active,
       })}

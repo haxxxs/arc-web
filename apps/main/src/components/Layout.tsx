@@ -1,11 +1,14 @@
 import { memo } from "react";
+import toast from "react-hot-toast";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { type Platform } from "@telegram-apps/sdk";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
 import { BankIcon } from "@arc/ui/assets/icons/bank";
+import { KeySquareIcon } from "@arc/ui/assets/icons/key-square";
 import { cn } from "@arc/ui/cn";
 import { BriefcaseIcon } from "@arc/ui/icons/briefcase";
 import { Convert3DCubeIcon } from "@arc/ui/icons/convert-3d-cube";
@@ -14,12 +17,13 @@ import { Wallet2Icon } from "@arc/ui/icons/wallet-2";
 import { Menu } from "@arc/ui/menu";
 
 import { showMenuAtom } from "@/atoms/ui";
-import { AppRoute } from "@/constants/routes";
+import { AppRoute, BankRoute } from "@/constants/routes";
 import { SCROLL_CONTAINER_ID } from "@/constants/ui";
 
 import BackButton from "./BackButton";
 import { MainButton } from "./MainButton";
 import { StyledToaster } from "./Toaster";
+import { NoWalletErrorToast } from "./Toasts/NoWalletErrorToast";
 
 interface LayoutProps {
   platform: Platform;
@@ -30,6 +34,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
   const haptic = useHapticFeedback();
+  const activeWallet = useTonWallet();
 
   // TODO: Придумать куда это вынести
   const items = [
@@ -67,11 +72,19 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.market,
     },
     {
-      label: "Bank",
+      label: "Buy $BNK",
       icon: <BankIcon />,
       onClick: () => {
         haptic.impactOccurred("medium");
-        navigate(AppRoute.bank);
+        if (!activeWallet) {
+          toast(<NoWalletErrorToast i18nKey="BANK.TOAST.NO_WALLET_ERROR" onClick={() => toast.dismiss("buy-bank")} />, {
+            id: "buy-bank",
+            duration: 10000,
+            icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" />,
+          });
+        } else {
+          navigate(BankRoute.buy);
+        }
       },
       active: location.pathname.startsWith(AppRoute.bank),
       disabled: location.pathname === AppRoute.bank,

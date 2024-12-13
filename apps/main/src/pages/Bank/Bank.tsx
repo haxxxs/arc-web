@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -50,6 +50,15 @@ export const Bank: React.FC = () => {
       error: "Failed to copy",
     });
   };
+
+  useEffect(() => {
+    showMenu(false);
+
+    return () => {
+      showMenu(true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalArcAmount = useMemo(() => {
     const inStakingAmount = calculatedAmount ? formatFromNano(calculatedAmount, ARC_DECIMALS) : 0;
