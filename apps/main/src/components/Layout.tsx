@@ -5,6 +5,7 @@ import { type Platform } from "@telegram-apps/sdk";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { BankIcon } from "@arc/ui/assets/icons/bank";
 import { cn } from "@arc/ui/cn";
 import { BriefcaseIcon } from "@arc/ui/icons/briefcase";
 import { Convert3DCubeIcon } from "@arc/ui/icons/convert-3d-cube";
@@ -64,6 +65,16 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       },
       active: location.pathname.startsWith(AppRoute.market),
       disabled: location.pathname === AppRoute.market,
+    },
+    {
+      label: "Bank",
+      icon: <BankIcon />,
+      onClick: () => {
+        haptic.impactOccurred("medium");
+        navigate(AppRoute.bank);
+      },
+      active: location.pathname.startsWith(AppRoute.bank),
+      disabled: location.pathname === AppRoute.bank,
     },
     {
       label: "Account",
