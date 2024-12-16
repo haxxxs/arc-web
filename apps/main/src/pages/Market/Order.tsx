@@ -6,8 +6,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSetAtom } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
-import { KeySquareIcon } from "@arc/ui/assets/icons/key-square";
 import { OrderPage } from "@arc/ui/features/market/order-page";
+import { KeySquareIcon } from "@arc/ui/icons/key-square";
 
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
 import { showMenuAtom } from "@/atoms/ui";
