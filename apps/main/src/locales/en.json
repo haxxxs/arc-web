@@ -110,5 +110,11 @@
       "CANCEL": "You are canceled operation",
       "NO_WALLET_CONNECTED": "No wallet connected"
     }
+  },
+
+  "BANK": {
+    "TOAST": {
+      "NO_WALLET_ERROR": "<0>Create</0> or <1>add</1> an existing wallet to buy $BNK"
+    }
   }
 }
