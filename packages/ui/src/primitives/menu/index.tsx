@@ -10,6 +10,7 @@ export interface MenuItem {
   onClick: () => void;
   active: boolean;
   disabled?: boolean;
+  hidden?: boolean;
 }
 
 interface MenuProps {
@@ -50,16 +51,19 @@ export const Menu: React.FC<MenuProps> = ({ standalone, items }) => (
     })}
   >
     <div className="flex w-full justify-between">
-      {items.map((item) => (
-        <MenuButton
-          key={item.label}
-          active={item.active}
-          disabled={item.disabled}
-          icon={item.icon}
-          label={item.label}
-          onClick={item.onClick}
-        />
-      ))}
+      {items.map(
+        (item) =>
+          !item.hidden && (
+            <MenuButton
+              key={item.label}
+              active={item.active}
+              disabled={item.disabled}
+              icon={item.icon}
+              label={item.label}
+              onClick={item.onClick}
+            />
+          ),
+      )}
     </div>
   </nav>
 );
