@@ -51,19 +51,18 @@ export const Menu: React.FC<MenuProps> = ({ standalone, items }) => (
     })}
   >
     <div className="flex w-full justify-between">
-      {items.map(
-        (item) =>
-          !item.hidden && (
-            <MenuButton
-              key={item.label}
-              active={item.active}
-              disabled={item.disabled}
-              icon={item.icon}
-              label={item.label}
-              onClick={item.onClick}
-            />
-          ),
-      )}
+      {items
+        .filter((item) => !item.hidden)
+        .map((item) => (
+          <MenuButton
+            key={item.label}
+            active={item.active}
+            disabled={item.disabled}
+            icon={item.icon}
+            label={item.label}
+            onClick={item.onClick}
+          />
+        ))}
     </div>
   </nav>
 );
