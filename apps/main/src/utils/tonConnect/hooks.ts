@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Address } from "@ton/core";
-import axios from "axios";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 
 import { useNetwork, useTonWallet, useTonWallets } from "@arc/sdk";
@@ -20,7 +19,13 @@ import {
   sendTransactionSuccessResponse,
   toTonProofItemReply,
 } from "./createResponse";
-import { getMaxMessages, signTonConnectOver, tonConnectProofPayload, toTonAddressItemReply } from "./helpers";
+import {
+  getManifestResponse,
+  getMaxMessages,
+  signTonConnectOver,
+  tonConnectProofPayload,
+  toTonAddressItemReply,
+} from "./helpers";
 import { sendEventToBridge, subscribeTonConnect } from "./requests";
 import {
   type AccountConnection,
@@ -221,7 +226,7 @@ export const useManifest = (params: ConnectRequest | null) =>
       if (!params) return;
 
       try {
-        const { data: manifest } = await axios.get<DAppManifest>(params?.manifestUrl);
+        const manifest = await getManifestResponse(params?.manifestUrl);
 
         const isValid =
           manifest &&

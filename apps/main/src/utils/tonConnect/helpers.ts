@@ -1,10 +1,11 @@
 import { Address, beginCell, storeStateInit } from "@ton/core";
 import { mnemonicToPrivateKey, sha256_sync as sha256Sync } from "@ton/crypto";
+import axios from "axios";
 import nacl from "tweetnacl";
 
 import { getWalletContract } from "@arc/sdk";
 
-import { type DeviceInfo, type TonAddressItemReply } from "./types";
+import { type DAppManifest, type DeviceInfo, type TonAddressItemReply } from "./types";
 
 export function concatUint8Arrays(buffer1: Uint8Array, buffer2: Uint8Array): Uint8Array {
   const mergedArray = new Uint8Array(buffer1.length + buffer2.length);
@@ -160,4 +161,19 @@ export const signTonConnectOver = (mnemonic: string[]) => async (bufferToSign: B
   const keyPair = await mnemonicToPrivateKey(mnemonic);
 
   return nacl.sign.detached(Buffer.from(sha256Sync(bufferToSign)), keyPair.secretKey);
+};
+
+export const getManifestResponse = async (manifestUrl: string) => {
+  try {
+    const { data: manifest } = await axios.get<DAppManifest>(manifestUrl);
+
+    return manifest;
+  } catch {
+    // NOTE: Request file with CORS header;
+    const { data: manifest } = await axios.get<DAppManifest>(
+      `https://manifest-proxy.nkuznetsov.workers.dev/${manifestUrl}`,
+    );
+
+    return manifest;
+  }
 };
