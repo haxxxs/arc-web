@@ -18,7 +18,7 @@ import {
 export const defaultTtl = 300;
 
 // TODO: REMOVE AFTER QR CODE CONNECTION TESTING
-export const BRIDGE_API_FQDN = "https://bridge.dewallet.pro/bridge";
+export const BRIDGE_API_FQDN = "https://bridge.tonapi.io/bridge";
 
 // export const BRIDGE_API_FQDN = "https://tonconnect.architecton.site/bridge";
 
