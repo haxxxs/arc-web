@@ -2,16 +2,19 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { Address } from "@ton/core";
+import { useSetAtom } from "jotai";
 
-import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
+import { trimAddress, useNetwork, useSendTransaction, useTonWallet } from "@arc/sdk";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useTransferBuilder } from "@/api/node/useTransferBuilder";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
+import { addRecentAddress, recentAddressesAtom } from "@/atoms/recentAddresses";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { useFormatter } from "@/utils/hooks/useFormatter";
 import { isNativeAddress } from "@/utils/isNativeAddress";
 
 const comment = false;
@@ -29,6 +32,7 @@ export const Confirm = ({
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const activeWallet = useTonWallet();
+  const { formatTokenValue } = useFormatter();
 
   const { data: asset, isFetching: isFetchingAsset } = useAssetDetails(assetAddress);
 
@@ -39,6 +43,9 @@ export const Confirm = ({
   });
 
   const send = useSendTransaction();
+  const { network } = useNetwork();
+
+  const setRecentAddresses = useSetAtom(recentAddressesAtom);
 
   const handleSend = async () => {
     if (!transfer || !activeWallet) {
@@ -72,6 +79,16 @@ export const Confirm = ({
           },
         );
 
+        const newRecentAddress = {
+          address: toAddress,
+          lastTxDate: Date.now(),
+          lastTokenAmount: amount,
+          lastTokenSymbol: asset?.asset?.symbol || "TON",
+          lastTokenImage: asset?.asset?.image_url,
+          lastNetwork: network,
+        };
+        setRecentAddresses((previousAddresses) => addRecentAddress(previousAddresses, newRecentAddress));
+
         navigate(`/`);
         return;
       }
@@ -91,8 +108,8 @@ export const Confirm = ({
     <div className="bg-separator h-4 w-12 animate-pulse rounded-2xl" />
   ) : (
     <div className="flex items-center gap-2">
-      <span>{asset?.asset.symbol}</span>
-      <img alt={asset?.asset.symbol} className="h-4 w-4 rounded-full" src={asset?.asset.image_url} />
+      <span>{asset?.asset?.symbol}</span>
+      <img alt={asset?.asset?.symbol} className="h-4 w-4 rounded-full" src={asset?.asset?.image_url} />
     </div>
   );
 
@@ -111,7 +128,7 @@ export const Confirm = ({
           <ListItem leftTopText="Recipient" rightTopText={trimAddress(toAddress)} withSeparator />
           <ListItem leftTopText="Currency" rightTopText={currency} withSeparator />
           {!Number.isNaN(Number(amount)) && (
-            <ListItem leftTopText="Amount" rightTopText={Number(amount)} withSeparator />
+            <ListItem leftTopText="Amount" rightTopText={formatTokenValue(Number(amount))} withSeparator />
           )}
           <ListItem leftTopText="Commision" rightTopText={`~ ${averageFee} TON`} withSeparator />
           {comment && <ListItem leftTopText="Comment" rightTopText="In process" withSeparator />}
