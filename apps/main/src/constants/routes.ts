@@ -45,4 +45,5 @@ export const MarketRoute = {
 export const SettingsRoute = {
   index: AppRoute.settings,
   walletSafety: `${AppRoute.settings}/wallet-safety`,
+  connectedApps: `${AppRoute.settings}/connected-apps`,
 } as const;

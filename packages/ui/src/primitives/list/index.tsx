@@ -10,12 +10,16 @@ interface ListProps {
   onExpand?: () => void;
   expandText?: string;
   className?: string;
+  isExpandDisabled?: boolean;
 }
 
 type Ref = HTMLDivElement;
 
 export const List = forwardRef<Ref, ListProps & HTMLAttributes<HTMLDivElement>>(
-  ({ children, withGap = false, onExpand, expandText = "See All", className, ...otherProps }, ref) => (
+  (
+    { children, withGap = false, onExpand, expandText = "See All", className, isExpandDisabled, ...otherProps },
+    ref,
+  ) => (
     <div
       ref={ref}
       className={cn("flex flex-col", withGap ? "gap-3" : "bg-background-secondary rounded-2xl", className)}
@@ -23,7 +27,12 @@ export const List = forwardRef<Ref, ListProps & HTMLAttributes<HTMLDivElement>>(
     >
       {children}
       {!!onExpand && (
-        <button className="text-accent focus:text-accent-2 w-full self-center p-3" type="button" onClick={onExpand}>
+        <button
+          className="text-accent focus:text-accent-2 w-full self-center p-3"
+          disabled={isExpandDisabled}
+          type="button"
+          onClick={onExpand}
+        >
           {expandText}
         </button>
       )}

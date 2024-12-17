@@ -3,9 +3,11 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
+import { useAtomValue } from "jotai";
 
-import { useNetwork } from "@arc/sdk";
+import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
+import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
 import { CoinIcon } from "@arc/ui/icons/coin";
 import { Lock1Icon } from "@arc/ui/icons/lock-1";
 import { LogoFillIcon } from "@arc/ui/icons/logo-fill";
@@ -15,6 +17,7 @@ import { TranslateIcon } from "@arc/ui/icons/translate";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { allConnectionsAtom } from "@/atoms/tonConnect";
 import { SettingsRoute } from "@/constants/routes";
 
 export const Settings: React.FC = () => {
@@ -22,6 +25,9 @@ export const Settings: React.FC = () => {
   const { network } = useNetwork();
   const lp = useLaunchParams();
   const utils = useUtils();
+  const activeWallet = useTonWallet();
+
+  const allConnectedApps = useAtomValue(allConnectionsAtom);
 
   const handleComingFeatureClick = () => {
     toast("Feature will be available soon", {
@@ -31,6 +37,10 @@ export const Settings: React.FC = () => {
 
   const handleWalletSafetyClick = () => {
     navigate(SettingsRoute.walletSafety);
+  };
+
+  const handleAllConnectedAppsClick = () => {
+    navigate(SettingsRoute.connectedApps);
   };
 
   return (
@@ -53,11 +63,22 @@ export const Settings: React.FC = () => {
       <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">Settings</h1>
 
       <List withGap>
-        <ListItem
-          leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Wallet Safety</div>}
-          onClick={handleWalletSafetyClick}
-        />
+        {allConnectedApps.length > 0 && (
+          <ListItem
+            leftIcon={<CloudConnectionIcon className="stroke-accent h-6 w-6 fill-none" />}
+            leftTopText={<div className="text-text text-base">All connected apps</div>}
+            onClick={handleAllConnectedAppsClick}
+          />
+        )}
+
+        {activeWallet && (
+          <ListItem
+            leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6 fill-none" />}
+            leftTopText={<div className="text-text text-base">Wallet Safety</div>}
+            onClick={handleWalletSafetyClick}
+          />
+        )}
+
         <ListItem
           className="opacity-50"
           leftIcon={<TranslateIcon className="stroke-accent h-6 w-6 fill-none" />}
@@ -103,7 +124,7 @@ export const Settings: React.FC = () => {
       )}
 
       <code className="text-caption-1 text-text-secondary mt-auto flex flex-col items-center justify-center">
-        <div className="mb-1">
+        <div className="mb-1 mt-4">
           <LogoFillIcon className="fill-accent h-5 w-5" />
         </div>
         <div>Architec.TON </div>

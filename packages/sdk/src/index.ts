@@ -7,3 +7,5 @@ export { useSendTransaction } from "./hooks/useSendTransaction";
 
 export { decodePrivateKeyByPin, encodePrivateKeyByPin } from "./utils/pincode";
 export { trimAddress } from "./utils/trimAddress";
+
+export { getWalletContract } from "./utils/getWalletContract";
