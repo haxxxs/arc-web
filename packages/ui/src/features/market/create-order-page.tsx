@@ -7,9 +7,10 @@ import { Section } from "@/primitives/section";
 import SelectButton from "@/primitives/select-button";
 import { TabGroup } from "@/primitives/tab-group";
 
-import { AssetIcon } from "./components/asset-icon";
+import { CreateOrderAsset } from "./components/create-order-asset";
+import { CreateOrderNFT } from "./components/create-order-nft";
 import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
-import { type CoinDTO } from "./types";
+import { type CoinDTO, type NFTDTO, type XOR } from "./types";
 
 const MarketMode = {
   BUY: "buy",
@@ -32,8 +33,8 @@ interface CreateOrderProps {
   orderMode: MarketModeType;
   orderTypes: { label: string; value: MarketModeType }[];
   assetLabels: AssetLabels;
-  fromAsset?: CoinDTO;
-  toAsset?: CoinDTO;
+  fromAsset?: XOR<CoinDTO, NFTDTO>;
+  toAsset?: XOR<CoinDTO, NFTDTO>;
   onSelectTab: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
@@ -77,13 +78,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
             <div>{assetLabels[orderMode]["sell-asset"]}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
-              {fromAsset?.meta?.symbol}
+              {fromAsset.type === "nft" ? "NFT" : fromAsset?.meta?.symbol}
             </SelectButton>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3">
             <div>{assetLabels[orderMode]["receive-asset"]}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
-              {toAsset?.meta?.symbol}
+              {toAsset.type === "nft" ? "NFT" : toAsset?.meta?.symbol}
             </SelectButton>
           </div>
         </List>
@@ -98,21 +99,15 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
         }
         title={assetLabels[orderMode]["sell-amount"]}
       >
-        <List>
-          <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
-            <AssetIcon
-              className="h-[46px] w-[46px] rounded-full"
-              image={fromAsset?.meta?.image}
-              imageData={fromAsset?.meta?.imageData}
-            />
-            <div className="text-title-2 grow text-nowrap">{fromAsset?.meta?.symbol}</div>
-            <div className="text-text-secondary">{fromAssetTokenInput}</div>
-          </div>
-          <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
-            <div>{(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}</div>
-          </div>
-        </List>
+        {fromAsset.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} />}
+        {fromAsset.type !== "nft" && (
+          <CreateOrderAsset
+            amount={(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}
+            asset={fromAsset as CoinDTO}
+            assetTokenInput={fromAssetTokenInput}
+            translate={translate}
+          />
+        )}
       </Section>
       <Section
         leftIcon={
@@ -124,22 +119,15 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
         }
         title={assetLabels[orderMode]["receive-amount"]}
       >
-        <List>
-          <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
-            <AssetIcon
-              className="h-[46px] w-[46px] rounded-full"
-              image={toAsset?.meta?.image}
-              imageData={toAsset?.meta?.imageData}
-            />
-
-            <div className="text-title-2 grow text-nowrap">{toAsset?.meta?.symbol}</div>
-            <div className="text-text-secondary">{toAssetTokenInput}</div>
-          </div>
-          <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
-            <div>{(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}</div>
-          </div>
-        </List>
+        {toAsset.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} />}
+        {toAsset.type !== "nft" && (
+          <CreateOrderAsset
+            amount={(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}
+            asset={toAsset as CoinDTO}
+            assetTokenInput={toAssetTokenInput}
+            translate={translate}
+          />
+        )}
       </Section>
       {assetsModalComponent}
     </>

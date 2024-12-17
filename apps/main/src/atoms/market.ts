@@ -2,10 +2,11 @@ import { atom } from "jotai";
 
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 import { type MarketModeType } from "@/api/market/useMyOrders";
+import { type NFTDTO, type XOR } from "@/api/market/useNFTs";
 
 interface OrderDataProps {
-  fromAsset?: CoinDTO;
-  toAsset?: CoinDTO;
+  fromAsset?: XOR<CoinDTO, NFTDTO>;
+  toAsset?: XOR<CoinDTO, NFTDTO>;
   fromValue?: string;
   toValue?: string;
   type?: MarketModeType;
