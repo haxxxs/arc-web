@@ -4,13 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
+import { useLaunchParams, useQRScanner, useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { ShowMainButton } from "@/components/MainButton";
+import { RecentAddresses } from "@/components/RecentAddresses/RecentAddresses";
 import { AppRoute } from "@/constants/routes";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
@@ -19,9 +20,7 @@ import { serializeSendParams } from "@/utils/serialize";
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
   const lp = useLaunchParams();
   const qrScanner = useQRScanner();
-
   const navigate = useNavigate();
-
   const [address, setAddress] = useState("");
 
   const isValidAddress = useCallback(() => {
@@ -53,20 +52,22 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
     navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: parsedResult })}`);
   };
 
+  const handleContinue = () => {
+    if (isValidAddress()) {
+      navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
+    }
+  };
+
   return (
-    <ShowMainButton
-      hidden={!isValidAddress()}
-      title="Continue"
-      onClick={() => {
-        navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
-      }}
-    >
+    <ShowMainButton hidden={!isValidAddress()} title="Continue" onClick={handleContinue}>
       <AddressInput onAddressChange={setAddress} onScan={showScanner ? handleQRScan : undefined} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
-      <h3 className="text-title-2 text-text mb-2 font-medium">Recent</h3>
-      <div className="text-text-secondary">
-        Your recent wallets will be displayed here. The list is empty for now, but not for long!
-      </div>
+
+      <RecentAddresses
+        onAddressClick={(addr) => {
+          navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: addr })}`);
+        }}
+      />
     </ShowMainButton>
   );
 };
@@ -81,12 +82,14 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [isFocused, setIsFocused] = useState(false);
+  const utils = useUtils();
+
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress(e.target.value);
     onAddressChange(e.target.value);
   };
 
-  const handlePaste: MouseEventHandler<HTMLButtonElement> = (e) => {
+  const handlePaste: MouseEventHandler<HTMLButtonElement> = async (e) => {
     try {
       e.stopPropagation();
       navigator.clipboard.readText().then((text) => {
@@ -94,6 +97,13 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
         onAddressChange(text);
       });
     } catch (err) {
+      const clipboardText = await utils.readTextFromClipboard();
+      if (clipboardText !== null) {
+        setAddress(clipboardText);
+        onAddressChange(clipboardText);
+        return;
+      }
+
       toast.error(
         err instanceof Error ? err.message : "We couldn't access the clipboard. Please try pasting manually.",
         { id: "paste-error" },
