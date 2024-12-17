@@ -60,7 +60,7 @@ export const Confirm = ({
       const mnemonics = await promptPincode("decode");
 
       if (mnemonics) {
-        await send.mutateAsync(
+        const promise = send.mutateAsync(
           {
             publicKey: activeWallet.publicKey,
             mnemonics,
@@ -88,6 +88,12 @@ export const Confirm = ({
           lastNetwork: network,
         };
         setRecentAddresses((previousAddresses) => addRecentAddress(previousAddresses, newRecentAddress));
+
+        toast.promise(promise, {
+          loading: "Sending transaction...",
+          success: "Transaction sent",
+          error: "We couldn't send the transaction. Please try again.",
+        });
 
         navigate(`/`);
         return;
