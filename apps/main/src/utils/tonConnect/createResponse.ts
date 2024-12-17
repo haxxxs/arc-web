@@ -20,7 +20,6 @@ import type {
 
 export const getDeviceInfo = (appVersion: string, maxMessages: number): DeviceInfo => ({
   platform: getPlatform(),
-  // TODO: Change to architectin
   appName: "Architec.ton",
   appVersion,
   maxProtocolVersion: 2,
