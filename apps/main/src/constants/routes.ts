@@ -11,6 +11,7 @@ export const AppRoute = {
   send: "/send",
   market: "/market",
   wallet: "/wallet",
+  buyStars: "/buy-stars",
 } as const;
 
 export const DepositRoute = {
