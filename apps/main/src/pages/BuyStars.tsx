@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { cn } from "@arc/ui/cn";
+import { CloseIcon } from "@arc/ui/icons/close";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { TonIcon } from "@arc/ui/icons/shape";
 
@@ -13,6 +14,12 @@ const starPackages: StarPackage[] = [
   { amount: 50, price: 0.1092 },
   { amount: 500, price: 1.0928 },
   { amount: 2500, price: 5.4642 },
+];
+
+const extendedStarPackages: StarPackage[] = [
+  { amount: 5000, price: 10.9284 },
+  { amount: 10000, price: 21.8568 },
+  { amount: 25000, price: 54.642 },
 ];
 
 const StarsAmountInput = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
@@ -28,28 +35,29 @@ const StarsAmountInput = ({ value, onChange }: { value: string; onChange: (value
       >
         {value && !isFocused ? (
           <>
-            <div className="flex items-center gap-1 px-4 py-2">
-              <GradientStarIcon className="h-6 w-6" />
+            <div className="flex items-center gap-2 px-4 py-3">
+              <GradientStarIcon className="absolute z-10 h-6 w-6" />
+              <GradientStarIcon className="h-6 w-6 translate-x-[4px]" />
               <div className="flex flex-col">
                 <div className="text-text-secondary text-caption-2">Amount</div>
                 {value}
               </div>
             </div>
-            <div className="flex items-center text-subhead gap-2 absolute right-4 top-1/2 -translate-y-1/2">
+            <div className="text-subhead absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-2">
               <div className="flex items-center gap-1">
                 <TonIcon className="fill-accent h-3 w-3" />
                 {(Number(value) * 0.0009).toFixed(4)}
               </div>
               <button
                 aria-label="Clear input"
-                className="text-text-secondary text-lg hover:text-text-primary "
+                className="text-text-secondary hover:text-text-primary text-lg"
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   onChange("");
                 }}
               >
-                ×
+                <CloseIcon className="stroke-text-secondary stroke-1" />
               </button>
             </div>
           </>
@@ -74,6 +82,7 @@ export const BuyStarsPage = () => {
   const [recipient, setRecipient] = useState("");
   const [selectedPackage, setSelectedPackage] = useState<StarPackage | null>(null);
   const [customAmount, setCustomAmount] = useState("");
+  const [showExtendedPackages, setShowExtendedPackages] = useState(false);
 
   return (
     <div className="flex h-full flex-col">
@@ -111,44 +120,96 @@ export const BuyStarsPage = () => {
 
             <div>
               <span className="text-headline mb-4 block font-medium">Or select a package</span>
-              <div className="space-y-2">
-                {starPackages.map((pkg) => (
-                  <button
-                    key={pkg.amount}
-                    className={cn(
-                      "relative flex w-full cursor-pointer items-center justify-between px-4 py-3",
-                      "bg-background-secondary rounded-2xl",
-                      selectedPackage === pkg && "ring-accent ring-2",
-                    )}
-                    type="button"
-                    onClick={() => {
-                      setSelectedPackage(pkg);
-                      setCustomAmount("");
-                    }}
-                  >
-                    <div className="flex items-center gap-4">
-                      <div
-                        className={cn(
-                          "flex h-5 w-5 items-center justify-center rounded-full border-2",
-                          selectedPackage === pkg ? "border-accent bg-accent/10" : "border-text-secondary",
-                        )}
-                      >
-                        {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
+              <div>
+                <div className="space-y-2">
+                  {starPackages.map((pkg) => (
+                    <button
+                      key={pkg.amount}
+                      className={cn(
+                        "relative flex w-full items-center justify-between px-4 py-3",
+                        "bg-background-secondary rounded-2xl",
+                        selectedPackage === pkg && "ring-accent ring-2",
+                      )}
+                      type="button"
+                      onClick={() => {
+                        setSelectedPackage(pkg);
+                        setCustomAmount("");
+                      }}
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className={cn(
+                            "flex h-5 w-5 items-center justify-center rounded-full border-2",
+                            selectedPackage === pkg ? "border-accent bg-accent/10" : "border-text-secondary",
+                          )}
+                        >
+                          {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px]" />
+                          <GradientStarIcon className="h-6 w-6" />
+                          <span className="text-headline font-medium">{pkg.amount} Stars</span>
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <GradientStarIcon className="absolute h-7 w-7 translate-x-[-4px]" />
-                        <GradientStarIcon className="h-7 w-7" />
-                        <span className="text-headline font-medium">{pkg.amount} Stars</span>
-                      </div>
-                    </div>
 
-                    <span className="text-subhead flex items-center justify-center gap-1">
-                      <TonIcon className="fill-accent h-3 w-3" />
-                      {pkg.price}
-                    </span>
-                  </button>
-                ))}
+                      <span className="text-subhead flex items-center justify-center gap-1">
+                        <TonIcon className="fill-accent h-3 w-3" />
+                        {pkg.price}
+                      </span>
+                    </button>
+                  ))}
+                  <div
+                    className={cn(
+                      "overflow-hidden transition-[max-height] duration-300 ease-in-out",
+                      showExtendedPackages ? "max-h-[500px]" : "max-h-0",
+                    )}
+                  >
+                    {extendedStarPackages.map((pkg) => (
+                      <button
+                        key={pkg.amount}
+                        className={cn(
+                          "relative mb-2 flex w-full items-center justify-between px-4 py-3",
+                          "bg-background-secondary rounded-2xl",
+                          selectedPackage === pkg && "ring-accent ring-2",
+                        )}
+                        type="button"
+                        onClick={() => {
+                          setSelectedPackage(pkg);
+                          setCustomAmount("");
+                        }}
+                      >
+                        <div className="flex items-center gap-4">
+                          <div
+                            className={cn(
+                              "flex h-5 w-5 items-center justify-center rounded-full border-2",
+                              selectedPackage === pkg ? "border-accent bg-accent/10" : "border-text-secondary",
+                            )}
+                          >
+                            {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px]" />
+                            <GradientStarIcon className="h-6 w-6" />
+                            <span className="text-headline font-medium">{pkg.amount} Stars</span>
+                          </div>
+                        </div>
+
+                        <span className="text-subhead flex items-center justify-center gap-1">
+                          <TonIcon className="fill-accent h-3 w-3" />
+                          {pkg.price}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
+              <button
+                className="bg-background-secondary text-headline text-accent w-full rounded-2xl py-3 text-center font-medium"
+                type="button"
+                onClick={() => setShowExtendedPackages(!showExtendedPackages)}
+              >
+                {showExtendedPackages ? "Show Less Options" : "See More Options"}
+              </button>
             </div>
           </div>
         </div>
