@@ -16,7 +16,7 @@ import { useNFTs } from "@/api/market/useNFTs";
 import { createOrderAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
 import { MarketRoute } from "@/constants/routes";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
@@ -45,7 +45,7 @@ export const CreateOrder: React.FC = () => {
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
   const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
   const { data: walletNFTs, isLoading: isNFTsLoading } = useNFTs();
-  const assetsModal = useAssetsModal();
+  const assetsModal = useP2PAssetsModal();
 
   const isLoading = isAssetsLoading || isWalletsInfoLoading || isNFTsLoading;
 

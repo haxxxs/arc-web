@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { Trans, useTranslation } from "react-i18next";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
@@ -12,6 +12,7 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
+import { NoWalletErrorToast } from "@/components/Toasts/NoWalletErrorToast";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
@@ -59,25 +60,10 @@ export const Order: React.FC = () => {
   const onConfirmClick = useCallback(async () => {
     if (!activeWallet) {
       toast(
-        <div>
-          <Trans
-            components={[
-              <Link
-                key="secret-key"
-                className="text-accent"
-                to="/import?mode=secret-key"
-                onClick={() => toast.dismiss("execute-order")}
-              />,
-              <Link
-                key="existing"
-                className="text-accent"
-                to="/import?mode=existing"
-                onClick={() => toast.dismiss("execute-order")}
-              />,
-            ]}
-            i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
-          />
-        </div>,
+        <NoWalletErrorToast
+          i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
+          onClick={() => toast.dismiss("execute-order")}
+        />,
         { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
       );
       return;

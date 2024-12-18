@@ -7,7 +7,15 @@ import { useAtomValue } from "jotai/react";
 import { useTonWallet } from "@arc/sdk";
 
 import { onboardingCompletedAtom } from "@/atoms/user";
-import { AppRoute, BankRoute, CatalogRoute, DepositRoute, MarketRoute, SettingsRoute } from "@/constants/routes";
+import {
+  AppRoute,
+  AssetsRoute,
+  BankRoute,
+  CatalogRoute,
+  DepositRoute,
+  MarketRoute,
+  SettingsRoute,
+} from "@/constants/routes";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
@@ -24,6 +32,7 @@ const appRoutes = {
   [AppRoute.swap]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Swap }))),
   [AppRoute.send]: React.lazy(() => import("@/pages/Send").then((module) => ({ default: module.SendRoutes }))),
   [AppRoute.history]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.History }))),
+  [AppRoute.assets]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Assets }))),
 
   [BankRoute.index]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.Bank }))),
   [BankRoute.tasks]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankTasks }))),
@@ -51,6 +60,8 @@ const appRoutes = {
   [SettingsRoute.index]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.Settings }))),
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
   [SettingsRoute.connectedApps]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ConnectedApps }))),
+
+  [AssetsRoute.nft]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.NFTPage }))),
 };
 // prettier-ignore-end
 

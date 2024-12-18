@@ -122,6 +122,24 @@ export interface CreateOrderDTO {
   rawTxn: OrderTxParams;
 }
 
+export interface NFTAttribute {
+  traitType: string;
+  value: string;
+}
+export interface NFTCollection {
+  name: string;
+  description: string;
+  attributes: NFTAttribute[];
+  url: string;
+}
+
+export interface NFTDetail {
+  ownerAddress: string;
+  ownerUrl: string;
+  nftAddress: string;
+  nftUrl: string;
+}
+
 export interface NFTMetaDTO {
   address: string;
   verified: boolean;
@@ -129,9 +147,26 @@ export interface NFTMetaDTO {
   description: string;
   image: string;
   trust: string;
+  collection: NFTCollection;
+  details: NFTDetail;
 }
-
 export interface NFTDTO {
   type: string;
   meta?: XOR<CoinMetaDTO, NFTMetaDTO>;
+}
+
+export interface NFTsDTO {
+  nfts: NFTDTO[];
+  page: number;
+  pages: number;
+}
+
+export interface DeDustAsset {
+  address: string; // jetton wallet address
+  asset: {
+    type: "jetton" | "native";
+    address: string; // jetton master address
+  };
+  balance: string; // in nano
+  mintless?: object;
 }

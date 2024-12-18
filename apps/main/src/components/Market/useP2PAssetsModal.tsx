@@ -14,7 +14,7 @@ interface AssetsModalInitialProps {
   onSelect: (asset: CoinDTO | NFTDTO | undefined) => void;
 }
 
-export const useAssetsModal = () => {
+export const useP2PAssetsModal = () => {
   const [initData, setInitData] = useState<AssetsModalInitialProps>({} as AssetsModalInitialProps);
   const [isOpen, setIsOpen] = useState(false);
   const [currentAsset, setCurrentAsset] = useState<CoinDTO>();

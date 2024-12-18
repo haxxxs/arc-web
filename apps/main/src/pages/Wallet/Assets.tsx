@@ -1,0 +1,97 @@
+import type { DeDustAsset } from "@/api/deDust/useAssetsList";
+
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import { useSetAtom } from "jotai";
+
+import { useTonWallet } from "@arc/sdk";
+import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
+import { List } from "@arc/ui/list";
+
+import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
+import { useAssetsList } from "@/api/deDust/useAssetsList";
+import { showMenuAtom } from "@/atoms/ui";
+import { AssetItem } from "@/components/Wallet/WalletAssetItem";
+import { useInfinityScroll } from "@/hooks/useInfinityScroll";
+
+type TabType = "Assets" | "NFT";
+
+export const Assets = () => {
+  const navigate = useNavigate();
+  const setShowMenu = useSetAtom(showMenuAtom);
+  const [tabs, setTabs] = useState<TabType[]>(["Assets", "NFT"]);
+  const [searchValue, setSearchValue] = useState<string>("");
+  const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
+  const activeWallet = useTonWallet();
+  const { data: assetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
+  // const { data: walletNFTs, isLoading: isNFTsLoading } = useNFTs();
+
+  const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs();
+
+  const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
+
+  useEffect(() => {
+    setShowMenu(false);
+
+    return () => {
+      setShowMenu(true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    setCurrentTab("Assets");
+  }, []);
+
+  const tabHandler = (tab: "Assets" | "NFT") => {
+    if (currentTab === tab) {
+      return;
+    }
+    const sortedTabs = tabs.sort((a) => (a === tab ? -1 : 1));
+    setCurrentTab(tab);
+    setTabs(sortedTabs);
+    setSearchValue("");
+  };
+
+  const nftClickHandler = useCallback(
+    (address?: string) => {
+      if (address) {
+        navigate(`nft/${address}/`);
+      }
+    },
+    [navigate],
+  );
+
+  if (isAssetsLoading) {
+    return null;
+  }
+
+  return (
+    <AssetsPage
+      assetsList={
+        currentTab === "Assets" &&
+        assetsList && (
+          <List>
+            {assetsList.map((asset: DeDustAsset) => (
+              <AssetItem
+                key={asset.address}
+                address={asset.asset.address}
+                nanoBalance={asset.balance}
+                type={asset.asset.type}
+              />
+            ))}
+          </List>
+        )
+      }
+      currentTab={currentTab}
+      loaderComponent={LoaderComponent}
+      searchValue={searchValue}
+      tabs={tabs}
+      walletNFTs={walletNFTs}
+      onNFTClick={nftClickHandler}
+      onSearchChange={setSearchValue}
+      onTabClick={tabHandler}
+    />
+  );
+};

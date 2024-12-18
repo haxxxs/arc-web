@@ -12,7 +12,7 @@ import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { type NFTDTO } from "@/api/market/useNFTs";
-import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
@@ -24,7 +24,7 @@ export const OrdersList = () => {
   const { t } = useTranslation();
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssetsRaw } = useAssets();
-  const assetsModal = useAssetsModal();
+  const assetsModal = useP2PAssetsModal();
 
   const marketSupportedAssets = useMemo(() => {
     const assetsArray = marketSupportedAssetsRaw?.assets.map((asset) => {

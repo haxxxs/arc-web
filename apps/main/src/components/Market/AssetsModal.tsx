@@ -9,11 +9,13 @@ import { SearchBlock } from "@arc/ui/search-block";
 import { Section } from "@arc/ui/section";
 
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
-import { type NFTDTO } from "@/api/market/useNFTs";
+import { type DeDustAsset } from "@/api/deDust/useAssetsList";
+import { type NFTDTO, type XOR } from "@/api/market/useNFTs";
 
 type TabType = "Assets" | "NFT";
+type AssetType = XOR<CoinDTO, DeDustAsset>;
 interface AssetsModalProps {
-  assets: CoinDTO[] | undefined;
+  assets: AssetType[] | undefined;
   nfts?: NFTDTO[];
   isOpen: boolean;
   title: string;
@@ -100,21 +102,27 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                 {t("MARKET.ORDERS_LIST.CLEAR_FILTER")}
               </button>
             )}
-            {assets.map((asset: CoinDTO) => (
-              <button
-                key={asset.meta?.address}
-                className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
-                type="button"
-                onClick={() => onAssetSelect(asset)}
-              >
-                <AssetIcon
-                  className="h-8 w-8 rounded-full"
-                  image={asset.meta?.image as string}
-                  imageData={asset.meta?.imageData as string}
-                />
-                <span className="text-base">{asset.meta?.name}</span>
-              </button>
-            ))}
+            {assets.map((asset: AssetType) => {
+              if ("asset" in asset) {
+                return <div key={asset.asset?.address}>{asset.balance}</div>;
+              } else {
+                return (
+                  <button
+                    key={asset.meta?.address}
+                    className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
+                    type="button"
+                    onClick={() => onAssetSelect(asset)}
+                  >
+                    <AssetIcon
+                      className="h-8 w-8 rounded-full"
+                      image={asset.meta?.image as string}
+                      imageData={asset.meta?.imageData as string}
+                    />
+                    <span className="text-base">{asset.meta?.name}</span>
+                  </button>
+                );
+              }
+            })}
           </List>
         )}
         {currentTab === "NFT" && nfts && (
