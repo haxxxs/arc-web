@@ -10,7 +10,6 @@ import { useNetwork, useTonWallet, useTonWallets } from "@arc/sdk";
 import { allConnectionsAtom, connectionsAtom, lastEventIdAtom, transactionsQueueAtom } from "@/atoms/tonConnect";
 
 import { isValidAddress } from "../isValidAddress";
-import { sleep } from "../sleep";
 import {
   connectRejectResponse,
   connectWalletResponse,
@@ -86,9 +85,6 @@ export const useConnectionResponseMutation = () => {
 
         toast.error("Connection cancelled");
       }
-
-      // NOTE: give user opportunity to see the toast
-      await sleep(1500);
 
       return undefined;
     },
