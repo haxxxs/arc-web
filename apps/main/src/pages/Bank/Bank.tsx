@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback, useLaunchParams } from "@telegram-apps/sdk-react";
+import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { trimAddress, useTonWallet } from "@arc/sdk";
@@ -16,15 +16,14 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 
 const BNK_DECIMALS = 0;
 const ARC_DECIMALS = 9;
+const headerBgPic = "/images/balance-bg.svg";
 
 export const Bank: React.FC = () => {
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
   const showMenu = useSetAtom(showMenuAtom);
-  const lp = useLaunchParams();
   const haptic = useHapticFeedback();
   const { formatDate, formatTokenValue, formatFromNano } = useFormatter();
-  const headerBgPic = "/images/balance-bg.svg";
 
   const { isLoading, stakedAmount, calculatedAmount } = useBankContracts(activeWallet?.address);
 
