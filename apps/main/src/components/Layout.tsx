@@ -88,7 +88,6 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       },
       active: location.pathname.startsWith(AppRoute.bank),
       disabled: location.pathname === AppRoute.bank,
-      hidden: platform === "ios" || platform === "macos",
     },
     {
       label: "Account",

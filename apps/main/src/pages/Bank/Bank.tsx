@@ -101,7 +101,7 @@ export const Bank: React.FC = () => {
       headerBgPic={headerBgPic}
       history={formattedHistory}
       holdersAmount={formatTokenValue(banksInfo?.bankers)}
-      isHideBuyButton={lp.platform === "ios" || lp.platform === "macos"}
+      isHideBuyButton={false}
       isLoading={isPending || isLoading}
       referralsAmount={formatTokenValue(banksInfo?.referrals)}
       stakingLabel={isUnstakeMode ? "Unstake" : "Stake"}
