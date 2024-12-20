@@ -46,8 +46,7 @@ deploy_dev:
     refs:
       - dev
 
-before_script:
-  - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+
 
 build_docker_image_main:
   stage: build
@@ -55,6 +54,7 @@ build_docker_image_main:
   services:
     - docker:dind
   script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for main branch..."
     - docker build -t $DOCKER_IMAGE:latest .
     - docker tag $DOCKER_IMAGE:latest $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -70,6 +70,7 @@ build_docker_image_dev:
   services:
     - docker:dind
   script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
     - docker build -t $DOCKER_IMAGE:develop .
     - docker tag $DOCKER_IMAGE:develop $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
