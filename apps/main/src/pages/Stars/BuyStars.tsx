@@ -1,15 +1,19 @@
 import { useState } from "react";
+import toast from "react-hot-toast";
+import { useLaunchParams } from "@telegram-apps/sdk-react";
 
 import { cn } from "@arc/ui/cn";
-import { CloseIcon } from "@arc/ui/icons/close";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { TonIcon } from "@arc/ui/icons/shape";
+import { CloseIcon } from "@arc/ui/icons/close";
+
+import { StarsAmountInput } from "./StarsAmountInput";
 
 interface StarPackage {
   amount: number;
   price: number;
 }
-
+// TODO: вероятно нужно будет поправить и объядинить в единый массив
 const starPackages: StarPackage[] = [
   { amount: 50, price: 0.1092 },
   { amount: 500, price: 1.0928 },
@@ -21,68 +25,40 @@ const extendedStarPackages: StarPackage[] = [
   { amount: 10000, price: 21.8568 },
   { amount: 25000, price: 54.642 },
 ];
-
-const StarsAmountInput = ({ value, onChange }: { value: string; onChange: (value: string) => void }) => {
-  const [isFocused, setIsFocused] = useState(false);
-
-  return (
-    <div className="space-y-1">
-      <div
-        className={cn(
-          "bg-background-secondary relative mb-2 flex w-full items-center rounded-2xl",
-          isFocused && "ring-accent ring-2",
-        )}
-      >
-        {value && !isFocused ? (
-          <>
-            <div className="flex items-center gap-2 px-4 py-3">
-              <GradientStarIcon className="absolute z-10 h-6 w-6" />
-              <GradientStarIcon className="h-6 w-6 translate-x-[4px]" />
-              <div className="flex flex-col">
-                <div className="text-text-secondary text-caption-2">Amount</div>
-                {value}
-              </div>
-            </div>
-            <div className="text-subhead absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-2">
-              <div className="flex items-center gap-1">
-                <TonIcon className="fill-accent h-3 w-3" />
-                {(Number(value) * 0.0009).toFixed(4)}
-              </div>
-              <button
-                aria-label="Clear input"
-                className="text-text-secondary hover:text-text-primary text-lg"
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onChange("");
-                }}
-              >
-                <CloseIcon className="stroke-text-secondary stroke-1" />
-              </button>
-            </div>
-          </>
-        ) : (
-          <input
-            className="bg-background-secondary placeholder:text-text-secondary text-text w-full rounded-2xl border-none p-4 focus:outline-none"
-            placeholder="Enter amount from 50 to 1,000,000"
-            type="text"
-            value={value}
-            onBlur={() => setIsFocused(false)}
-            onChange={(e) => onChange(e.target.value)}
-            onFocus={() => setIsFocused(true)}
-          />
-        )}
-      </div>
-      {value && !isFocused && <div className="text-text-secondary text-xs">1 Star = 0.0009 TON</div>}
-    </div>
-  );
-};
+// TODO: проинтегрировать с api 
+const STAR_TO_TON_RATE = 0.0009;
 
 export const BuyStarsPage = () => {
+  const lp = useLaunchParams();
   const [recipient, setRecipient] = useState("");
   const [selectedPackage, setSelectedPackage] = useState<StarPackage | null>(null);
   const [customAmount, setCustomAmount] = useState("");
   const [showExtendedPackages, setShowExtendedPackages] = useState(false);
+  const [isAmountInputFocused, setIsAmountInputFocused] = useState(false);
+  const [isRecipientInputFocused, setIsRecipientInputFocused] = useState(false);
+
+  // TODO: с api добавить логику процессинга
+  const handleBuyClick = () => {
+    const amount = selectedPackage?.amount || Number(customAmount);
+
+    if (!selectedPackage && amount < 50) {
+      toast.error("Minimum amount is 50 stars");
+    }
+  };
+  // TODO: сейчас так же при простом вводе в инпуте прикрепляется фотография юзера, с api будет изменено
+  const handleBuyForMyself = () => {
+    if (lp.initData?.user?.username) {
+      setRecipient(lp.initData.user.username);
+      setIsRecipientInputFocused(false);
+    }
+  };
+
+  const handleResetRecipient = () => {
+    setRecipient("");
+    setIsRecipientInputFocused(true);
+  };
+
+  const isButtonDisabled = !recipient || (!selectedPackage && !customAmount);
 
   return (
     <div className="flex h-full flex-col">
@@ -94,17 +70,50 @@ export const BuyStarsPage = () => {
             <div>
               <div className="mb-4 flex items-center justify-between">
                 <span className="text-headline font-medium">Choose recipient</span>
-                <button className="text-accent text-headline font-medium" type="button">
+                <button 
+                  className="text-accent text-headline font-medium" 
+                  type="button"
+                  onClick={handleBuyForMyself}
+                >
                   Buy for myself
                 </button>
               </div>
-              <input
-                className="bg-background-secondary text-text placeholder:text-text-secondary focus:ring-accent w-full rounded-2xl p-4 focus:outline-none focus:ring-2"
-                placeholder="Enter Telegram username..."
-                type="text"
-                value={recipient}
-                onChange={(e) => setRecipient(e.target.value)}
-              />
+              <div className="relative">
+                {(!recipient || isRecipientInputFocused) ? (
+                  <input
+                    className="bg-background-secondary text-text placeholder:text-text-secondary focus:ring-accent w-full rounded-2xl p-4 focus:outline-none focus:ring-2"
+                    placeholder="Enter Telegram username..."
+                    type="text"
+                    value={recipient}
+                    onBlur={() => setIsRecipientInputFocused(false)}
+                    onChange={(e) => setRecipient(e.target.value)}
+                    onFocus={() => setIsRecipientInputFocused(true)}
+                  />
+                ) : (
+                  <div className="bg-background-secondary text-text w-full rounded-2xl py-3 px-4">
+                    <div className="relative  flex flex-col gap-1">
+                      <div className="text-text-secondary text-caption-2">Telegram Username</div>
+                      <div className="flex items-center gap-2">
+                        {lp.initData?.user?.photoUrl && (
+                          <img
+                            alt={lp.initData.user.username}
+                            className="h-5 w-5 rounded-full"
+                            src={lp.initData.user.photoUrl}
+                          />
+                        )}
+                        <span>{recipient}</span>
+                      </div>
+                      <button
+                        className="text-text-secondary hover:text-text absolute right-0 top-1/2 -translate-y-1/2"
+                        type="button"
+                        onClick={handleResetRecipient}
+                      >
+                        <CloseIcon className="stroke-text-secondary stroke-1" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>
@@ -115,7 +124,14 @@ export const BuyStarsPage = () => {
                   setCustomAmount(value);
                   setSelectedPackage(null);
                 }}
+                onFocusChange={setIsAmountInputFocused}
               />
+              {!isAmountInputFocused && customAmount && (
+                <div className="text-text-secondary text-subhead mt-2 flex justify-between items-center">
+                  <span>1 Star ≈ {STAR_TO_TON_RATE.toFixed(4)} TON</span>
+                  <span>upd 30 s.</span>
+                </div>
+              )}
             </div>
 
             <div>
@@ -146,8 +162,8 @@ export const BuyStarsPage = () => {
                           {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
                         </div>
                         <div className="flex items-center gap-2">
-                          <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px]" />
-                          <GradientStarIcon className="h-6 w-6" />
+                          <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px] stroke-background-secondary" />
+                          <GradientStarIcon className="h-6 w-6 stroke-background-secondary" />
                           <span className="text-headline font-medium">{pkg.amount} Stars</span>
                         </div>
                       </div>
@@ -158,17 +174,18 @@ export const BuyStarsPage = () => {
                       </span>
                     </button>
                   ))}
-                  <div
-                    className={cn(
-                      "overflow-hidden transition-[max-height] duration-300 ease-in-out",
-                      showExtendedPackages ? "max-h-[500px]" : "max-h-0",
-                    )}
-                  >
+                </div>
+
+                <div className="overflow-hidden p-[2px] -m-[2px]">
+                  <div className={cn(
+                    "space-y-2 transition-all duration-300 ease-in-out",
+                    showExtendedPackages ? "mt-2" : "-mt-[500px]"
+                  )}>
                     {extendedStarPackages.map((pkg) => (
                       <button
                         key={pkg.amount}
                         className={cn(
-                          "relative mb-2 flex w-full items-center justify-between px-4 py-3",
+                          "relative flex w-full items-center justify-between px-4 py-3",
                           "bg-background-secondary rounded-2xl",
                           selectedPackage === pkg && "ring-accent ring-2",
                         )}
@@ -188,8 +205,8 @@ export const BuyStarsPage = () => {
                             {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
                           </div>
                           <div className="flex items-center gap-2">
-                            <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px]" />
-                            <GradientStarIcon className="h-6 w-6" />
+                            <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px] stroke-background-secondary" />
+                            <GradientStarIcon className="h-6 w-6 stroke-background-secondary" />
                             <span className="text-headline font-medium">{pkg.amount} Stars</span>
                           </div>
                         </div>
@@ -202,25 +219,30 @@ export const BuyStarsPage = () => {
                     ))}
                   </div>
                 </div>
+
+                <button
+                  className="bg-background-secondary text-headline text-accent mt-2 w-full rounded-2xl py-3 text-center font-medium"
+                  type="button"
+                  onClick={() => setShowExtendedPackages(!showExtendedPackages)}
+                >
+                  {showExtendedPackages ? "Show Less Options" : "See More Options"}
+                </button>
               </div>
-              <button
-                className="bg-background-secondary text-headline text-accent w-full rounded-2xl py-3 text-center font-medium"
-                type="button"
-                onClick={() => setShowExtendedPackages(!showExtendedPackages)}
-              >
-                {showExtendedPackages ? "Show Less Options" : "See More Options"}
-              </button>
             </div>
           </div>
         </div>
       </div>
       <div className="bg-background">
         <button
-          className="bg-accent w-full rounded-2xl p-3 text-base font-medium text-white transition-colors"
+          className={cn(
+            "w-full rounded-2xl p-3 text-headline font-medium",
+            isButtonDisabled
+              ? "bg-accent-2"
+              : "bg-accent"
+          )}
+          disabled={isButtonDisabled}
           type="button"
-          onClick={() => {
-            // логика
-          }}
+          onClick={handleBuyClick}
         >
           Buy
         </button>
