@@ -1,12 +1,16 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
-import { useLaunchParams } from "@telegram-apps/sdk-react";
+import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 
 import { cn } from "@arc/ui/cn";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { TonIcon } from "@arc/ui/icons/shape";
 import { CloseIcon } from "@arc/ui/icons/close";
+import { useCreateStarsOrder } from "@/api/architecton/useCreateStarsOrder";
 
+import { useAtomValue } from "jotai";
+import { isTmaEnvironmentAtom } from "@/atoms/ui";
+import { useCheckStarsOrder } from "@/api/architecton/useCheckStarsOrder";
 import { StarsAmountInput } from "./StarsAmountInput";
 
 interface StarPackage {
@@ -30,6 +34,10 @@ const STAR_TO_TON_RATE = 0.0009;
 
 export const BuyStarsPage = () => {
   const lp = useLaunchParams();
+  const utils = useUtils();
+  const createOrder = useCreateStarsOrder();
+  const checkOrder = useCheckStarsOrder();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
   const [recipient, setRecipient] = useState("");
   const [selectedPackage, setSelectedPackage] = useState<StarPackage | null>(null);
   const [customAmount, setCustomAmount] = useState("");
@@ -37,12 +45,47 @@ export const BuyStarsPage = () => {
   const [isAmountInputFocused, setIsAmountInputFocused] = useState(false);
   const [isRecipientInputFocused, setIsRecipientInputFocused] = useState(false);
 
-  // TODO: с api добавить логику процессинга
-  const handleBuyClick = () => {
+  const arcPayOpeningHandler = useCallback(
+    (url: string, isTelegramHost: boolean = true) => {
+      if (isTma && isTelegramHost) {
+        utils.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    },
+    [isTma, utils],
+  );
+
+  const handleBuyClick = async () => {
     const amount = selectedPackage?.amount || Number(customAmount);
 
     if (!selectedPackage && amount < 50) {
       toast.error("Minimum amount is 50 stars");
+      return;
+    }
+
+    if (!lp.initData?.user?.id) {
+      toast.error("User ID not found");
+      return;
+    }
+
+    const price = selectedPackage?.price || (amount * STAR_TO_TON_RATE);
+
+    try {
+      const result = await createOrder.mutateAsync({
+        tg_id: lp.initData.user.id,
+        price,
+        amount,
+        currency: "TON"
+      });
+      if(result.status && result.order_url) {
+        checkOrder.mutateAsync({
+          order_id: result.order_id
+        });
+        arcPayOpeningHandler(result.order_url);
+      }
+    } catch (error) {
+      console.error("Failed to create order:", error);
     }
   };
   // TODO: сейчас так же при простом вводе в инпуте прикрепляется фотография юзера, с api будет изменено
@@ -104,7 +147,7 @@ export const BuyStarsPage = () => {
                         <span>{recipient}</span>
                       </div>
                       <button
-                        className="text-text-secondary hover:text-text absolute right-0 top-1/2 -translate-y-1/2"
+                        className="text-text-secondary absolute right-0 top-1/2 -translate-y-1/2"
                         type="button"
                         onClick={handleResetRecipient}
                       >
@@ -159,7 +202,7 @@ export const BuyStarsPage = () => {
                             selectedPackage === pkg ? "border-accent bg-accent/10" : "border-text-secondary",
                           )}
                         >
-                          {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
+                          {selectedPackage === pkg && <div className="bg-accent h-2 w-2 rounded-full" />}
                         </div>
                         <div className="flex items-center gap-2">
                           <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px] stroke-background-secondary" />
@@ -202,7 +245,7 @@ export const BuyStarsPage = () => {
                               selectedPackage === pkg ? "border-accent bg-accent/10" : "border-text-secondary",
                             )}
                           >
-                            {selectedPackage === pkg && <div className="bg-accent h-2.5 w-2.5 rounded-full" />}
+                            {selectedPackage === pkg && <div className="bg-accent h-2 w-2 rounded-full" />}
                           </div>
                           <div className="flex items-center gap-2">
                             <GradientStarIcon className="absolute h-6 w-6 translate-x-[-4px] stroke-background-secondary" />
