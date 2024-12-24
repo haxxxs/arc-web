@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+// NOTE: этот компонент сейчас описывает бизнес логику (order), по хорошему сделать его более абстрактным, например "useCountdown"
+// TODO: убрать бизнес логику из packages/ui
 export const useOrderCancelCountdown = (remainingTime: number) => {
   const [time, setTime] = useState<number>(remainingTime);
 

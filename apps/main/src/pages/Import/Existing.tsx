@@ -1,8 +1,8 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallets } from "@arc/sdk";
 import { TabGroup } from "@arc/ui/tab-group";
 

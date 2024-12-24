@@ -1,6 +1,6 @@
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 
 import { ShowMainButton } from "@/components/MainButton";

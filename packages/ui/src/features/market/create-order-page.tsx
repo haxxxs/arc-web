@@ -62,10 +62,10 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
 
   return (
     <>
-      <Section title={translate("MARKET.ORDER.CREATE")}>
+      <Section title={translate("ORDER.CREATE")}>
         <List className="p-0">
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.WANT_TO")}</div>
+            <div>{translate("ORDER.WANT_TO")}</div>
             <TabGroup
               className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
               items={orderTypes}
@@ -109,7 +109,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div className="text-text-secondary">{fromAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
+            <div>{translate("ORDER.YOUR_BALANCE")}</div>
             <div>{(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}</div>
           </div>
         </List>
@@ -136,7 +136,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div className="text-text-secondary">{toAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
+            <div>{translate("ORDER.YOUR_BALANCE")}</div>
             <div>{(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}</div>
           </div>
         </List>

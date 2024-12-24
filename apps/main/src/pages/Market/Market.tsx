@@ -2,12 +2,12 @@ import type { MyOrder, MyOrdersStatusType } from "@/api/market/useMyOrders";
 
 import React, { useCallback, useMemo, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback, usePopup, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
@@ -20,7 +20,7 @@ import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const navigate = useNavigate();
   const haptic = useHapticFeedback();
   const activeWallet = useTonWallet();
@@ -73,8 +73,8 @@ export const Market: React.FC = () => {
     (uuid: string) => {
       popup
         .open({
-          message: t("MARKET.POPUP.CANCEL_MESSAGE"),
-          buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("MARKET.POPUP.CONFIRM") }],
+          message: t("POPUP.CANCEL_MESSAGE"),
+          buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("POPUP.CONFIRM") }],
         })
         .then((buttonId) => {
           if (buttonId === "confirm") {

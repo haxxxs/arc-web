@@ -2,11 +2,11 @@ import type { CoinDTO } from "@/api/architecton/useWalletsInfo";
 import type { MarketOrderDTO } from "@/api/market/useMyOrders";
 
 import { useCallback, useMemo } from "react";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useQueryState } from "nuqs";
 
+import { useTranslation } from "@arc/i18n";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
@@ -20,7 +20,7 @@ import { TokenAmountInput } from "../Send/EnterAmount";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssetsRaw } = useAssets();
   const assetsModal = useAssetsModal();
@@ -68,28 +68,6 @@ export const OrdersList = () => {
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
-  const textData = useMemo(
-    () =>
-      mode === "buy"
-        ? {
-            pageTitle: t("MARKET.ORDERS_LIST.BUYING"),
-            primaryAssetLabel: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
-            secondaryAssetLabel: t("MARKET.ORDERS_LIST.GIVEN_ASSET"),
-            buttonText: t("MARKET.ORDERS_LIST.BUY"),
-            ownerLabel: t("MARKET.ORDERS_LIST.SELLER"),
-            stats: t("MARKET.ORDERS_LIST.STATS"),
-          }
-        : {
-            pageTitle: t("MARKET.ORDERS_LIST.SELLING"),
-            primaryAssetLabel: t("MARKET.ORDERS_LIST.SELLING_ASSET"),
-            secondaryAssetLabel: t("MARKET.ORDERS_LIST.RECEIVING_ASSET"),
-            buttonText: t("MARKET.ORDERS_LIST.SELL"),
-            ownerLabel: t("MARKET.ORDERS_LIST.BUYER"),
-            stats: t("MARKET.ORDERS_LIST.STATS"),
-          },
-    [mode, t],
-  );
-
   const onFromAssetSelect = useCallback(
     (_fromAsset?: CoinDTO) => {
       setFromAsset(_fromAsset?.meta?.address || null);
@@ -108,7 +86,7 @@ export const OrdersList = () => {
     () => ({
       assets: marketSupportedAssets?.assets,
       nfts: [],
-      title: t("MARKET.ORDERS_LIST.BUYING_ASSET"),
+      title: t("ORDERS_LIST.BUYING_ASSET"),
       hidden: false,
       showResetButton: true,
     }),
@@ -170,9 +148,7 @@ export const OrdersList = () => {
       loaderComponent={LoaderComponent}
       mode={mode}
       orders={orders}
-      textData={textData}
       toAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === toAsset)}
-      translate={t}
       onChangeBuyingAsset={handleChangeBuyingAsset}
       onChangeGivenAsset={handleChangeGivenAsset}
       onOrderClick={handleOrderClick}

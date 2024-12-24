@@ -4,7 +4,7 @@ import { AddIcon } from "@/assets/icons/add";
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { ArrowUpIcon } from "@/assets/icons/arrow-up";
 import { MessageQuestionIcon } from "@/assets/icons/message-question";
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { Dropdown } from "@/primitives/dropdown";
 import { DropdownItem } from "@/primitives/dropdown-item";
 import { IconButton } from "@/primitives/icon-button";

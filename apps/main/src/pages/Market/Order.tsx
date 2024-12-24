@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { Trans, useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
+import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
@@ -19,7 +19,7 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 import { MarketMode } from "./CreateOrder";
 
 export const Order: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const navigate = useNavigate();
   const location = useLocation();
   const activeWallet = useTonWallet();
@@ -45,12 +45,12 @@ export const Order: React.FC = () => {
     if (mode) {
       return mode === MarketMode.BUY
         ? {
-            fromTitle: t("MARKET.ORDER_CONFIRM.YOU_BUY"),
-            toTitle: t("MARKET.ORDER_CONFIRM.YOU_PAY"),
+            fromTitle: t("ORDER_CONFIRM.YOU_BUY"),
+            toTitle: t("ORDER_CONFIRM.YOU_PAY"),
           }
         : {
-            fromTitle: t("MARKET.ORDER_CONFIRM.YOU_SELL"),
-            toTitle: t("MARKET.ORDER_CONFIRM.YOU_RECEIVE"),
+            fromTitle: t("ORDER_CONFIRM.YOU_SELL"),
+            toTitle: t("ORDER_CONFIRM.YOU_RECEIVE"),
           };
     }
     return {};
@@ -75,7 +75,7 @@ export const Order: React.FC = () => {
                 onClick={() => toast.dismiss("execute-order")}
               />,
             ]}
-            i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
+            i18nKey="ORDER.EXECUTE.NO_WALLET_ERROR"
           />
         </div>,
         { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
@@ -84,7 +84,7 @@ export const Order: React.FC = () => {
     }
     if (order) {
       try {
-        toast.loading(t("MARKET.ORDER.EXECUTE.LOADING"), { id: "execute-order" });
+        toast.loading(t("ORDER.EXECUTE.LOADING"), { id: "execute-order" });
 
         const txData = await executeOrder(order.uuid);
 
@@ -96,7 +96,7 @@ export const Order: React.FC = () => {
 
         navigate(MarketRoute.index, { replace: true });
       } catch {
-        toast.error(t("MARKET.ORDER.EXECUTE.ERROR"), { id: "execute-order" });
+        toast.error(t("ORDER.EXECUTE.ERROR"), { id: "execute-order" });
       }
     }
   }, [order, executeOrder, t, sendTransaction, navigate, activeWallet]);
@@ -106,7 +106,7 @@ export const Order: React.FC = () => {
   }
 
   return (
-    <ShowMainButton hidden={false} title={t("MARKET.CONFIRM")} onClick={onConfirmClick}>
+    <ShowMainButton hidden={false} title={t("CONFIRM")} onClick={onConfirmClick}>
       <OrderPage formatTokenValue={formatTokenValue} mode={mode} order={order} textData={textData} translate={t} />
       {PincodeModalComponent}
     </ShowMainButton>

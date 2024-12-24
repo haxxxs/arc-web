@@ -1,5 +1,6 @@
-import { Trans } from "react-i18next";
 import { Link } from "react-router-dom";
+
+import { Trans } from "@arc/i18n";
 
 export const NoWalletErrorToast: React.FC<{ i18nKey: string; onClick: () => void }> = ({ i18nKey, onClick }) => (
   <div>

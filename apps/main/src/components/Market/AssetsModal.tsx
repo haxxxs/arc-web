@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 
-import { Box } from "@arc/ui/box";
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
+import { Box } from "@arc/ui/features/market/components/box";
 import { List } from "@arc/ui/list";
 import { SearchBlock } from "@arc/ui/search-block";
 import { Section } from "@arc/ui/section";
@@ -91,7 +91,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                 type="button"
                 onClick={() => onAssetSelect(undefined)}
               >
-                {t("MARKET.ORDERS_LIST.CLEAR_FILTER")}
+                {t("ORDERS_LIST.CLEAR_FILTER")}
               </button>
             )}
             {assets.map((asset: CoinDTO) => (

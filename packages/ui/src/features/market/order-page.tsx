@@ -1,6 +1,6 @@
 import type { MarketModeType, MarketOrderDTO } from "./types";
 
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
@@ -40,22 +40,22 @@ export const OrderPage: React.FC<OrderPageProps> = ({ translate, textData, order
         <div>{formatTokenValue(order?.toValue)}</div>
       </Box>
     </OrderAssetSection>
-    <Section title={translate("MARKET.ORDER_CONFIRM.INFO")}>
+    <Section title={translate("ORDER_CONFIRM.INFO")}>
       <List className="text-base">
         <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
-          <div className="grow">{translate("MARKET.ORDER.USERNAME")}</div>
+          <div className="grow">{translate("ORDER.USERNAME")}</div>
           <div className="font-medium">{order?.userUsername}</div>
         </div>
         <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
-          <div className="grow">{translate("MARKET.ORDER.TOTAL_TRADES")}</div>
+          <div className="grow">{translate("ORDER.TOTAL_TRADES")}</div>
           <div className="font-medium">{order?.userTotalOrders}</div>
         </div>
         <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
-          <div className="grow">{translate("MARKET.ORDER.COMMISSION")}</div>
+          <div className="grow">{translate("ORDER.COMMISSION")}</div>
           <div className="font-medium">0.02 TON</div>
         </div>
         <div className="flex w-full items-center justify-between px-4 py-3">
-          <div className="grow">{translate("MARKET.ORDER.GAS")}</div>
+          <div className="grow">{translate("ORDER.GAS")}</div>
           <div className="font-medium">~ 0.3 TON</div>
         </div>
       </List>

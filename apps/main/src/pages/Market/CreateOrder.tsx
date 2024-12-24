@@ -1,11 +1,11 @@
 import type { CoinDTO, CoinMetaDTO } from "@/api/architecton/useWalletsInfo";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useAtom, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
@@ -29,7 +29,7 @@ export const MarketMode = {
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 export const CreateOrder: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const navigate = useNavigate();
   const { formatTokenValue } = useFormatter();
 
@@ -116,23 +116,23 @@ export const CreateOrder: React.FC = () => {
   }, [isLoading, walletAssets, syncedAssetsData, fromAsset, toAsset, setOrderAtom]);
 
   const orderTypes = [
-    { label: t("MARKET.TYPE.BUY"), value: MarketMode.BUY },
-    { label: t("MARKET.TYPE.SELL"), value: MarketMode.SELL },
+    { label: t("TYPE.BUY"), value: MarketMode.BUY },
+    { label: t("TYPE.SELL"), value: MarketMode.SELL },
   ];
 
   const assetLabels = useMemo(
     () => ({
       sell: {
-        "sell-asset": t("MARKET.ORDER.SELL_ASSET"),
-        "receive-asset": t("MARKET.ORDER.RECEIVE_ASSET"),
-        "sell-amount": t("MARKET.ORDER.SELL_AMOUNT"),
-        "receive-amount": t("MARKET.ORDER.RECEIVE_AMOUNT"),
+        "sell-asset": t("ORDER.SELL_ASSET"),
+        "receive-asset": t("ORDER.RECEIVE_ASSET"),
+        "sell-amount": t("ORDER.SELL_AMOUNT"),
+        "receive-amount": t("ORDER.RECEIVE_AMOUNT"),
       },
       buy: {
-        "sell-asset": t("MARKET.ORDER.BUY_ASSET"),
-        "receive-asset": t("MARKET.ORDER.GIVEN_ASSET"),
-        "sell-amount": t("MARKET.ORDER.PURCHASE_AMOUNT"),
-        "receive-amount": t("MARKET.ORDER.GIVEN_AMOUNT"),
+        "sell-asset": t("ORDER.BUY_ASSET"),
+        "receive-asset": t("ORDER.GIVEN_ASSET"),
+        "sell-amount": t("ORDER.PURCHASE_AMOUNT"),
+        "receive-amount": t("ORDER.GIVEN_AMOUNT"),
       },
     }),
     [t],
@@ -203,7 +203,7 @@ export const CreateOrder: React.FC = () => {
   }, [fromAsset, toAsset, fromValue, toValue, orderMode]);
 
   return (
-    <ShowMainButton hidden={!isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
+    <ShowMainButton hidden={!isValid} title={t("CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
         assetLabels={assetLabels}
         assetsModalComponent={assetsModal.AssetsModalComponent}

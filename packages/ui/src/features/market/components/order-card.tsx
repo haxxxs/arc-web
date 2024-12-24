@@ -6,8 +6,8 @@ import React, { useMemo } from "react";
 import { CopyIcon } from "@/assets/icons/copy";
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
+import { Box } from "@/features/market/components/box";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
-import { Box } from "@/primitives/box";
 
 import { OrderStatus } from "../types";
 import { OrderAsset } from "./order-asset";

@@ -1,9 +1,9 @@
 import { useCallback } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 
 import { Address } from "@ton/core";
 
+import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
 
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
