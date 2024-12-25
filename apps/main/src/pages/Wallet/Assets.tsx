@@ -11,6 +11,7 @@ import { List } from "@arc/ui/list";
 
 import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
 import { useAssetsList } from "@/api/deDust/useAssetsList";
+import { type NFTDTO } from "@/api/market/useNFTs";
 import { showMenuAtom } from "@/atoms/ui";
 import { AssetItem } from "@/components/Wallet/WalletAssetItem";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
@@ -25,7 +26,6 @@ export const Assets = () => {
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
   const activeWallet = useTonWallet();
   const { data: assetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
-  // const { data: walletNFTs, isLoading: isNFTsLoading } = useNFTs();
 
   const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs();
 
@@ -55,9 +55,9 @@ export const Assets = () => {
   };
 
   const nftClickHandler = useCallback(
-    (address?: string) => {
-      if (address) {
-        navigate(`nft/${address}/`);
+    (nft?: NFTDTO) => {
+      if (nft) {
+        navigate(`nft/${nft.meta.address}/`, { state: { nft } });
       }
     },
     [navigate],

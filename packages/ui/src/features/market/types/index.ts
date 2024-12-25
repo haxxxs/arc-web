@@ -152,7 +152,7 @@ export interface NFTMetaDTO {
 }
 export interface NFTDTO {
   type: string;
-  meta?: XOR<CoinMetaDTO, NFTMetaDTO>;
+  meta: NFTMetaDTO;
 }
 
 export interface NFTsDTO {

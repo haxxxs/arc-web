@@ -1,24 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 
-import { mockInfinityNfts } from "@/api/architecton/useInfinityNFTs";
 import { type NFTDTO } from "@/api/market/useNFTs";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
 
 export const NFTPage = () => {
-  const { address } = useParams();
   const navigate = useNavigate();
   const setShowMenu = useSetAtom(showMenuAtom);
 
   const utils = useUtils();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
+  const { state } = useLocation();
   const [nft, setNFT] = useState<NFTDTO>();
 
   useEffect(() => {
@@ -31,12 +30,10 @@ export const NFTPage = () => {
   }, []);
 
   useEffect(() => {
-    if (address) {
-      const { nfts: mockNfts } = mockInfinityNfts;
-      const _nft = mockNfts.find((mockNft) => mockNft.meta.address === address);
-      setNFT(_nft);
+    if (state.nft) {
+      setNFT(state.nft);
     }
-  }, [address]);
+  }, [state.nft]);
 
   const onSendClick = useCallback(
     (nftAddress?: string) => {

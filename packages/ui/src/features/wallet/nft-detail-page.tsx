@@ -62,14 +62,7 @@ export const NftDetailPage: React.FC<{
       >
         <HorizontalScroller<NFTAttribute[]>
           className="-left-4 w-screen"
-          items={[
-            [
-              { traitType: "Sticker", value: "Oil" },
-              { traitType: "Skin", value: "Vertical Gradient" },
-              { traitType: "Background", value: "Earth" },
-              { traitType: "Skin", value: "Vertical" },
-            ],
-          ]}
+          items={[nft.meta.collection.attributes]}
           renderItem={({ item: page, isSnapPoint }) => (
             <div
               key="nft-attributes"

@@ -7,7 +7,7 @@ import { Section } from "@/primitives/section";
 import { cn } from "@/utils/cn";
 
 import { AssetIcon } from "../market/components/asset-icon";
-import { type InfiniteData, type NFTsDTO } from "../market/types";
+import { type InfiniteData, type NFTDTO, type NFTsDTO } from "../market/types";
 
 type TabType = "Assets" | "NFT";
 
@@ -17,7 +17,7 @@ interface AssetsPageProps {
   searchValue?: string;
   onSearchChange: (v: string) => void;
   onTabClick: (tab: TabType) => void;
-  onNFTClick: (address?: string) => void;
+  onNFTClick: (nft: NFTDTO) => void;
   currentTab: TabType;
   walletNFTs?: InfiniteData<NFTsDTO | undefined, unknown>;
   loaderComponent: React.ReactNode;
@@ -61,7 +61,7 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
                   key={nft.meta?.address}
                   className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
                   type="button"
-                  onClick={() => onNFTClick(nft.meta?.address)}
+                  onClick={() => onNFTClick(nft)}
                 >
                   <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
                   <span className="text-base">{nft.meta?.name}</span>
@@ -73,8 +73,8 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
         {walletNFTs?.pages[0]?.nfts.length === 0 && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">No NFTs found</Box>
         )}
+        {LoaderComponent}
       </>
     )}
-    {LoaderComponent}
   </Section>
 );

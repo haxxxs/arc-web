@@ -3,7 +3,7 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const ARCHITECTON_API_FQDN = "https://app.architecton.site";
+export const ARCHITECTON_API_FQDN = "https://dev.architecton.site";
 
 const axiosInstance = axios.create({
   baseURL: `${ARCHITECTON_API_FQDN}/api/v2/wallet`,
