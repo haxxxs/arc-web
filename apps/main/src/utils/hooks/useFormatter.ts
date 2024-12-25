@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
-import { formatCurrency, formatDate, formatFromNano, formatTime, formatTokenValue, formatToNano } from "@/utils/format";
+import { formatCurrency, formatDate, formatFromNano, formatTime, formatTokenValue, formatToNano, formatRelativeTime } from "@/utils/format";
 
 export const useFormatter = () => {
   const { i18n } = useTranslation();
@@ -18,6 +18,7 @@ export const useFormatter = () => {
         formatDate(date, detailed, options, language),
       formatTime: (date: Date | undefined, options: Intl.DateTimeFormatOptions = {}) =>
         formatTime(date, options, language),
+      formatRelativeTime: (date: Date | undefined) => formatRelativeTime(date, language),
     }),
     [language],
   );

@@ -7,6 +7,7 @@ import { useAtom } from "jotai";
 import { useTonWallet } from "@arc/sdk";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
+import { sleep } from "@/utils/sleep";
 import { useConnectionResponseMutation } from "@/utils/tonConnect/hooks";
 import { type ConnectItemReply, type DAppManifest } from "@/utils/tonConnect/types";
 
@@ -44,6 +45,7 @@ export const InitTcConnectionsListener = () => {
     });
 
     if (params.needReturnBack) {
+      await sleep(1000);
       postEvent("web_app_close");
     }
 

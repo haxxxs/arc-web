@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
+import queryString from "query-string";
 
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
@@ -12,12 +13,14 @@ import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
+import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
 import { formatCurrency } from "@/utils/format";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
+import { decodeTonConnectStartAppParams } from "@/utils/tonConnect/decodeTonConnectStartAppParams";
 import { parseTonConnectUrl } from "@/utils/tonConnect/parseTonConnect";
 
 import { WalletsListModal } from "./WalletsListModal";
@@ -54,6 +57,24 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
         toast.error("Scanned QR code is not a valid TonConnect link");
         return;
       }
+
+      setTonConnectParams(parsed);
+
+      return;
+    }
+
+    if (scanResult.startsWith("https://t.me/")) {
+      // @ts-expect-error conflict of ts and eslint config
+      const startappParam = queryString.parseUrl(scanResult).query.startapp;
+
+      if (!startappParam || typeof startappParam !== "string") {
+        toast.error("Scanned QR code is not a valid TonConnect link");
+        return;
+      }
+
+      const decoded = decodeTonConnectStartAppParams(startappParam);
+
+      const parsed = parseTonConnectUrl("?" + decoded.slice(StartParamsCodes.TON_CONNECT.length + 1));
 
       setTonConnectParams(parsed);
 

@@ -7,11 +7,11 @@ import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
-import { BankIcon } from "@arc/ui/assets/icons/bank";
-import { KeySquareIcon } from "@arc/ui/assets/icons/key-square";
 import { cn } from "@arc/ui/cn";
+import { BankIcon } from "@arc/ui/icons/bank";
 import { BriefcaseIcon } from "@arc/ui/icons/briefcase";
 import { Convert3DCubeIcon } from "@arc/ui/icons/convert-3d-cube";
+import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { UserIcon } from "@arc/ui/icons/user";
 import { Wallet2Icon } from "@arc/ui/icons/wallet-2";
 import { Menu } from "@arc/ui/menu";
@@ -88,7 +88,6 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       },
       active: location.pathname.startsWith(AppRoute.bank),
       disabled: location.pathname === AppRoute.bank,
-      hidden: platform === "ios" || platform === "macos",
     },
     {
       label: "Account",

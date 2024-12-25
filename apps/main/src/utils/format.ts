@@ -145,3 +145,38 @@ export const formatTime = (
     ...options,
   });
 };
+
+export const formatRelativeTime = (date: Date | undefined, lang: string = "en-US"): string => {
+  if (!date) return "";
+
+  const now = new Date();
+  const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+
+  if (diffInSeconds < 60) {
+    return rtf.format(0, "seconds");
+  }
+
+  const diffInMinutes = Math.floor(diffInSeconds / 60);
+  if (diffInMinutes < 60) {
+    return rtf.format(-diffInMinutes, "minutes");
+  }
+
+  const diffInHours = Math.floor(diffInMinutes / 60);
+  if (diffInHours < 24) {
+    return rtf.format(-diffInHours, "hours");
+  }
+
+  const diffInDays = Math.floor(diffInHours / 24);
+  if (diffInDays < 30) {
+    return rtf.format(-diffInDays, "days");
+  }
+
+  const diffInMonths = Math.floor(diffInDays / 30);
+  if (diffInMonths < 12) {
+    return rtf.format(-diffInMonths, "months");
+  }
+
+  const diffInYears = Math.floor(diffInDays / 365);
+  return rtf.format(-diffInYears, "years");
+};
