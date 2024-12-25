@@ -8,7 +8,7 @@ import { cn } from "@arc/ui/cn";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { TonIcon } from "@arc/ui/icons/shape";
 
-import { useCheckStarsOrder } from "@/api/architecton/useCheckStarsOrder";
+// import { useCheckStarsOrder } from "@/api/architecton/useCheckStarsOrder";
 import { useCreateStarsOrder } from "@/api/architecton/useCreateStarsOrder";
 import { useStarsCurrencyRate } from "@/api/architecton/useStarsCurrencyRate";
 import { useStarsPacks, type StarsPack } from "@/api/architecton/useStarsPacks";
@@ -34,7 +34,7 @@ export const BuyStarsPage = () => {
   const lp = useLaunchParams();
   const utils = useUtils();
   const createOrder = useCreateStarsOrder();
-  const checkOrder = useCheckStarsOrder();
+  // const checkOrder = useCheckStarsOrder();
   const starsRate = useStarsCurrencyRate();
   const starsPacks = useStarsPacks();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
@@ -139,9 +139,9 @@ export const BuyStarsPage = () => {
       });
 
       if (result.status && result.order_url) {
-        await checkOrder.mutateAsync({
-          order_id: result.order_id,
-        });
+        // await checkOrder.mutateAsync({
+        //   order_id: result.order_id,
+        // });
         arcPayOpeningHandler(result.order_url);
       } else {
         toast.error("Failed to create order");
@@ -150,7 +150,7 @@ export const BuyStarsPage = () => {
       console.error(error);
       toast.error("Failed to create order. Please try again.");
     }
-  }, [selectedPackage, customAmount, lp.initData?.user?.id, starsRate.data, rate, recipient, createOrder, checkOrder, arcPayOpeningHandler]);
+  }, [selectedPackage, customAmount, lp.initData?.user?.id, starsRate.data, rate, recipient, createOrder, arcPayOpeningHandler]);
 
   const handleBuyForMyself = useCallback(() => {
     if (lp.initData?.user?.username) {
