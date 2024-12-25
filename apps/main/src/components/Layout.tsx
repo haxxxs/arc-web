@@ -6,6 +6,7 @@ import { type Platform } from "@telegram-apps/sdk";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { BankIcon } from "@arc/ui/icons/bank";
@@ -30,6 +31,7 @@ interface LayoutProps {
 }
 
 export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
+  const { i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
@@ -74,10 +76,11 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
     {
       label: "Buy $BNK",
       icon: <BankIcon />,
-      onClick: () => {
+      onClick: async () => {
         haptic.impactOccurred("medium");
         if (!activeWallet) {
-          toast(<NoWalletErrorToast i18nKey="BANK.TOAST.NO_WALLET_ERROR" onClick={() => toast.dismiss("buy-bank")} />, {
+          await i18n.loadNamespaces("bank");
+          toast(<NoWalletErrorToast onClick={() => toast.dismiss("buy-bank")} />, {
             id: "buy-bank",
             duration: 10000,
             icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" />,

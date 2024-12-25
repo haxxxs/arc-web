@@ -45,6 +45,7 @@ export const RecentAddresses: React.FC<RecentAddressesProps> = ({ onAddressClick
                   <Trans
                     components={{ strong: <strong /> }}
                     i18nKey="SEND.SENT"
+                    ns="wallet"
                     values={{
                       amount: formatTokenValue(Number(addr.lastTokenAmount)),
                       symbol: addr.lastTokenSymbol,

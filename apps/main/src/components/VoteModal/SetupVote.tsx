@@ -40,6 +40,7 @@ export const SetupVote = ({
               <span key="4" className="text-accent font-medium" />,
             ]}
             i18nKey="VOTE.SETUP_VOTE"
+            ns="catalog"
             values={{ appTitle }}
           />
         </span>

@@ -76,6 +76,7 @@ export const Order: React.FC = () => {
               />,
             ]}
             i18nKey="ORDER.EXECUTE.NO_WALLET_ERROR"
+            ns="market"
           />
         </div>,
         { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
