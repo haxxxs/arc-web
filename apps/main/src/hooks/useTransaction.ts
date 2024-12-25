@@ -25,12 +25,12 @@ export const useTransaction = () => {
   const sendTransaction = useCallback(
     async (tx?: TxParams) => {
       if (!tx) {
-        toast.error(t("TRANSACTION.TOAST.ERROR"));
+        toast.error(t("TRANSACTION.ERROR"));
         return;
       }
 
       if (!activeWallet) {
-        toast.error(t("TRANSACTION.TOAST.NO_WALLET_CONNECTED"));
+        toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
         return;
       }
 
@@ -38,7 +38,7 @@ export const useTransaction = () => {
         const mnemonics = await promptPincode("decode");
 
         if (!mnemonics) {
-          toast.error(t("TRANSACTION.TOAST.CANCEL"));
+          toast.error(t("ERRORS.OPERATION_CANCELLED"));
           return;
         }
 
@@ -54,12 +54,12 @@ export const useTransaction = () => {
         });
 
         toast.promise(promise, {
-          loading: t("TRANSACTION.TOAST.LOADING"),
-          success: t("TRANSACTION.TOAST.SUCCESS"),
-          error: t("TRANSACTION.TOAST.ERROR"),
+          loading: t("TRANSACTION.LOADING"),
+          success: t("TRANSACTION.SUCCESS"),
+          error: t("TRANSACTION.ERROR"),
         });
       } catch {
-        toast.error(t("TRANSACTION.TOAST.ERROR"), { id: "error-send-transaction" });
+        toast.error(t("TRANSACTION.ERROR"), { id: "error-send-transaction" });
       }
     },
     [activeWallet, promptPincode, send, t],

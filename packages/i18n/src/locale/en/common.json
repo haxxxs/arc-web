@@ -1,4 +1,13 @@
 {
+  "ERRORS": {
+    "OPERATION_CANCELLED": "You have successfully canceled the operation",
+    "WALLET_NOT_CONNECTED": "Wallet not connected",
+    "CANT_FETCH": "Failed to fetch data. Please try again",
+    "AUTH": "Authentication was unsuccessful. You may experience limited functionality. We apologize for the inconvenience and encourage you to try again.",
+    "CANT_GENERATE_TRANSACTION": "We couldn't generate the transaction. Please try again.",
+    "COMING_SOON": "This feature is coming soon. Stay tuned for updates!"
+  },
+
   "APP_LAYOUT": {
     "COLLAPSE_SIDEBAR": "Collapse",
     "EXPAND_SIDEBAR": "Expand",
@@ -8,47 +17,14 @@
     "CANCEL": "Cancel"
   },
 
-  "UI": {
-    "ALERT": {
-      "TITLE": "Are you sure?",
-      "DESCRIPTION": "This action cannot be undone",
-      "CANCEL": "Cancel",
-      "ACTION": "YES",
-      "DONT_SHOW_AGAIN": "NO"
-    }
+  "TRANSACTION": {
+    "LOADING": "Sending transaction...",
+    "SUCCESS": "Transaction sent successfully",
+    "ERROR": "Transaction failed. Please try again",
+    "CANCEL": "You are canceled operation"
   },
 
   "UTILS": {
     "NUMBER": "{{value, number}}"
-  },
-
-  "REGISTER": {
-    "ADD_WALLET": "Add wallet",
-    "ADD_EXISTING": "Add existing",
-    "CREATE_WALLET": "Create wallet",
-    "SECRET_KEY": "Secret key",
-    "CONFIRM_SECRET_KEY": "Confirm your secret key",
-    "EXISTING": "Existing Wallet",
-    "PASTE": "Paste",
-    "NEXT": "Next",
-    "INVALID_CLIPBOARD": "Clipboard does not contain 24 words",
-    "COMPLETED": "Registration is сompleted",
-    "LETSGO": "Let's go"
-  },
-
-  "TRANSACTION": {
-    "TOAST": {
-      "LOADING": "Sending transaction",
-      "SUCCESS": "Transaction sent successfully",
-      "ERROR": "Transaction failed. Please try again",
-      "CANCEL": "You are canceled operation",
-      "NO_WALLET_CONNECTED": "No wallet connected"
-    }
-  },
-
-  "BANK": {
-    "TOAST": {
-      "NO_WALLET_ERROR": "<0>Create</0> or <1>add</1> an existing wallet to buy $BNK"
-    }
   }
 }

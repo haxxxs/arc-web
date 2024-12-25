@@ -7,7 +7,7 @@ import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute } from "@/constants/routes";
 
 export const Completed = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
 
   return (

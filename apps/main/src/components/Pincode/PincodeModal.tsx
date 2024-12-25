@@ -1,9 +1,11 @@
 /* eslint-disable no-lonely-if */
 
 import { memo, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
@@ -20,6 +22,7 @@ interface PincodeModalProps {
 
 export const PincodeModal = memo(
   ({ mode, topLevelError, isOpen, setTopLevelError, onPinComplete, onClose }: PincodeModalProps) => {
+    const { t } = useTranslation("wallet");
     const [pin, setPin] = useState("");
     const [firstPin, setFirstPin] = useState<string | null>(null);
     const [isConfirming, setIsConfirming] = useState(false);
@@ -28,11 +31,11 @@ export const PincodeModal = memo(
     const haptic = useHapticFeedback();
 
     const getTitle = () => {
-      if (error || topLevelError) return "Wrong PIN code";
-      if (mode === "change") return "Enter current PIN code";
-      if (isConfirming) return "Confirm PIN code";
+      if (error || topLevelError) return t("PINCODE.WRONG");
+      if (mode === "change") return t("PINCODE.CURRENT");
+      if (isConfirming) return t("PINCODE.CONFIRM");
 
-      return "Enter PIN code";
+      return t("PINCODE.ENTER");
     };
 
     useEffect(() => {
@@ -108,8 +111,9 @@ export const PincodeModal = memo(
     };
 
     const handleFingerprint = () => {
-      // Implement fingerprint logic here
-      console.info("Fingerprint scan initiated");
+      // TODO: Implement fingerprint logic here
+      haptic.impactOccurred("medium");
+      toast.error(t("COMMON.ERRORS.COMING_SOON"));
     };
 
     return (

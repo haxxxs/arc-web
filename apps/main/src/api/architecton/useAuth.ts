@@ -6,6 +6,8 @@ import { useMutation } from "@tanstack/react-query";
 import { type AxiosError, type AxiosResponse } from "axios";
 import { useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
+
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
 
@@ -26,6 +28,7 @@ interface AuthResponse {
 
 export const useAuth = (): UseMutationResult<AuthResponse, AxiosError, AuthRequest> => {
   const setAuthToken = useSetAtom(authTokenAtom);
+  const { t } = useTranslation();
 
   return useMutation<AuthResponse, AxiosError, AuthRequest>({
     mutationFn: async (credentials) => {
@@ -37,10 +40,7 @@ export const useAuth = (): UseMutationResult<AuthResponse, AxiosError, AuthReque
       setAuthToken(data.access_token);
     },
     onError: () => {
-      toast.error(
-        "Authentication was unsuccessful. You may experience limited functionality. We apologize for the inconvenience and encourage you to try again.",
-        { id: "auth-error" },
-      );
+      toast.error(t("ERRORS.AUTH"), { id: "auth-error" });
     },
   });
 };

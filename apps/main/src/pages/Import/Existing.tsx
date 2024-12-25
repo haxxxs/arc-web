@@ -20,7 +20,7 @@ const WALLET_VERSIONS_MAP = {
 type WalletVersion = (typeof WALLET_VERSIONS)[number];
 
 export const Existing = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();

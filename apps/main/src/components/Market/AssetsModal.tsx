@@ -35,7 +35,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   onSearch,
   onAssetSelect,
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const [tabs, setTabs] = useState<TabType[]>([]);
   const [searchValue, setSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
