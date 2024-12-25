@@ -105,7 +105,7 @@ export const StarsAmountInput = ({
               </div>
               <button
                 aria-label="Clear input"
-                className="text-text-secondary hover:text-text-primary text-lg"
+                className="text-text-secondary text-lg"
                 type="button"
                 onClick={handleReset}
               >
