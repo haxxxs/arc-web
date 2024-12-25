@@ -9,9 +9,9 @@ import { useQueryState } from "nuqs";
 
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
+import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
-import { type NFTDTO } from "@/api/market/useNFTs";
 import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";

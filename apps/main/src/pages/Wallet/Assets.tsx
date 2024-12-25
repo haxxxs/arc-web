@@ -1,3 +1,4 @@
+import type { NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import type { DeDustAsset } from "@/api/deDust/useAssetsList";
 
 import { useCallback, useEffect, useState } from "react";
@@ -11,10 +12,10 @@ import { List } from "@arc/ui/list";
 
 import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
 import { useAssetsList } from "@/api/deDust/useAssetsList";
-import { type NFTDTO } from "@/api/market/useNFTs";
 import { showMenuAtom } from "@/atoms/ui";
 import { AssetItem } from "@/components/Wallet/WalletAssetItem";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
+import { useDelay } from "@/utils/hooks/useDelay";
 
 type TabType = "Assets" | "NFT";
 
@@ -23,25 +24,25 @@ export const Assets = () => {
   const setShowMenu = useSetAtom(showMenuAtom);
   const [tabs, setTabs] = useState<TabType[]>(["Assets", "NFT"]);
   const [searchValue, setSearchValue] = useState<string>("");
+  const [debouncedSearchValue, setDebouncedSearchValue] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<"Assets" | "NFT">("Assets");
   const activeWallet = useTonWallet();
   const { data: assetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
 
-  const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs();
+  const delay = useDelay();
+
+  const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(debouncedSearchValue);
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
   useEffect(() => {
     setShowMenu(false);
+    setCurrentTab("Assets");
 
     return () => {
       setShowMenu(true);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    setCurrentTab("Assets");
   }, []);
 
   const tabHandler = (tab: "Assets" | "NFT") => {
@@ -61,6 +62,16 @@ export const Assets = () => {
       }
     },
     [navigate],
+  );
+
+  const searchHandler = useCallback(
+    (value: string) => {
+      setSearchValue(value);
+      if (currentTab === "NFT") {
+        delay(() => setDebouncedSearchValue(value), 500);
+      }
+    },
+    [currentTab, delay],
   );
 
   if (isAssetsLoading) {
@@ -90,7 +101,7 @@ export const Assets = () => {
       tabs={tabs}
       walletNFTs={walletNFTs}
       onNFTClick={nftClickHandler}
-      onSearchChange={setSearchValue}
+      onSearchChange={searchHandler}
       onTabClick={tabHandler}
     />
   );

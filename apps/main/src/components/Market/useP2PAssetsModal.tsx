@@ -1,17 +1,22 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { type InfiniteData } from "@tanstack/react-query";
+
+import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
-import { type NFTDTO } from "@/api/market/useNFTs";
 
 import { AssetsModal } from "./AssetsModal";
 
+type NFTInfiniteData = InfiniteData<{ nfts: NFTDTO[]; page: number } | undefined, unknown>;
 interface AssetsModalInitialProps {
   assets?: CoinDTO[];
-  nfts?: NFTDTO[];
+  nfts?: NFTInfiniteData;
   title: string;
   hidden?: boolean;
   showResetButton?: boolean;
+  loaderComponent?: React.ReactNode;
   onSelect: (asset: CoinDTO | NFTDTO | undefined) => void;
+  onNFTSearch?: (searchValue: string) => void;
 }
 
 export const useP2PAssetsModal = () => {
@@ -20,7 +25,15 @@ export const useP2PAssetsModal = () => {
   const [currentAsset, setCurrentAsset] = useState<CoinDTO>();
   const [currentNFT, setCurrentNFT] = useState<NFTDTO>();
   const [filteredAssets, setFilteredAssets] = useState<CoinDTO[]>();
-  const [filteredNFTs, setFilteredNFTs] = useState<NFTDTO[]>();
+  const [filteredNFTs, setFilteredNFTs] = useState<NFTInfiniteData>();
+  const searchTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(
+    () => () => {
+      if (searchTimeout.current) clearTimeout(searchTimeout.current);
+    },
+    [searchTimeout],
+  );
 
   const init = (data: AssetsModalInitialProps) => {
     setInitData(data);
@@ -30,6 +43,8 @@ export const useP2PAssetsModal = () => {
       setIsOpen(true);
     }
   };
+
+  const isNftEnable = useMemo(() => filteredNFTs !== undefined, [filteredNFTs]);
 
   const openModal = () => {
     setIsOpen(true);
@@ -70,8 +85,15 @@ export const useP2PAssetsModal = () => {
         );
         setFilteredAssets(_filteredAssets);
       } else {
-        const _filteredNFTs = initData?.nfts?.filter((nft) => nft.meta?.name.toLowerCase().includes(lowerValue));
-        setFilteredNFTs(_filteredNFTs);
+        const { onNFTSearch } = initData;
+        if (onNFTSearch) {
+          if (searchTimeout.current) {
+            clearTimeout(searchTimeout.current);
+          }
+          searchTimeout.current = setTimeout(() => {
+            onNFTSearch(value);
+          }, 500);
+        }
       }
     },
     [initData],
@@ -80,10 +102,12 @@ export const useP2PAssetsModal = () => {
   return {
     init,
     openModal,
+    setNfts: setFilteredNFTs,
     AssetsModalComponent: (
       <AssetsModal
         assets={filteredAssets}
         isOpen={isOpen}
+        loaderComponent={initData.loaderComponent}
         nfts={filteredNFTs}
         showResetButton={initData?.showResetButton}
         title={initData?.title}
@@ -94,5 +118,6 @@ export const useP2PAssetsModal = () => {
       />
     ),
     data,
+    isNftEnable,
   };
 };

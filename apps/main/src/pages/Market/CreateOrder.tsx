@@ -1,5 +1,5 @@
+import type { NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import type { CoinDTO, CoinMetaDTO } from "@/api/architecton/useWalletsInfo";
-import type { NFTDTO } from "@/api/market/useNFTs";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,14 +10,15 @@ import { useAtom, useSetAtom } from "jotai";
 import { cn } from "@arc/ui/cn";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
+import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
 import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
-import { useNFTs } from "@/api/market/useNFTs";
 import { createOrderAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
 import { MarketRoute } from "@/constants/routes";
+import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { TokenAmountInput } from "../Send/EnterAmount";
@@ -41,13 +42,17 @@ export const CreateOrder: React.FC = () => {
   const [fromValue, setFromValue] = useState<string>("");
   const [toValue, setToValue] = useState<string>("");
   const [walletAssets, setWalletAssets] = useState<CoinDTO[]>([]);
+  const [nftSearchValue, setNftSearchValue] = useState<string>("");
 
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
   const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
-  const { data: walletNFTs, isLoading: isNFTsLoading } = useNFTs();
   const assetsModal = useP2PAssetsModal();
 
-  const isLoading = isAssetsLoading || isWalletsInfoLoading || isNFTsLoading;
+  const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(nftSearchValue);
+
+  const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
+
+  const isLoading = isAssetsLoading || isWalletsInfoLoading;
 
   useEffect(() => {
     if (!isLoading) {
@@ -66,6 +71,12 @@ export const CreateOrder: React.FC = () => {
       showMenu(true);
     };
   }, [showMenu]);
+
+  useEffect(() => {
+    if (assetsModal.isNftEnable) {
+      assetsModal.setNfts(walletNFTs);
+    }
+  }, [assetsModal, walletNFTs]);
 
   const syncedAssetsData = useMemo(() => {
     if (walletAssets && walletAssets.length && marketSupportedAssets) {
@@ -137,24 +148,30 @@ export const CreateOrder: React.FC = () => {
     [resetForm],
   );
 
+  const onNFTSearch = (value: string) => {
+    setNftSearchValue(value);
+  };
+
   const showAssetsModal = useCallback(
-    (assets: CoinDTO[], nfts: NFTDTO[] | undefined, title: string, onSelect: (asset?: CoinDTO | NFTDTO) => void) => {
+    (assets: CoinDTO[], showNFT: boolean, title: string, onSelect: (asset?: CoinDTO | NFTDTO) => void) => {
       assetsModal.init({
         assets,
-        nfts,
+        nfts: (showNFT && walletNFTs) || undefined,
         title,
         hidden: false,
         onSelect,
+        loaderComponent: LoaderComponent,
+        onNFTSearch,
       });
     },
-    [assetsModal],
+    [assetsModal, LoaderComponent, walletNFTs],
   );
 
   const onFromAssetClick = useCallback(() => {
     if (walletAssets && syncedAssetsData) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? walletAssets : syncedAssetsData,
-        orderMode === MarketMode.SELL ? walletNFTs?.nfts : undefined,
+        orderMode === MarketMode.SELL,
         assetLabels[orderMode]["sell-asset"],
         (asset) => {
           setOrderAtom({ fromAsset: asset });
@@ -162,13 +179,13 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets, walletNFTs]);
+  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && syncedAssetsData) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? syncedAssetsData : walletAssets,
-        orderMode === MarketMode.SELL ? undefined : walletNFTs?.nfts,
+        orderMode !== MarketMode.SELL,
         assetLabels[orderMode]["receive-asset"],
         (asset) => {
           setOrderAtom({ toAsset: asset });
@@ -176,7 +193,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, assetLabels, setOrderAtom, walletNFTs]);
+  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, assetLabels, setOrderAtom]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);

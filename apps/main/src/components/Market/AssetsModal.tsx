@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { type InfiniteData } from "@tanstack/react-query";
+
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
@@ -8,18 +10,19 @@ import { List } from "@arc/ui/list";
 import { SearchBlock } from "@arc/ui/search-block";
 import { Section } from "@arc/ui/section";
 
+import { type NFTDTO, type XOR } from "@/api/architecton/useInfinityNFTs";
 import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
 import { type DeDustAsset } from "@/api/deDust/useAssetsList";
-import { type NFTDTO, type XOR } from "@/api/market/useNFTs";
 
 type TabType = "Assets" | "NFT";
 type AssetType = XOR<CoinDTO, DeDustAsset>;
 interface AssetsModalProps {
   assets: AssetType[] | undefined;
-  nfts?: NFTDTO[];
+  nfts?: InfiniteData<{ nfts: NFTDTO[]; page: number } | undefined, unknown>;
   isOpen: boolean;
   title: string;
   showResetButton?: boolean;
+  loaderComponent: React.ReactNode;
   onClose: () => void;
   onSearch: (v: string, currentTab: TabType) => void;
   onAssetSelect: (v: CoinDTO | undefined) => void;
@@ -36,6 +39,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
   onSearch,
   onAssetSelect,
   onNFTSelect,
+  loaderComponent: LoaderComponent,
 }) => {
   const { t } = useTranslation();
   const [tabs, setTabs] = useState<TabType[]>([]);
@@ -125,21 +129,24 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
             })}
           </List>
         )}
-        {currentTab === "NFT" && nfts && (
-          <List>
-            {nfts.map((nft: NFTDTO) => (
-              <button
-                key={nft.meta?.address}
-                className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
-                type="button"
-                onClick={() => onNFTSelect(nft)}
-              >
-                <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
-                <span className="text-base">{nft.meta?.name}</span>
-              </button>
-            ))}
-          </List>
-        )}
+        {currentTab === "NFT" &&
+          nfts?.pages.map((page, idx) => (
+            <React.Fragment key={page?.page || idx}>
+              {page?.nfts.map((nft: NFTDTO) => (
+                <List key={nft.meta?.address}>
+                  <button
+                    className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
+                    type="button"
+                    onClick={() => onNFTSelect(nft)}
+                  >
+                    <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
+                    <span className="text-base">{nft.meta?.name}</span>
+                  </button>
+                </List>
+              ))}
+              {LoaderComponent}
+            </React.Fragment>
+          ))}
       </Section>
     </Drawer>
   );

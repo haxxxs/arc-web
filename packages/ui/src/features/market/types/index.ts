@@ -158,7 +158,6 @@ export interface NFTDTO {
 export interface NFTsDTO {
   nfts: NFTDTO[];
   page: number;
-  pages: number;
 }
 
 export interface DeDustAsset {

@@ -6,7 +6,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 
-import { type NFTDTO } from "@/api/market/useNFTs";
+import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
 
