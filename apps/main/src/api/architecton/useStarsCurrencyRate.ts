@@ -13,5 +13,6 @@ export const useStarsCurrencyRate = () =>
       const { data } = await axiosInstance.post<StarsCurrencyRateResponse>("/stars/currency_rate");
       return Number(data);
     },
-    refetchInterval: 30000,
+    refetchOnWindowFocus: false,
+    staleTime: Infinity,
   });

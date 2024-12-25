@@ -8,14 +8,12 @@ import { ArrowUpIcon } from "@arc/ui/icons/arrow-up";
 import { BankIcon } from "@arc/ui/icons/bank";
 
 import { AppRoute } from "@/constants/routes";
-import { StarsBalance } from "./StarsBalance";
 
 export const WalletActions = () => {
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
 
   return (
-    <>
       <div className="bg-background-secondary flex justify-center rounded-2xl">
         <IconButton
           disabled={!activeWallet}
@@ -42,8 +40,5 @@ export const WalletActions = () => {
           onClick={() => navigate(AppRoute.bank)}
         />
       </div>
-
-      <StarsBalance balance={0} />
-    </>
   );
 };
