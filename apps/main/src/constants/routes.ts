@@ -12,6 +12,7 @@ export const AppRoute = {
   market: "/market",
   wallet: "/wallet",
   assets: "/assets",
+  buyStars: "/buy-stars",
 } as const;
 
 export const DepositRoute = {

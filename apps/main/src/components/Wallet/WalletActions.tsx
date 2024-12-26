@@ -14,16 +14,31 @@ export const WalletActions = () => {
   const activeWallet = useTonWallet();
 
   return (
-    <div className="bg-background-secondary mb-[30px] flex justify-center rounded-2xl">
-      <IconButton
-        disabled={!activeWallet}
-        icon={AddIcon}
-        label="Add Crypto "
-        onClick={() => navigate(AppRoute.deposit)}
-      />
-      <IconButton disabled={!activeWallet} icon={ArrowUpIcon} label="Send" onClick={() => navigate(AppRoute.send)} />
-      <IconButton disabled icon={ArrowSwapHorizontalIcon} label="Swap" onClick={() => navigate(AppRoute.swap)} />
-      <IconButton disabled={!activeWallet} icon={BankIcon} label="Bank" onClick={() => navigate(AppRoute.bank)} />
-    </div>
+      <div className="bg-background-secondary flex justify-center rounded-2xl">
+        <IconButton
+          disabled={!activeWallet}
+          icon={AddIcon}
+          label="Add Crypto "
+          onClick={() => navigate(AppRoute.deposit)}
+        />
+        <IconButton
+          disabled={!activeWallet}
+          icon={ArrowUpIcon}
+          label="Send"
+          onClick={() => navigate(AppRoute.send)}
+        />
+        <IconButton
+          disabled
+          icon={ArrowSwapHorizontalIcon}
+          label="Swap"
+          onClick={() => navigate(AppRoute.swap)}
+        />
+        <IconButton
+          disabled={!activeWallet}
+          icon={BankIcon}
+          label="Bank"
+          onClick={() => navigate(AppRoute.bank)}
+        />
+      </div>
   );
 };
