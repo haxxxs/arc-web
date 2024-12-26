@@ -7,18 +7,14 @@ import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
 
-interface StarsBalanceProps {
-  balance?: number;
-}
-
-export const StarsBalance = memo(({ balance = 0 }: StarsBalanceProps) => {
+export const StarsBalance = memo(() => {
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
 
   return (
     <ListItem
       className="mb-8 mt-4"
-      leftBottomText="Stars"
+      leftBottomText="No KYC, fast, safe"
       leftIcon={
         <div
           className="rounded-full p-2"
@@ -29,7 +25,19 @@ export const StarsBalance = memo(({ balance = 0 }: StarsBalanceProps) => {
           <FewStarsIcon className="h-8 w-8 fill-white" />
         </div>
       }
-      leftTopText={balance.toString()}
+      leftTopText={
+        <h1 
+          className="font-medium"
+          style={{
+            background: "linear-gradient(200deg, #57D1FA 0%, #9873FE 52%, #D954AD 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text"
+          }}
+        >
+          Telegram Stars
+        </h1>
+      }
       rightIcon={
         <button
           className={`text-headline rounded-xl px-6 py-2 font-medium ${

@@ -25,7 +25,7 @@ export const Wallet: FC = () => {
       <div className="bg-background pb-4">
         <WalletControls />
         <WalletActions />
-        <StarsBalance balance={0} />
+        <StarsBalance />
         <List withGap>
           <ListItem
             className="px-5 py-4"
@@ -59,7 +59,7 @@ export const Wallet: FC = () => {
     <div className="bg-background pb-4">
       <WalletControls walletAddress={activeWallet?.address} walletName={activeWallet?.walletName} />
       <WalletActions />
-      <StarsBalance balance={0} />
+      <StarsBalance />
       <WalletAssets address={activeWallet?.address} />
       <WalletHistory />
     </div>
