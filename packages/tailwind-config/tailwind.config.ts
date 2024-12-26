@@ -74,7 +74,7 @@ const config: Omit<Config, "content"> = {
       fontFamily: {
         sans: ["Roboto", "'Helvetica Neue'", "Arial", "sans-serif"],
       },
-
+      
       backgroundImage: {
         "partner-animation":
           "linear-gradient(135deg, rgba(247, 249, 251, 0) 0%, rgba(247, 249, 251, 0.25) 39.58%, rgba(247, 249, 251, 0.5) 52.08%, rgba(247, 249, 251, 0.25) 64.58%, rgba(247, 249, 251, 0) 100%)",
@@ -83,7 +83,7 @@ const config: Omit<Config, "content"> = {
         "tonconnect-app-logo-dark":
           "radial-gradient(70.71% 70.71% at 50% 50%, rgba(255, 255, 255, 0.08) 60.42%, rgba(106, 205, 255, 0.08) 100%)",
       },
-
+      
       keyframes: {
         gradientAnimation: {
           "0%": { backgroundPosition: "100% 50%" },

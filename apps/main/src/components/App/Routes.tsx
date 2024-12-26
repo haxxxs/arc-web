@@ -46,8 +46,9 @@ const appRoutes = {
   [MarketRoute.create]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.CreateOrder }))),
   [MarketRoute.confirm]: React.lazy(() =>import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
 
-  [AppRoute.news]: React.lazy(() => import("@/pages/News").then((module) => ({ default: module.News }))),
+  [AppRoute.buyStars]: React.lazy(() => import("@/pages/Stars/BuyStars").then((module) => ({ default: module.BuyStarsPage }))),
 
+  [AppRoute.news]: React.lazy(() => import("@/pages/News").then((module) => ({ default: module.News }))),
   [SettingsRoute.index]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.Settings }))),
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
   [SettingsRoute.connectedApps]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ConnectedApps }))),
