@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
 import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
@@ -26,8 +27,13 @@ export const Settings: React.FC = () => {
   const lp = useLaunchParams();
   const utils = useUtils();
   const activeWallet = useTonWallet();
+  const { i18n, t } = useTranslation();
 
   const allConnectedApps = useAtomValue(allConnectionsAtom);
+
+  const handleSwitchLanguage = () => {
+    i18n.changeLanguage(i18n.language === "ru" ? "en" : "ru");
+  };
 
   const handleComingFeatureClick = () => {
     toast("Feature will be available soon", {
@@ -80,11 +86,10 @@ export const Settings: React.FC = () => {
         )}
 
         <ListItem
-          className="opacity-50"
           leftIcon={<TranslateIcon className="stroke-accent h-6 w-6 fill-none" />}
           leftTopText={<div className="text-text text-base">Wallet Language</div>}
-          rightTopText={<div className="text-accent text-base">English</div>}
-          onClick={handleComingFeatureClick}
+          rightTopText={<div className="text-accent text-base">{i18n.language === "ru" ? "Русский" : "English"}</div>}
+          onClick={handleSwitchLanguage}
         />
         <ListItem
           className="opacity-50"

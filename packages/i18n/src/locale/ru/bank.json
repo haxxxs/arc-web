@@ -1,0 +1,6 @@
+{
+  "NO_WALLET_ERROR": "<0>Create</0> or <1>add</1> an existing wallet to buy $BNK",
+  "ERRORS": {
+    "CANT_CALCULATE_STAKE_ADDRESS": "Cant calculate stake address, please try again"
+  }
+}

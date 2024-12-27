@@ -1,36 +1,30 @@
 {
-  "APP_LAYOUT": {
-    "COLLAPSE_SIDEBAR": "Свернуть",
-    "EXPAND_SIDEBAR": "Развернуть"
+  "ERRORS": {
+    "OPERATION_CANCELLED": "You have successfully canceled the operation",
+    "WALLET_NOT_CONNECTED": "Wallet not connected",
+    "CANT_FETCH": "Failed to fetch data. Please try again",
+    "AUTH": "Authentication was unsuccessful. You may experience limited functionality. We apologize for the inconvenience and encourage you to try again.",
+    "CANT_GENERATE_TRANSACTION": "We couldn't generate the transaction. Please try again.",
+    "COMING_SOON": "This feature is coming soon. Stay tuned for updates!"
   },
 
-  "UI": {
-    "ALERT": {
-      "TITLE": "Вы уверены?",
-      "DESCRIPTION": "Это действие не может быть отменено",
-      "CANCEL": "Отмена",
-      "ACTION": "Да, уверен",
-      "DONT_SHOW_AGAIN": "Больше не показывать"
-    }
+  "APP_LAYOUT": {
+    "COLLAPSE_SIDEBAR": "Collapse",
+    "EXPAND_SIDEBAR": "Expand",
+    "ALL": "All",
+    "SEE_ALL": "See all",
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel"
+  },
+
+  "TRANSACTION": {
+    "LOADING": "Sending transaction...",
+    "SUCCESS": "Transaction sent successfully",
+    "ERROR": "Transaction failed. Please try again",
+    "CANCEL": "You are canceled operation"
   },
 
   "UTILS": {
     "NUMBER": "{{value, number}}"
-  },
-
-  "REGISTER": {
-    "ADD_WALLET": "Добавить кошелек",
-    "ADD_EXISTING": "Добавить существующий",
-    "CREATE_WALLET": "Создать кошелек",
-    "SECRET_KEY": "Секретный ключ",
-    "CONFIRM_SECRET_KEY": "Подтвердите ваш секретный ключ",
-    "EXISTING": "Существующий кошелек",
-    "PASTE": "Вставить",
-    "NEXT": "Далее",
-    "INVALID_CLIPBOARD": "Буфер обмена не содержит 24 слова"
-  },
-
-  "MARKET": {
-    "CREATE_AD": "Создать объявление"
   }
 }
