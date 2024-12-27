@@ -41,16 +41,17 @@ export const Market: React.FC = () => {
       haptic.impactOccurred("light");
       const promise = navigator.clipboard.writeText(uuid);
       toast.promise(promise, {
-        loading: "Copying...",
-        success: "Successfully copied!",
-        error: "Failed to copy",
+        loading: t("UI.COPYING"),
+        success: t("UI.SUCCESSFULLY_COPIED"),
+        error: t("UI.FAILED_TO_COPY"),
       });
     },
-    [haptic],
+    [haptic, t],
   );
 
   const onSupportLinkClick = useCallback(() => {
     if (isTma) {
+      // TODO: add support link env
       utils.openTelegramLink("https://t.me/architecton_support");
     } else {
       window.open("https://t.me/architecton_support", "__blank");
@@ -106,7 +107,7 @@ export const Market: React.FC = () => {
       });
     }
     return [];
-  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime, ordersListType]);
+  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime]);
 
   return (
     <>

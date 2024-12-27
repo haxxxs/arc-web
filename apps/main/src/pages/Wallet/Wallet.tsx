@@ -2,6 +2,7 @@ import type { FC } from "react";
 
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { AddSquareIcon } from "@arc/ui/icons/add-square";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
@@ -17,6 +18,7 @@ import { StarsBalance } from "@/components/Wallet/StarsBalance";
 import { AppRoute } from "@/constants/routes";
 
 export const Wallet: FC = () => {
+  const { t } = useTranslation("wallet");
   const activeWallet = useTonWallet();
   const navigate = useNavigate();
 
@@ -30,24 +32,20 @@ export const Wallet: FC = () => {
           <ListItem
             className="px-5 py-4"
             leftBottomText={
-              <div className="text-caption-1 text-text-secondary text-left">
-                Create a new custom wallet in two clicks
-              </div>
+              <div className="text-caption-1 text-text-secondary text-left">{t("IMPORT.CREATE_DESCRIPTION")}</div>
             }
             leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
-            leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
+            leftTopText={<div className="mt-0.5 text-base">{t("IMPORT.CREATE_TITLE")}</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() => navigate(`${AppRoute.import}?mode=secret-key`)}
           />
           <ListItem
             className="px-5 py-4"
             leftBottomText={
-              <div className="text-caption-1 text-text-secondary text-left">
-                Add an existing wallet using a secret key
-              </div>
+              <div className="text-caption-1 text-text-secondary text-left">{t("IMPORT.EXISTING_DESCRIPTION")}</div>
             }
             leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
-            leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
+            leftTopText={<div className="mt-0.5 text-base">{t("IMPORT.EXISTING_TITLE")}</div>}
             rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
             onClick={() => navigate(`${AppRoute.import}?mode=existing`)}
           />

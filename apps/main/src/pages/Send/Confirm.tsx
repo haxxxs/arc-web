@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Address } from "@ton/core";
 import { useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress, useNetwork, useSendTransaction, useTonWallet } from "@arc/sdk";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
@@ -28,6 +29,7 @@ export const Confirm = ({
   toAddress: string;
   amount: string;
 }) => {
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -49,7 +51,7 @@ export const Confirm = ({
 
   const handleSend = async () => {
     if (!transfer || !activeWallet) {
-      toast.error("We couldn't send the transaction. Please try again.", {
+      toast.error(t("ERRORS.CANT_SEND_TRANSACTION"), {
         id: "error-send-transaction",
       });
 
@@ -74,7 +76,7 @@ export const Confirm = ({
           {
             onError: (error) => {
               console.error(error);
-              toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+              toast.error(t("ERRORS.CANT_SEND_TRANSACTION"), { id: "error-send-transaction" });
             },
           },
         );
@@ -90,9 +92,9 @@ export const Confirm = ({
         setRecentAddresses((previousAddresses) => addRecentAddress(previousAddresses, newRecentAddress));
 
         toast.promise(promise, {
-          loading: "Sending transaction...",
-          success: "Transaction sent",
-          error: "We couldn't send the transaction. Please try again.",
+          loading: t("TRANSACTION.LOADING"),
+          success: t("TRANSACTION.SUCCESS"),
+          error: t("TRANSACTION.ERROR"),
         });
 
         navigate(`/`);
@@ -102,7 +104,7 @@ export const Confirm = ({
       console.error("No mnemonics provided");
     } catch (error) {
       console.error(error);
-      toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+      toast.error(t("ERRORS.CANT_SEND_TRANSACTION"), { id: "error-send-transaction" });
     }
   };
 
@@ -120,27 +122,31 @@ export const Confirm = ({
   );
 
   return (
-    <ShowMainButton hidden={generationFailed} loading={isFetching} title="Confirm" onClick={handleSend}>
+    <ShowMainButton hidden={generationFailed} loading={isFetching} title={t("UI.CONFIRM")} onClick={handleSend}>
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-2">
           <ArrowCircleUp2Icon className="bg-accent flex h-8 w-8 items-center justify-center rounded-full stroke-white p-1" />
 
-          <h2 className="text-title-2 text-text font-medium">Send to {trimAddress(toAddress)}</h2>
+          <h2 className="text-title-2 text-text font-medium">
+            {t("SEND.SEND_TO", { address: trimAddress(toAddress) })}
+          </h2>
         </div>
 
         <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
 
         <List>
-          <ListItem leftTopText="Recipient" rightTopText={trimAddress(toAddress)} withSeparator />
-          <ListItem leftTopText="Currency" rightTopText={currency} withSeparator />
+          <ListItem leftTopText={t("COMMON.RECIPIENT")} rightTopText={trimAddress(toAddress)} withSeparator />
+          <ListItem leftTopText={t("COMMON.CURRENCY")} rightTopText={currency} withSeparator />
           {!Number.isNaN(Number(amount)) && (
-            <ListItem leftTopText="Amount" rightTopText={formatTokenValue(Number(amount))} withSeparator />
+            <ListItem leftTopText={t("COMMON.AMOUNT")} rightTopText={formatTokenValue(Number(amount))} withSeparator />
           )}
-          <ListItem leftTopText="Commision" rightTopText={`~ ${averageFee} TON`} withSeparator />
-          {comment && <ListItem leftTopText="Comment" rightTopText="In process" withSeparator />}
+          <ListItem leftTopText={t("COMMON.COMMISSION")} rightTopText={`~ ${averageFee} TON`} withSeparator />
+          {comment && <ListItem leftTopText={t("COMMON.COMMENT")} rightTopText="In process" withSeparator />}
         </List>
 
-        {generationFailed && <div className="text-negative text-headline p-2">Error when create transaction body</div>}
+        {generationFailed && (
+          <div className="text-negative text-headline p-2">{t("SEND.ERROR_WHEN_CREATE_TRANSACTION_BODY")}</div>
+        )}
 
         {PincodeModalComponent}
       </div>

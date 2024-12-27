@@ -35,7 +35,7 @@ export const Existing = () => {
       const pin = await promptPincode(list.length > 0 ? "get" : "set");
 
       if (!pin) {
-        throw new Error("Operation cancelled. Please try again when you're ready.");
+        throw new Error(t("UI.CANCEL"));
       }
 
       const trimmedSeedPhrase = seedPhrase.map((word) => word.trim());
@@ -45,9 +45,7 @@ export const Existing = () => {
       navigate(AppRoute.wallet);
     } catch (err) {
       setHideButton(false);
-      toast.error(
-        err instanceof Error ? err.message : "We couldn't create your wallet at this time. Please try again later.",
-      );
+      toast.error(err instanceof Error ? err.message : t("IMPORT.CANT_CREATE_WALLET"));
     }
   };
 
@@ -58,12 +56,10 @@ export const Existing = () => {
       if (words.length === 24) {
         setSeedPhrase(words);
       } else {
-        throw new Error("It seems the pasted text doesn't contain 24 words. Please check and try again.");
+        throw new Error(t("IMPORT.NO_24_WORDS"));
       }
     } catch (err) {
-      toast.error(
-        err instanceof Error ? err.message : "We couldn't access the clipboard. Please try pasting manually.",
-      );
+      toast.error(err instanceof Error ? err.message : t("IMPORT.NO_CLIPBOARD_ACCESS"));
     }
   };
 
@@ -81,11 +77,11 @@ export const Existing = () => {
     <ShowMainButton
       disabled={seedPhrase.some((word) => word.trim().length === 0)}
       hidden={hideButton}
-      title={t("REGISTER.NEXT")}
+      title={t("UI.NEXT")}
       onClick={handleSubmit}
     >
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("REGISTER.EXISTING")}</h1>
+        <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("IMPORT.EXISTING")}</h1>
 
         <TabGroup
           items={WALLET_VERSIONS.map((version) => ({ label: WALLET_VERSIONS_MAP[version], value: version }))}

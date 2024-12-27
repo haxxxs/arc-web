@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 import { Address } from "@ton/core";
 
+import { Trans, useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
@@ -24,6 +25,7 @@ export const TonConnectTransactionModal = ({
   transaction: SendTransactionAppRequest | null;
   onClose: (boc?: string) => void;
 }) => {
+  const { t } = useTranslation("wallet");
   const { formatFromNano } = useFormatter();
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -38,13 +40,13 @@ export const TonConnectTransactionModal = ({
     try {
       const mnemonics = await promptPincode("decode");
       if (!mnemonics) {
-        toast.error("Transaction cancelled");
+        toast.error(t("ERRORS.OPERATION_CANCELLED"));
         onClose();
         return;
       }
 
       if (!transaction.payload.messages[0]?.address || !transaction.payload.messages[0]?.amount) {
-        toast.error("Transaction cancelled");
+        toast.error(t("ERRORS.OPERATION_CANCELLED"));
         onClose();
         return;
       }
@@ -59,9 +61,9 @@ export const TonConnectTransactionModal = ({
       });
 
       toast.promise(promise, {
-        loading: "Sending transaction",
-        success: "Transaction sent successfully",
-        error: "We couldn't send the transaction. Please try again.",
+        loading: t("TRANSACTION.LOADING"),
+        success: t("TRANSACTION.SUCCESS"),
+        error: t("TRANSACTION.ERROR"),
       });
 
       onClose(transaction.payload.messages[0]?.payload);
@@ -69,7 +71,7 @@ export const TonConnectTransactionModal = ({
       console.error(err);
       onClose();
     }
-  }, [transaction, promptPincode, onClose, activeWallet, mutateAsync]);
+  }, [transaction, promptPincode, onClose, activeWallet, mutateAsync, t]);
 
   const amount = transaction?.payload.messages.reduce((acc, message) => acc + BigInt(message.amount), BigInt(0));
 
@@ -94,16 +96,14 @@ export const TonConnectTransactionModal = ({
             <div className="text-title-2 text-text mt-4 font-medium">{transaction?.connection.manifest?.name}</div>
           </div>
 
-          <div className="text-text mt-2 w-4/5 text-center text-base">
-            Ask you to confirm the following transaction:
-          </div>
+          <div className="text-text mt-2 w-4/5 text-center text-base">{t("TONCONNECT.APP_ASK_CONFIRM")}</div>
 
           <div className="mt-12 w-full">
-            <h3 className="text-caption-1 text-text-secondary mb-2 font-medium uppercase">Checkout</h3>
+            <h3 className="text-caption-1 text-text-secondary mb-2 font-medium uppercase">{t("CHECKOUT.TITLE")}</h3>
             <List>
-              <ListItem leftTopText="Wallet:" rightTopText={activeWallet.walletName} />
-              <ListItem leftTopText="Address:" rightTopText={trimAddress(activeWallet.address)} />
-              <ListItem leftTopText="Summary:" rightTopText={`${formatFromNano(amount)} TON`} />
+              <ListItem leftTopText={t("CHECKOUT.WALLET")} rightTopText={activeWallet.walletName} />
+              <ListItem leftTopText={t("CHECKOUT.ADDRESS")} rightTopText={trimAddress(activeWallet.address)} />
+              <ListItem leftTopText={t("CHECKOUT.SUMMARY")} rightTopText={`${formatFromNano(amount)} TON`} />
             </List>
           </div>
 
@@ -111,7 +111,7 @@ export const TonConnectTransactionModal = ({
           {txMessagesLength > 1 && (
             <div className="text-subhead text-text-secondary mt-4 w-4/5 text-center">
               <span className="text-negative">
-                Sorry, <strong>Architec.ton Wallet</strong> does not support multi-message transactions at this moment
+                <Trans components={{ strong: <strong /> }} i18nKey="TONCONNECT.MULTI_MESSAGE_WARNING" ns="wallet" />
               </span>
             </div>
           )}
@@ -123,7 +123,7 @@ export const TonConnectTransactionModal = ({
               type="button"
               onClick={handleConfirmTx}
             >
-              Confirm
+              {t("UI.CONFIRM")}
             </button>
           )}
         </div>

@@ -4,7 +4,18 @@ import i18n from "i18next";
 import languageDetector from "i18next-browser-languagedetector";
 import resourcesToBackend from "i18next-resources-to-backend";
 
-const importTranslation = (language: string, ns: string) => import(`./locale/${language}/${ns}.json`);
+const importTranslation = (language: string, ns: string) => {
+  console.log(`Импорт перевода: язык=${language}, пространство имен=${ns}`);
+  return import(`./locale/${language}/${ns}.json`)
+    .then((module) => {
+      console.log(`Успешно импортирован: ./locale/${language}/${ns}.json`);
+      return module;
+    })
+    .catch((error) => {
+      console.error(`Ошибка при импорте: ./locale/${language}/${ns}.json`, error);
+      throw error;
+    });
+};
 
 i18n
   .use(resourcesToBackend(importTranslation))

@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDown2Icon } from "@arc/ui/icons/arrow-circle-down-2";
@@ -14,6 +15,7 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 import { SkeletonListItem } from "../Skeleton/ListItem";
 
 export const WalletHistory = () => {
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
   const { formatDate, formatTokenValue } = useFormatter();
 
@@ -22,7 +24,7 @@ export const WalletHistory = () => {
   if (isLoading)
     return (
       <>
-        <h3 className="text-title-1 text-text mb-2 font-medium">History</h3>
+        <h3 className="text-title-1 text-text mb-2 font-medium">{t("HISTORY.TITLE")}</h3>
         <List>
           <SkeletonListItem />
           <SkeletonListItem />
@@ -37,9 +39,9 @@ export const WalletHistory = () => {
 
   return (
     <>
-      <h3 className="text-title-1 text-text mb-2 font-medium">History</h3>
+      <h3 className="text-title-1 text-text mb-2 font-medium">{t("HISTORY.TITLE")}</h3>
 
-      {history.length === 0 && <div className="text-text-secondary">Empty transaction history</div>}
+      {history.length === 0 && <div className="text-text-secondary">{t("HISTORY.EMPTY")}</div>}
 
       <List
         className={history.length <= 1 ? "p-0" : "pt-1"}
@@ -56,7 +58,7 @@ export const WalletHistory = () => {
                 <ArrowCircleUp2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
               )
             }
-            leftTopText={<p className="font-normal">{tx.type === "in" ? "Received" : "Sent"}</p>}
+            leftTopText={<p className="font-normal">{tx.type === "in" ? t("HISTORY.RECEIVED") : t("HISTORY.SENT")}</p>}
             rightBottomText={formatDate(new Date(tx.utime * 1000))}
             rightTopText={
               <p

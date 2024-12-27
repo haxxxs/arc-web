@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect } from "react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -15,8 +15,6 @@ import { ShowMainButton } from "@/components/MainButton";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-
-import { MarketMode } from "./CreateOrder";
 
 export const Order: React.FC = () => {
   const { t } = useTranslation("market");
@@ -40,21 +38,6 @@ export const Order: React.FC = () => {
       showMenu(true);
     };
   }, [showMenu]);
-
-  const textData = useMemo(() => {
-    if (mode) {
-      return mode === MarketMode.BUY
-        ? {
-            fromTitle: t("ORDER_CONFIRM.YOU_BUY"),
-            toTitle: t("ORDER_CONFIRM.YOU_PAY"),
-          }
-        : {
-            fromTitle: t("ORDER_CONFIRM.YOU_SELL"),
-            toTitle: t("ORDER_CONFIRM.YOU_RECEIVE"),
-          };
-    }
-    return {};
-  }, [mode, t]);
 
   const onConfirmClick = useCallback(async () => {
     if (!activeWallet) {
@@ -108,7 +91,12 @@ export const Order: React.FC = () => {
 
   return (
     <ShowMainButton hidden={false} title={t("CONFIRM")} onClick={onConfirmClick}>
-      <OrderPage formatTokenValue={formatTokenValue} mode={mode} order={order} textData={textData} translate={t} />
+      <OrderPage
+        fromValue={formatTokenValue(order.fromValue)}
+        mode={mode}
+        order={order}
+        toValue={formatTokenValue(order.toValue)}
+      />
       {PincodeModalComponent}
     </ShowMainButton>
   );

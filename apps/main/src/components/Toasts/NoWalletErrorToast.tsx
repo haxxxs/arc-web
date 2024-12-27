@@ -9,7 +9,7 @@ export const NoWalletErrorToast: React.FC<{ onClick: () => void }> = ({ onClick 
         <Link key="secret-key" className="text-accent" to="/import?mode=secret-key" onClick={onClick} />,
         <Link key="existing" className="text-accent" to="/import?mode=existing" onClick={onClick} />,
       ]}
-      i18nKey="NO_WALLET_ERROR"
+      i18nKey="ERRORS.NO_WALLET_ERROR"
       ns="bank"
     />
   </div>

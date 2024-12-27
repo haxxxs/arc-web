@@ -14,8 +14,8 @@ import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { useDebounce } from "@/utils/hooks/useDebounce";
 
 const categories = [
-  { label: "Top", value: "Top" },
-  { label: "Categories", value: "Categories" },
+  { label: "MAIN.TOP", value: "Top" },
+  { label: "MAIN.CATEGORIES", value: "Categories" },
 ];
 
 export const Catalog: React.FC = () => {

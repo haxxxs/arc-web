@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 
+import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 
@@ -17,6 +18,7 @@ interface QRCodeStylingInterface {
 }
 
 export const DepositExternal = () => {
+  const { t } = useTranslation("wallet");
   const wallet = useTonWallet();
   const haptic = useHapticFeedback();
 
@@ -70,11 +72,11 @@ export const DepositExternal = () => {
       }
     } catch (e: unknown) {
       console.error(e);
-      setError("QR code generation failed");
+      setError(t("DEPOSIT.QR_FAILED"));
     } finally {
       setLoading(false);
     }
-  }, [wallet?.address]);
+  }, [wallet?.address, t]);
 
   useEffect(() => {
     createQRCode();
@@ -85,9 +87,9 @@ export const DepositExternal = () => {
       haptic.impactOccurred("light");
       const promise = navigator.clipboard.writeText(wallet.address);
       toast.promise(promise, {
-        loading: "Copying...",
-        success: "Successfully copied!",
-        error: "Failed to copy",
+        loading: t("UI.COPYING"),
+        success: t("UI.SUCCESSFULLY_COPIED"),
+        error: t("UI.FAILED_TO_COPY"),
       });
     }
   };
@@ -101,14 +103,19 @@ export const DepositExternal = () => {
   }, [showMenu]);
 
   return (
-    <ShowMainButton title="Copy address" onClick={copyAddress}>
+    <ShowMainButton title={t("UI.COPY_ADDRESS")} onClick={copyAddress}>
       <div className="mx-auto flex w-min flex-col items-center gap-3">
-        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Your Address</h1>
+        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">{t("DEPOSIT.YOUR_ADDRESS")}</h1>
+
         <div className="text-text text-center text-base">
-          Deposits should be made exclusively through the <span className="text-accent font-medium">TON</span> network
+          <Trans
+            components={{ 0: <span className="text-accent font-medium" /> }}
+            i18nKey="DEPOSIT.DEPOSIT_DESCRIPTION"
+          />
         </div>
+
         <div
-          aria-label="Copy address"
+          aria-label={t("UI.COPY_ADDRESS")}
           className="bg-background-secondary flex w-min flex-col gap-4 rounded-2xl p-4"
           role="button"
           tabIndex={0}
@@ -120,7 +127,7 @@ export const DepositExternal = () => {
               <div className="flex flex-col items-center">
                 <div className="text-negative my-auto text-center text-base">{error}</div>
                 <button type="button" onClick={createQRCode}>
-                  Retry
+                  {t("UI.RETRY")}
                 </button>
               </div>
             )}

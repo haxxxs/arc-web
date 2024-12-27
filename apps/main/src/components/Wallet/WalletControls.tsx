@@ -6,6 +6,7 @@ import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDownIcon } from "@arc/ui/icons/arrow-circle-down";
@@ -31,6 +32,7 @@ interface WalletControlsProps {
 }
 
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
+  const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
   const haptic = useHapticFeedback();
   const qrScanner = useQRScanner();
@@ -43,10 +45,10 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: "Scan TON address or TonConnect QR code" });
+    const scanResult = await qrScanner.open({ text: t("CONTROLS.SCAN_QR") });
 
     if (!scanResult) {
-      toast.error("You cancelled the scan");
+      toast.error(t("CONTROLS.SCAN_QR_CANCEL"));
       return;
     }
 
@@ -54,7 +56,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       const parsed = parseTonConnectUrl(scanResult);
 
       if (!parsed) {
-        toast.error("Scanned QR code is not a valid TonConnect link");
+        toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
         return;
       }
 
@@ -63,12 +65,13 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       return;
     }
 
-    if (scanResult.startsWith("https://t.me/")) {
+    // TODO: env var (Same that in referer)
+    if (scanResult.startsWith("https://t.me/arc")) {
       // @ts-expect-error conflict of ts and eslint config
       const startappParam = queryString.parseUrl(scanResult).query.startapp;
 
       if (!startappParam || typeof startappParam !== "string") {
-        toast.error("Scanned QR code is not a valid TonConnect link");
+        toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
         return;
       }
 
@@ -84,7 +87,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     const parsedResult = parseTonTransferQRCode(scanResult);
 
     if (!parsedResult) {
-      toast.error("Scanned QR code is not a valid TON address");
+      toast.error(t("CONTROLS.SCAN_QR_ERROR_ADDRESS"));
       return;
     }
 
@@ -96,9 +99,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       haptic.impactOccurred("light");
       const promise = navigator.clipboard.writeText(walletAddress);
       toast.promise(promise, {
-        loading: "Copying...",
-        success: "Successfully copied!",
-        error: "Failed to copy",
+        loading: t("UI.COPYING"),
+        success: t("UI.SUCCESSFULLY_COPIED"),
+        error: t("UI.FAILED_TO_COPY"),
       });
     }
   };
@@ -158,7 +161,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
             <CopyIcon bold className="stroke-text-secondary ml-1 h-4 w-4 fill-none" />
           </div>
         ) : (
-          <span className="text-text-secondary text-headline whitespace-nowrap font-medium">Connect your wallet</span>
+          <span className="text-text-secondary text-headline whitespace-nowrap font-medium">
+            {t("CONTROLS.CONNECT_WALLET")}
+          </span>
         )}
       </div>
 

@@ -1,27 +1,18 @@
 {
   "ERRORS": {
-    "OPERATION_CANCELLED": "You have successfully canceled the operation",
-    "WALLET_NOT_CONNECTED": "Wallet not connected",
-    "CANT_FETCH": "Failed to fetch data. Please try again",
-    "AUTH": "Authentication was unsuccessful. You may experience limited functionality. We apologize for the inconvenience and encourage you to try again.",
-    "CANT_GENERATE_TRANSACTION": "We couldn't generate the transaction. Please try again.",
-    "COMING_SOON": "This feature is coming soon. Stay tuned for updates!"
-  },
-
-  "APP_LAYOUT": {
-    "COLLAPSE_SIDEBAR": "Collapse",
-    "EXPAND_SIDEBAR": "Expand",
-    "ALL": "All",
-    "SEE_ALL": "See all",
-    "CONFIRM": "Confirm",
-    "CANCEL": "Cancel"
+    "OPERATION_CANCELLED": "Вы успешно отменили операцию",
+    "WALLET_NOT_CONNECTED": "Кошелек не подключен",
+    "CANT_FETCH": "Не удалось получить данные. Пожалуйста, попробуйте снова",
+    "AUTH": "Аутентификация не удалась. Возможно, у вас ограниченный функционал. Приносим извинения за неудобства и предлагаем попробовать снова.",
+    "CANT_GENERATE_TRANSACTION": "Не удалось создать транзакцию. Пожалуйста, попробуйте снова.",
+    "COMING_SOON": "Эта функция скоро будет доступна. Следите за обновлениями!"
   },
 
   "TRANSACTION": {
-    "LOADING": "Sending transaction...",
-    "SUCCESS": "Transaction sent successfully",
-    "ERROR": "Transaction failed. Please try again",
-    "CANCEL": "You are canceled operation"
+    "LOADING": "Отправка транзакции...",
+    "SUCCESS": "Транзакция успешно отправлена",
+    "ERROR": "Транзакция не удалась. Пожалуйста, попробуйте снова",
+    "CANCEL": "Вы отменили операцию"
   },
 
   "UTILS": {

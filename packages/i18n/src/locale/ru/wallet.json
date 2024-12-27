@@ -1,29 +1,29 @@
 {
   "REGISTER": {
-    "ADD_WALLET": "Add wallet",
-    "ADD_EXISTING": "Add existing",
-    "CREATE_WALLET": "Create wallet",
-    "SECRET_KEY": "Secret key",
-    "CONFIRM_SECRET_KEY": "Confirm your secret key",
-    "EXISTING": "Existing Wallet",
-    "PASTE": "Paste",
-    "NEXT": "Next",
-    "INVALID_CLIPBOARD": "Clipboard does not contain 24 words",
-    "COMPLETED": "Registration is сompleted",
-    "LETSGO": "Let's go"
+    "ADD_WALLET": "Добавить кошелек",
+    "ADD_EXISTING": "Добавить существующий",
+    "CREATE_WALLET": "Создать кошелек",
+    "SECRET_KEY": "Секретный ключ",
+    "CONFIRM_SECRET_KEY": "Подтвердите свой секретный ключ",
+    "EXISTING": "Существующий кошелек",
+    "PASTE": "Вставить",
+    "NEXT": "Далее",
+    "INVALID_CLIPBOARD": "Буфер обмена не содержит 24 слова",
+    "COMPLETED": "Регистрация завершена",
+    "LETSGO": "Поехали"
   },
 
   "PINCODE": {
-    "ENTER": "Enter PIN code",
-    "CONFIRM": "Confirm PIN code",
-    "WRONG": "Wrong PIN code",
-    "CURRENT": "Enter current PIN code",
-    "REQUIRED": "For your security, a PIN is required to continue. Please enter a PIN."
+    "ENTER": "Введите PIN-код",
+    "CONFIRM": "Подтвердите PIN-код",
+    "WRONG": "Неправильный PIN-код",
+    "CURRENT": "Введите текущий PIN-код",
+    "REQUIRED": "Для вашей безопасности требуется PIN-код для продолжения. Пожалуйста, введите PIN-код."
   },
 
   "SEND": {
-    "RECENT": "Recent",
-    "RECENT_EMPTY": "Your recent wallets will be displayed here. The list is empty for now, but not for long!",
-    "SENT": "Sent <strong>{{amount}} {{symbol}}</strong> {{time}}"
+    "RECENT": "Недавние",
+    "RECENT_EMPTY": "Ваши последние кошельки будут отображены здесь. Список пока пуст, но это скоро изменится!",
+    "SENT": "Отправлено <strong>{{amount}} {{symbol}}</strong> {{time}}"
   }
 }

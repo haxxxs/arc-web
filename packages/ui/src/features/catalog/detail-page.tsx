@@ -50,7 +50,6 @@ interface DetailPageProps {
   onResourceClick: (url: string, isTelegramHost?: boolean) => void;
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
-  onTakeParticipationClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -66,7 +65,6 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onResourceClick,
   onDisabledRatingCategoryClick,
   onVoteClick,
-  onTakeParticipationClick,
 }) => {
   const [isTextHidden, setTextHidden] = useState(false);
 
@@ -151,23 +149,6 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           showDots={false}
         />
       )}
-
-      <div className="mt-5 flex flex-col gap-3">
-        <h2 className="text-title-2 text-text font-medium">Take part in competition</h2>
-        <div className="bg-background-secondary text-text rounded-2xl p-4">
-          <p>
-            Become a participant in weekly prize distribution! Each week, you stand a chance to win exciting prizes just
-            by joining.
-          </p>
-        </div>
-        <button
-          className="text-headline border-accent text-accent flex w-full items-center justify-center rounded-2xl border py-3 font-medium"
-          type="button"
-          onClick={onTakeParticipationClick}
-        >
-          Participate
-        </button>
-      </div>
 
       {data.description && (
         <div className="mt-6">
