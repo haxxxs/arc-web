@@ -135,13 +135,17 @@ export const Confirm = ({
         <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
 
         <List>
-          <ListItem leftTopText={t("COMMON.RECIPIENT")} rightTopText={trimAddress(toAddress)} withSeparator />
-          <ListItem leftTopText={t("COMMON.CURRENCY")} rightTopText={currency} withSeparator />
+          <ListItem leftTopText={t("CHECKOUT.RECIPIENT")} rightTopText={trimAddress(toAddress)} withSeparator />
+          <ListItem leftTopText={t("CHECKOUT.CURRENCY")} rightTopText={currency} withSeparator />
           {!Number.isNaN(Number(amount)) && (
-            <ListItem leftTopText={t("COMMON.AMOUNT")} rightTopText={formatTokenValue(Number(amount))} withSeparator />
+            <ListItem
+              leftTopText={t("CHECKOUT.AMOUNT")}
+              rightTopText={formatTokenValue(Number(amount))}
+              withSeparator
+            />
           )}
-          <ListItem leftTopText={t("COMMON.COMMISSION")} rightTopText={`~ ${averageFee} TON`} withSeparator />
-          {comment && <ListItem leftTopText={t("COMMON.COMMENT")} rightTopText="In process" withSeparator />}
+          <ListItem leftTopText={t("CHECKOUT.COMMISSION")} rightTopText={`~ ${averageFee} TON`} withSeparator />
+          {comment && <ListItem leftTopText={t("CHECKOUT.COMMENT")} rightTopText="In process" withSeparator />}
         </List>
 
         {generationFailed && (

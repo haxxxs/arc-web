@@ -109,8 +109,9 @@ export const DepositExternal = () => {
 
         <div className="text-text text-center text-base">
           <Trans
-            components={{ 0: <span className="text-accent font-medium" /> }}
+            components={{ span: <span className="text-accent font-medium" /> }}
             i18nKey="DEPOSIT.DEPOSIT_DESCRIPTION"
+            ns="wallet"
           />
         </div>
 

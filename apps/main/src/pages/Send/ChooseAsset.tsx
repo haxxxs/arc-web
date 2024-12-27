@@ -18,7 +18,7 @@ export const ChooseAsset = ({ toAddress }: { toAddress: string | null }) => {
 
   return (
     <>
-      <h1 className="text-title-1 text-text my-4 font-medium">{t("CHOOSE_ASSET")}</h1>
+      <h1 className="text-title-1 text-text my-4 font-medium">{t("SEND.CHOOSE_ASSET")}</h1>
       <List className={assets.length <= 1 ? "p-0" : "pt-1"}>
         {isLoading ? (
           <>

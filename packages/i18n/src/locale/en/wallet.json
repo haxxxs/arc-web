@@ -85,8 +85,8 @@
   },
 
   "TONCONNECT": {
-    "CONNECT_TO": "Connect to <0>{{appName}}</0>?",
-    "APP_REQUESTING": "{{appName}} is requesting access <0/> to your wallet address:",
+    "CONNECT_TO": "Connect to <name>{{appName}}</name>?",
+    "APP_REQUESTING": "{{appName}} is requesting access <name/> to your wallet address:",
     "WARNING": "Be sure to check the service address before connecting the wallet",
     "MANIFEST_ERROR": "Can&apos;t fetch app manifest",
     "CONNECT": "Connect",
@@ -110,7 +110,7 @@
     "NO_INTERMEDIARIES_TITLE": "Buy without intermediaries",
     "QR_FAILED": "QR code generation failed",
     "YOUR_ADDRESS": "Your Address",
-    "DEPOSIT_DESCRIPTION": "Deposits should be made exclusively through the <0>TON</0> network"
+    "DEPOSIT_DESCRIPTION": "Deposits should be made exclusively through the <span>TON</span> network"
   },
 
   "IMPORT": {

@@ -24,6 +24,7 @@ i18n
   .init({
     ns: ["common"],
     defaultNS: "common",
+    fallbackNS: "common",
 
     fallbackLng: "en",
     debug: true,

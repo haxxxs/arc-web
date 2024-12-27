@@ -27,7 +27,7 @@ export const Settings: React.FC = () => {
   const lp = useLaunchParams();
   const utils = useUtils();
   const activeWallet = useTonWallet();
-  const { i18n, t } = useTranslation();
+  const { i18n, t } = useTranslation("wallet");
 
   const allConnectedApps = useAtomValue(allConnectionsAtom);
 
@@ -36,7 +36,7 @@ export const Settings: React.FC = () => {
   };
 
   const handleComingFeatureClick = () => {
-    toast("Feature will be available soon", {
+    toast(t("ERRORS.COMING_SOON"), {
       icon: <Lock1Icon className="fill-accent h-5 w-5" />,
     });
   };

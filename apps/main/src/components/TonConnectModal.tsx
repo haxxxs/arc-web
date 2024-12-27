@@ -77,7 +77,7 @@ export const TonConnectModal = ({
           <div className="text-title-2 text-text mt-4">
             <Trans
               components={{
-                0: manifest?.name ? (
+                name: manifest?.name ? (
                   <span className="text-accent">{manifest.name}</span>
                 ) : (
                   <Skeleton className="-mb-1.5 mr-1 inline-block h-6 w-24" />
@@ -92,7 +92,7 @@ export const TonConnectModal = ({
           <div className="text-text mt-2 text-center text-base">
             <Trans
               components={{
-                0: manifest?.name ? (
+                name: manifest?.name ? (
                   <span className="text-accent">{manifest.name}</span>
                 ) : (
                   <Skeleton className="-mb-1 mr-1 inline-block h-5 w-24" />

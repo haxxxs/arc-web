@@ -1,6 +1,10 @@
 {
-  "NO_WALLET_ERROR": "<0>Создайте</0> или <1>добавьте</1> существующий кошелек для покупки $BNK",
   "ERRORS": {
-    "CANT_CALCULATE_STAKE_ADDRESS": "Не удалось получить данные для стейкинга, попробуйте еще раз"
-  }
+    "CANT_CALCULATE_STAKE_ADDRESS": "Не удалось получить данные для стейкинга, попробуйте еще раз",
+    "NO_WALLET_ERROR": "<0>Create</0> or <1>add</1> an existing wallet to buy $BNK"
+  },
+
+  "STAKE": "Стейкнуть",
+  "UNSTAKE": "Вывести",
+  "BUY": "Купить"
 }

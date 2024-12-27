@@ -42,7 +42,7 @@ export const Welcome = () => {
       }}
     >
       <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">
-        <Trans components={{ 0: <span className="text-accent" /> }} i18nKey="WELCOME.TITLE" ns="wallet" />
+        <Trans components={[<span key="0" className="text-accent" />]} i18nKey="WELCOME.TITLE" ns="wallet" />
       </h1>
 
       <List withGap>
