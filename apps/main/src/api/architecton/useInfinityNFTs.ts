@@ -72,7 +72,7 @@ export const useInfinityNFTs = (search: string = "") => {
 
       const { page } = lastPage;
 
-      return page ? page + 1 : undefined;
+      return page !== null && page >= 0 ? page + 1 : undefined;
     },
   });
 };

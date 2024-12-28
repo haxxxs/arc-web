@@ -132,9 +132,10 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
         {currentTab === "NFT" &&
           nfts?.pages.map((page, idx) => (
             <React.Fragment key={page?.page || idx}>
-              {page?.nfts.map((nft: NFTDTO) => (
-                <List key={nft.meta?.address}>
+              <List>
+                {page?.nfts.map((nft: NFTDTO) => (
                   <button
+                    key={nft.meta?.address}
                     className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
                     type="button"
                     onClick={() => onNFTSelect(nft)}
@@ -142,8 +143,8 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
                     <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
                     <span className="text-base">{nft.meta?.name}</span>
                   </button>
-                </List>
-              ))}
+                ))}
+              </List>
               {LoaderComponent}
             </React.Fragment>
           ))}

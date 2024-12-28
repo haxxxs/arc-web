@@ -18,9 +18,9 @@ interface AssetsPageProps {
   onSearchChange: (v: string) => void;
   onTabClick: (tab: TabType) => void;
   onNFTClick: (nft: NFTDTO) => void;
-  currentTab: TabType;
+  currentTab: string;
   walletNFTs?: InfiniteData<NFTsDTO | undefined, unknown>;
-  loaderComponent: React.ReactNode;
+  loaderComponent?: React.ReactNode;
 }
 
 export const AssetsPage: React.FC<AssetsPageProps> = ({
@@ -50,13 +50,13 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
         ))}
       </div>
     )}
-    {currentTab === "Assets" && assetsList}
-    {currentTab === "NFT" && (
+    {assetsList}
+    {walletNFTs && (
       <>
         {walletNFTs?.pages.map((page, idx) => (
           <React.Fragment key={page?.page || idx}>
-            {page?.nfts.map((nft) => (
-              <List key={nft.meta?.address} className="mb-3">
+            <List>
+              {page?.nfts.map((nft) => (
                 <button
                   key={nft.meta?.address}
                   className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
@@ -66,8 +66,8 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
                   <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
                   <span className="text-base">{nft.meta?.name}</span>
                 </button>
-              </List>
-            ))}
+              ))}
+            </List>
           </React.Fragment>
         ))}
         {walletNFTs?.pages[0]?.nfts.length === 0 && (

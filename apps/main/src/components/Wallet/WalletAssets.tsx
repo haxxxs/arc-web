@@ -42,7 +42,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
   if (isLoading)
     return (
       <div className="mb-6">
-        <h3 className="text-title-1 text-text mb-2 font-medium">Assets</h3>
+        <h3 className="text-title-1 text-text mb-3.5 font-medium">Assets</h3>
         <List>
           <SkeletonListItem />
           <SkeletonListItem />
@@ -55,7 +55,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
 
   return (
     <div className="mb-6">
-      <h3 className="text-title-1 text-text mb-2 font-medium">Assets</h3>
+      <h3 className="text-title-1 text-text mb-3.5 font-medium">Assets</h3>
 
       {assets.length === 0 && <div className="text-text-secondary">No assets</div>}
 

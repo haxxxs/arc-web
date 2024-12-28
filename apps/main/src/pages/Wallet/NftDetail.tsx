@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { useUtils } from "@telegram-apps/sdk-react";
+import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
@@ -10,7 +11,7 @@ import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
 
-export const NFTPage = () => {
+export const NftDetail = () => {
   const navigate = useNavigate();
   const setShowMenu = useSetAtom(showMenuAtom);
 
@@ -85,9 +86,19 @@ export const NFTPage = () => {
     [isTma, utils],
   );
 
+  const parsedAddresses = useMemo(() => {
+    if (nft && nft.meta.details)
+      return {
+        ownerAddress: Address.parse(nft.meta.details.ownerAddress).toString(),
+        nftAddress: Address.parse(nft.meta.details.nftAddress).toString(),
+      };
+    return undefined;
+  }, [nft]);
+
   return (
     <NftDetailPage
       nft={nft}
+      parsedAddresses={parsedAddresses}
       onBrowseClick={onBrowseClick}
       onNFTClick={onNFTClick}
       onOwnerClick={onOwnerClick}

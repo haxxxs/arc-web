@@ -13,6 +13,7 @@ export const AppRoute = {
   wallet: "/wallet",
   assets: "/assets",
   buyStars: "/buy-stars",
+  nfts: "/nfts",
 } as const;
 
 export const DepositRoute = {
@@ -52,5 +53,6 @@ export const SettingsRoute = {
 
 export const AssetsRoute = {
   index: AppRoute.assets,
-  nft: `${AppRoute.assets}/nft/:address/`,
+  nfts: AppRoute.nfts,
+  nft: `${AppRoute.nfts}/:address`,
 } as const;

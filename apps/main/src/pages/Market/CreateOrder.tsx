@@ -176,10 +176,13 @@ export const CreateOrder: React.FC = () => {
         (asset) => {
           setOrderAtom({ fromAsset: asset });
           setFromValue("");
+          if (fromAsset?.type === "nft") {
+            setOrderAtom({ fromValue: "1" });
+          }
         },
       );
     }
-  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets]);
+  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets, fromAsset]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && syncedAssetsData) {
@@ -190,10 +193,13 @@ export const CreateOrder: React.FC = () => {
         (asset) => {
           setOrderAtom({ toAsset: asset });
           setToValue("");
+          if (toAsset?.type === "nft") {
+            setOrderAtom({ toValue: "1" });
+          }
         },
       );
     }
-  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, assetLabels, setOrderAtom]);
+  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, assetLabels, setOrderAtom, toAsset]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);

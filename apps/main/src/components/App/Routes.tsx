@@ -33,6 +33,7 @@ const appRoutes = {
   [AppRoute.send]: React.lazy(() => import("@/pages/Send").then((module) => ({ default: module.SendRoutes }))),
   [AppRoute.history]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.History }))),
   [AppRoute.assets]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Assets }))),
+  [AppRoute.nfts]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Nfts }))),
 
   [BankRoute.index]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.Bank }))),
   [BankRoute.tasks]: React.lazy(() => import("@/pages/Bank").then((module) => ({ default: module.BankTasks }))),
@@ -62,7 +63,7 @@ const appRoutes = {
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
   [SettingsRoute.connectedApps]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ConnectedApps }))),
 
-  [AssetsRoute.nft]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.NFTPage }))),
+  [AssetsRoute.nft]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.NftDetail }))),
 };
 // prettier-ignore-end
 

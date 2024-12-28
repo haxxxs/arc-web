@@ -59,9 +59,10 @@ interface AssetItemProps {
   type: "native" | "jetton";
   address: string;
   nanoBalance: string;
+  filterValue?: string;
 }
 
-export const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) => {
+export const AssetItem = memo(({ type, address, nanoBalance, filterValue }: AssetItemProps) => {
   const navigate = useNavigate();
   const { assetName, assetIcon, priceUsd, fullPriceUsd, isLoading, isError, amount } = useAssetInfo({
     type,
@@ -72,6 +73,8 @@ export const AssetItem = memo(({ type, address, nanoBalance }: AssetItemProps) =
   if (isLoading) return <SkeletonListItem />;
 
   if (isError) return null;
+
+  if (filterValue && !assetName?.toLowerCase().includes(filterValue.toLowerCase())) return null;
 
   return (
     <ListItem
