@@ -119,7 +119,7 @@ export const BankBuy: React.FC = () => {
     <ShowMainButton
       disabled={!isEnoughBalance || !bnkAmountIsValid}
       loading={isTonAssetLoading || isBnkAssetLoading}
-      title={t("BUY")}
+      title={t("UI.BUY")}
       onClick={handleBuy}
     >
       <Buy

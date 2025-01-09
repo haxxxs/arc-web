@@ -46,6 +46,8 @@
     "SUCCESSFULLY_COPIED": "Successfully copied!",
     "FAILED_TO_COPY": "Failed to copy",
 
-    "QR_FAILED": "QR code generation failed"
+    "QR_FAILED": "QR code generation failed",
+
+    "BUY": "Buy"
   }
 }

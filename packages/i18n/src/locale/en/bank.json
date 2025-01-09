@@ -6,5 +6,40 @@
 
   "STAKE": "Stake",
   "UNSTAKE": "Unstake",
-  "BUY": "Buy"
+
+  "WALLET_ADDRESS": "Wallet address",
+
+  "BUY_BANK": "Buy Bank",
+  "SEND": "Send",
+  "RECEIVE": "Receive",
+  "BALANCE": "Balance",
+  "CLEAR": "Clear",
+  "MAX": "Max",
+
+  "BUY_DISCLAIMER": "One-way transaction with automatic rounding. Working <span>conditions</span> of banks.",
+
+  "STAKING": "Staking",
+  "QUESTS": "Quests",
+  "TASKS": "Tasks",
+  "REFERRALS": "Referrals",
+  "MINTING": "Minting",
+  "BANKERS": "Bankers",
+  "FREE_BANKS": "Free banks",
+  "HISTORY": "History",
+  "SEE_ALL": "See all",
+  "EMPTY_TRANSACTION_HISTORY": "Empty transaction history",
+  "EARNING_PROGRAM_DESCRIPTION": "Earn <span>100%</span> more <span>BNK</span> from your friend <span>minted</span>",
+  "EARNING_PROGRAM_DESCRIPTION_2": "The more people there are, the stronger your banks are. — Become a global banker!",
+  "YOUR_REWARD": "Your Reward",
+  "BOUGHT_A_BANK": "Bought a Bank",
+  "REFERRAL": "Referral",
+  "STAKE_ALL": "Stake All",
+  "AVAILABLE_BALANCE": "Available Balance",
+  "MIN_DEPOSIT": "Min deposit",
+  "YOUR_REWARDS": "Your rewards",
+  "LAST_ACTION": "Last action",
+  "DEPOSIT": "Deposit",
+  "CLAIM": "Claim",
+  "EARNING_PROGRAM": "Earning Program",
+  "PERSONS": "referrals"
 }

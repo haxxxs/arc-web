@@ -156,7 +156,6 @@
     "TITLE": "Telegram Stars",
     "DESCRIPTION": "No KYC, fast, safe",
     "BUY": "Buy stars",
-    "BUY_ACTION": "Buy",
     "REFRESH_ERROR": "Failed to refresh rate. Please try again.",
     "MINIMUM_STARS_AMOUNT": "Minimum amount is {stars} stars",
     "USER_ID_NOT_FOUND": "User ID not found. Please try again.",

@@ -7,7 +7,8 @@ interface BankReferralCounterProps {
   count: string;
   className?: string;
 }
-const BankReferralCounter = ({ icon, count, className }: BankReferralCounterProps) => (
+
+export const BankReferralCounter = ({ icon, count, className }: BankReferralCounterProps) => (
   <div
     className={cn(
       "border-accent bg-accent my-3 grid h-12 grid-cols-[0.75fr,1fr] items-center overflow-hidden rounded-xl border-2",
@@ -20,5 +21,3 @@ const BankReferralCounter = ({ icon, count, className }: BankReferralCounterProp
     </div>
   </div>
 );
-
-export default BankReferralCounter;

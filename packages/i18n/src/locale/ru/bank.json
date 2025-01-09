@@ -1,10 +1,45 @@
 {
   "ERRORS": {
     "CANT_CALCULATE_STAKE_ADDRESS": "Не удалось получить данные для стейкинга, попробуйте еще раз",
-    "NO_WALLET_ERROR": "<0>Create</0> or <1>add</1> an existing wallet to buy $BNK"
+    "NO_WALLET_ERROR": "<0>Создайте</0> или <1>импортируйте</1> существующий кошелек для покупки $BNK"
   },
 
   "STAKE": "Стейкнуть",
   "UNSTAKE": "Вывести",
-  "BUY": "Купить"
+
+  "WALLET_ADDRESS": "Адрес кошелька",
+
+  "BUY_BANK": "Купить BNK",
+  "SEND": "Отправить",
+  "RECEIVE": "Получить",
+  "BALANCE": "Баланс",
+  "CLEAR": "Очистить",
+  "MAX": "Макс",
+
+  "BUY_DISCLAIMER": "Односторонняя транзакция с автоматическим округлением. Актуальные <span>условия</span> для BNK.",
+
+  "STAKING": "Стейкинг",
+  "QUESTS": "Квесты",
+  "TASKS": "Задания",
+  "REFERRALS": "Рефералы",
+  "MINTING": "Минт",
+  "BANKERS": "Холдеры",
+  "FREE_BANKS": "Доступно",
+  "HISTORY": "История",
+  "SEE_ALL": "Смотреть все",
+  "EMPTY_TRANSACTION_HISTORY": "Пока что тут пусто, но скоро появится история ваших транзакций с $BNK",
+  "EARNING_PROGRAM_DESCRIPTION": "За каждый <span>минт</span> вашего друга, вы получаете дополнительно <span>100%</span> в <span>BNK</span>",
+  "EARNING_PROGRAM_DESCRIPTION_2": "Например, если ваш друг минтит 100 $BNK, вы получаете дополнительно 100 $BNK. Чем больше здесь людей, тем больше ваша аллокация — становитесь глобальным банкиром!",
+  "YOUR_REWARD": "Ваша награда",
+  "BOUGHT_A_BANK": "Купили $BNK",
+  "REFERRAL": "Рефералы",
+  "STAKE_ALL": "Весь баланс",
+  "AVAILABLE_BALANCE": "Доступный баланс",
+  "MIN_DEPOSIT": "Минимальный депозит",
+  "YOUR_REWARDS": "Ваши награды",
+  "LAST_ACTION": "Последнее действие",
+  "DEPOSIT": "Депозит",
+  "CLAIM": "Получить ARC",
+  "EARNING_PROGRAM": "Программа заработка",
+  "PERSONS": "рефералов"
 }

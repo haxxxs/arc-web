@@ -156,7 +156,7 @@ export const BuyStarsPage = () => {
     <ShowMainButton
       disabled={isButtonDisabled}
       loading={createOrder.isPending}
-      title={t("STARS.BUY_ACTION")}
+      title={t("UI.BUY")}
       onClick={handleBuyClick}
     >
       <div className="flex h-full flex-col">
