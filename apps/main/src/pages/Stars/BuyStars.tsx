@@ -1,22 +1,26 @@
+import type { CreateStarsOrderResponse } from "@/api/architecton/useCreateStarsOrder";
+import type { StarsPack } from "@/api/architecton/useStarsPacks";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
 import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { TonIcon } from "@arc/ui/icons/shape";
-import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 
-import { useCreateStarsOrder, type CreateStarsOrderResponse } from "@/api/architecton/useCreateStarsOrder";
+import { useCreateStarsOrder } from "@/api/architecton/useCreateStarsOrder";
 import { useStarsCurrencyRate } from "@/api/architecton/useStarsCurrencyRate";
-import { useStarsPacks, type StarsPack } from "@/api/architecton/useStarsPacks";
+import { useStarsPacks } from "@/api/architecton/useStarsPacks";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
-import { StarsAmountInput } from "./StarsAmountInput";
 import { RecipientInput } from "./RecipientInput";
+import { StarsAmountInput } from "./StarsAmountInput";
 
 const MINIMUM_STARS_AMOUNT = 50;
 const STANDARD_PACKAGES_COUNT = 3;
@@ -26,13 +30,16 @@ interface StarsPackageWithPrice extends StarsPack {
 }
 
 export const BuyStarsPage = () => {
-  const lp = useLaunchParams();
+  const { t } = useTranslation("wallet");
   const showMenu = useSetAtom(showMenuAtom);
+
+  const lp = useLaunchParams();
   const utils = useUtils();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
+
   const createOrder = useCreateStarsOrder();
   const starsRate = useStarsCurrencyRate();
   const starsPacks = useStarsPacks();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
   const { formatTokenValue } = useFormatter();
 
   const [recipient, setRecipient] = useState("");
@@ -69,32 +76,32 @@ export const BuyStarsPage = () => {
 
   const handleRefreshRate = useCallback(async () => {
     if (starsRate.isRefetching) return;
-    
+
     try {
       await starsRate.refetch();
     } catch (error) {
       console.error(error);
-      toast.error("Failed to refresh rate. Please try again.");
+      toast.error(t("STARS.REFRESH_ERROR"));
     }
-  }, [starsRate]);
+  }, [starsRate, t]);
 
   const handleBuyClick = useCallback(async () => {
     try {
       const amount = selectedPackage?.amount || Number(customAmount);
 
       if (!selectedPackage && (Number.isNaN(amount) || amount < MINIMUM_STARS_AMOUNT)) {
-        toast.error(`Minimum amount is ${MINIMUM_STARS_AMOUNT} stars`);
+        toast.error(t("STARS.MINIMUM_STARS_AMOUNT", { stars: MINIMUM_STARS_AMOUNT }));
         return;
       }
 
       if (!lp.initData?.user?.id) {
-        toast.error("User ID not found");
+        toast.error(t("STARS.USER_ID_NOT_FOUND"));
         return;
       }
 
       const currentRate = starsRate.data;
       if (!currentRate) {
-        toast.error("Failed to get current rate");
+        toast.error(t("STARS.FAILED_GET_RATE"));
         return;
       }
 
@@ -111,13 +118,22 @@ export const BuyStarsPage = () => {
       if (result.status && result.order_url) {
         arcPayOpeningHandler(result.order_url);
       } else {
-        toast.error("Failed to create order");
+        toast.error(t("STARS.FAILED_CREATE_ORDER"));
       }
     } catch (error) {
       console.error(error);
-      toast.error("Failed to create order. Please try again.");
+      toast.error(t("STARS.FAILED_CREATE_ORDER"));
     }
-  }, [selectedPackage, customAmount, lp.initData?.user?.id, starsRate.data, recipient, createOrder, arcPayOpeningHandler]);
+  }, [
+    selectedPackage,
+    customAmount,
+    lp.initData?.user?.id,
+    starsRate.data,
+    recipient,
+    createOrder,
+    arcPayOpeningHandler,
+    t,
+  ]);
 
   const handleBuyForMyself = useCallback(() => {
     if (lp.initData?.user?.username) {
@@ -134,20 +150,19 @@ export const BuyStarsPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-
   const isButtonDisabled = !recipient || (!selectedPackage && !customAmount);
 
   return (
     <ShowMainButton
       disabled={isButtonDisabled}
       loading={createOrder.isPending}
-      title="Buy"
+      title={t("STARS.BUY_ACTION")}
       onClick={handleBuyClick}
     >
       <div className="flex h-full flex-col">
         <div className="flex-1">
-          <div className="w-full mx-auto max-w-md py-4">
-            <h1 className="text-title-1 mb-4 font-medium">Buy Telegram Stars</h1>
+          <div className="mx-auto w-full max-w-md py-4">
+            <h1 className="text-title-1 mb-4 font-medium">{t("STARS.BUY_TG_STARS")}</h1>
 
             <div className="space-y-6">
               <RecipientInput
@@ -159,7 +174,7 @@ export const BuyStarsPage = () => {
               />
 
               <div>
-                <span className="text-headline mb-4 block font-medium">Choose quantity of Telegram Stars</span>
+                <span className="text-headline mb-4 block font-medium">{t("STARS.CHOOSE_QUANTITY")}</span>
                 <StarsAmountInput
                   isLoading={starsRate.isPending || starsRate.isRefetching}
                   rate={starsRate.data}
@@ -174,7 +189,7 @@ export const BuyStarsPage = () => {
 
               {packages.length > 0 && (
                 <div>
-                  <span className="text-headline mb-4 block font-medium">Or select a package</span>
+                  <span className="text-headline mb-4 block font-medium">{t("STARS.OR_SELECT_PACKAGE")}</span>
                   <div className={cn(showExtendedPackages ? "mb-10" : "mb-2")}>
                     <div className="space-y-2">
                       {displayedPackages.map((pack) => (
@@ -203,7 +218,9 @@ export const BuyStarsPage = () => {
                             <div className="flex items-center gap-2">
                               <GradientStarIcon className="stroke-background-secondary absolute h-6 w-6 translate-x-[-4px]" />
                               <GradientStarIcon className="stroke-background-secondary h-6 w-6" />
-                              <span className="text-headline font-medium">{formatTokenValue(pack.amount)} Stars</span>
+                              <span className="text-headline font-medium">
+                                {t("STARS.STARS_AMOUNT", { amount: formatTokenValue(pack.amount) })}
+                              </span>
                             </div>
                           </div>
 
@@ -221,7 +238,7 @@ export const BuyStarsPage = () => {
                         type="button"
                         onClick={() => setShowExtendedPackages(!showExtendedPackages)}
                       >
-                        {showExtendedPackages ? "Show Less Options" : "See More Options"}
+                        {showExtendedPackages ? t("STARS.SHOW_LESS_OPTIONS") : t("STARS.SEE_MORE_OPTIONS")}
                       </button>
                     )}
                   </div>

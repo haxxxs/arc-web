@@ -10,11 +10,11 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { BuyStars } from "@/components/Wallet/BuyStars";
 import { WalletActions } from "@/components/Wallet/WalletActions";
 import { WalletAssets } from "@/components/Wallet/WalletAssets";
 import { WalletControls } from "@/components/Wallet/WalletControls";
 import { WalletHistory } from "@/components/Wallet/WalletHistory";
-import { StarsBalance } from "@/components/Wallet/StarsBalance";
 import { AppRoute } from "@/constants/routes";
 
 export const Wallet: FC = () => {
@@ -27,7 +27,7 @@ export const Wallet: FC = () => {
       <div className="bg-background pb-4">
         <WalletControls />
         <WalletActions />
-        <StarsBalance />
+        <BuyStars />
         <List withGap>
           <ListItem
             className="px-5 py-4"
@@ -57,7 +57,7 @@ export const Wallet: FC = () => {
     <div className="bg-background pb-4">
       <WalletControls walletAddress={activeWallet?.address} walletName={activeWallet?.walletName} />
       <WalletActions />
-      <StarsBalance />
+      <BuyStars />
       <WalletAssets address={activeWallet?.address} />
       <WalletHistory />
     </div>

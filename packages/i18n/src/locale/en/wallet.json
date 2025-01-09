@@ -150,5 +150,31 @@
   },
 
   "WALLET": "Wallet",
-  "WALLET_FROM_V1": "Wallet from V1"
+  "WALLET_FROM_V1": "Wallet from V1",
+
+  "STARS": {
+    "TITLE": "Telegram Stars",
+    "DESCRIPTION": "No KYC, fast, safe",
+    "BUY": "Buy stars",
+    "BUY_ACTION": "Buy",
+    "REFRESH_ERROR": "Failed to refresh rate. Please try again.",
+    "MINIMUM_STARS_AMOUNT": "Minimum amount is {stars} stars",
+    "USER_ID_NOT_FOUND": "User ID not found. Please try again.",
+    "FAILED_GET_RATE": "Failed to get current rate. Please try again.",
+    "FAILED_CREATE_ORDER": "Failed to create order. Please try again.",
+    "BUY_FOR_MYSELF": "Buy for myself",
+    "BUY_TG_STARS": "Buy Telegram Stars",
+    "CHOOSE_QUANTITY": "Choose quantity of Telegram Stars",
+    "OR_SELECT_PACKAGE": "Or select a package",
+    "STARS_AMOUNT": "{{amount}} Stars",
+    "SHOW_LESS_OPTIONS": "Show Less Options",
+    "SEE_MORE_OPTIONS": "See More Options",
+    "CHOOSE_RECIPIENT": "Choose recipient",
+    "ENTER_TG_USERNAME": "Enter Telegram username...",
+    "TG_USERNAME": "Telegram Username",
+    "ENTER_AMOUNT_FROM_TO": "Enter amount from 50 to 1,000,000",
+    "AMOUNT": "Amount",
+    "UPDATE_RATE_IN": "upd {{timer}} s.",
+    "STAR_RATE": "1 Star ≈ {{rate}} TON"
+  }
 }
