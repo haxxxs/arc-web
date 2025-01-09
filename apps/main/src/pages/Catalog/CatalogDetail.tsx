@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
@@ -11,8 +11,10 @@ import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
+import { NewCommentPage } from "@arc/ui/features/catalog/new-comment-page";
 
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
@@ -20,6 +22,7 @@ import { VoteModal } from "@/components/VoteModal/VoteModal";
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
+  const navigate = useNavigate();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const showMenu = useSetAtom(showMenuAtom);
@@ -27,6 +30,7 @@ export const CatalogDetail: React.FC = () => {
   const { data, isLoading, isError } = useApp(id);
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
+  const [isNewCommentOpen, setIsNewCommentOpen] = useState(false);
 
   const activeWallet = useTonWallet();
 
@@ -34,7 +38,7 @@ export const CatalogDetail: React.FC = () => {
   const send = useSendTransaction();
 
   useEffect(() => {
-    if (isVoteModalOpen) {
+    if (isVoteModalOpen || isNewCommentOpen) {
       showMenu(false);
     } else {
       showMenu(true);
@@ -43,7 +47,7 @@ export const CatalogDetail: React.FC = () => {
     return () => {
       showMenu(true);
     };
-  }, [showMenu, isVoteModalOpen]);
+  }, [showMenu, isVoteModalOpen, isNewCommentOpen]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -124,6 +128,14 @@ export const CatalogDetail: React.FC = () => {
       error: t("UI.FAILED_TO_COPY"),
     });
   }, [data]);
+  const handleNewComment = useCallback(() => {
+    setIsNewCommentOpen(true);
+  }, []);
+
+  const handleNewCommentSubmit = useCallback((title: string, comment: string) => {
+    console.log("Submitting comment:", { title, comment });
+    setIsNewCommentOpen(false);
+  }, []);
 
   return (
     <>
@@ -135,20 +147,36 @@ export const CatalogDetail: React.FC = () => {
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
+        onNewCommentClick={handleNewComment}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
       />
 
       {data && (
-        <VoteModal
-          appId={data.id}
-          appTitle={data.title}
-          isOpen={isVoteModalOpen}
-          onClose={() => {
-            setIsVoteModalOpen(false);
-          }}
-          onConfirm={onVoteConfirm}
-        />
+        <>
+          <VoteModal
+            appId={data.id}
+            appTitle={data.title}
+            isOpen={isVoteModalOpen}
+            onClose={() => {
+              setIsVoteModalOpen(false);
+            }}
+            onConfirm={onVoteConfirm}
+          />
+          {isNewCommentOpen && (
+            <ShowMainButton title="Submit" onClick={() => handleNewCommentSubmit("Sample Title", "Sample Comment")}>
+              <NewCommentPage
+                appIcon={data.icon}
+                appPartner={data.isPartner}
+                appSubtitle={data.subtitle}
+                appTitle={data.title}
+                isOpen={isNewCommentOpen}
+                onClose={() => setIsNewCommentOpen(false)}
+                onConfirm={handleNewCommentSubmit}
+              />
+            </ShowMainButton>
+          )}
+        </>
       )}
 
       {PincodeModalComponent}
