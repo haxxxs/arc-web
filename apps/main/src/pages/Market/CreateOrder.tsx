@@ -7,18 +7,20 @@ import { useNavigate } from "react-router-dom";
 
 import { useAtom, useSetAtom } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
 import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
-import { useWalletsInfo } from "@/api/architecton/useWalletsInfo";
 import { useAssets } from "@/api/market/useAssets";
 import { createOrderAtom } from "@/atoms/market";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
 import { MarketRoute } from "@/constants/routes";
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
+import { useWalletAssets } from "@/hooks/useWalletAssets";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { TokenAmountInput } from "../Send/EnterAmount";
@@ -45,24 +47,42 @@ export const CreateOrder: React.FC = () => {
   const [nftSearchValue, setNftSearchValue] = useState<string>("");
 
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useAssets();
-  const { data: walletsInfo, isLoading: isWalletsInfoLoading } = useWalletsInfo();
-  const assetsModal = useP2PAssetsModal();
 
   const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(nftSearchValue);
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
+  const activeWallet = useTonWallet();
+  const { assets, isLoading: isWalletAssetsLoading } = useWalletAssets(activeWallet?.address);
+  const assetsModal = useP2PAssetsModal();
 
-  const isLoading = isAssetsLoading || isWalletsInfoLoading;
+  const isLoading = isAssetsLoading || isWalletAssetsLoading;
 
   useEffect(() => {
     if (!isLoading) {
-      const walletInfoAssets = walletsInfo?.wallets[walletsInfo.currentWallet]?.assets || [];
-      const _walletAssets = walletInfoAssets.filter((wAsset) =>
-        marketSupportedAssets?.assets.find((asset) => asset.meta?.address === wAsset.meta?.address),
+      const transformedAssets: CoinDTO[] = assets.map((asset) => ({
+        type: asset.type === "native" ? "ton" : asset.type,
+        amount: Number(asset.balance),
+        usdPrice: asset.amountInDollars,
+        changePrice: 0,
+        meta: {
+          symbol: asset.symbol,
+          name: asset.name,
+          address: asset.address,
+          decimals: asset.decimals,
+          image: asset.image,
+        },
+      }));
+      const _walletAssets = transformedAssets.filter((wAsset) =>
+        marketSupportedAssets?.assets.find(
+          (asset) =>
+            asset.meta?.address === wAsset.meta?.address ||
+            (asset.meta?.address === null && wAsset.meta?.address === NATIVE_TON_ADDRESS),
+        ),
       );
       setWalletAssets(_walletAssets);
     }
-  }, [isLoading, marketSupportedAssets, walletsInfo]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, marketSupportedAssets]);
 
   useEffect(() => {
     showMenu(false);
@@ -80,7 +100,7 @@ export const CreateOrder: React.FC = () => {
 
   const syncedAssetsData = useMemo(() => {
     if (walletAssets && walletAssets.length && marketSupportedAssets) {
-      const assets = marketSupportedAssets.assets.map((asset) => {
+      const _assets = marketSupportedAssets.assets.map((asset) => {
         const walletAsset = walletAssets.find((wAsset) => wAsset.meta?.address === asset.meta?.address);
         if (walletAsset) {
           return {
@@ -96,7 +116,7 @@ export const CreateOrder: React.FC = () => {
         }
         return asset;
       });
-      return assets;
+      return _assets;
     }
     return undefined;
   }, [walletAssets, marketSupportedAssets]);
@@ -111,8 +131,8 @@ export const CreateOrder: React.FC = () => {
 
   useEffect(() => {
     if (!isLoading && walletAssets && syncedAssetsData) {
-      const _fromAsset = fromAsset ?? walletAssets.find((asset) => asset.meta?.address === null);
-      const _toAsset = toAsset ?? syncedAssetsData.find((asset) => asset.meta?.address !== null);
+      const _fromAsset = fromAsset ?? walletAssets.find((asset) => asset.meta?.address === NATIVE_TON_ADDRESS);
+      const _toAsset = toAsset ?? syncedAssetsData.find((asset) => asset.meta?.address !== NATIVE_TON_ADDRESS);
       setOrderAtom({ fromAsset: _fromAsset, toAsset: _toAsset });
     }
   }, [isLoading, walletAssets, syncedAssetsData, fromAsset, toAsset, setOrderAtom]);
@@ -153,9 +173,9 @@ export const CreateOrder: React.FC = () => {
   };
 
   const showAssetsModal = useCallback(
-    (assets: CoinDTO[], showNFT: boolean, title: string, onSelect: (asset?: CoinDTO | NFTDTO) => void) => {
+    (_assets: CoinDTO[], showNFT: boolean, title: string, onSelect: (asset?: CoinDTO | NFTDTO) => void) => {
       assetsModal.init({
-        assets,
+        assets: _assets,
         nfts: (showNFT && walletNFTs) || undefined,
         title,
         hidden: false,
