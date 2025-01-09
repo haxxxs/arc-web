@@ -10,7 +10,7 @@ import { TabGroup } from "@/primitives/tab-group";
 import { CreateOrderAsset } from "./components/create-order-asset";
 import { CreateOrderNFT } from "./components/create-order-nft";
 import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
-import { type CoinDTO, type NFTDTO, type XOR } from "./types";
+import { type CoinDTO, type CoinMetaDTO, type NFTDTO, type NFTMetaDTO, type XOR } from "./types";
 
 const MarketMode = {
   BUY: "buy",
@@ -57,6 +57,14 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   translate,
   formatTokenValue,
 }) => {
+  const getAssetSymbol = (meta: CoinMetaDTO | NFTMetaDTO | undefined) => {
+    if (!meta) return;
+    if ("symbol" in meta) {
+      return meta.symbol;
+    }
+    return undefined;
+  };
+
   if (!fromAsset || !toAsset) {
     return <CreateOrderSkeleton />;
   }
@@ -78,13 +86,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
             <div>{assetLabels[orderMode]["sell-asset"]}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
-              {fromAsset.type === "nft" ? "NFT" : fromAsset?.meta?.symbol}
+              {fromAsset.type === "nft" ? "NFT" : getAssetSymbol(fromAsset?.meta)}
             </SelectButton>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3">
             <div>{assetLabels[orderMode]["receive-asset"]}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
-              {toAsset.type === "nft" ? "NFT" : toAsset?.meta?.symbol}
+              {toAsset.type === "nft" ? "NFT" : getAssetSymbol(toAsset?.meta)}
             </SelectButton>
           </div>
         </List>
