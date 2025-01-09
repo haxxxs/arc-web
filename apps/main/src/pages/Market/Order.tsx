@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
+import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
@@ -12,15 +12,12 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { NoWalletErrorToast } from "@/components/Toasts/NoWalletErrorToast";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
-import { MarketMode } from "./CreateOrder";
-
 export const Order: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const navigate = useNavigate();
   const location = useLocation();
   const activeWallet = useTonWallet();
@@ -42,35 +39,36 @@ export const Order: React.FC = () => {
     };
   }, [showMenu]);
 
-  const textData = useMemo(() => {
-    if (mode) {
-      return mode === MarketMode.BUY
-        ? {
-            fromTitle: t("MARKET.ORDER_CONFIRM.YOU_BUY"),
-            toTitle: t("MARKET.ORDER_CONFIRM.YOU_PAY"),
-          }
-        : {
-            fromTitle: t("MARKET.ORDER_CONFIRM.YOU_SELL"),
-            toTitle: t("MARKET.ORDER_CONFIRM.YOU_RECEIVE"),
-          };
-    }
-    return {};
-  }, [mode, t]);
-
   const onConfirmClick = useCallback(async () => {
     if (!activeWallet) {
       toast(
-        <NoWalletErrorToast
-          i18nKey="MARKET.ORDER.EXECUTE.NO_WALLET_ERROR"
-          onClick={() => toast.dismiss("execute-order")}
-        />,
+        <div>
+          <Trans
+            components={[
+              <Link
+                key="secret-key"
+                className="text-accent"
+                to="/import?mode=secret-key"
+                onClick={() => toast.dismiss("execute-order")}
+              />,
+              <Link
+                key="existing"
+                className="text-accent"
+                to="/import?mode=existing"
+                onClick={() => toast.dismiss("execute-order")}
+              />,
+            ]}
+            i18nKey="ORDER.EXECUTE.NO_WALLET_ERROR"
+            ns="market"
+          />
+        </div>,
         { id: "execute-order", duration: 10000, icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" /> },
       );
       return;
     }
     if (order) {
       try {
-        toast.loading(t("MARKET.ORDER.EXECUTE.LOADING"), { id: "execute-order" });
+        toast.loading(t("ORDER.EXECUTE.LOADING"), { id: "execute-order" });
 
         const txData = await executeOrder(order.uuid);
 
@@ -82,7 +80,7 @@ export const Order: React.FC = () => {
 
         navigate(MarketRoute.index, { replace: true });
       } catch {
-        toast.error(t("MARKET.ORDER.EXECUTE.ERROR"), { id: "execute-order" });
+        toast.error(t("ORDER.EXECUTE.ERROR"), { id: "execute-order" });
       }
     }
   }, [order, executeOrder, t, sendTransaction, navigate, activeWallet]);
@@ -92,8 +90,13 @@ export const Order: React.FC = () => {
   }
 
   return (
-    <ShowMainButton hidden={false} title={t("MARKET.CONFIRM")} onClick={onConfirmClick}>
-      <OrderPage formatTokenValue={formatTokenValue} mode={mode} order={order} textData={textData} translate={t} />
+    <ShowMainButton hidden={false} title={t("CONFIRM")} onClick={onConfirmClick}>
+      <OrderPage
+        fromValue={formatTokenValue(order.fromValue)}
+        mode={mode}
+        order={order}
+        toValue={formatTokenValue(order.toValue)}
+      />
       {PincodeModalComponent}
     </ShowMainButton>
   );

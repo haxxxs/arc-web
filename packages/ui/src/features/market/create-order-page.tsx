@@ -1,5 +1,7 @@
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { ReceiveSquare2Icon } from "@/assets/icons/receive-square-2";
 import { SendSquare2Icon } from "@/assets/icons/send-square-2";
 import { List } from "@/primitives/list";
@@ -19,27 +21,19 @@ const MarketMode = {
 
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
-type AssetKey = "sell-asset" | "receive-asset" | "sell-amount" | "receive-amount";
-
-interface AssetLabels {
-  sell: Record<AssetKey, string>;
-  buy: Record<AssetKey, string>;
-}
-
 interface CreateOrderProps {
   assetsModalComponent: React.ReactNode;
   toAssetTokenInput: React.ReactNode;
   fromAssetTokenInput: React.ReactNode;
   orderMode: MarketModeType;
   orderTypes: { label: string; value: MarketModeType }[];
-  assetLabels: AssetLabels;
+  fromAmount: string;
+  toAmount: string;
   fromAsset?: XOR<CoinDTO, NFTDTO>;
   toAsset?: XOR<CoinDTO, NFTDTO>;
   onSelectTab: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
-  translate: (key: string, options?: Record<string, unknown>) => string;
-  formatTokenValue: (value: number | bigint | undefined) => string;
 }
 
 export const CreateOrderPage: React.FC<CreateOrderProps> = ({
@@ -47,16 +41,21 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   toAssetTokenInput,
   fromAssetTokenInput,
   orderMode,
-  orderTypes,
-  assetLabels,
   fromAsset,
   toAsset,
+  fromAmount,
+  toAmount,
   onSelectTab,
   onFromAssetClick,
   onToAssetClick,
-  translate,
-  formatTokenValue,
 }) => {
+  const { t } = useTranslation("market");
+
+  const orderTypes = [
+    { label: t("TYPE.BUY"), value: MarketMode.BUY },
+    { label: t("TYPE.SELL"), value: MarketMode.SELL },
+  ];
+
   const getAssetSymbol = (meta: CoinMetaDTO | NFTMetaDTO | undefined) => {
     if (!meta) return;
     if ("symbol" in meta) {
@@ -71,10 +70,10 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
 
   return (
     <>
-      <Section title={translate("MARKET.ORDER.CREATE")}>
+      <Section title={t("ORDER.CREATE")}>
         <List className="p-0">
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.WANT_TO")}</div>
+            <div>{t("ORDER.WANT_TO")}</div>
             <TabGroup
               className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
               items={orderTypes}
@@ -84,13 +83,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             />
           </div>
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
-            <div>{assetLabels[orderMode]["sell-asset"]}</div>
+            <div>{orderMode === MarketMode.SELL ? t("ORDER.SELL_ASSET") : t("ORDER.BUY_ASSET")}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
               {fromAsset.type === "nft" ? "NFT" : getAssetSymbol(fromAsset?.meta)}
             </SelectButton>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3">
-            <div>{assetLabels[orderMode]["receive-asset"]}</div>
+            <div>{orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_ASSET") : t("ORDER.GIVEN_ASSET")}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
               {toAsset.type === "nft" ? "NFT" : getAssetSymbol(toAsset?.meta)}
             </SelectButton>
@@ -105,16 +104,11 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <SendSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
-        title={assetLabels[orderMode]["sell-amount"]}
+        title={orderMode === MarketMode.SELL ? t("ORDER.SELL_AMOUNT") : t("ORDER.PURCHASE_AMOUNT")}
       >
         {fromAsset.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} />}
         {fromAsset.type !== "nft" && (
-          <CreateOrderAsset
-            amount={(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}
-            asset={fromAsset as CoinDTO}
-            assetTokenInput={fromAssetTokenInput}
-            translate={translate}
-          />
+          <CreateOrderAsset amount={fromAmount} asset={fromAsset as CoinDTO} assetTokenInput={fromAssetTokenInput} />
         )}
       </Section>
       <Section
@@ -125,16 +119,11 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
-        title={assetLabels[orderMode]["receive-amount"]}
+        title={orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_AMOUNT") : t("ORDER.GIVEN_AMOUNT")}
       >
         {toAsset.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} />}
         {toAsset.type !== "nft" && (
-          <CreateOrderAsset
-            amount={(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}
-            asset={toAsset as CoinDTO}
-            assetTokenInput={toAssetTokenInput}
-            translate={translate}
-          />
+          <CreateOrderAsset amount={toAmount} asset={toAsset as CoinDTO} assetTokenInput={toAssetTokenInput} />
         )}
       </Section>
       {assetsModalComponent}

@@ -1,3 +1,5 @@
+import { useTranslation } from "@arc/i18n";
+
 import { List } from "@/primitives/list";
 import { getImageUrl } from "@/utils/get-image-url";
 import { getIndent } from "@/utils/get-intend";
@@ -19,29 +21,33 @@ interface TopAppsProps {
   onAppClick: (appId: string) => void;
 }
 
-export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => (
-  <div className="pb-4">
-    <div className="mb-2 flex">
-      <h1 className="text-title-1 text-text">Top Rated</h1>
-    </div>
+export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => {
+  const { t } = useTranslation("catalog");
 
-    {isLoading || !items ? (
-      <AppsListSkeleton />
-    ) : (
-      <List>
-        {items?.map((app, idx) => (
-          <AppItem
-            key={app.id}
-            icon={getImageUrl(app.icon)}
-            indent={getIndent(items.length)}
-            index={idx}
-            isPartner={app.isPartner}
-            subtitle={app.subtitle}
-            title={app.title}
-            onClick={() => onAppClick?.(app.id)}
-          />
-        ))}
-      </List>
-    )}
-  </div>
-);
+  return (
+    <div className="pb-4">
+      <div className="mb-2 flex">
+        <h1 className="text-title-1 text-text">{t("MAIN.TOP_RATED")}</h1>
+      </div>
+
+      {isLoading || !items ? (
+        <AppsListSkeleton />
+      ) : (
+        <List>
+          {items?.map((app, idx) => (
+            <AppItem
+              key={app.id}
+              icon={getImageUrl(app.icon)}
+              indent={getIndent(items.length)}
+              index={idx}
+              isPartner={app.isPartner}
+              subtitle={app.subtitle}
+              title={app.title}
+              onClick={() => onAppClick?.(app.id)}
+            />
+          ))}
+        </List>
+      )}
+    </div>
+  );
+};

@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useLaunchParams, useQRScanner, useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
@@ -18,6 +19,7 @@ import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
+  const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
   const qrScanner = useQRScanner();
   const navigate = useNavigate();
@@ -35,17 +37,17 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
   const showScanner = platformSupportsQRScan(lp.platform);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: "Scan TON address" });
+    const scanResult = await qrScanner.open({ text: t("SEND.SCAN_ADDRESS") });
 
     if (!scanResult) {
-      toast.error("You cancelled the scan");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
     const parsedResult = parseTonTransferQRCode(scanResult);
 
     if (!parsedResult) {
-      toast.error("Scanned QR code is not a valid TON address");
+      toast.error(t("SEND.SCAN_ADDRESS_ERROR"));
       return;
     }
 
@@ -59,7 +61,7 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
   };
 
   return (
-    <ShowMainButton hidden={!isValidAddress()} title="Continue" onClick={handleContinue}>
+    <ShowMainButton hidden={!isValidAddress()} title={t("UI.CONTINUE")} onClick={handleContinue}>
       <AddressInput onAddressChange={setAddress} onScan={showScanner ? handleQRScan : undefined} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
 
@@ -78,6 +80,7 @@ interface AddressInputProps {
 }
 
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
+  const { t } = useTranslation();
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -104,10 +107,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
         return;
       }
 
-      toast.error(
-        err instanceof Error ? err.message : "We couldn't access the clipboard. Please try pasting manually.",
-        { id: "paste-error" },
-      );
+      toast.error(err instanceof Error ? err.message : t("ERRORS.CANT_READ_CLIPBOARD"), { id: "paste-error" });
     }
   };
 
@@ -132,7 +132,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
       <input
         ref={inputRef}
         className="text-text placeholder-text-secondary w-full flex-grow bg-transparent text-base outline-none"
-        placeholder="Address"
+        placeholder={t("CHECKOUT.ADDRESS")}
         type="text"
         value={address}
         onBlur={() => setIsFocused(false)}
@@ -146,7 +146,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
           type="button"
           onClick={handlePaste}
         >
-          Paste
+          {t("UI.PASTE")}
         </button>
 
         <button

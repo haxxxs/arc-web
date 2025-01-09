@@ -13,7 +13,12 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { isValidAddress } from "@/utils/isValidAddress";
 
 // prettier-ignore
-import { type Stake, BankJetton, storeStake } from "./tact_BankJetton";
+import { useTranslation } from "@arc/i18n";
+
+import type { Stake } from "./tact_BankJetton";
+
+import { BankJetton, storeStake } from "./tact_BankJetton";
+
 // prettier-ignore
 import { type ReferralAddress, storeReferralAddress } from "./tact_BanksCrowdSaleV3";
 
@@ -24,6 +29,8 @@ const BANK_CROWDSALE_ADDRESS = "EQDe0iw9l9-pyNmoS5eKnCc0dOTvKeW99CHw1P2mPe119nsZ
 const BANK_GAS_AMOUNT = 0.07;
 
 export const useBankContracts = (walletAddress?: string) => {
+  const { t } = useTranslation("bank");
+
   const { data: tonClient } = useTonClient();
   const sendTransaction = useSendTransaction();
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -98,18 +105,18 @@ export const useBankContracts = (walletAddress?: string) => {
 
   const stake = async (amount: bigint) => {
     if (!jettonWalletAddress) {
-      toast.error("Cant calculate stake address, please try again");
+      toast.error(t("ERRORS.CANT_CALCULATE_STAKE_ADDRESS"));
       return;
     }
 
     if (!activeWallet) {
-      toast.error("No connected wallet found, please try again");
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
     const mnemonics = await promptPincode("decode");
     if (!mnemonics) {
-      toast.error("Stake cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -137,26 +144,26 @@ export const useBankContracts = (walletAddress?: string) => {
     });
 
     toast.promise(promise, {
-      loading: "Sending stake transaction...",
-      success: "Stake transaction sent",
-      error: "Stake failed, please try again",
+      loading: t("TRANSACTION.LOADING"),
+      success: t("TRANSACTION.SUCCESS"),
+      error: t("TRANSACTION.ERROR"),
     });
   };
 
   const unstake = async () => {
     if (!jettonWalletAddress) {
-      toast.error("Cant calculate stake address, please try again");
+      toast.error(t("ERRORS.CANT_CALCULATE_STAKE_ADDRESS"));
       return;
     }
 
     if (!activeWallet) {
-      toast.error("No wallet found, please try again");
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
     const mnemonics = await promptPincode("decode");
     if (!mnemonics) {
-      toast.error("Unstake cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -172,21 +179,21 @@ export const useBankContracts = (walletAddress?: string) => {
     });
 
     toast.promise(promise, {
-      loading: "Sending unstake transaction...",
-      success: "Unstake transaction sent",
-      error: "Unstake failed, please try again",
+      loading: t("TRANSACTION.LOADING"),
+      success: t("TRANSACTION.SUCCESS"),
+      error: t("TRANSACTION.ERROR"),
     });
   };
 
   const claim = async () => {
     if (!activeWallet) {
-      toast.error("No wallet found, please try again");
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
     const mnemonics = await promptPincode("decode");
     if (!mnemonics) {
-      toast.error("Claim cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -202,21 +209,21 @@ export const useBankContracts = (walletAddress?: string) => {
     });
 
     toast.promise(promise, {
-      loading: "Sending claim transaction...",
-      success: "Claim transaction sent",
-      error: "Claim failed, please try again",
+      loading: t("TRANSACTION.LOADING"),
+      success: t("TRANSACTION.SUCCESS"),
+      error: t("TRANSACTION.ERROR"),
     });
   };
 
   const buy = async (amount: bigint) => {
     if (!activeWallet) {
-      toast.error("No wallet found, please try again");
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
     const mnemonics = await promptPincode("decode");
     if (!mnemonics) {
-      toast.error("Buy cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -247,9 +254,9 @@ export const useBankContracts = (walletAddress?: string) => {
     });
 
     toast.promise(promise, {
-      loading: "Sending buy transaction...",
-      success: "Buy transaction sent",
-      error: "Buy failed, please try again",
+      loading: t("TRANSACTION.LOADING"),
+      success: t("TRANSACTION.SUCCESS"),
+      error: t("TRANSACTION.ERROR"),
     });
   };
 

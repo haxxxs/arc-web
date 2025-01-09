@@ -1,0 +1,180 @@
+{
+  "PINCODE": {
+    "ENTER": "Enter PIN code",
+    "CONFIRM": "Confirm PIN code",
+    "WRONG": "Wrong PIN code",
+    "CURRENT": "Enter current PIN code",
+    "REQUIRED": "For your security, a PIN is required to continue. Please enter a PIN."
+  },
+
+  "SEND": {
+    "RECENT": "Recent",
+    "RECENT_EMPTY": "Your recent wallets will be displayed here. The list is empty for now, but not for long!",
+    "SENT": "Sent <strong>{{amount}} {{symbol}}</strong> {{time}}",
+    "CHOOSE_ASSET": "Choose asset to send",
+    "SEND_TO": "Send to {{address}}",
+    "ERROR_WHEN_CREATE_TRANSACTION_BODY": "Error when create transaction body",
+    "SCAN_ADDRESS": "Scan TON address",
+    "SCAN_ADDRESS_ERROR": "Scanned QR code is not a valid TON address",
+    "NOT_ENOUGH_BALANCE": "Not enough balance",
+    "FROM_BALANCE": "From Balance"
+  },
+
+  "ACTIONS": {
+    "ADD": "Add Crypto",
+    "SEND": "Send",
+    "SWAP": "Swap",
+    "BANK": "Bank"
+  },
+
+  "WELCOME": {
+    "TITLE": "Welcome to <0>Architec.TON</0>",
+    "FEES_TITLE": "Low transaction fees",
+    "FEES_DESCRIPTION": "Our wallet has some of the lowest transaction levels on the TON blockchain network in the world. We are working to make sure that you pay even less.",
+    "GAMES_TITLE": "Combining game projects",
+    "GAMES_DESCRIPTION": "Massive support for tokens of a large number of game projects created on the basis of the TON blockchain. Tokenization of everyday products.",
+    "SECURITY_TITLE": "Data security level",
+    "SECURITY_DESCRIPTION": "High level of personal data security. Full responsibility for the decentralization of all information."
+  },
+
+  "ASSETS": {
+    "TITLE": "Assets",
+    "EMPTY": "No assets"
+  },
+
+  "HISTORY": {
+    "TITLE": "History",
+    "EMPTY": "Empty transaction history",
+    "RECEIVED": "Received",
+    "SENT": "Sent",
+    "SEE_ALL": "See All"
+  },
+
+  "CONTROLS": {
+    "SCAN_QR": "Scan TON address or TonConnect QR code",
+    "SCAN_QR_ERROR_ADDRESS": "Scanned QR code is not a valid TON address",
+    "SCAN_QR_ERROR_TONCONNECT": "Scanned QR code is not a valid TonConnect link",
+    "SCAN_QR_CANCEL": "You cancelled the scan",
+    "CONNECT_WALLET": "Connect your wallet"
+  },
+
+  "WALLET_LIST": {
+    "ASK_DISCONNECT": "Disconnect wallet?",
+    "ASK_DISCONNECT_MESSAGE": "Are you sure you want to disconnect this wallet?",
+    "ASK_DISCONNECT_DISCONNECT": "Disconnect",
+    "TITLE": "Wallets",
+    "ADD_NEW": "Add new"
+  },
+
+  "WALLET_MIGRATION": {
+    "TITLE": "Welcome to Wallet V2 🎉",
+    "TONCONNECT_TITLE": "Welcome to Wallet V2",
+    "MESSAGE": "Your data has been successfully transferred. Enjoy an enhanced experience!",
+    "TONCONNECT_MESSAGE": "We regret to inform you that support for TonConnect has been discontinued.",
+    "TONCONNECT_MESSAGE_2": "You can create a new wallet within our Mini App or import an existing seed phrase from the Architec.ton wallet.",
+    "TONCONNECT_MESSAGE_3": "If needed, you can access the previous version of the Mini App with TonConnect support in the &quot;Settings&quot; section.",
+    "WOOHOO": "Woo hoo",
+    "OKAY": "Okay"
+  },
+
+  "MENU": {
+    "WALLET": "Wallet",
+    "APPS": "Apps",
+    "MARKET": "Market",
+    "BUY": "Buy $BNK",
+    "ACCOUNT": "Account"
+  },
+
+  "TONCONNECT": {
+    "CONNECT_TO": "Connect to <name>{{appName}}</name>?",
+    "APP_REQUESTING": "{{appName}} is requesting access <name/> to your wallet address:",
+    "WARNING": "Be sure to check the service address before connecting the wallet",
+    "MANIFEST_ERROR": "Can&apos;t fetch app manifest",
+    "CONNECT": "Connect",
+    "APP_ASK_CONFIRM": "Ask you to confirm the following transaction:",
+    "MULTI_MESSAGE_WARNING": "Sorry, <strong>Architec.ton Wallet</strong> does not support multi-message transactions at this moment",
+    "SUCCESSFULLY_CONNECTED": "Successfully connected",
+    "CONNECTION_CANCELLED": "Connection cancelled",
+    "TESTNET_WARNING": "TON Connect is not supported on testnet at his moment",
+    "WALLET_NOT_FOUND": "Requested wallet not found",
+    "WALLET_ADDRESS_NOT_VALID": "Requested wallet address is not valid",
+    "MANIFEST_NOT_VALID": "Manifest is not valid"
+  },
+
+  "DEPOSIT": {
+    "TITLE": "How do you want to add crypto?",
+    "EXTERNAL_TITLE": "Receive from another wallet",
+    "EXTERNAL_DESCRIPTION": "External Wallet",
+    "BANK_CARD_TITLE": "Buy with your bank card",
+    "BANK_CARD_DESCRIPTION": "Buy without intermediaries",
+    "NO_INTERMEDIARIES_DESCRIPTION": "P2P Market",
+    "NO_INTERMEDIARIES_TITLE": "Buy without intermediaries",
+    "QR_FAILED": "QR code generation failed",
+    "YOUR_ADDRESS": "Your Address",
+    "DEPOSIT_DESCRIPTION": "Deposits should be made exclusively through the <span>TON</span> network"
+  },
+
+  "IMPORT": {
+    "ADD_WALLET": "Add wallet",
+    "CREATE_TITLE": "Create wallet",
+    "CREATE_DESCRIPTION": "Create a new custom wallet in two clicks",
+    "EXISTING_TITLE": "An existing wallet",
+    "EXISTING_DESCRIPTION": "Add an existing wallet using a 24-word secret key",
+    "CANT_CREATE_WALLET": "We couldn't create a new wallet. Please try again.",
+    "NO_24_WORDS": "It seems the pasted text doesn't contain 24 words. Please check and try again.",
+    "NO_CLIPBOARD_ACCESS": "We couldn't access the clipboard. Please try pasting manually.",
+    "EXISTING": "Existing Wallet",
+    "ISSUE_WITH_GENERATE": "We encountered an issue generating your secret key. Please restart the app and try again.",
+    "YOUR_SECRET_KEY": "Your secret key",
+    "COPY_TO_CLIPBOARD": "Copy to clipboard"
+  },
+
+  "SETTINGS": {
+    "TITLE": "Settings",
+    "CONNECTED_APPS": "Connected apps",
+    "DELETE_CONNECTION": "Delete connection",
+    "DELETE_CONNECTION_MESSAGE": "Are you sure?",
+    "ACCOUNT": "Account",
+    "WALLET_SAFETY": "Wallet Safety",
+    "WALLET_LANGUAGE": "Wallet Language",
+    "MAIN_CURRENCY": "Main Currency",
+    "NOTIFICATIONS": "Notifications",
+    "ON": "On",
+    "OFF": "Off",
+    "OPEN_PREVIOUS_WALLET_VERSION": "Open Previous Wallet Version",
+    "TESTNET_WARNING": "At this moment, assets and sending transactions are not available on testnet",
+    "PIN_CHANGED": "PIN code is changed",
+    "CHANGE_PIN_CODE": "Change PIN code",
+    "VIEW_SECRET_KEY": "View the Secret Key",
+    "BIO_DATA": "Biometric Data",
+    "BIOMETRIC_WARNING": "Verification of biometric data can always be replaced by entering a PIN code"
+  },
+
+  "WALLET": "Wallet",
+  "WALLET_FROM_V1": "Wallet from V1",
+
+  "STARS": {
+    "TITLE": "Telegram Stars",
+    "DESCRIPTION": "No KYC, fast, safe",
+    "BUY": "Buy stars",
+    "REFRESH_ERROR": "Failed to refresh rate. Please try again.",
+    "MINIMUM_STARS_AMOUNT": "Minimum amount is {stars} stars",
+    "USER_ID_NOT_FOUND": "User ID not found. Please try again.",
+    "FAILED_GET_RATE": "Failed to get current rate. Please try again.",
+    "FAILED_CREATE_ORDER": "Failed to create order. Please try again.",
+    "BUY_FOR_MYSELF": "Buy for myself",
+    "BUY_TG_STARS": "Buy Telegram Stars",
+    "CHOOSE_QUANTITY": "Choose quantity of Telegram Stars",
+    "OR_SELECT_PACKAGE": "Or select a package",
+    "STARS_AMOUNT": "{{amount}} Stars",
+    "SHOW_LESS_OPTIONS": "Show Less Options",
+    "SEE_MORE_OPTIONS": "See More Options",
+    "CHOOSE_RECIPIENT": "Choose recipient",
+    "ENTER_TG_USERNAME": "Enter Telegram username...",
+    "TG_USERNAME": "Telegram Username",
+    "ENTER_AMOUNT_FROM_TO": "Enter amount from 50 to 1,000,000",
+    "AMOUNT": "Amount",
+    "UPDATE_RATE_IN": "upd {{timer}} s.",
+    "STAR_RATE": "1 Star ≈ {{rate}} TON"
+  }
+}

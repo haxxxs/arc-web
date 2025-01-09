@@ -1,20 +1,22 @@
 import { memo } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { FewStarsIcon } from "@arc/ui/icons/telegram-stars-2";
 import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
 
-export const StarsBalance = memo(() => {
+export const BuyStars = memo(() => {
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
 
   return (
     <ListItem
       className="mb-8 mt-4"
-      leftBottomText="No KYC, fast, safe"
+      leftBottomText={t("STARS.DESCRIPTION")}
       leftIcon={
         <div
           className="rounded-full p-2"
@@ -26,16 +28,16 @@ export const StarsBalance = memo(() => {
         </div>
       }
       leftTopText={
-        <h1 
+        <h1
           className="font-medium"
           style={{
             background: "linear-gradient(200deg, #57D1FA 0%, #9873FE 52%, #D954AD 100%)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
-            backgroundClip: "text"
+            backgroundClip: "text",
           }}
         >
-          Telegram Stars
+          {t("STARS.TITLE")}
         </h1>
       }
       rightIcon={
@@ -46,7 +48,7 @@ export const StarsBalance = memo(() => {
           disabled={!activeWallet}
           type="button"
         >
-          Buy Stars
+          {t("STARS.BUY")}
         </button>
       }
       onClick={() => {
@@ -58,4 +60,4 @@ export const StarsBalance = memo(() => {
   );
 });
 
-StarsBalance.displayName = "StarsBalance";
+BuyStars.displayName = "BuyStars";

@@ -3,6 +3,8 @@ import toast from "react-hot-toast";
 import { useMutation } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
+
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
@@ -10,6 +12,7 @@ import { type CreateOrderDTO, type CreateOrderRequestQuery } from "./useMyOrders
 
 export const useCreateOrderMutation = () => {
   const authToken = useAtomValue(authTokenAtom);
+  const { t } = useTranslation("market");
 
   return useMutation<CreateOrderDTO | undefined, { error: string }, CreateOrderRequestQuery>({
     mutationKey: ["order-confirm", authToken],
@@ -21,7 +24,7 @@ export const useCreateOrderMutation = () => {
       return response.data;
     },
     onError: () => {
-      toast.error("Transaction failed. Please try again.", {
+      toast.error(t("ERRORS.CANT_GENERATE_TRANSACTION"), {
         id: "create-order-transaction-error",
       });
     },

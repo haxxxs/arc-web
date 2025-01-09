@@ -3,6 +3,8 @@ import type { MyOrder, OrderStatusType } from "../types";
 
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { CloseCircleIcon } from "@/assets/icons/close-circle";
 import { LoaderIcon } from "@/assets/icons/loader";
 import { TickCircleIcon } from "@/assets/icons/tick-circle";
@@ -16,23 +18,23 @@ interface StatusInfo {
 
 const statusInfo: Record<OrderStatusType, StatusInfo | undefined> = {
   [OrderStatus.FINISHED]: {
-    label: "Done",
+    label: "DONE",
     icon: <TickCircleIcon className="stroke-text-secondary" />,
   },
   [OrderStatus.CANCELED]: {
-    label: "Canceled",
+    label: "CANCELLED",
     icon: <CloseCircleIcon className="stroke-text-secondary" />,
   },
   [OrderStatus.EXPIRED]: {
-    label: "Expired",
+    label: "EXPIRED",
     icon: <CloseCircleIcon className="stroke-text-secondary" />,
   },
   [OrderStatus.EXECUTING]: {
-    label: "Executing",
+    label: "EXECUTING",
     icon: <LoaderIcon className="stroke-accent animate-spin" />,
   },
   [OrderStatus.CANCELING]: {
-    label: "Canceling",
+    label: "CANCELING",
     icon: <LoaderIcon className="stroke-accent animate-spin" />,
   },
   [OrderStatus.ACTIVE]: undefined,
@@ -47,13 +49,15 @@ interface StatusLabelProps {
 }
 
 export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLocked, timerData }) => {
+  const { t } = useTranslation("market");
+
   const renderStatusBadge = () => {
     const info = statusInfo[order.status];
     if (!info) return null;
 
     return (
       <div className="text-text-secondary flex items-center gap-0.5 rounded-lg bg-black/5 px-2 py-1 text-base dark:bg-white/5">
-        <div>{info.label}</div>
+        <div>{t(`ORDER.STATUS.${info.label}`)}</div>
         {info.icon}
       </div>
     );
@@ -68,7 +72,7 @@ export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLoc
             type="button"
             onClick={onCancel}
           >
-            Cancel
+            {t("ORDER.CANCEL")}
           </button>
         );
       } else {

@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
@@ -44,13 +45,14 @@ export const useBuildJettonCreateTransfer = ({
 }: Options) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
+  const { t } = useTranslation();
 
   return useQuery({
     queryKey: ["buildJettonCreateTransfer", toAddress, fromAsset, amount, forwardTonAmount],
     queryFn: async () => {
       try {
         if (!activeWallet) {
-          throw new Error("No active wallet");
+          throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
         }
 
         const body = {
@@ -72,7 +74,7 @@ export const useBuildJettonCreateTransfer = ({
         return response.data;
       } catch (err) {
         console.error(err);
-        toast.error("We couldn't generate the transaction. Please try again.", {
+        toast.error(t("ERRORS.CANT_GENERATE_TRANSACTION"), {
           id: "error-build-jetton-create-transfer",
         });
         return null;

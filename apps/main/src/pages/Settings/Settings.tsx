@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
 import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
@@ -26,11 +27,16 @@ export const Settings: React.FC = () => {
   const lp = useLaunchParams();
   const utils = useUtils();
   const activeWallet = useTonWallet();
+  const { i18n, t } = useTranslation("wallet");
 
   const allConnectedApps = useAtomValue(allConnectionsAtom);
 
+  const handleSwitchLanguage = () => {
+    i18n.changeLanguage(i18n.language === "ru" ? "en" : "ru");
+  };
+
   const handleComingFeatureClick = () => {
-    toast("Feature will be available soon", {
+    toast(t("ERRORS.COMING_SOON"), {
       icon: <Lock1Icon className="fill-accent h-5 w-5" />,
     });
   };
@@ -45,7 +51,7 @@ export const Settings: React.FC = () => {
 
   return (
     <>
-      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Account</h1>
+      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">{t("SETTINGS.ACCOUNT")}</h1>
       <ListItem
         leftBottomText="1 level"
         leftIcon={
@@ -60,13 +66,13 @@ export const Settings: React.FC = () => {
         onClick={handleComingFeatureClick}
       />
 
-      <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">Settings</h1>
+      <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">{t("SETTINGS.TITLE")}</h1>
 
       <List withGap>
         {allConnectedApps.length > 0 && (
           <ListItem
             leftIcon={<CloudConnectionIcon className="stroke-accent h-6 w-6 fill-none" />}
-            leftTopText={<div className="text-text text-base">All connected apps</div>}
+            leftTopText={<div className="text-text text-base">{t("SETTINGS.CONNECTED_APPS")}</div>}
             onClick={handleAllConnectedAppsClick}
           />
         )}
@@ -74,30 +80,29 @@ export const Settings: React.FC = () => {
         {activeWallet && (
           <ListItem
             leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6 fill-none" />}
-            leftTopText={<div className="text-text text-base">Wallet Safety</div>}
+            leftTopText={<div className="text-text text-base">{t("SETTINGS.WALLET_SAFETY")}</div>}
             onClick={handleWalletSafetyClick}
           />
         )}
 
         <ListItem
-          className="opacity-50"
           leftIcon={<TranslateIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Wallet Language</div>}
-          rightTopText={<div className="text-accent text-base">English</div>}
-          onClick={handleComingFeatureClick}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.WALLET_LANGUAGE")}</div>}
+          rightTopText={<div className="text-accent text-base">{i18n.language === "ru" ? "Русский" : "English"}</div>}
+          onClick={handleSwitchLanguage}
         />
         <ListItem
           className="opacity-50"
           leftIcon={<CoinIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Main Currency</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.MAIN_CURRENCY")}</div>}
           rightTopText={<div className="text-accent text-base">USD</div>}
           onClick={handleComingFeatureClick}
         />
         <ListItem
           className="opacity-50"
           leftIcon={<NotificationIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Notifications</div>}
-          rightTopText={<div className="text-accent text-base">ON</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.NOTIFICATIONS")}</div>}
+          rightTopText={<div className="text-accent text-base">{t("SETTINGS.ON")}</div>}
           onClick={handleComingFeatureClick}
         />
 
@@ -112,16 +117,12 @@ export const Settings: React.FC = () => {
         <ListItem
           className="py-3.5"
           leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
-          leftTopText={<div className="text-text text-base">Open Previous Wallet Version</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.OPEN_PREVIOUS_WALLET_VERSION")}</div>}
           onClick={() => utils.openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
         />
       </List>
 
-      {network === "testnet" && (
-        <div className="text-negative p-2 text-base">
-          At this moment, assets and sending transactions are not available on testnet
-        </div>
-      )}
+      {network === "testnet" && <div className="text-negative p-2 text-base">{t("SETTINGS.TESTNET_WARNING")}</div>}
 
       <code className="text-caption-1 text-text-secondary mt-auto flex flex-col items-center justify-center">
         <div className="mb-1 mt-4">

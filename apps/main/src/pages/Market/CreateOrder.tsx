@@ -2,11 +2,11 @@ import type { NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import type { CoinDTO, CoinMetaDTO } from "@/api/architecton/useWalletsInfo";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useAtom, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
@@ -32,7 +32,7 @@ export const MarketMode = {
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
 export const CreateOrder: React.FC = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const navigate = useNavigate();
   const { formatTokenValue } = useFormatter();
 
@@ -137,29 +137,6 @@ export const CreateOrder: React.FC = () => {
     }
   }, [isLoading, walletAssets, syncedAssetsData, fromAsset, toAsset, setOrderAtom]);
 
-  const orderTypes = [
-    { label: t("MARKET.TYPE.BUY"), value: MarketMode.BUY },
-    { label: t("MARKET.TYPE.SELL"), value: MarketMode.SELL },
-  ];
-
-  const assetLabels = useMemo(
-    () => ({
-      sell: {
-        "sell-asset": t("MARKET.ORDER.SELL_ASSET"),
-        "receive-asset": t("MARKET.ORDER.RECEIVE_ASSET"),
-        "sell-amount": t("MARKET.ORDER.SELL_AMOUNT"),
-        "receive-amount": t("MARKET.ORDER.RECEIVE_AMOUNT"),
-      },
-      buy: {
-        "sell-asset": t("MARKET.ORDER.BUY_ASSET"),
-        "receive-asset": t("MARKET.ORDER.GIVEN_ASSET"),
-        "sell-amount": t("MARKET.ORDER.PURCHASE_AMOUNT"),
-        "receive-amount": t("MARKET.ORDER.GIVEN_AMOUNT"),
-      },
-    }),
-    [t],
-  );
-
   const onSelectTab = useCallback(
     (value: string) => {
       setOrderMode(value as MarketModeType);
@@ -192,7 +169,7 @@ export const CreateOrder: React.FC = () => {
       showAssetsModal(
         orderMode === MarketMode.SELL ? walletAssets : syncedAssetsData,
         orderMode === MarketMode.SELL,
-        assetLabels[orderMode]["sell-asset"],
+        orderMode === MarketMode.SELL ? t("ORDER.SELL_ASSET") : t("ORDER.BUY_ASSET"),
         (asset) => {
           setOrderAtom({ fromAsset: asset });
           setFromValue("");
@@ -202,14 +179,14 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [assetLabels, orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets, fromAsset]);
+  }, [orderMode, setOrderAtom, showAssetsModal, syncedAssetsData, walletAssets, fromAsset, t]);
 
   const onToAssetClick = useCallback(() => {
     if (walletAssets && syncedAssetsData) {
       showAssetsModal(
         orderMode === MarketMode.SELL ? syncedAssetsData : walletAssets,
         orderMode !== MarketMode.SELL,
-        assetLabels[orderMode]["receive-asset"],
+        orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_ASSET") : t("ORDER.GIVEN_ASSET"),
         (asset) => {
           setOrderAtom({ toAsset: asset });
           setToValue("");
@@ -219,7 +196,7 @@ export const CreateOrder: React.FC = () => {
         },
       );
     }
-  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, assetLabels, setOrderAtom, toAsset]);
+  }, [walletAssets, syncedAssetsData, showAssetsModal, orderMode, setOrderAtom, toAsset, t]);
 
   const onFromAssetChange = useCallback((currentValue: string) => {
     setFromValue(currentValue);
@@ -271,11 +248,10 @@ export const CreateOrder: React.FC = () => {
   );
 
   return (
-    <ShowMainButton hidden={!isValid} title={t("MARKET.CREATE_AD")} onClick={onAdCreate}>
+    <ShowMainButton hidden={!isValid} title={t("CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
-        assetLabels={assetLabels}
         assetsModalComponent={assetsModal.AssetsModalComponent}
-        formatTokenValue={formatTokenValue}
+        fromAmount={formatTokenValue(fromAsset?.amount || 0)}
         fromAsset={fromAsset}
         fromAssetTokenInput={
           fromAsset?.type !== "nft" &&
@@ -287,7 +263,7 @@ export const CreateOrder: React.FC = () => {
           )
         }
         orderMode={orderMode}
-        orderTypes={orderTypes}
+        toAmount={formatTokenValue(toAsset?.amount || 0)}
         toAsset={toAsset}
         toAssetTokenInput={
           toAsset?.type !== "nft" &&
@@ -298,7 +274,6 @@ export const CreateOrder: React.FC = () => {
             onToAssetChange,
           )
         }
-        translate={t}
         onFromAssetClick={onFromAssetClick}
         onSelectTab={onSelectTab}
         onToAssetClick={onToAssetClick}

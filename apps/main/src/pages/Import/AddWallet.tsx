@@ -1,9 +1,8 @@
-import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { AddSquareIcon } from "@arc/ui/icons/add-square";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
-import { ImportSquareIcon } from "@arc/ui/icons/import-square";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
@@ -11,55 +10,35 @@ import { ListItem } from "@arc/ui/list-item";
 import { AppRoute } from "@/constants/routes";
 
 export const AddWallet = () => {
+  const { t } = useTranslation("wallet");
   const navigate = useNavigate();
 
   return (
     <>
-      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">Add wallet</h1>
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("IMPORT.ADD_WALLET")}</h1>
 
       <List withGap>
         <ListItem
           className="px-5 py-4"
           leftBottomText={
-            <div className="text-caption-1 text-text-secondary text-left">Create a new custom wallet in two clicks</div>
+            <div className="text-caption-1 text-text-secondary text-left">{t("IMPORT.CREATE_DESCRIPTION")}</div>
           }
           leftIcon={<AddSquareIcon className="stroke-accent fill-none" />}
           leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">Create wallet</div>}
+          leftTopText={<div className="mt-0.5 text-base">{t("IMPORT.CREATE_TITLE")}</div>}
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
           onClick={() => navigate(`${AppRoute.import}?mode=secret-key`)}
         />
         <ListItem
           className="px-5 py-4"
           leftBottomText={
-            <div className="text-caption-1 text-text-secondary text-left">
-              Add an existing wallet using a 24-word secret key
-            </div>
+            <div className="text-caption-1 text-text-secondary text-left">{t("IMPORT.EXISTING_DESCRIPTION")}</div>
           }
           leftIcon={<KeySquareIcon className="stroke-accent fill-none" />}
           leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">An existing wallet</div>}
+          leftTopText={<div className="mt-0.5 text-base">{t("IMPORT.EXISTING_TITLE")}</div>}
           rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
           onClick={() => navigate(`${AppRoute.import}?mode=existing`)}
-        />
-
-        <ListItem
-          className="px-5 py-4 opacity-50"
-          leftBottomText={
-            <div className="text-caption-1 text-text-secondary text-left">
-              Import Wallet, Ton Space, Tonkeeper, MyTonWallet and etc.
-            </div>
-          }
-          leftIcon={<ImportSquareIcon className="stroke-accent fill-none" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5 text-base">Import wallet</div>}
-          rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-          onClick={() =>
-            toast(
-              "We're evolving our wallet import feature to enhance your experience. \n \n While it's not available in this app at the moment, we're working on integrating it into our other dApps, such as the catalog and bank staking. \n \n This change allows us to provide you with a more seamless and secure wallet management experience across our ecosystem.  \n \n  Thank you for your understanding and stay tuned for updates!",
-              { duration: 15000, id: "import-wallet-toast" },
-            )
-          }
         />
       </List>
     </>

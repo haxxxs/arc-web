@@ -1,5 +1,7 @@
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
 import { List } from "@/primitives/list";
 import { chunkArray } from "@/utils/chunk-array";
@@ -29,6 +31,8 @@ export const Categories: React.FC<{
   onAppClick?: (gameId: string) => void;
   onSeeAllClick?: (categoryId: string) => void;
 }> = ({ categories, isLoading, onAppClick, onSeeAllClick }) => {
+  const { t } = useTranslation("catalog");
+
   if (isLoading) return <CategoriesSkeleton />;
 
   return categories.map((category) => {
@@ -44,7 +48,7 @@ export const Categories: React.FC<{
               type="button"
               onClick={() => onSeeAllClick?.(category.id)}
             >
-              All
+              {t("MAIN.ALL")}
             </button>
           )}
         </div>

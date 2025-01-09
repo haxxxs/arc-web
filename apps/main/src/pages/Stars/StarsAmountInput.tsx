@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { CloseIcon } from "@arc/ui/icons/close";
 import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
 import { LoaderIcon } from "@arc/ui/icons/loader";
 import { TonIcon } from "@arc/ui/icons/shape";
+
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 interface StarsAmountInputProps {
@@ -24,6 +26,8 @@ export const StarsAmountInput = ({
   rate,
   onRefreshRate,
 }: StarsAmountInputProps) => {
+  const { t } = useTranslation("wallet");
+
   const [isFocused, setIsFocused] = useState(false);
   const [timer, setTimer] = useState(30);
   const [shouldRefresh, setShouldRefresh] = useState(false);
@@ -80,13 +84,6 @@ export const StarsAmountInput = ({
     onChange("");
   };
 
-  const getDisplayValue = (rate: number | undefined, value: string) => {
-    if (rate && value) {
-      return formatTokenValue(Number(value) * rate);
-    }
-    return "0";
-  };
-
   return (
     <div className="space-y-1">
       <div
@@ -120,7 +117,7 @@ export const StarsAmountInput = ({
               <GradientStarIcon className="stroke-background-secondary absolute z-10 h-6 w-6" />
               <GradientStarIcon className="stroke-background-secondary h-6 w-6 translate-x-[4px]" />
               <div className="flex flex-col">
-                <div className="text-text-secondary text-caption-2">Amount</div>
+                <div className="text-text-secondary text-caption-2">{t("STARS.AMOUNT")}</div>
                 {formatTokenValue(Number(value))}
               </div>
             </div>
@@ -128,14 +125,9 @@ export const StarsAmountInput = ({
               <div className="flex items-center gap-1">
                 <TonIcon className="fill-accent h-3 w-3" />
                 {isLoading && <LoaderIcon className="stroke-accent h-3 w-3 animate-spin" />}
-                {getDisplayValue(rate, value)}
+                {rate && value ? formatTokenValue(Number(value) * rate) : "0"}
               </div>
-              <button
-                aria-label="Clear input"
-                className="text-text-secondary"
-                type="button"
-                onClick={handleReset}
-              >
+              <button aria-label="Clear input" className="text-text-secondary" type="button" onClick={handleReset}>
                 <CloseIcon className="stroke-text-secondary stroke-1" />
               </button>
             </div>
@@ -145,7 +137,7 @@ export const StarsAmountInput = ({
             ref={inputRef}
             className="bg-background-secondary placeholder:text-text-secondary text-text w-full rounded-2xl border-none p-4 focus:outline-none"
             max="1000000"
-            placeholder="Enter amount from 50 to 1,000,000"
+            placeholder={t("STARS.ENTER_AMOUNT_FROM_TO")}
             value={value}
             onBlur={() => {
               setIsFocused(false);
@@ -162,9 +154,9 @@ export const StarsAmountInput = ({
       {!isFocused && value && (
         <div className="text-text-secondary text-subhead mt-2 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span>1 Star ≈ {formatTokenValue(rate) || "0"} TON</span>
+            <span>{t("STARS.STAR_RATE", { rate: formatTokenValue(rate) || "0" })}</span>
           </div>
-          <span>upd {timer} s.</span>
+          <span>{t("STARS.UPDATE_RATE_IN", { timer })}</span>
         </div>
       )}
     </div>

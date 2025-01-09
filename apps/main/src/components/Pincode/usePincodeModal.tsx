@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import toast from "react-hot-toast";
 
+import { useTranslation } from "@arc/i18n";
 import { decodePrivateKeyByPin, useTonWallet, useTonWallets } from "@arc/sdk";
 
 import { PincodeModal } from "./PincodeModal";
@@ -8,6 +9,7 @@ import { PincodeModal } from "./PincodeModal";
 export type ModalMode = "set" | "get" | "decode" | "change";
 
 export const usePincodeModal = (initialMode: ModalMode = "get") => {
+  const { t } = useTranslation("wallet");
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<ModalMode>(initialMode);
   const [resolvePromise, setResolvePromise] = useState<((value: string | string[] | null) => void) | null>(null);
@@ -89,11 +91,11 @@ export const usePincodeModal = (initialMode: ModalMode = "get") => {
 
   const handleClose = useCallback(() => {
     if (mode === "set") {
-      toast.error("For your security, a PIN is required to continue. Please enter a PIN.", { id: "pincode-required" });
+      toast.error(t("PINCODE.REQUIRED"), { id: "pincode-required" });
       return;
     }
     handlePinComplete(null);
-  }, [handlePinComplete, mode]);
+  }, [handlePinComplete, mode, t]);
 
   const PincodeModalComponent = (
     <PincodeModal

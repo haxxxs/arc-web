@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 
 import { useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDown2Icon } from "@arc/ui/icons/arrow-circle-down-2";
@@ -15,6 +16,8 @@ import { PageLoader } from "@/components/Loader";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const History = () => {
+  const { t } = useTranslation("wallet");
+
   const { data, isLoading } = useHistory();
   const setShowMenu = useSetAtom(showMenuAtom);
   const { formatDate, formatTokenValue } = useFormatter();
@@ -51,13 +54,13 @@ export const History = () => {
 
   return (
     <div className="pb-6">
-      <h1 className="text-title-1 text-text mt-4 font-medium">History</h1>
+      <h1 className="text-title-1 text-text mt-4 font-medium">{t("HISTORY.TITLE")}</h1>
 
-      {data?.length === 0 && <div className="text-text-secondary mt-5">Empty transaction history</div>}
+      {data?.length === 0 && <div className="text-text-secondary mt-5">{t("HISTORY.EMPTY")}</div>}
 
       {Object.entries(groupedTransactions).map(([date, transactions]) => (
         <div key={date}>
-          <h2 className="mb-2 mt-5 text-lg font-semibold">{date}</h2>
+          <h2 className="mb-2 mt-5 text-lg font-semibold capitalize">{date}</h2>
           <List className={transactions.length <= 1 ? "p-0" : "pt-1"}>
             {transactions.map((tx) => (
               <ListItem
@@ -70,7 +73,9 @@ export const History = () => {
                     <ArrowCircleUp2Icon className="bg-accent flex h-11 w-11 items-center justify-center rounded-full stroke-white p-2" />
                   )
                 }
-                leftTopText={<p className="font-normal">{tx.type === "in" ? "Received" : "Sent"}</p>}
+                leftTopText={
+                  <p className="font-normal">{tx.type === "in" ? t("HISTORY.RECEIVED") : t("HISTORY.SENT")}</p>
+                }
                 rightBottomText={formatDate(new Date(tx.utime * 1000))}
                 rightTopText={
                   <p

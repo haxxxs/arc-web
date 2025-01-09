@@ -3,6 +3,7 @@ import { useEffect, useMemo } from "react";
 import { useSetAtom } from "jotai";
 import { useQueryState } from "nuqs";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
 
@@ -17,6 +18,7 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 import { TokenAmountInput } from "../Send/EnterAmount";
 
 export const BankBuy: React.FC = () => {
+  const { t } = useTranslation("bank");
   const showMenu = useSetAtom(showMenuAtom);
 
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
@@ -117,7 +119,7 @@ export const BankBuy: React.FC = () => {
     <ShowMainButton
       disabled={!isEnoughBalance || !bnkAmountIsValid}
       loading={isTonAssetLoading || isBnkAssetLoading}
-      title="Buy"
+      title={t("UI.BUY")}
       onClick={handleBuy}
     >
       <Buy

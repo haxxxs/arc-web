@@ -1,11 +1,13 @@
+import { useTranslation } from "@arc/i18n";
+
 import { BankIcon } from "@/assets/icons/bank";
 import { BuyCryptoIcon } from "@/assets/icons/buy-crypto";
 import { PeopleIcon } from "@/assets/icons/people";
 import { TaskSquareIcon } from "@/assets/icons/task-square";
 import { BankButton } from "@/features/bank/components/bank-button";
-import BankHeader from "@/features/bank/components/bank-header";
-import BankReferralCounter from "@/features/bank/components/bank-referal-counter";
-import TileBlock from "@/features/bank/components/tile-block";
+import { BankHeader } from "@/features/bank/components/bank-header";
+import { BankReferralCounter } from "@/features/bank/components/bank-referal-counter";
+import { TileBlock } from "@/features/bank/components/tile-block";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 
@@ -73,8 +75,10 @@ export const BankMainPage = ({
   onTasksClick,
   onBuyClick,
   onCopyAddress,
-}: BankPageProps) =>
-  isLoading ? (
+}: BankPageProps) => {
+  const { t } = useTranslation("bank");
+
+  return isLoading ? (
     <BankMainSkeleton />
   ) : (
     <section className="pb-4">
@@ -89,7 +93,7 @@ export const BankMainPage = ({
       />
 
       <div className="grid w-full grid-cols-2 grid-rows-[7rem,12rem] gap-3">
-        <TileBlock title="Staking">
+        <TileBlock title={t("STAKING")}>
           <BankButton
             className="mt-3 px-6 py-2"
             icon={<BuyCryptoIcon className="fill-none" />}
@@ -98,16 +102,16 @@ export const BankMainPage = ({
           />
         </TileBlock>
 
-        <TileBlock className="opacity-50" title="Quests">
+        <TileBlock className="opacity-50" title={t("QUESTS")}>
           <BankButton
             className="mt-3 px-6 py-2"
             icon={<TaskSquareIcon className="fill-none" />}
-            label="Tasks"
+            label={t("TASKS")}
             onClick={onTasksClick}
           />
         </TileBlock>
 
-        <TileBlock className="flex flex-col pb-3" title="Referrals">
+        <TileBlock className="flex flex-col pb-3" title={t("REFERRALS")}>
           <BankReferralCounter count={referralsAmount} icon={<PeopleIcon className="fill-none" />} />
 
           <button
@@ -115,11 +119,11 @@ export const BankMainPage = ({
             type="button"
             onClick={onReferralsClick}
           >
-            See all
+            {t("SEE_ALL")}
           </button>
         </TileBlock>
 
-        <TileBlock title="Minting">
+        <TileBlock title={t("MINTING")}>
           <div className="mt-2.5 grid h-3/4 grid-cols-[0.6fr,1fr] gap-2 overflow-hidden">
             <div className="border-accent flex h-full shrink-0 items-end overflow-hidden rounded-xl border-2">
               <div
@@ -131,11 +135,11 @@ export const BankMainPage = ({
             </div>
             <div className="flex flex-col justify-between">
               <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">Bankers</div>
+                <div className="font-medium">{t("BANKERS")}</div>
                 <div className="text-text-secondary">{holdersAmount}</div>
               </div>
               <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">Free banks</div>
+                <div className="font-medium">{t("FREE_BANKS")}</div>
                 <div className="text-accent">{availableBnkAnount}</div>
               </div>
             </div>
@@ -144,7 +148,7 @@ export const BankMainPage = ({
       </div>
 
       <div className="bg-background-secondary -px-0.5 mt-3 flex flex-col rounded-2xl pb-2 pt-4">
-        <div className="text-title-2 mb-2 ml-4 w-full text-left font-medium">History</div>
+        <div className="text-title-2 mb-2 ml-4 w-full text-left font-medium">{t("HISTORY")}</div>
         {history.length ? (
           <List>
             {history.map((historyItem) => (
@@ -165,8 +169,9 @@ export const BankMainPage = ({
             ))}
           </List>
         ) : (
-          <div className="text-text-secondary mb-2 ml-4">Empty transaction history</div>
+          <div className="text-text-secondary mb-2 ml-4">{t("EMPTY_TRANSACTION_HISTORY")}</div>
         )}
       </div>
     </section>
   );
+};

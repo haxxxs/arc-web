@@ -3,6 +3,7 @@ import type { DeDustAsset } from "@/api/deDust/useAssetsList";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { List } from "@arc/ui/list";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
@@ -24,6 +25,7 @@ const assetsSortingOrders = [
 
 export const WalletAssets = ({ address }: WalletAssetsProps) => {
   const navigate = useNavigate();
+  const { t } = useTranslation("wallet");
   const { data: assetsList, isLoading } = useAssetsList(address);
 
   const assets = useMemo(() => {
@@ -42,7 +44,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
   if (isLoading)
     return (
       <div className="mb-6">
-        <h3 className="text-title-1 text-text mb-3.5 font-medium">Assets</h3>
+        <h3 className="text-title-1 text-text mb-2 font-medium">{t("ASSETS.TITLE")}</h3>
         <List>
           <SkeletonListItem />
           <SkeletonListItem />
@@ -55,9 +57,9 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
 
   return (
     <div className="mb-6">
-      <h3 className="text-title-1 text-text mb-3.5 font-medium">Assets</h3>
+      <h3 className="text-title-1 text-text mb-2 font-medium">{t("ASSETS.TITLE")}</h3>
 
-      {assets.length === 0 && <div className="text-text-secondary">No assets</div>}
+      {assets.length === 0 && <div className="text-text-secondary">{t("ASSETS.EMPTY")}</div>}
 
       <List
         className={assets.length <= 1 ? "p-0" : undefined}
