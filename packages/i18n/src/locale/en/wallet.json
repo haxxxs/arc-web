@@ -46,7 +46,8 @@
     "TITLE": "History",
     "EMPTY": "Empty transaction history",
     "RECEIVED": "Received",
-    "SENT": "Sent"
+    "SENT": "Sent",
+    "SEE_ALL": "See All"
   },
 
   "CONTROLS": {
