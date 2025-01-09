@@ -1,4 +1,15 @@
 {
+  "MAIN": {
+    "TITLE": "P2P Community Market",
+    "CREATE_ORDER": "Create Order",
+    "NEED_HELP": "If you have questions about P2P market",
+    "NEED_HELP_ACTION": "Need Help",
+    "MY_ORDERS": "My Orders",
+    "NO_ORDERS_FOUND": "Your orders will apear here",
+    "BUY": "Buy",
+    "SELL": "Sell"
+  },
+
   "ORDERS_LIST": {
     "BUYING": "Buying",
     "BUYING_ASSET": "Buying Asset",
@@ -21,6 +32,7 @@
 
   "CREATE_AD": "Create Ad",
   "CONFIRM": "Confirm",
+
   "ORDER_CONFIRM": {
     "YOU_SELL": "You Sell",
     "YOU_BUY": "You Buy",
@@ -36,7 +48,10 @@
     "SUCCESS": "Generated!",
     "ERROR": "Error, can't generate"
   },
+
   "ORDER": {
+    "TITLE": "Order",
+    "CANCEL": "Cancel",
     "USERNAME": "Username",
     "TOTAL_TRADES": "Total trades",
     "COMMISSION": "Commission",
@@ -52,19 +67,35 @@
     "GIVEN_ASSET": "Given Asset",
     "PURCHASE_AMOUNT": "Purchase Amount",
     "GIVEN_AMOUNT": "Given Amount",
+    "TYPE": "Type",
+    "DATE": "Date",
+    "TIME": "Time",
+    "UNLOCK": "Unlock",
     "EXECUTE": {
       "LOADING": "Order processing...",
       "SUCCESS": "Transaction sent successfully",
       "ERROR": "Transaction failed. Please try again",
       "NO_WALLET_ERROR": "To work with orders, <0>create</0> or <1>import</1> a wallet"
+    },
+    "STATUS": {
+      "DONE": "Done",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired",
+      "EXECUTING": "Executing",
+      "CANCELING": "Canceling"
     }
   },
+
   "POPUP": {
     "CANCEL_MESSAGE": "Are you sure want to cancel order?",
     "CONFIRM": "Confirm"
   },
+
   "TYPE": {
     "BUY": "Buy",
     "SELL": "Sell"
-  }
+  },
+
+  "ACTIVE": "Active",
+  "HISTORY": "History"
 }

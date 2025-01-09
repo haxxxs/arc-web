@@ -3,6 +3,8 @@ import type { MyOrder } from "../types";
 
 import React, { useMemo } from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { CopyIcon } from "@/assets/icons/copy";
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
@@ -21,6 +23,7 @@ interface OrderCardProps {
 }
 
 export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy }) => {
+  const { t } = useTranslation("market");
   const { time, timerData } = useOrderCancelCountdown(order.remainingTime);
 
   const onOrderCancel: MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -38,7 +41,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="flex grow items-center justify-between">
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
-            <div>Order</div>
+            <div>{t("ORDER.TITLE")}</div>
             <div className="text-text w-auto text-nowrap">{`#${partialUUID}`}</div>
             <div role="presentation" onClick={() => onUUIDCopy(order.uuid)}>
               <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
@@ -70,16 +73,21 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           />
         </div>
       </div>
+
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 last:mb-0 last:border-b-0 last:pb-0 dark:border-white/5">
         <div className="flex w-full flex-col gap-1 text-base">
-          <OrderInfo label="Type" value={<span className="capitalize">{order.type}</span>} />
-          <OrderInfo label="Date" value={order.date} />
-          {order.status !== OrderStatus.ACTIVE && <OrderInfo label="Time" value={order.time} />}
+          <OrderInfo
+            label={t("ORDER.TYPE")}
+            value={<span className="capitalize">{t(`MAIN.${order.type.toUpperCase()}`)}</span>}
+          />
+          <OrderInfo label={t("ORDER.DATE")} value={order.date} />
+          {order.status !== OrderStatus.ACTIVE && <OrderInfo label={t("ORDER.TIME")} value={order.time} />}
         </div>
       </div>
+
       {time > 0 && (
         <div className="px-3 pb-0 text-base">
-          <OrderInfo label="Unlock" value={`${timerData[0]} m ${timerData[1]} s`} />
+          <OrderInfo label={t("ORDER.UNLOCK")} value={`${timerData[0]} m ${timerData[1]} s`} />
         </div>
       )}
     </Box>
