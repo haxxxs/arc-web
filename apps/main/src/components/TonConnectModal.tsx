@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from "@arc/i18n";
 import { trimAddress, useTonWallet } from "@arc/sdk";
 import { Drawer } from "@arc/ui/drawer";
 import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
@@ -24,6 +25,7 @@ export const TonConnectModal = ({
   onAccountClick: () => void;
   onClose: (replyItems?: ConnectItemReply[], manifest?: DAppManifest) => void;
 }) => {
+  const { t } = useTranslation("wallet");
   const { data: manifest, isLoading, isError } = useManifest(params);
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -73,18 +75,33 @@ export const TonConnectModal = ({
           </div>
 
           <div className="text-title-2 text-text mt-4">
-            Connect to{" "}
-            {manifest?.name ? (
-              <span className="text-accent">{manifest.name}</span>
-            ) : (
-              <Skeleton className="-mb-1.5 mr-1 inline-block h-6 w-24" />
-            )}
-            ?
+            <Trans
+              components={{
+                name: manifest?.name ? (
+                  <span className="text-accent">{manifest.name}</span>
+                ) : (
+                  <Skeleton className="-mb-1.5 mr-1 inline-block h-6 w-24" />
+                ),
+              }}
+              i18nKey="TONCONNECT.CONNECT_TO"
+              ns="wallet"
+              values={{ appName: manifest?.name }}
+            />
           </div>
 
           <div className="text-text mt-2 text-center text-base">
-            {manifest?.name ? <span>{manifest.name}</span> : <Skeleton className="-mb-1 mr-1 inline-block h-5 w-24" />}{" "}
-            is requesting access <br /> to your wallet address:
+            <Trans
+              components={{
+                name: manifest?.name ? (
+                  <span className="text-accent">{manifest.name}</span>
+                ) : (
+                  <Skeleton className="-mb-1 mr-1 inline-block h-5 w-24" />
+                ),
+              }}
+              i18nKey="TONCONNECT.APP_REQUESTING"
+              ns="wallet"
+              values={{ appName: manifest?.name }}
+            />
           </div>
 
           <div className="mt-5 w-full">
@@ -99,9 +116,9 @@ export const TonConnectModal = ({
 
           <div className="text-subhead text-text-secondary mt-auto text-center">
             {isError ? (
-              <span className="text-negative">Can&apos;t fetch app manifest</span>
+              <span className="text-negative">{t("TONCONNECT.MANIFEST_ERROR")}</span>
             ) : (
-              "Be sure to check the service address before  connecting the wallet"
+              t("TONCONNECT.WARNING")
             )}
           </div>
 
@@ -112,7 +129,7 @@ export const TonConnectModal = ({
               type="button"
               onClick={handleConnectClick}
             >
-              {isLoading ? <Loader /> : "Connect"}
+              {isLoading ? <Loader /> : t("TONCONNECT.CONNECT")}
             </button>
           )}
         </div>

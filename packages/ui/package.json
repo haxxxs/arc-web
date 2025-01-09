@@ -43,6 +43,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@arc/i18n": "workspace:*",
     "@radix-ui/colors": "^3.0.0",
     "@storybook/addon-a11y": "^8.2.9",
     "@storybook/addon-essentials": "^8.2.9",

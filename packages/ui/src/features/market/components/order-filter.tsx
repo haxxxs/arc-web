@@ -1,7 +1,7 @@
 import React from "react";
 
 import { ArrowDropdownIcon } from "@/assets/icons/arrow-dropdown";
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { cn } from "@/utils/cn";
 
 interface OrderFilterProps {
@@ -27,6 +27,7 @@ export const OrderFilter: React.FC<OrderFilterProps> = ({
     if (disabled) {
       return;
     }
+
     if (onClick) {
       onClick();
     }

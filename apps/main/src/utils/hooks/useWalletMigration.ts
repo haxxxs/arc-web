@@ -2,6 +2,7 @@ import { useCallback } from "react";
 
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallets } from "@arc/sdk";
 
 import { isWalletMigrationFinishedAtom } from "@/atoms/user";
@@ -28,6 +29,7 @@ export const MigrationResults = {
 export type MigrationResult = (typeof MigrationResults)[keyof typeof MigrationResults];
 
 export const useWalletMigration = () => {
+  const { t } = useTranslation("wallet");
   const isWalletMigrationFinished = useAtomValue(isWalletMigrationFinishedAtom);
   const setIsWalletMigrationFinished = useSetAtom(isWalletMigrationFinishedAtom);
 
@@ -55,7 +57,7 @@ export const useWalletMigration = () => {
           publicKey: oldWallet.publicKey,
           address: oldWallet.address,
           walletVersion: "V4",
-          walletName: "Wallet from V1",
+          walletName: t("WALLET_FROM_V1"),
         });
 
         return MigrationResults.SUCCESS;

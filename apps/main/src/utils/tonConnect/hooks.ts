@@ -5,6 +5,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Address } from "@ton/core";
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet, useTonWallets } from "@arc/sdk";
 
 import { allConnectionsAtom, connectionsAtom, lastEventIdAtom, transactionsQueueAtom } from "@/atoms/tonConnect";
@@ -44,6 +45,7 @@ export interface AppConnectionProps {
 }
 
 export const useConnectionResponseMutation = () => {
+  const { t } = useTranslation("wallet");
   const activeAccount = useTonWallet();
   const setConnections = useSetAtom(connectionsAtom);
 
@@ -75,7 +77,7 @@ export const useConnectionResponseMutation = () => {
           ],
         }));
 
-        toast.success("Successfully connected");
+        toast.success(t("TONCONNECT.SUCCESSFULLY_CONNECTED"));
       } else {
         await sendEventToBridge({
           response: connectRejectResponse(),
@@ -83,7 +85,7 @@ export const useConnectionResponseMutation = () => {
           clientSessionId: params.clientSessionId,
         });
 
-        toast.error("Connection cancelled");
+        toast.error(t("TONCONNECT.CONNECTION_CANCELLED"));
       }
 
       return undefined;
@@ -118,6 +120,7 @@ export const useSendResponseMutation = () =>
   });
 
 export const useTonConnectConnectionsListener = () => {
+  const { t } = useTranslation("wallet");
   const activeWallet = useTonWallet();
   const { selectWallet, list } = useTonWallets();
   const [connections, setConnections] = useAtom(connectionsAtom);
@@ -159,7 +162,7 @@ export const useTonConnectConnectionsListener = () => {
 
         // TODO: SUPPORT TONCONNECT TESTNET
         if (value.payload.network !== "-239") {
-          toast.error("TON Connect is not supported on testnet at his moment");
+          toast.error(t("TONCONNECT.TESTNET_WARNING"));
           return;
         }
 
@@ -170,14 +173,14 @@ export const useTonConnectConnectionsListener = () => {
         );
 
         if (!walletEntry) {
-          toast.error("Requested wallet not found");
+          toast.error(t("TONCONNECT.WALLET_NOT_FOUND"));
           return;
         }
 
         const requestedWalletAddress = walletEntry[0];
 
         if (!isValidAddress(requestedWalletAddress)) {
-          toast.error("Requested wallet address is not valid");
+          toast.error(t("TONCONNECT.WALLET_ADDRESS_NOT_VALID"));
           return;
         }
 
@@ -186,7 +189,7 @@ export const useTonConnectConnectionsListener = () => {
         );
 
         if (!requestedWallet) {
-          toast.error("Requested wallet not found");
+          toast.error(t("TONCONNECT.WALLET_NOT_FOUND"));
           return;
         }
 
@@ -205,7 +208,7 @@ export const useTonConnectConnectionsListener = () => {
         clientSessionId: message.connection.clientSessionId,
       });
     },
-    [activeWallet, connections, setConnections, setTonconnectTxQueue, list, selectWallet, allConnections],
+    [activeWallet, connections, setConnections, setTonconnectTxQueue, list, t, selectWallet, allConnections],
   );
 
   useEffect(() => {
@@ -218,8 +221,10 @@ export const useTonConnectConnectionsListener = () => {
   }, [activeWallet, allConnections, handleMessage, lastEventId]);
 };
 
-export const useManifest = (params: ConnectRequest | null) =>
-  useQuery({
+export const useManifest = (params: ConnectRequest | null) => {
+  const { t } = useTranslation("wallet");
+
+  return useQuery({
     queryKey: ["dapp-manifest", params],
 
     queryFn: async () => {
@@ -235,7 +240,7 @@ export const useManifest = (params: ConnectRequest | null) =>
           typeof manifest.iconUrl === "string";
 
         if (!isValid) {
-          throw new Error("Manifest is not valid");
+          throw new Error(t("TONCONNECT.MANIFEST_NOT_VALID"));
         }
 
         return manifest;
@@ -249,6 +254,7 @@ export const useManifest = (params: ConnectRequest | null) =>
     },
     enabled: params !== null,
   });
+};
 
 export const useConnectTonConnectAppMutation = () => {
   const activeWallet = useTonWallet();

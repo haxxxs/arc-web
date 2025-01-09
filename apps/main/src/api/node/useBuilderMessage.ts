@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
@@ -31,6 +32,7 @@ export interface BuildMessageResponse {
 export const useBuildMessage = ({ toAddress, amount, message, enabled = true }: Options) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
+  const { t } = useTranslation();
 
   return useQuery({
     queryKey: ["buildMessage", toAddress, amount, message],
@@ -55,7 +57,7 @@ export const useBuildMessage = ({ toAddress, amount, message, enabled = true }: 
         return response.data;
       } catch (err) {
         console.error(err);
-        toast.error("We couldn't generate the transaction. Please try again.", { id: "error-build-message" });
+        toast.error(t("ERRORS.CANT_GENERATE_TRANSACTION"), { id: "error-build-message" });
 
         return null;
       }

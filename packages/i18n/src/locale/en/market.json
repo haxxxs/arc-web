@@ -1,0 +1,101 @@
+{
+  "MAIN": {
+    "TITLE": "P2P Community Market",
+    "CREATE_ORDER": "Create Order",
+    "NEED_HELP": "If you have questions about P2P market",
+    "NEED_HELP_ACTION": "Need Help",
+    "MY_ORDERS": "My Orders",
+    "NO_ORDERS_FOUND": "Your orders will apear here",
+    "BUY": "Buy",
+    "SELL": "Sell"
+  },
+
+  "ORDERS_LIST": {
+    "BUYING": "Buying",
+    "BUYING_ASSET": "Buying Asset",
+    "GIVEN_ASSET": "Given Asset",
+    "BUY": "Buy",
+    "SELLER": "Seller",
+    "STATS": "Stats",
+    "SELLING": "Selling",
+    "SELLING_ASSET": "Selling Asset",
+    "RECEIVING_ASSET": "Receiving Asset",
+    "BUYER": "Buyer",
+    "SELL": "Sell",
+    "ALL": "All",
+    "AMOUNT": "Amount",
+    "STATS_VALUE": "{{total}} trades",
+    "CLEAR_FILTER": "Clear Filter",
+    "NO_ORDERS_FOUND": "No orders found",
+    "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders"
+  },
+
+  "CREATE_AD": "Create Ad",
+  "CONFIRM": "Confirm",
+
+  "ORDER_CONFIRM": {
+    "YOU_SELL": "You Sell",
+    "YOU_BUY": "You Buy",
+    "YOU_GIVE": "You Give",
+    "YOU_RECEIVE": "You Receive",
+    "YOU_PAY": "You Pay",
+    "INFO": "Info",
+    "GAS": "Gas",
+    "COMMISSION": "Commission",
+    "LOCK_TIME": "Order Lock Cancel Time",
+    "MINUTES_SHORT": "{{minutes}} min",
+    "LOADING": "Generating...",
+    "SUCCESS": "Generated!",
+    "ERROR": "Error, can't generate"
+  },
+
+  "ORDER": {
+    "TITLE": "Order",
+    "CANCEL": "Cancel",
+    "USERNAME": "Username",
+    "TOTAL_TRADES": "Total trades",
+    "COMMISSION": "Commission",
+    "GAS": "Gas",
+    "CREATE": "Create an Order",
+    "WANT_TO": "I want to",
+    "YOUR_BALANCE": "Your Balance",
+    "SELL_ASSET": "Sell Asset",
+    "RECEIVE_ASSET": "Receive Asset",
+    "SELL_AMOUNT": "Sell Amount",
+    "RECEIVE_AMOUNT": "Receive Amount",
+    "BUY_ASSET": "Buy Asset",
+    "GIVEN_ASSET": "Given Asset",
+    "PURCHASE_AMOUNT": "Purchase Amount",
+    "GIVEN_AMOUNT": "Given Amount",
+    "TYPE": "Type",
+    "DATE": "Date",
+    "TIME": "Time",
+    "UNLOCK": "Unlock",
+    "EXECUTE": {
+      "LOADING": "Order processing...",
+      "SUCCESS": "Transaction sent successfully",
+      "ERROR": "Transaction failed. Please try again",
+      "NO_WALLET_ERROR": "To work with orders, <0>create</0> or <1>import</1> a wallet"
+    },
+    "STATUS": {
+      "DONE": "Done",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired",
+      "EXECUTING": "Executing",
+      "CANCELING": "Canceling"
+    }
+  },
+
+  "POPUP": {
+    "CANCEL_MESSAGE": "Are you sure want to cancel order?",
+    "CONFIRM": "Confirm"
+  },
+
+  "TYPE": {
+    "BUY": "Buy",
+    "SELL": "Sell"
+  },
+
+  "ACTIVE": "Active",
+  "HISTORY": "History"
+}

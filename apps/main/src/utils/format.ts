@@ -17,10 +17,12 @@ export const formatDate = (
     minute: "2-digit",
   };
 
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: "auto" });
+
   if (isToday) {
-    return detailed ? `Today, ${date.toLocaleTimeString(lang, options)}` : "Today";
+    return detailed ? `${rtf.format(0, "day")}, ${date.toLocaleTimeString(lang, options)}` : rtf.format(0, "day");
   } else if (isYesterday) {
-    return detailed ? `Yesterday, ${date.toLocaleTimeString(lang, options)}` : "Yesterday";
+    return detailed ? `${rtf.format(-1, "day")}, ${date.toLocaleTimeString(lang, options)}` : rtf.format(-1, "day");
   } else {
     return detailed
       ? `${date.toLocaleDateString(lang, { day: "numeric", month: "long", ...customOptions })}, ${date.toLocaleTimeString(lang, options)}`

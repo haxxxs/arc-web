@@ -1,7 +1,16 @@
 import { useMemo } from "react";
-import { useTranslation } from "react-i18next";
 
-import { formatCurrency, formatDate, formatFromNano, formatTime, formatTokenValue, formatToNano, formatRelativeTime } from "@/utils/format";
+import { useTranslation } from "@arc/i18n";
+
+import {
+  formatCurrency,
+  formatDate,
+  formatFromNano,
+  formatRelativeTime,
+  formatTime,
+  formatTokenValue,
+  formatToNano,
+} from "@/utils/format";
 
 export const useFormatter = () => {
   const { i18n } = useTranslation();

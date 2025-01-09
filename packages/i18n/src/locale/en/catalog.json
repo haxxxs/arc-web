@@ -1,0 +1,54 @@
+{
+  "ERRORS": {
+    "CANT_GENERATE_VOTE_TRANSACTION": "Unable to generate vote transaction. Please try again later"
+  },
+
+  "FILTER": {
+    "TITLE": "Filter settings",
+    "SORT_BY_NAME": "Sort by name",
+    "SORT_BY_RATING": "Sort by rating",
+    "SORT_BY_NEWEST": "Sort by newest",
+    "CLEAR_FILTER": "Clear filter",
+    "COMING_SOON": "This filter is coming soon. Stay tuned for updates!",
+    "ON": "ON",
+    "OFF": "OFF"
+  },
+
+  "VOTE": {
+    "VOTES_AMOUNT": "{{votes}} Votes for Project",
+    "PROJECT": "Project",
+    "CATEGORY": "Category",
+    "NUMBER_OF_VOTES": "Number of Votes",
+    "AMOUNT": "Amount",
+    "GAS": "Gas",
+
+    "VOTE_FOR_PROJECT": "Vote for Project",
+    "VOTE_FOR_PROJECT_DESCRIPTION": "Vote for your favorite projects and promote them in our internal ranking. Votes act as donations for the project team 💸",
+    "SETUP_VOTE": "Vote for your favorite projects and <0/> promote them in our internal ranking. Votes <1/> act as donations for the project team 💸<2/><3/>You want to vote for the <4>{{appTitle}}</4> project.",
+
+    "CATEGORIES_COMING_SOON": "Categories coming soon"
+  },
+
+  "MAIN": {
+    "ALL": "All",
+    "TOP_RATED": "Top Rated",
+    "SEARCH": "Search",
+    "CATEGORIES": "Categories",
+    "TOP": "Top"
+  },
+
+  "DETAIL": {
+    "DESCRIPTION": "Description",
+    "PROJECT_RESOURCES": "Project Resources",
+    "OVERALL_VOTES": "Overall Votes",
+    "HIGH_QUALITY_GAMEPLAY": "High-quality gameplay",
+    "BEAUTIFUL_PERSONAGES": "Beautiful personages",
+    "LARGE_NUMBER_OF_LEVELS": "Large number of levels",
+    "START_A_NEW_RATING": "Start a new rating...",
+    "PLAY": "Play",
+    "VOTE": "Vote",
+    "MORE": "More",
+    "HIDE": "Hide",
+    "RATINGS": "Ratings"
+  }
+}

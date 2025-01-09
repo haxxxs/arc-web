@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 
 import { useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallets } from "@arc/sdk";
 import { CopyIcon } from "@arc/ui/icons/copy";
 import { FingerScanIcon } from "@arc/ui/icons/finger-scan";
@@ -17,6 +18,7 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { sleep } from "@/utils/sleep";
 
 export const WalletSafety: React.FC = () => {
+  const { t } = useTranslation("wallet");
   const { updatePin } = useTonWallets();
   const setShowMenu = useSetAtom(showMenuAtom);
   const [showMnemonic, setShowMnemonic] = useState(false);
@@ -32,7 +34,7 @@ export const WalletSafety: React.FC = () => {
   const handleChangePincode = async () => {
     const oldPin = await promptPincode("change");
     if (!oldPin) {
-      toast.error("Operation is cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -40,13 +42,13 @@ export const WalletSafety: React.FC = () => {
 
     const newPin = await promptPincode("set");
     if (!newPin) {
-      toast.error("Operation is cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
     updatePin(oldPin, newPin);
 
-    toast.success("PIN code is changed");
+    toast.success(t("SETTINGS.PIN_CHANGED"));
   };
 
   const handleShowMnemonic = async () => {
@@ -58,7 +60,7 @@ export const WalletSafety: React.FC = () => {
     const mnemonicArray = await promptPincode("decode");
 
     if (!mnemonicArray) {
-      toast.error("Operation is cancelled");
+      toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
@@ -68,19 +70,19 @@ export const WalletSafety: React.FC = () => {
 
   const handleCopy = () => {
     navigator.clipboard.writeText(mnemonic.join(" "));
-    toast("Copied to clipboard");
+    toast(t("UI.SUCCESSFULLY_COPIED"));
   };
 
   const handleComingFeatureClick = () => {
-    toast("Feature will be available soon", {
+    toast(t("ERRORS.COMING_SOON"), {
       icon: <Lock1Icon className="fill-accent h-5 w-5" />,
     });
   };
 
   if (showMnemonic) {
     return (
-      <ShowMainButton title="Back" onClick={() => setShowMnemonic(false)}>
-        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Your Secret Key</h1>
+      <ShowMainButton title={t("UI.BACK")} onClick={() => setShowMnemonic(false)}>
+        <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">{t("IMPORT.YOUR_SECRET_KEY")}</h1>
 
         <div className="bg-background-secondary mb-5 flex h-[408px] flex-col flex-wrap gap-2 gap-x-12 rounded-2xl px-8 py-4">
           {mnemonic.map((word, idx) => (
@@ -97,7 +99,7 @@ export const WalletSafety: React.FC = () => {
           onClick={handleCopy}
         >
           <CopyIcon className="stroke-accent h-6 w-6 fill-none stroke-1" />
-          <span className="whitespace-nowrap">Copy to clipboard</span>
+          <span className="whitespace-nowrap">{t("IMPORT.COPY_TO_CLIPBOARD")}</span>
         </button>
       </ShowMainButton>
     );
@@ -105,31 +107,29 @@ export const WalletSafety: React.FC = () => {
 
   return (
     <>
-      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">Wallet Safety</h1>
+      <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">{t("SETTINGS.WALLET_SAFETY")}</h1>
 
       <List withGap>
         <ListItem
           leftIcon={<Lock1Icon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Change the PIN Code</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.CHANGE_PIN_CODE")}</div>}
           onClick={handleChangePincode}
         />
         <ListItem
           leftIcon={<KeyIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">View the Secret Key</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.VIEW_SECRET_KEY")}</div>}
           onClick={handleShowMnemonic}
         />
         <ListItem
           className="opacity-50"
           leftIcon={<FingerScanIcon className="stroke-accent h-6 w-6 fill-none" />}
-          leftTopText={<div className="text-text text-base">Biometric Data</div>}
-          rightTopText={<div className="text-accent text-base">OFF</div>}
+          leftTopText={<div className="text-text text-base">{t("SETTINGS.BIO_DATA")}</div>}
+          rightTopText={<div className="text-accent text-base">{t("SETTINGS.OFF")}</div>}
           onClick={handleComingFeatureClick}
         />
       </List>
 
-      <div className="text-caption-1 text-text-secondary mt-2 flex px-5">
-        Verification of biometric data can always be replaced by entering a PIN code
-      </div>
+      <div className="text-caption-1 text-text-secondary mt-2 flex px-5">{t("SETTINGS.BIOMETRIC_WARNING")}</div>
 
       {PincodeModalComponent}
     </>

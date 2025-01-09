@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai/react";
+import { Trans, useTranslation } from "node_modules/@arc/i18n/src";
 
 import { CoinIcon } from "@arc/ui/icons/coin";
 import { GameboyIcon } from "@arc/ui/icons/gameboy";
@@ -16,6 +17,7 @@ import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute } from "@/constants/routes";
 
 export const Welcome = () => {
+  const { t } = useTranslation("wallet");
   const showMenu = useSetAtom(showMenuAtom);
 
   const navigate = useNavigate();
@@ -33,39 +35,39 @@ export const Welcome = () => {
 
   return (
     <ShowMainButton
-      title="Next"
+      title={t("UI.NEXT")}
       onClick={() => {
         setOnboardingCompleted(true);
         navigate(AppRoute.catalog);
       }}
     >
       <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">
-        Welcome to <span className="text-accent">Architec.TON</span>
+        <Trans components={[<span key="0" className="text-accent" />]} i18nKey="WELCOME.TITLE" ns="wallet" />
       </h1>
 
       <List withGap>
         <ListItem
           className="px-5 py-4"
-          leftBottomText="Our wallet has some of the lowest transaction levels on the TON blockchain network in the world. We are working to make sure that you pay even less."
+          leftBottomText={t("WELCOME.FEES_DESCRIPTION")}
           leftIcon={<CoinIcon className="stroke-accent h-6 w-6" />}
           leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">Low transaction fees</div>}
+          leftTopText={<div className="mt-0.5">{t("WELCOME.FEES_TITLE")}</div>}
         />
 
         <ListItem
           className="px-5 py-4"
-          leftBottomText="Massive support for tokens of a large number of game projects created on the basis of the TON blockchain. Tokenization of everyday products."
+          leftBottomText={t("WELCOME.GAMES_DESCRIPTION")}
           leftIcon={<GameboyIcon className="stroke-accent h-6 w-6" />}
           leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">Combining game projects</div>}
+          leftTopText={<div className="mt-0.5">{t("WELCOME.GAMES_TITLE")}</div>}
         />
 
         <ListItem
           className="px-5 py-4"
-          leftBottomText="High level of personal data security. Full responsibility for the decentralization of all information."
+          leftBottomText={t("WELCOME.SECURITY_DESCRIPTION")}
           leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6" />}
           leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">Data security level</div>}
+          leftTopText={<div className="mt-0.5">{t("WELCOME.SECURITY_TITLE")}</div>}
         />
       </List>
     </ShowMainButton>

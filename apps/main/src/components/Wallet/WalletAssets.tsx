@@ -1,6 +1,7 @@
 import { memo, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
@@ -98,12 +99,13 @@ interface WalletAssetsProps {
 }
 
 export const WalletAssets = ({ address }: WalletAssetsProps) => {
+  const { t } = useTranslation("wallet");
   const { data: assetsList, isLoading } = useAssetsList(address);
 
   if (isLoading)
     return (
       <div className="mb-6">
-        <h3 className="text-title-1 text-text mb-2 font-medium">Assets</h3>
+        <h3 className="text-title-1 text-text mb-2 font-medium">{t("ASSETS.TITLE")}</h3>
         <List>
           <SkeletonListItem />
           <SkeletonListItem />
@@ -116,9 +118,9 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
 
   return (
     <div className="mb-6">
-      <h3 className="text-title-1 text-text mb-2 font-medium">Assets</h3>
+      <h3 className="text-title-1 text-text mb-2 font-medium">{t("ASSETS.TITLE")}</h3>
 
-      {assetsList.length === 0 && <div className="text-text-secondary">No assets</div>}
+      {assetsList.length === 0 && <div className="text-text-secondary">{t("ASSETS.EMPTY")}</div>}
 
       <List className={assetsList.length <= 1 ? "p-0" : undefined}>
         {assetsList.map((asset) => (

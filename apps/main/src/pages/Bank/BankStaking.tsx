@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { useSetAtom } from "jotai/react";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { Staking } from "@arc/ui/features/bank/staking";
@@ -15,6 +16,7 @@ import { TokenAmountInput } from "@/pages/Send/EnterAmount";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankStaking = () => {
+  const { t } = useTranslation("bank");
   const showMenu = useSetAtom(showMenuAtom);
   const { formatTokenValue, formatDate, formatFromNano } = useFormatter();
 
@@ -88,7 +90,7 @@ export const BankStaking = () => {
   return (
     <ShowMainButton
       disabled={isUnstakeMode ? false : !isValidInput}
-      title={isUnstakeMode ? "Unstake" : "Stake"}
+      title={isUnstakeMode ? t("UNSTAKE") : t("STAKE")}
       onClick={() => (isUnstakeMode ? unstake() : stake(BigInt(inputValue)))}
     >
       <Staking

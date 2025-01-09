@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
+import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
@@ -28,12 +29,13 @@ interface SendJettonTransferResponse {
 export const useEstimateFee = (options: Options) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
+  const { t } = useTranslation();
 
   return useQuery({
     queryKey: ["estimateFee", options],
     queryFn: async () => {
       if (!activeWallet) {
-        throw new Error("No active wallet");
+        throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
       }
 
       const response = await nodeAxiosInstance.post<

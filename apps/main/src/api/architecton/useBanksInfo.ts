@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 
 import axiosInstance from "@/api/architecton";
@@ -29,11 +30,13 @@ export interface BanksInfoDTO {
 }
 
 export const useBanksInfo = () => {
+  const { t } = useTranslation();
+
   const authToken = useAtomValue(authTokenAtom);
   const wallet = useTonWallet();
 
   if (!wallet) {
-    throw new Error("Wallet not connected");
+    throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
   }
 
   return useQuery<BanksInfoDTO>({
@@ -45,7 +48,7 @@ export const useBanksInfo = () => {
         return response.data;
       } catch (error) {
         console.error(error);
-        toast.error("Failed to fetch history");
+        toast.error(t("ERRORS.CANT_FETCH"));
 
         return {} as BanksInfoDTO;
       }

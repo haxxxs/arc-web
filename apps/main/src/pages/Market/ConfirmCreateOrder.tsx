@@ -2,11 +2,11 @@ import type { CreateOrderRequestQuery, MarketModeType } from "@/api/market/useMy
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { ConfirmCreateOrderPage } from "@arc/ui/features/market/confirm-create-order-page";
 
 import { useCreateOrderMutation } from "@/api/market/useCreateOrderMutation";
@@ -23,7 +23,7 @@ import { MarketMode } from "./CreateOrder";
 export const ConfirmCreateOrder: React.FC = () => {
   const showMenu = useSetAtom(showMenuAtom);
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation("market");
   const { formatTokenValue } = useFormatter();
   const { fromAsset, toAsset, fromValue, toValue, type: orderMode } = useAtomValue(orderDataAtom);
   const { mutateAsync: confirmOrder } = useCreateOrderMutation();
@@ -32,17 +32,13 @@ export const ConfirmCreateOrder: React.FC = () => {
 
   const [isShowMainButton, setIsShowMainButton] = useState(true);
 
-  const textContents =
-    orderMode === MarketMode.BUY
-      ? { primaryTitle: t("MARKET.ORDER_CONFIRM.YOU_BUY"), secondaryTitle: t("MARKET.ORDER_CONFIRM.YOU_GIVE") }
-      : { primaryTitle: t("MARKET.ORDER_CONFIRM.YOU_SELL"), secondaryTitle: t("MARKET.ORDER_CONFIRM.YOU_RECEIVE") };
-
   useEffect(() => {
     showMenu(false);
 
     return () => {
       showMenu(true);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -72,9 +68,9 @@ export const ConfirmCreateOrder: React.FC = () => {
     const orderPromise = confirmOrder(data);
     toast
       .promise(orderPromise, {
-        loading: t("MARKET.ORDER_CONFIRM.LOADING"),
-        error: t("MARKET.ORDER_CONFIRM.ERROR"),
-        success: t("MARKET.ORDER_CONFIRM.SUCCESS"),
+        loading: t("ORDER_CONFIRM.LOADING"),
+        error: t("ORDER_CONFIRM.ERROR"),
+        success: t("ORDER_CONFIRM.SUCCESS"),
       })
       .then((order) => sendTransaction(order?.rawTxn))
       .finally(() => {
@@ -84,17 +80,14 @@ export const ConfirmCreateOrder: React.FC = () => {
 
   return (
     <>
-      <ShowMainButton hidden={!isShowMainButton} title={t("MARKET.CREATE_AD")} onClick={onConfirmClick}>
+      <ShowMainButton hidden={!isShowMainButton} title={t("CREATE_AD")} onClick={onConfirmClick}>
         <ConfirmCreateOrderPage
-          formatTokenValue={formatTokenValue}
           fromAsset={fromAsset}
-          fromValue={fromValue}
+          fromValue={formatTokenValue(Number(fromValue))}
           orderExpiredTime={ORDER_EXPIRED_TIME}
           orderMode={orderMode}
-          textContents={textContents}
           toAsset={toAsset}
-          toValue={toValue}
-          translate={t}
+          toValue={formatTokenValue(Number(toValue))}
         />
       </ShowMainButton>
       {PincodeModalComponent}

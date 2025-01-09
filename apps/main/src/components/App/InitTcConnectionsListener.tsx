@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { postEvent } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
@@ -15,6 +16,7 @@ import { TonConnectModal } from "../TonConnectModal";
 import { WalletsListModal } from "../Wallet/WalletsListModal";
 
 export const InitTcConnectionsListener = () => {
+  const { t } = useTranslation();
   const [params, setParams] = useAtom(tonConnectParamsAtom);
   const [walletsListIsOpen, setWalletsListIsOpen] = useState(false);
 
@@ -26,10 +28,10 @@ export const InitTcConnectionsListener = () => {
     if (!params) return;
 
     if (!activeWallet) {
-      toast.error("You need to create your wallet first", { duration: 8000 });
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"), { duration: 8000 });
       setParams(null);
     }
-  }, [activeWallet, params, setParams]);
+  }, [t, activeWallet, params, setParams]);
 
   const handleClose = async (replyItems?: ConnectItemReply[], manifest?: DAppManifest) => {
     if (!params) return;

@@ -1,5 +1,7 @@
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { ReceiveSquare2Icon } from "@/assets/icons/receive-square-2";
 import { SendSquare2Icon } from "@/assets/icons/send-square-2";
 import { List } from "@/primitives/list";
@@ -18,27 +20,19 @@ const MarketMode = {
 
 type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
 
-type AssetKey = "sell-asset" | "receive-asset" | "sell-amount" | "receive-amount";
-
-interface AssetLabels {
-  sell: Record<AssetKey, string>;
-  buy: Record<AssetKey, string>;
-}
-
 interface CreateOrderProps {
   assetsModalComponent: React.ReactNode;
   toAssetTokenInput: React.ReactNode;
   fromAssetTokenInput: React.ReactNode;
   orderMode: MarketModeType;
-  orderTypes: { label: string; value: MarketModeType }[];
-  assetLabels: AssetLabels;
+
+  fromAmount: string;
   fromAsset?: CoinDTO;
+  toAmount: string;
   toAsset?: CoinDTO;
   onSelectTab: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
-  translate: (key: string, options?: Record<string, unknown>) => string;
-  formatTokenValue: (value: number | bigint | undefined) => string;
 }
 
 export const CreateOrderPage: React.FC<CreateOrderProps> = ({
@@ -46,26 +40,31 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   toAssetTokenInput,
   fromAssetTokenInput,
   orderMode,
-  orderTypes,
-  assetLabels,
   fromAsset,
   toAsset,
+  fromAmount,
+  toAmount,
   onSelectTab,
   onFromAssetClick,
   onToAssetClick,
-  translate,
-  formatTokenValue,
 }) => {
+  const { t } = useTranslation("market");
+
+  const orderTypes = [
+    { label: t("TYPE.BUY"), value: MarketMode.BUY },
+    { label: t("TYPE.SELL"), value: MarketMode.SELL },
+  ];
+
   if (!fromAsset || !toAsset) {
     return <CreateOrderSkeleton />;
   }
 
   return (
     <>
-      <Section title={translate("MARKET.ORDER.CREATE")}>
+      <Section title={t("ORDER.CREATE")}>
         <List className="p-0">
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.WANT_TO")}</div>
+            <div>{t("ORDER.WANT_TO")}</div>
             <TabGroup
               className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
               items={orderTypes}
@@ -75,13 +74,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             />
           </div>
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
-            <div>{assetLabels[orderMode]["sell-asset"]}</div>
+            <div>{orderMode === MarketMode.SELL ? t("ORDER.SELL_ASSET") : t("ORDER.BUY_ASSET")}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
               {fromAsset?.meta?.symbol}
             </SelectButton>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3">
-            <div>{assetLabels[orderMode]["receive-asset"]}</div>
+            <div>{orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_ASSET") : t("ORDER.GIVEN_ASSET")}</div>
             <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
               {toAsset?.meta?.symbol}
             </SelectButton>
@@ -96,7 +95,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <SendSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
-        title={assetLabels[orderMode]["sell-amount"]}
+        title={orderMode === MarketMode.SELL ? t("ORDER.SELL_AMOUNT") : t("ORDER.PURCHASE_AMOUNT")}
       >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
@@ -109,8 +108,8 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div className="text-text-secondary">{fromAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
-            <div>{(fromAsset?.amount && formatTokenValue(fromAsset?.amount)) || 0}</div>
+            <div>{t("ORDER.YOUR_BALANCE")}</div>
+            <div>{fromAmount}</div>
           </div>
         </List>
       </Section>
@@ -122,7 +121,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
           )
         }
-        title={assetLabels[orderMode]["receive-amount"]}
+        title={orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_AMOUNT") : t("ORDER.GIVEN_AMOUNT")}
       >
         <List>
           <div className="flex grow items-center gap-3 border-b border-black/5 px-4 py-3">
@@ -136,8 +135,8 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div className="text-text-secondary">{toAssetTokenInput}</div>
           </div>
           <div className="flex grow items-center justify-between px-4 py-3 text-base">
-            <div>{translate("MARKET.ORDER.YOUR_BALANCE")}</div>
-            <div>{(toAsset?.amount && formatTokenValue(toAsset?.amount)) || 0}</div>
+            <div>{t("ORDER.YOUR_BALANCE")}</div>
+            <div>{toAmount}</div>
           </div>
         </List>
       </Section>

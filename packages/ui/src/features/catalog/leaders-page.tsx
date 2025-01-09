@@ -1,4 +1,7 @@
+import { useTranslation } from "@arc/i18n";
+
 export const LeadersPage = () => {
-  console.log(1);
-  return <div>Catalog LeadersPage</div>;
+  const { t } = useTranslation();
+
+  return <div>{t("CATALOG.LEADERS_PAGE")}</div>;
 };

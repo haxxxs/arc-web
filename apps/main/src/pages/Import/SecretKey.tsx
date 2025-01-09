@@ -6,6 +6,7 @@ import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { mnemonicNew } from "@ton/crypto";
 import { atom, useAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallets } from "@arc/sdk";
 import { CopyIcon } from "@arc/ui/icons/copy";
 
@@ -17,6 +18,8 @@ import { AppRoute } from "@/constants/routes";
 const mnemonicAtom = atom<string[]>([]);
 
 export const SecretKey = () => {
+  const { t } = useTranslation("wallet");
+
   const haptic = useHapticFeedback();
   const navigate = useNavigate();
 
@@ -43,11 +46,11 @@ export const SecretKey = () => {
       const pin = await promptPincode(list.length > 0 ? "get" : "set");
 
       if (!pin) {
-        throw new Error("Operation cancelled. Please try again when you're ready.");
+        throw new Error(t("ERRORS.OPERATION_CANCELLED"));
       }
 
       if (!mnemonicExists) {
-        throw new Error("We encountered an issue generating your secret key. Please restart the app and try again.");
+        throw new Error(t("ERRORS.ISSUE_WITH_GENERATE"));
       }
 
       addWallet(mnemonic, pin, "V5R1");
@@ -58,26 +61,27 @@ export const SecretKey = () => {
     } catch (err) {
       setHideMainButton(false);
       haptic.notificationOccurred("error");
-      toast.error(
-        err instanceof Error ? err.message : "We couldn't create your wallet at this time. Please try again later.",
-      );
+      toast.error(err instanceof Error ? err.message : t("ERRORS.ISSUE_WITH_GENERATE"));
     }
-  }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, haptic, setMnemonic]);
+  }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, haptic, setMnemonic, t]);
 
   const handleCopy = () => {
     haptic.impactOccurred("light");
     const promise = navigator.clipboard.writeText(mnemonic.join(" "));
 
     toast.promise(promise, {
-      loading: "Copying...",
-      success: "Successfully copied!",
-      error: "Failed to copy",
+      loading: t("UI.COPYING"),
+      success: t("UI.SUCCESSFULLY_COPIED"),
+      error: t("UI.FAILED_TO_COPY"),
     });
   };
 
   return (
-    <ShowMainButton title={hideMainButton ? undefined : "Next"} onClick={hideMainButton ? undefined : handleSubmit}>
-      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">Your secret key</h1>
+    <ShowMainButton
+      title={hideMainButton ? undefined : t("UI.NEXT")}
+      onClick={hideMainButton ? undefined : handleSubmit}
+    >
+      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("IMPORT.YOUR_SECRET_KEY")}</h1>
 
       {/* TODO: skeleton */}
       {!mnemonicExists ? (
@@ -102,7 +106,7 @@ export const SecretKey = () => {
           onClick={handleCopy}
         >
           <CopyIcon className="stroke-accent h-6 w-6 fill-none stroke-1" />
-          <span className="whitespace-nowrap">Copy to clipboard</span>
+          <span className="whitespace-nowrap">{t("IMPORT.COPY_TO_CLIPBOARD")}</span>
         </button>
       )}
 

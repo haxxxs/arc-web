@@ -1,10 +1,12 @@
 import React, { useCallback, useMemo, useState } from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { AddIcon } from "@/assets/icons/add";
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { ArrowUpIcon } from "@/assets/icons/arrow-up";
 import { MessageQuestionIcon } from "@/assets/icons/message-question";
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { Dropdown } from "@/primitives/dropdown";
 import { DropdownItem } from "@/primitives/dropdown-item";
 import { IconButton } from "@/primitives/icon-button";
@@ -31,8 +33,8 @@ interface MainPageProps {
 }
 
 const historyDropdownData = [
-  { key: "active", value: "Active" },
-  { key: "history", value: "History" },
+  { key: "active", value: "ACTIVE" },
+  { key: "history", value: "HISTORY" },
 ];
 
 export const MainPage: React.FC<MainPageProps> = ({
@@ -49,6 +51,8 @@ export const MainPage: React.FC<MainPageProps> = ({
   isPending,
   isWalletConnected,
 }) => {
+  const { t } = useTranslation("market");
+
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [dropdownSelectedKey, setDropdownSelectedKey] = useState<DropdownFilterKeyType>(ordersListType);
 
@@ -76,23 +80,23 @@ export const MainPage: React.FC<MainPageProps> = ({
   return (
     <>
       <section className="flex flex-col gap-3">
-        <h1 className="text-title-1 text-text font-medium">P2P Community Market</h1>
+        <h1 className="text-title-1 text-text font-medium">{t("MAIN.TITLE")}</h1>
         <div className="flex flex-col">
           <Box className="flex w-full items-center justify-around gap-3">
-            <IconButton icon={AddIcon} label="Buy" onClick={onBuyClick} />
-            <IconButton icon={ArrowUpIcon} label="Sell" onClick={onSellClick} />
+            <IconButton icon={AddIcon} label={t("MAIN.BUY")} onClick={onBuyClick} />
+            <IconButton icon={ArrowUpIcon} label={t("MAIN.SELL")} onClick={onSellClick} />
           </Box>
           <List
             className="my-2 w-full"
-            expandText="Create Order"
+            expandText={t("MAIN.CREATE_ORDER")}
             isExpandDisabled={!isWalletConnected}
             onExpand={onOrderCreate}
           >
             <ListItem
-              leftBottomText="If you have questions about P2P market"
+              leftBottomText={t("MAIN.NEED_HELP")}
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
               leftIconClassName="self-start"
-              leftTopText="Need Help"
+              leftTopText={t("MAIN.NEED_HELP_ACTION")}
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               withSeparator
               onClick={onSupportLinkClick}
@@ -102,11 +106,11 @@ export const MainPage: React.FC<MainPageProps> = ({
       </section>
       <section className="mt-4">
         <div className="mb-1.5 flex items-center justify-between">
-          <h2 className="text-title-1 text-text font-medium">My Orders</h2>
+          <h2 className="text-title-1 text-text font-medium">{t("MAIN.MY_ORDERS")}</h2>
           <Dropdown
-            className="right-0 z-10 w-[106px] drop-shadow-xl"
+            className="right-0 z-10 w-32 drop-shadow-xl"
             isOpen={isOpen}
-            placehodler={dropdownSelectedData?.value}
+            placehodler={t(dropdownSelectedData?.value || "")}
             onBlur={closeDropdown}
             onClick={dropdownHandler}
           >
@@ -114,7 +118,7 @@ export const MainPage: React.FC<MainPageProps> = ({
               <DropdownItem
                 key={dropdownData.key}
                 isChecked={dropdownSelectedData?.key === dropdownData.key}
-                label={dropdownData.value}
+                label={t(dropdownData.value)}
                 value={dropdownData.key}
                 onClick={onChange}
               />
@@ -124,9 +128,10 @@ export const MainPage: React.FC<MainPageProps> = ({
 
         {(!orders?.length || isLoading || isPending) && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-            Your orders will apear here
+            {t("MAIN.NO_ORDERS_FOUND")}
           </Box>
         )}
+
         {!!orders?.length &&
           orders.map((order) => (
             <OrderCard key={order.uuid} order={order} onCancel={onOrderCancel} onUUIDCopy={onUUIDCopy} />
