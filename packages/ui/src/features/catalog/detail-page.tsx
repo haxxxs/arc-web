@@ -17,6 +17,7 @@ import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
+import { Edit2Icon } from "@/assets/icons/edit-2";
 
 import AppIcon from "./components/app-icon";
 import { DetailSkeleton } from "./components/detail-skeleton";
@@ -26,6 +27,13 @@ interface Resource {
   title: string;
   icon: string;
   url?: string;
+}
+
+interface Comment {
+  username: string;
+  title: string;
+  text: string;
+  timestamp: string;
 }
 
 interface App {
@@ -41,6 +49,7 @@ interface App {
   gallery: string[];
   resources: Resource[];
   url: string;
+  comments?: Comment[];
 }
 
 interface DetailPageProps {
@@ -51,6 +60,7 @@ interface DetailPageProps {
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
   onTakeParticipationClick: () => void;
+  onNewCommentClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -67,6 +77,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onDisabledRatingCategoryClick,
   onVoteClick,
   onTakeParticipationClick,
+  onNewCommentClick,
 }) => {
   const [isTextHidden, setTextHidden] = useState(false);
 
@@ -171,7 +182,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
       {data.description && (
         <div className="mt-6">
-          <h2 className="text-title-2 text-text font-medium">Description</h2>
+          <h2 className="text-title-1 text-text font-medium">Description</h2>
           <div className="bg-background-secondary text-text relative mt-4 rounded-2xl p-4">
             <p
               className={cn("relative line-clamp-5 overflow-hidden text-ellipsis whitespace-pre-wrap transition-all", {
@@ -193,6 +204,49 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           </div>
         </div>
       )}
+      {/* TODO:Как появится бек сделать проверку на наличие комментов  */}
+      <div className="mt-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-title-1 text-text font-medium">Comments</h2>
+          <a className="text-accent font-medium" href="#">
+            See All
+          </a>
+        </div>
+        <div className="mt-4">
+          {[
+            {
+              username: "Username23222",
+              title: "Здесь заголовок отзыва, не знаю, 64 символа максимум например",
+              text: "Здесь сам отзыв, сколько там говорили, вроде как 140 символов максимальное ограничение, и звёзды ещё",
+              timestamp: "4 year ago"
+            },
+          ].map((comment, index) => (
+            <div key={index} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+                  <span className="text-white text-sm">{comment.username.charAt(0)}</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-headline font-medium">{comment.username}</span>
+                    <span className="text-text-secondary">{comment.timestamp}</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-text font-medium mb-2">{comment.title}</h3>
+              <p className="text-text">{comment.text}</p>
+            </div>
+          ))}
+          <button
+            className="text-headline bg-background-secondary text-accent flex w-full items-center justify-center gap-2 rounded-2xl py-3 font-medium mt-4"
+            type="button"
+            onClick={onNewCommentClick}
+          >
+            <Edit2Icon className="stroke-accent" />
+            New Comment
+          </button>
+        </div>
+      </div>
 
       <div>
         <h2 className="text-title-2 text-text mt-5 font-medium">Ratings</h2>
