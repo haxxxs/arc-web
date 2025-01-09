@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { AddCircleIcon } from "@/assets/icons/add-circle";
 import { CoinIcon } from "@/assets/icons/coin";
 import { CrownIcon } from "@/assets/icons/crown";
@@ -66,6 +68,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onDisabledRatingCategoryClick,
   onVoteClick,
 }) => {
+  const { t } = useTranslation("catalog");
   const [isTextHidden, setTextHidden] = useState(false);
 
   useEffect(() => {
@@ -115,7 +118,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 type="button"
                 onClick={() => data.url && onResourceClick(data.url)}
               >
-                <p className="text-headline font-medium text-white">Play</p>
+                <p className="text-headline font-medium text-white">{t("DETAIL.PLAY")}</p>
               </button>
 
               <button
@@ -124,7 +127,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 onClick={onVoteClick}
               >
                 <LogoOutlineIcon className="stroke-accent h-4 w-4" />
-                <p className="text-headline text-accent ml-1 font-medium">Vote</p>
+                <p className="text-headline text-accent ml-1 font-medium">{t("DETAIL.VOTE")}</p>
               </button>
             </div>
           </div>
@@ -152,7 +155,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
       {data.description && (
         <div className="mt-6">
-          <h2 className="text-title-2 text-text font-medium">Description</h2>
+          <h2 className="text-title-2 text-text font-medium">{t("DETAIL.DESCRIPTION")}</h2>
           <div className="bg-background-secondary text-text relative mt-4 rounded-2xl p-4">
             <p
               className={cn("relative line-clamp-5 overflow-hidden text-ellipsis whitespace-pre-wrap transition-all", {
@@ -168,7 +171,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 type="button"
                 onClick={() => setTextHidden((prev) => !prev)}
               >
-                {isTextHidden ? "More" : "Hide"}
+                {isTextHidden ? t("DETAIL.MORE") : t("DETAIL.HIDE")}
               </button>
             )}
           </div>
@@ -176,38 +179,38 @@ export const DetailPage: React.FC<DetailPageProps> = ({
       )}
 
       <div>
-        <h2 className="text-title-2 text-text mt-5 font-medium">Ratings</h2>
+        <h2 className="text-title-2 text-text mt-5 font-medium">{t("DETAIL.RATINGS")}</h2>
         <List className="mb-4 mt-2" withGap>
           <ListItem
             leftIcon={<CrownIcon className="fill-accent h-4 w-4" />}
-            leftTopText={<p className="text-text text-base">Overall Votes</p>}
+            leftTopText={<p className="text-text text-base">{t("DETAIL.OVERALL_VOTES")}</p>}
             rightTopText={<p className="text-text min-w-6 text-center text-base">{data.ratings.numberOfVotes}</p>}
           />
           <ListItem
             className="opacity-25"
             leftIcon={<CupIcon className="fill-accent h-4 w-4" />}
-            leftTopText={<p className="text-text text-base">High-quality gameplay</p>}
+            leftTopText={<p className="text-text text-base">{t("DETAIL.HIGH_QUALITY_GAMEPLAY")}</p>}
             rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
             onClick={onDisabledRatingCategoryClick}
           />
           <ListItem
             className="opacity-25"
             leftIcon={<GhostIcon className="fill-accent h-4 w-4" />}
-            leftTopText={<p className="text-text text-base">Beautiful personages</p>}
+            leftTopText={<p className="text-text text-base">{t("DETAIL.BEAUTIFUL_PERSONAGES")}</p>}
             rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
             onClick={onDisabledRatingCategoryClick}
           />
           <ListItem
             className="opacity-25"
             leftIcon={<PetIcon className="fill-accent h-4 w-4" />}
-            leftTopText={<p className="text-text text-base">Large number of levels</p>}
+            leftTopText={<p className="text-text text-base">{t("DETAIL.LARGE_NUMBER_OF_LEVELS")}</p>}
             rightIcon={<Lock1Icon className="fill-text h-6 w-6" />}
             onClick={onDisabledRatingCategoryClick}
           />
           <ListItem
             className="opacity-25"
             leftIcon={<LogoFillIcon className="fill-accent h-4 w-4" />}
-            leftTopText={<p className="text-text text-base">Start a new rating...</p>}
+            leftTopText={<p className="text-text text-base">{t("DETAIL.START_A_NEW_RATING")}</p>}
             rightIcon={<AddCircleIcon className="fill-accent h-6 w-6" />}
             onClick={onDisabledRatingCategoryClick}
           />
@@ -216,7 +219,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
       {data.resources.length > 0 && (
         <div>
-          <h2 className="text-title-2 text-text mt-5 font-medium">Project Resources</h2>
+          <h2 className="text-title-2 text-text mt-5 font-medium">{t("DETAIL.PROJECT_RESOURCES")}</h2>
           <List className="mb-4 mt-2" withGap>
             {data.resources.map((item) => (
               <ListItem
