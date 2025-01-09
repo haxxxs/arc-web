@@ -24,7 +24,7 @@ export type CreateOrderAsset = {
 
 interface CoinMetaDTO {
   name: string;
-  description: string;
+  description?: string;
   address?: string;
   url?: string;
   image?: string;
@@ -34,10 +34,10 @@ interface CoinMetaDTO {
 }
 
 export interface CoinDTO {
-  type: string;
+  type?: string;
   amount: number;
   usdPrice: number;
-  changePrice: number;
+  changePrice?: number;
   meta?: CoinMetaDTO;
 }
 
