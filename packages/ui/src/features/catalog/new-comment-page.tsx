@@ -1,6 +1,6 @@
 /* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-import { type ForwardRefRenderFunction, useState, useMemo, useRef, useImperativeHandle, forwardRef } from "react";
+import { useMemo, useRef } from "react";
 
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
 import { Warning2Icon } from "@/assets/icons/warning-2";
@@ -9,62 +9,65 @@ import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
 import AppIcon from "./components/app-icon";
-import { DetailSkeleton } from "./components/detail-skeleton";
+import { NewCommentSkeleton } from "./components/new-comment-skeleton";
+import { useTranslation } from "@arc/i18n";
 
 export interface NewCommentPageProps {
   appTitle?: string;
   appSubtitle?: string;
   appIcon?: string | null;
   appPartner?: boolean;
-  isOpen: boolean;
+  pageTitle?: string;
   isLoading: boolean;
   isError: boolean;
-}
-
-export interface NewCommentPageHandle {
-  getCommentData: () => { title: string; comment: string };
+  comment: string;
+  hasExternalLink: boolean;
+  isCommentFocused: boolean;
+  textareaHeight: string | undefined;
+  title: string;
+  onCommentChange: (value: string) => void;
+  onCommentFocus: (focused: boolean) => void;
+  onTextareaHeightChange: (height: string | undefined) => void;
+  onTitleChange: (value: string) => void;
 }
 
 const URL_REGEX = /(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+(?:\/[^\s]*)?/g;
 
-const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentPageProps> = ({
+export const NewCommentPage: React.FC<NewCommentPageProps> = ({
   appTitle,
   appPartner,
   appSubtitle,
   appIcon,
-  isOpen,
+  pageTitle,
+  comment,
+  hasExternalLink,
+  isCommentFocused,
   isLoading,
   isError,
-}, ref) => {
-  const [title, setTitle] = useState("");
-  const [comment, setComment] = useState("");
-  const [isCommentFocused, setIsCommentFocused] = useState(false);
-  const [textareaHeight, setTextareaHeight] = useState<string | undefined>(undefined);
+  textareaHeight,
+  title,
+  onCommentChange,
+  onCommentFocus,
+  onTextareaHeightChange,
+  onTitleChange,
+}) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-
-  if (isError) return "Error";
-  // TODO: обновить скелетон под комменты
-  if (isLoading || !appTitle) return <DetailSkeleton />;
-
-  useImperativeHandle(ref, () => ({
-    getCommentData: () => ({ title, comment })
-  }));
-
-  const hasExternalLink = useMemo(() => {
-    const matches = comment.match(URL_REGEX);
-    return matches !== null;
-  }, [comment]);
+  const { t } = useTranslation("catalog");
 
   const commentWithLinks = useMemo(() => {
-    if (isCommentFocused) return null;
+    if (isCommentFocused || !hasExternalLink) return null;
 
     let lastIndex = 0;
-    const parts = [];
+    const parts: (string | JSX.Element)[] = [];
     const matches = Array.from(comment.matchAll(URL_REGEX));
+
+    if (matches.length === 0) {
+      return null;
+    }
 
     matches.forEach((match) => {
       const url = match[0];
-      const startIndex = match.index!;
+      const startIndex = match.index as number;
 
       if (startIndex > lastIndex) {
         parts.push(comment.slice(lastIndex, startIndex));
@@ -73,7 +76,7 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
       const fullUrl = url.startsWith("http") ? url : `https://${url}`;
       parts.push(
         <a
-          key={match.index}
+          key={startIndex}
           className="text-accent hover:underline"
           href={fullUrl}
           rel="noopener noreferrer"
@@ -91,14 +94,15 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
     }
 
     return parts.length > 0 ? <div className="whitespace-pre-wrap">{parts}</div> : null;
-  }, [comment, isCommentFocused]);
+  }, [comment, isCommentFocused, hasExternalLink]);
 
-  if (!isOpen) return null;
+  if (isError) return "Error";
+  if (isLoading || !appTitle) return <NewCommentSkeleton />;
 
   return (
     <div className="bg-background fixed inset-0 z-50 flex flex-col px-4 py-4">
       <div className="flex flex-1 flex-col gap-4 pb-20">
-        <div className="text-title-1 text-text font-medium">New Comment</div>
+        <div className="text-title-1 text-text font-medium">{pageTitle}</div>
 
         <ListItem
           className="bg-background px-0"
@@ -125,21 +129,21 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
           <div className="relative flex flex-col">
             {title.length > 0 && (
               <div className="flex items-start justify-between">
-                <div className="text-text-secondary text-caption-2">Header</div>
+                <div className="text-text-secondary text-caption-2">{t("COMMENTS.HEADER")}</div>
                 <div className="text-text-secondary text-caption-2">{title.length}/40</div>
               </div>
             )}
             <textarea
               className="text-text placeholder:text-text-secondary w-full bg-transparent outline-none resize-none"
               maxLength={40}
-              placeholder={title.length === 0 ? "Header" : undefined}
+              placeholder={title.length === 0 ? t("COMMENTS.HEADER") : undefined}
               rows={1}
               style={{ resize: "none" }}
               value={title}
               onChange={(e) => {
                 e.target.style.height = 'auto';
                 e.target.style.height = e.target.scrollHeight + 'px';
-                setTitle(e.target.value);
+                onTitleChange(e.target.value);
               }}
             />
           </div>
@@ -149,7 +153,7 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
           <div className="relative flex flex-col">
             {comment.length > 0 && (
               <div className="flex items-start justify-between">
-                <div className="text-text-secondary text-caption-2">Comment</div>
+                <div className="text-text-secondary text-caption-2">{t("COMMENTS.COMMENT")}</div>
                 <div className="text-text-secondary text-caption-2">{comment.length}/120</div>
               </div>
             )}
@@ -158,9 +162,9 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
                 ref={textareaRef}
                 className="text-text placeholder:text-text-secondary w-full bg-transparent outline-none resize-none break-words"
                 maxLength={120}
-                placeholder={comment.length === 0 ? "Comment" : undefined}
+                placeholder={comment.length === 0 ? t("COMMENTS.COMMENT") : undefined}
                 rows={1}
-                style={{ 
+                style={{
                   resize: "none",
                   height: textareaHeight,
                   wordBreak: "break-word",
@@ -168,46 +172,45 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
                 }}
                 value={comment}
                 onBlur={() => {
-                  setIsCommentFocused(false);
+                  onCommentFocus(false);
                   if (comment.length === 0) {
-                    setTextareaHeight(undefined);
+                    onTextareaHeightChange(undefined);
                   }
                 }}
                 onChange={(e) => {
                   e.target.style.height = "auto";
                   const newHeight = e.target.value.length > 0 ? `${e.target.scrollHeight}px` : undefined;
                   e.target.style.height = newHeight || "auto";
-                  setTextareaHeight(newHeight);
-                  setComment(e.target.value);
+                  onTextareaHeightChange(newHeight);
+                  onCommentChange(e.target.value);
                 }}
                 onFocus={(e) => {
-                  const length = e.target.value.length;
+                  const { length } = e.target.value;
                   e.target.setSelectionRange(length, length);
                 }}
               />
             ) : (
-              <div 
-                ref={textareaRef}
+              <div
                 className="text-text w-full cursor-text whitespace-pre-wrap min-h-[24px] break-words"
-                style={{ 
-                  ...textareaHeight ? { minHeight: textareaHeight } : {},
+                style={{
+                  ...(textareaHeight ? { minHeight: textareaHeight } : {}),
                   wordBreak: "break-word",
                   overflowWrap: "break-word"
                 }}
                 onClick={() => {
-                  setIsCommentFocused(true);
+                  onCommentFocus(true);
                   setTimeout(() => {
                     if (textareaRef.current) {
                       textareaRef.current.focus();
-                      const {length} = comment;
-                      (textareaRef.current as HTMLTextAreaElement).setSelectionRange(length, length);
+                      const { length } = comment;
+                      textareaRef.current.setSelectionRange(length, length);
                     }
                   }, 0);
                 }}
               >
                 {commentWithLinks || (
                   <span className="text-text-secondary">
-                    {comment.length === 0 ? "Comment" : comment}
+                    {comment.length === 0 ? t("COMMENTS.COMMENT") : comment}
                   </span>
                 )}
               </div>
@@ -221,23 +224,21 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
               <Warning2Icon className="fill-none stroke-accent" />
             </div>
             <div className="flex flex-col gap-1">
-              <div className="text-text text-body-1">External link added to the comment</div>
+              <div className="text-text text-body-1">{t("COMMENTS.EXTERNAL_LINK_ADDED_TO_COMMENT")}</div>
               <div className="text-text-secondary text-caption-1">
-                You need to pay 10 $ARC to publish your comment because it contains external link
+                {t("COMMENTS.YOU_NEED_TO_PAY_10_ARC_TO_PUBLISH_YOUR_COMMENT")}
               </div>
             </div>
           </div>
         )}
 
         <div className="text-text-secondary mt-auto text-sm">
-          The platform reserves the right to delete comments that violate{" "}
+          {t("COMMENTS.PLATFORM_RESERVES_THE_RIGHT_TO_DELETE_COMMENTS_THAT_VIOLATE")}{" "}
           <a className="text-accent" href="https://telegram.org/tos" rel="noopener noreferrer" target="_blank">
-            Telegram&apos;s Terms of Service
+            {t("COMMENTS.TELEGRAM_TERMS_OF_SERVICE")}
           </a>
         </div>
       </div>
     </div>
   );
 };
-
-export const NewCommentPageRef = forwardRef(NewCommentPage);

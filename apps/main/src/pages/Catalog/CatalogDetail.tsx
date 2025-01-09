@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
+import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -14,22 +14,20 @@ import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
-import { useApp } from "@/api/catalog/useApp";
-import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
-import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
 import { catalogCommentStateAtom } from "@/atoms/catalog";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 import { CatalogRoute } from "@/constants/routes";
-import { useAllComments } from "@/api/catalog/useAllComments";
-import { formatRelativeTime } from "@/utils/format";
+import { useAllCommentsQuery } from "@arc/shared/api/catalog/useAllCommentsQuery";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
   const navigate = useNavigate();
+  const { formatRelativeTime } = useFormatter();
   const lp = useLaunchParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
@@ -37,13 +35,13 @@ export const CatalogDetail: React.FC = () => {
   const setCommentState = useSetAtom(catalogCommentStateAtom);
 
   const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
-  const { data: commentData, refetch: refetchComments } = useAllComments({ 
+  const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
     appId: id,
     page: 1,
     size: 20
   });
 
-  const latestComment = commentData?.comments?.[0] ? [commentData.comments[0]] : undefined;
+  const myComment = commentData?.comments?.find((comment) => comment.tgName === lp.initData?.user?.username);
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -69,9 +67,21 @@ export const CatalogDetail: React.FC = () => {
       setCommentState({
         commentAlreadyLeaved: data?.commentAlreadyLeaved,
       });
-      refetchComments();
     }
+    refetchComments();
   }, [data, setCommentState, refetchComments]);
+
+  useEffect(() => {
+    refetchComments();
+
+    const intervalId = setInterval(() => {
+      if (myComment && !myComment.isVisible) {
+        refetchComments();
+      }
+    }, 10000);
+
+    return () => clearInterval(intervalId);
+  }, [refetchComments, myComment]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -152,9 +162,6 @@ export const CatalogDetail: React.FC = () => {
       error: t("UI.FAILED_TO_COPY"),
     });
   }, [data]);
-  const handleNewComment = useCallback(() => {
-    setIsNewCommentOpen(true);
-  }, []);
 
   const handleSeeAllCommentsClick = useCallback(() => {
     navigate(`/catalog/${id}/comments`);
@@ -162,31 +169,45 @@ export const CatalogDetail: React.FC = () => {
 
   const handleNewCommentClick = useCallback(() => {
     if (!id) return;
-    if (data?.commentAlreadyLeaved) {
+    if (data?.commentAlreadyLeaved && !myComment?.details) {
       toast.error("You have already left a comment"); // TODO: i18n
     } else {
       const newCommentPath = CatalogRoute.newComment.replace(":id", id);
       navigate(newCommentPath);
     }
-  }, [id, navigate, data]);
+  }, [id, navigate, data, myComment]);
+
+  const handleEditCommentClick = useCallback(() => {
+    if (!id || !myComment) return;
+
+    setCommentState(prev => ({
+      ...prev,
+      editComment: {
+        title: myComment.title,
+        text: myComment.text
+      }
+    }));
+
+    const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+    navigate(newCommentPath);
+  }, [id, navigate, myComment, setCommentState]);
 
   return (
     <>
       <ScrollToTopOnMount />
 
       <DetailPage
-        comment={latestComment}
+        comment={myComment}
         data={data}
         isError={isError}
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
-        onNewCommentClick={handleNewComment}
+        onNewCommentClick={handleNewCommentClick}
+        onEditCommentClick={handleEditCommentClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
-        onTakeParticipationClick={onTakeParticipationClick}
         onSeeAllCommentsClick={handleSeeAllCommentsClick}
-        onNewCommentClick={handleNewCommentClick}
         formatRelativeTime={formatRelativeTime}
       />
 
