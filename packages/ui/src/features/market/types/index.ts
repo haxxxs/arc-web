@@ -34,7 +34,7 @@ interface CoinMetaDTO {
 }
 
 export interface CoinDTO {
-  type?: string;
+  type: string;
   amount: number;
   usdPrice: number;
   changePrice?: number;

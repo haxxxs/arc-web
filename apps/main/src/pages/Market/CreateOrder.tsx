@@ -52,7 +52,7 @@ export const CreateOrder: React.FC = () => {
   useEffect(() => {
     if (!isLoading) {
       const transformedAssets: CoinDTO[] = assets.map((asset) => ({
-        type: asset.type === "native" ? "ton" : asset.type,
+        type: asset.type === "native" ? "ton" : "jetton",
         amount: Number(asset.balance),
         usdPrice: asset.amountInDollars,
         changePrice: 0,
