@@ -63,8 +63,8 @@ export const ConfirmCreateOrder: React.FC = () => {
 
     const data: CreateOrderRequestQuery = {
       type: orderMode as MarketModeType,
-      fromAsset: { type: _fromAsset.type, address: _fromAsset.meta?.address || "" },
-      toAsset: { type: _toAsset.type, address: _toAsset.meta?.address || "" },
+      fromAsset: { type: _fromAsset.type as string, address: _fromAsset.meta?.address || "" },
+      toAsset: { type: _toAsset.type as string, address: _toAsset.meta?.address || "" },
       fromValue: Number(_fromValue),
       toValue: Number(_toValue),
     };

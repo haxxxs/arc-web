@@ -1,6 +1,6 @@
 import { useTranslation } from "@arc/i18n";
 
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 
 import { type CoinDTO } from "../types";
 import { AssetIcon } from "./asset-icon";

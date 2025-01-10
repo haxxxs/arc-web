@@ -26,7 +26,6 @@ interface CreateOrderProps {
   toAssetTokenInput: React.ReactNode;
   fromAssetTokenInput: React.ReactNode;
   orderMode: MarketModeType;
-  orderTypes: { label: string; value: MarketModeType }[];
   fromAmount: string;
   toAmount: string;
   fromAsset?: XOR<CoinDTO, NFTDTO>;

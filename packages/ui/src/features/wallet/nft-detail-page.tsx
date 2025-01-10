@@ -1,5 +1,5 @@
 import { GlobalSearchIcon } from "@/assets/icons/global-search";
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
 import { Section } from "@/primitives/section";
 import { cn } from "@/utils/cn";

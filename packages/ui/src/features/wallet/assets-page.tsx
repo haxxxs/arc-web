@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { SearchBlock } from "@/primitives/search-block";
 import { Section } from "@/primitives/section";
