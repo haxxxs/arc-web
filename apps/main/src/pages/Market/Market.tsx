@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, popup, openTelegramLink } from "@telegram-apps/sdk-react";
+import { hapticFeedback, openTelegramLink, popup } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
@@ -22,17 +22,17 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
-  const { formatDate, formatTime, formatTokenValue } = useFormatter();
   const navigate = useNavigate();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
+  const { formatDate, formatTime, formatTokenValue } = useFormatter();
+  const activeWallet = useTonWallet();
 
   const [ordersListType, setOrdersListType] = useQueryState<MyOrdersStatusType>("type", {
     defaultValue: "active",
     parse: (value) => value as MyOrdersStatusType,
   });
 
-  const activeWallet = useTonWallet();
   const { sendTransaction, PincodeModalComponent } = useTransaction();
 
   const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);

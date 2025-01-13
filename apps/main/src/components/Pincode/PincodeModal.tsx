@@ -98,20 +98,20 @@ export const PincodeModal = memo(
     }, [isOpen, setTopLevelError]);
 
     const handleNumberClick = (number: number) => {
-      hapticFeedback.impactOccurred('medium');
+      hapticFeedback.impactOccurred("medium");
       if (pin.length < 4) {
         setPin((prevPin) => prevPin + number);
       }
     };
 
     const handleDelete = () => {
-      hapticFeedback.impactOccurred('medium');
+      hapticFeedback.impactOccurred("medium");
       setPin((prevPin) => prevPin.slice(0, -1));
     };
 
     const handleFingerprint = () => {
       // TODO: Implement fingerprint logic here
-      hapticFeedback.impactOccurred('medium');
+      hapticFeedback.impactOccurred("medium");
       toast.error(t("ERRORS.COMING_SOON"));
     };
 
