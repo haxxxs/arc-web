@@ -42,7 +42,7 @@ export const BuyStars = memo(() => {
       }
       rightIcon={
         <button
-          className="text-headline rounded-xl px-6 py-2 font-medium text-white disabled:opacity-50"
+          className="text-headline bg-accent rounded-xl px-6 py-2 font-medium text-white disabled:opacity-50"
           disabled={!activeWallet}
           type="button"
         >
