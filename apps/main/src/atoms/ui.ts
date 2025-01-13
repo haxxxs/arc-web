@@ -19,6 +19,15 @@ export const mainButtonAtom = atom<{
   loading?: boolean;
   disabled?: boolean;
   hidden?: boolean;
+  hasSecondaryButton?: boolean;
+}>({});
+
+export const secondaryButtonAtom = atom<{
+  title?: string;
+  onClick?: () => void;
+  loading?: boolean;
+  disabled?: boolean;
+  hidden?: boolean;
 }>({});
 
 export const selectedLanguageAtom = atomWithStorage<string | undefined>(

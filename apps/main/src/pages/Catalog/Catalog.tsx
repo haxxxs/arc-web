@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { useUtils } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
@@ -20,7 +20,6 @@ const categories = [
 
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
-  const utils = useUtils();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
@@ -60,12 +59,12 @@ export const Catalog: React.FC = () => {
   const handleAdClick = useCallback(
     (url: string) => {
       if (isTma) {
-        utils.openTelegramLink(url);
+        openTelegramLink(url);
       } else {
         window.open(url, "_blank");
       }
     },
-    [isTma, utils],
+    [isTma],
   );
 
   const handleSearchChange = useCallback(

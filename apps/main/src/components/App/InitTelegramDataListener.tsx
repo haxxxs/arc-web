@@ -1,11 +1,15 @@
 import { useEffect } from "react";
 
-import { useLaunchParams, useMainButton } from "@telegram-apps/sdk-react";
+import { useLaunchParams, mainButton as mb, init, secondaryButton as sb } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 
 import { selectedLanguageAtom } from "@/atoms/ui";
+
+init();
+mb.mount();
+sb.mount();
 
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
@@ -13,17 +17,21 @@ export const InitTelegramDataListener = () => {
 
   const [language, setLanguage] = useAtom(selectedLanguageAtom);
 
-  const mb = useMainButton();
-
   useEffect(() => {
-    mb.hide();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    mb.setParams({ isVisible: false });
+    sb.setParams({ isVisible: false });
   }, []);
 
   useEffect(() => {
-    mb.setBgColor("#07ACFF");
-    mb.setTextColor("#FFFFFF");
-  }, [mb]);
+    mb.setParams({
+      backgroundColor: "#07ACFF",
+      textColor: "#FFFFFF"
+    });
+    sb.setParams({
+      backgroundColor: "#07ACFF",
+      textColor: "#FFFFFF"
+    });
+  }, []);
 
   useEffect(() => {
     const userLanguage = language || lp.initData?.user?.languageCode;

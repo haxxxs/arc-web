@@ -1,109 +1,187 @@
 import { memo, useEffect } from "react";
 
-import { useMainButton } from "@telegram-apps/sdk-react";
+import { init, mainButton, secondaryButton } from "@telegram-apps/sdk";
 import { useAtomValue } from "jotai";
 
 import { cn } from "@arc/ui/cn";
 
-import { isTmaEnvironmentAtom, mainButtonAtom } from "@/atoms/ui";
+import { isTmaEnvironmentAtom, mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
 
 import { Loader } from "../Loader";
 
-const MainButtonTMA = memo(
-  ({
-    title,
-    onClick,
-    loading,
-    disabled,
-    hidden,
-  }: {
-    title: string | undefined;
-    onClick: (() => void) | undefined;
-    loading: boolean | undefined;
-    disabled: boolean | undefined;
-    hidden: boolean | undefined;
-  }) => {
-    const mb = useMainButton();
+init();
+mainButton.mount();
+secondaryButton.mount();
 
-    useEffect(() => {
-      if (onClick !== undefined) {
-        const rmfn = mb.on("click", onClick);
+interface ButtonProps {
+  title?: string;
+  onClick?: () => void;
+  loading?: boolean;
+  disabled?: boolean;
+  hidden?: boolean;
+}
 
-        return () => rmfn();
-      }
+const MainButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: ButtonProps) => {
+  useEffect(() => {
+    if (onClick !== undefined) {
+      mainButton.onClick(onClick);
+      return () => mainButton.offClick(onClick);
+    }
 
-      mb.hide();
-      return undefined;
-    }, [onClick, mb]);
+    mainButton.setParams({ isVisible: false });
+    return undefined;
+  }, [onClick, hidden]);
 
-    useEffect(() => {
-      if (loading) {
-        mb.showLoader();
-      } else {
-        mb.hideLoader();
-      }
-    }, [loading, mb]);
+  useEffect(() => {
+    if (loading) {
+      mainButton.setParams({ isLoaderVisible: true });
+    } else {
+      mainButton.setParams({ isLoaderVisible: false });
+    }
+  }, [loading]);
 
-    useEffect(() => {
-      if (disabled) {
-        mb.disable();
-      } else {
-        mb.enable();
-      }
-    }, [disabled, mb]);
+  useEffect(() => {
+    if (disabled) {
+      mainButton.setParams({ isEnabled: false });
+    } else {
+      mainButton.setParams({ isEnabled: true });
+    }
+  }, [disabled]);
 
-    useEffect(() => {
-      if (title) {
-        mb.setText(title);
-      } else {
-        mb.setText("");
-      }
-    }, [title, mb]);
+  useEffect(() => {
+    if (title) {
+      mainButton.setParams({ text: title });
+    } else {
+      mainButton.setParams({ text: "" });
+    }
+  }, [title]);
 
-    useEffect(() => {
-      const showButton = !!onClick && !!title && !hidden;
+  useEffect(() => {
+    if (hidden) {
+      mainButton.setParams({ isVisible: false });
+    } else {
+      mainButton.setParams({ isVisible: true });
+    }
+  }, [hidden]);
 
-      if (showButton) {
-        mb.show();
-      } else {
-        mb.hide();
-      }
-    }, [hidden, onClick, title, mb]);
+  useEffect(() => {
+    mainButton.setParams({
+      isLoaderVisible: !!loading,
+      isEnabled: !disabled,
+      isVisible: !hidden,
+      text: title || "",
+    });
+  }, [loading, disabled, hidden, title]);
 
-    return null;
-  },
-);
-
+  return null;
+});
 MainButtonTMA.displayName = "MainButtonTMA";
 
+const SecondaryButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: ButtonProps) => {
+  useEffect(() => {
+    if (onClick !== undefined) {
+      secondaryButton.onClick(onClick);
+      return () => secondaryButton.offClick(onClick);
+    }
+    return undefined;
+  }, [onClick]);
+
+  useEffect(() => {
+    secondaryButton.setParams({
+      isLoaderVisible: !!loading,
+      isEnabled: !disabled,
+      isVisible: !hidden,
+      text: title || "",
+    });
+  }, [loading, disabled, hidden, title]);
+
+  return null;
+});
+SecondaryButtonTMA.displayName = "SecondaryButtonTMA";
+
+const WebButton = memo(
+  ({ title, onClick, loading, disabled, hidden, isSecondary }: ButtonProps & { isSecondary?: boolean }) => {
+    const showButton = !!onClick && !!title && !hidden;
+
+    return (
+      showButton && (
+        <>
+          <div className="h-20" />
+          <div
+            className={cn(
+              "bg-background fixed left-0 right-0 z-50",
+              isSecondary
+                ? "border-separator bottom-16 mb-1 border-t-2 p-4"
+                : "border-separator bottom-0 border-t-2 p-4",
+            )}
+          >
+            <button
+              className={cn(
+                "w-full rounded-2xl p-3 font-medium disabled:opacity-50",
+                isSecondary ? "bg-background-secondary text-negative" : "bg-accent text-white",
+              )}
+              disabled={loading || disabled}
+              type="button"
+              onClick={onClick}
+            >
+              {loading ? <Loader /> : title}
+            </button>
+          </div>
+        </>
+      )
+    );
+  },
+);
+WebButton.displayName = "WebButton";
+
 export const MainButton = memo(() => {
-  const { onClick, title, loading, disabled, hidden } = useAtomValue(mainButtonAtom);
-
-  const showButton = !!onClick && !!title && !hidden;
-
   const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const mainProps = useAtomValue(mainButtonAtom);
+  const secondaryProps = useAtomValue(secondaryButtonAtom);
 
-  if (isTma && window.location.hostname !== "localhost")
-    return <MainButtonTMA disabled={disabled} hidden={hidden} loading={loading} title={title} onClick={onClick} />;
+  if (isTma && window.location.hostname !== "localhost") {
+    return (
+      <>
+        <MainButtonTMA
+          disabled={mainProps.disabled}
+          hidden={mainProps.hidden}
+          loading={mainProps.loading}
+          title={mainProps.title}
+          onClick={mainProps.onClick}
+        />
+        {mainProps.hasSecondaryButton && (
+          <SecondaryButtonTMA
+            disabled={secondaryProps.disabled}
+            hidden={secondaryProps.hidden}
+            loading={secondaryProps.loading}
+            title={secondaryProps.title}
+            onClick={secondaryProps.onClick}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
-    showButton && (
-      <>
-        <div className="h-20" />
-
-        <div className="border-separator fixed bottom-0 left-0 right-0 z-50 border-t-2 p-4">
-          <button
-            className={cn("bg-accent w-full rounded-2xl p-3 text-white disabled:opacity-50")}
-            disabled={loading || disabled}
-            type="button"
-            onClick={onClick}
-          >
-            {loading ? <Loader /> : title}
-          </button>
-        </div>
-      </>
-    )
+    <>
+      <WebButton
+        disabled={mainProps.disabled}
+        hidden={mainProps.hidden}
+        loading={mainProps.loading}
+        title={mainProps.title}
+        onClick={mainProps.onClick}
+      />
+      {mainProps.hasSecondaryButton && (
+        <WebButton
+          disabled={secondaryProps.disabled}
+          hidden={secondaryProps.hidden}
+          isSecondary
+          loading={secondaryProps.loading}
+          title={secondaryProps.title}
+          onClick={secondaryProps.onClick}
+        />
+      )}
+    </>
   );
 });
-
 MainButton.displayName = "MainButton";

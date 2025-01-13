@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { mnemonicNew } from "@ton/crypto";
 import { atom, useAtom } from "jotai";
 
@@ -20,7 +20,6 @@ const mnemonicAtom = atom<string[]>([]);
 export const SecretKey = () => {
   const { t } = useTranslation("wallet");
 
-  const haptic = useHapticFeedback();
   const navigate = useNavigate();
 
   const [mnemonic, setMnemonic] = useAtom(mnemonicAtom);
@@ -60,13 +59,13 @@ export const SecretKey = () => {
       navigate(AppRoute.wallet);
     } catch (err) {
       setHideMainButton(false);
-      haptic.notificationOccurred("error");
+      hapticFeedback.notificationOccurred("error");
       toast.error(err instanceof Error ? err.message : t("ERRORS.ISSUE_WITH_GENERATE"));
     }
-  }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, haptic, setMnemonic, t]);
+  }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, setMnemonic, t]);
 
   const handleCopy = () => {
-    haptic.impactOccurred("light");
+    hapticFeedback.impactOccurred("light");
     const promise = navigator.clipboard.writeText(mnemonic.join(" "));
 
     toast.promise(promise, {

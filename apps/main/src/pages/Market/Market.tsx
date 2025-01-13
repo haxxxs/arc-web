@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback, usePopup, useUtils } from "@telegram-apps/sdk-react";
+import { hapticFeedback, popup, openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
@@ -23,12 +23,9 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
   const { formatDate, formatTime, formatTokenValue } = useFormatter();
-
   const navigate = useNavigate();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const haptic = useHapticFeedback();
-  const utils = useUtils();
-  const popup = usePopup();
+
 
   const [ordersListType, setOrdersListType] = useQueryState<MyOrdersStatusType>("type", {
     defaultValue: "active",
@@ -43,7 +40,7 @@ export const Market: React.FC = () => {
 
   const handleCopyAddress = useCallback(
     (uuid: string) => {
-      haptic.impactOccurred("light");
+      hapticFeedback.impactOccurred("light");
       const promise = navigator.clipboard.writeText(uuid);
       toast.promise(promise, {
         loading: t("UI.COPYING"),
@@ -51,17 +48,17 @@ export const Market: React.FC = () => {
         error: t("UI.FAILED_TO_COPY"),
       });
     },
-    [haptic, t],
+    [t],
   );
 
   const onSupportLinkClick = useCallback(() => {
     if (isTma) {
       // TODO: add support link env
-      utils.openTelegramLink("https://t.me/architecton_support");
+      openTelegramLink("https://t.me/architecton_support");
     } else {
       window.open("https://t.me/architecton_support", "__blank");
     }
-  }, [isTma, utils]);
+  }, [isTma]);
 
   const onHistoryChange = (k: "active" | "history") => {
     setOrdersListType(k);

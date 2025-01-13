@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
+import { hapticFeedback, useLaunchParams, qrScanner } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -34,8 +34,6 @@ interface WalletControlsProps {
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
   const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
-  const haptic = useHapticFeedback();
-  const qrScanner = useQRScanner();
 
   const navigate = useNavigate();
 
@@ -96,7 +94,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
 
   const handleCopyAddress = () => {
     if (walletAddress) {
-      haptic.impactOccurred("light");
+      hapticFeedback.impactOccurred("light");
       const promise = navigator.clipboard.writeText(walletAddress);
       toast.promise(promise, {
         loading: t("UI.COPYING"),

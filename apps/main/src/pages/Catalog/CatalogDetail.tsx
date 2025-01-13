@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
-import { useUtils } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -22,7 +22,6 @@ export const CatalogDetail: React.FC = () => {
   const { id } = useParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const utils = useUtils();
   const showMenu = useSetAtom(showMenuAtom);
 
   const { data, isLoading, isError } = useApp(id);
@@ -49,12 +48,12 @@ export const CatalogDetail: React.FC = () => {
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
       if (isTma && isTelegramHost) {
-        utils.openTelegramLink(url);
+        openTelegramLink(url);
       } else {
         window.open(url, "_blank");
       }
     },
-    [isTma, utils],
+    [isTma],
   );
 
   const onDisabledRatingCategoryClick = useCallback(() => {

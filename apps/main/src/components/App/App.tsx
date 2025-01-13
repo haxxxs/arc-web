@@ -3,8 +3,8 @@ import { BrowserRouter as Router } from "react-router-dom";
 
 import * as Sentry from "@sentry/browser";
 import { keepPreviousData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { SDKProvider } from "@telegram-apps/sdk-react";
 import { NuqsAdapter } from "nuqs/adapters/react-router";
+import { init } from '@telegram-apps/sdk-react';
 
 import { ErrorBoundary, ErrorBoundaryError } from "@/components/ErrorBoundary";
 
@@ -22,6 +22,8 @@ if (!import.meta.env.DEV) {
   ReactGA.initialize("G-G09LBL852");
 }
 
+init();
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -35,20 +37,18 @@ const queryClient = new QueryClient({
 
 export const App = () => (
   <ErrorBoundary fallback={ErrorBoundaryError}>
-    <SDKProvider>
-      <QueryClientProvider client={queryClient}>
-        <TMALayer>
-          <I18NLayer>
-            <AuthLayer>
-              <NuqsAdapter>
-                <Router>
-                  <MainRoutes />
-                </Router>
-              </NuqsAdapter>
-            </AuthLayer>
-          </I18NLayer>
-        </TMALayer>
-      </QueryClientProvider>
-    </SDKProvider>
+    <QueryClientProvider client={queryClient}>
+      <TMALayer>
+        <I18NLayer>
+          <AuthLayer>
+            <NuqsAdapter>
+              <Router>
+                <MainRoutes />
+              </Router>
+            </NuqsAdapter>
+          </AuthLayer>
+        </I18NLayer>
+      </TMALayer>
+    </QueryClientProvider>
   </ErrorBoundary>
 );
