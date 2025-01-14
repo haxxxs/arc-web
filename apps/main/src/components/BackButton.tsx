@@ -1,13 +1,11 @@
 import { useCallback, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { backButton as bb } from "@telegram-apps/sdk-react";
+import { backButton as bb, init } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
-
-bb.mount();
 
 const backButtonExclude: string[] = [
   AppRoute.wallet,
@@ -21,6 +19,8 @@ const backButtonExclude: string[] = [
 const BackButtonTMA = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  init();
+  bb.mount();
 
   const handleBackClick = useCallback(() => {
     navigate(-1);

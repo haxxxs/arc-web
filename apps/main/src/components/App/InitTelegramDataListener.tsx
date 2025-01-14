@@ -1,19 +1,18 @@
 import { useEffect } from "react";
 
-import { useLaunchParams, mainButton as mb, init, secondaryButton as sb } from "@telegram-apps/sdk-react";
+import { init, mainButton as mb, secondaryButton as sb, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 
 import { selectedLanguageAtom } from "@/atoms/ui";
 
-init();
-mb.mount();
-sb.mount();
-
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
   const lp = useLaunchParams();
+  init();
+  mb.mount();
+  sb.mount();
 
   const [language, setLanguage] = useAtom(selectedLanguageAtom);
 
@@ -25,11 +24,11 @@ export const InitTelegramDataListener = () => {
   useEffect(() => {
     mb.setParams({
       backgroundColor: "#07ACFF",
-      textColor: "#FFFFFF"
+      textColor: "#FFFFFF",
     });
     sb.setParams({
       backgroundColor: "#07ACFF",
-      textColor: "#FFFFFF"
+      textColor: "#FFFFFF",
     });
   }, []);
 
