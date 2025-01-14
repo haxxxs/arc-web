@@ -7,10 +7,6 @@ import { useTranslation } from "@arc/i18n";
 
 import { selectedLanguageAtom } from "@/atoms/ui";
 
-init();
-mb.mount();
-sb.mount();
-
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
   const lp = useLaunchParams();

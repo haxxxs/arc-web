@@ -9,10 +9,6 @@ import { isTmaEnvironmentAtom, mainButtonAtom, secondaryButtonAtom } from "@/ato
 
 import { Loader } from "../Loader";
 
-init();
-mainButton.mount();
-secondaryButton.mount();
-
 interface ButtonProps {
   title?: string;
   onClick?: () => void;
@@ -22,6 +18,9 @@ interface ButtonProps {
 }
 
 const MainButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: ButtonProps) => {
+  init();
+  mainButton.mount();
+  secondaryButton.mount();
   useEffect(() => {
     if (onClick !== undefined) {
       mainButton.onClick(onClick);

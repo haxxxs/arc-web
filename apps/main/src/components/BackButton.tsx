@@ -7,8 +7,6 @@ import { useAtomValue } from "jotai";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
 
-bb.mount();
-
 const backButtonExclude: string[] = [
   AppRoute.wallet,
   AppRoute.catalog,
