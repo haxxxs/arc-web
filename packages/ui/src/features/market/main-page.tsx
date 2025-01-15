@@ -105,7 +105,7 @@ export const MainPage: React.FC<MainPageProps> = ({
         </div>
       </section>
       <section className="mt-6">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-3 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">{t("MAIN.MY_ORDERS")}</h2>
           <Dropdown
             className="right-0 z-10 w-32 drop-shadow-xl"

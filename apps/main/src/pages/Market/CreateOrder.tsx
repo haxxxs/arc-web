@@ -173,7 +173,7 @@ export const CreateOrder: React.FC = () => {
       secondAssetType: secondAssetFormatted.type,
       orderMode,
     });
-    console.log(MarketRoute.confirm + qS);
+
     navigate(MarketRoute.confirm + "?" + qS);
   }, [
     navigate,
@@ -186,25 +186,26 @@ export const CreateOrder: React.FC = () => {
     secondAssetFormatted,
   ]);
 
-  // TODO if secondAssetAddress or firstAssetAddress is not exist in marketSupportedAssets, show error, disable button
-
   const handleFromAssetClick = useCallback(async () => {
-    const asset = await promptAsset(undefined, undefined, getAssetsModalAssets("first"));
+    const asset = await promptAsset({ assetsOverride: getAssetsModalAssets("first") });
 
     if (asset) {
       setFirstAssetAddress(asset.address);
       setFirstAssetValue("");
     }
-  }, [promptAsset, setFirstAssetAddress, getAssetsModalAssets]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promptAsset, getAssetsModalAssets]);
 
   const handleToAssetClick = useCallback(async () => {
-    const asset = await promptAsset(undefined, undefined, getAssetsModalAssets("second"));
+    const asset = await promptAsset({ assetsOverride: getAssetsModalAssets("second") });
 
     if (asset) {
       setSecondAssetAddress(asset.address);
       setSecondAssetValue("");
     }
-  }, [promptAsset, setSecondAssetAddress, getAssetsModalAssets]);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promptAsset, getAssetsModalAssets]);
 
   const isEnoughFirstAssetBalance = useMemo(() => {
     if (firstAssetValue && +firstAssetValue === 0) return false;

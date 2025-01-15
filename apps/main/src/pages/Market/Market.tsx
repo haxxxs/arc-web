@@ -91,6 +91,7 @@ export const Market: React.FC = () => {
     [popup, sendCancelTransaction, t],
   );
 
+  // TODO: remove this, refactor
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
       return myOrders.items.map((currentOrder) => {

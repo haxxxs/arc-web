@@ -68,7 +68,7 @@ export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLoc
       if (!isLocked) {
         return (
           <button
-            className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
+            className="bg-accent min-w-20 rounded-2xl px-3 py-0.5 text-white disabled:opacity-50"
             type="button"
             onClick={onCancel}
           >
@@ -77,7 +77,7 @@ export const StatusLabel: React.FC<StatusLabelProps> = ({ order, onCancel, isLoc
         );
       } else {
         return (
-          <div className="bg-accent w-20 rounded-2xl px-3 py-0.5 text-center text-white">
+          <div className="bg-accent min-w-20 rounded-2xl px-3 py-0.5 text-center text-white">
             {`${timerData[0]}:${String(timerData[1]).padStart(2, "0")}`}
           </div>
         );

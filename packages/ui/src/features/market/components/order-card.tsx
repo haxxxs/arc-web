@@ -1,3 +1,5 @@
+/* eslint-disable no-use-before-define */
+
 import type { MouseEventHandler } from "react";
 import type { MyOrder } from "../types";
 
@@ -10,10 +12,9 @@ import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { Box } from "@/features/market/components/box";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
+import { getImageUrl } from "@/utils/get-image-url";
 
 import { OrderStatus } from "../types";
-import { OrderAsset } from "./order-asset";
-import { OrderInfo } from "./order-info";
 import { StatusLabel } from "./order-status-label";
 
 interface OrderCardProps {
@@ -37,7 +38,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
   );
 
   return (
-    <Box className="my-2 py-3">
+    <Box className="my-3 py-3">
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
         <div className="flex grow items-center justify-between">
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
@@ -93,3 +94,36 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
     </Box>
   );
 };
+
+interface OrderAssetProps {
+  image?: string;
+  imageData?: string;
+  name?: string;
+  symbol?: string;
+  value: string;
+  icon?: React.ReactNode;
+}
+
+export const OrderAsset: React.FC<OrderAssetProps> = ({ image, imageData, name, symbol, value, icon }) => (
+  <div className="flex items-center gap-2">
+    <img
+      alt={name}
+      className="h-8 w-8 rounded-2xl"
+      src={(image && getImageUrl(image)) || (imageData && `data:image/png;base64, ${imageData}`)}
+    />
+    <div className="flex grow items-end gap-1">
+      <div className="flex items-center gap-1">
+        {icon}
+        {value}
+      </div>
+      <div className="text-text-secondary text-caption-3 mb-[1px]">{symbol}</div>
+    </div>
+  </div>
+);
+
+export const OrderInfo: React.FC<{ label: string; value: string | React.ReactNode }> = ({ label, value }) => (
+  <div className="flex w-full justify-start">
+    <div className="text-text-secondary w-1/5">{label}</div>
+    <div className="w-4/5">{value}</div>
+  </div>
+);

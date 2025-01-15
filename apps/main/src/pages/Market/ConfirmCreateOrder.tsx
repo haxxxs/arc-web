@@ -64,15 +64,6 @@ export const ConfirmCreateOrder: React.FC = () => {
   }, []);
 
   const onConfirmClick = async () => {
-    console.log({
-      firstAssetAddress,
-      secondAssetAddress,
-      firstAssetType,
-      secondAssetType,
-      firstAssetAmount,
-      secondAssetAmount,
-      orderMode,
-    });
     if (
       !firstAssetAddress ||
       !secondAssetAddress ||

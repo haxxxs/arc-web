@@ -24,6 +24,7 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
   const [title, setTitle] = useState<string>(t("ASSETS.SELECT_ASSET"));
 
   const [assets, setAssets] = useState<string[]>(assetsAddresses);
+  const [showResetButton, setShowResetButton] = useState(false);
 
   const [resolvePromise, setResolvePromise] = useState<((value: SelectedAsset | null) => void) | null>(null);
 
@@ -33,10 +34,23 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
   // -------------------------------------------------------------------------------------------------------------------
 
   const promptAsset = useCallback(
-    <T extends ModalMode>(modeOverride?: T, titleOverride?: string, assetsOverride?: string[]) => {
+    <T extends ModalMode>({
+      modeOverride,
+      titleOverride,
+      assetsOverride,
+      showResetButtonOverride,
+    }: {
+      modeOverride?: T;
+      titleOverride?: string;
+      assetsOverride?: string[];
+      showResetButtonOverride?: boolean;
+    } = {}) => {
       if (modeOverride) setMode(modeOverride);
       if (titleOverride) setTitle(titleOverride);
+      if (showResetButtonOverride) setShowResetButton(showResetButtonOverride);
+
       if (assetsOverride) setAssets(assetsOverride);
+      if (!assetsOverride) setAssets(assetsAddresses);
 
       setIsOpen(true);
 
@@ -44,7 +58,7 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
         setResolvePromise(() => resolve);
       });
     },
-    [],
+    [assetsAddresses],
   );
 
   const handleSelectAsset = useCallback(
@@ -86,7 +100,7 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
       isOpen={isOpen}
       loaderComponent={<span />}
       mode={mode}
-      showResetButton={false}
+      showResetButton={showResetButton}
       title={title}
       onAssetSelect={handleSelectAsset}
       onClose={handleClose}
