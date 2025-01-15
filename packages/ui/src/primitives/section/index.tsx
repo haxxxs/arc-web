@@ -20,7 +20,7 @@ export const Section = ({ children, title, rightButton, leftIcon, className, onR
           {title && <h2 className="text-title-1 font-medium">{title}</h2>}
         </div>
         {rightButton && (
-          <span className="text-base" onClick={onRightButtonClick}>
+          <span aria-hidden className="text-base" onClick={onRightButtonClick}>
             {rightButton}
           </span>
         )}

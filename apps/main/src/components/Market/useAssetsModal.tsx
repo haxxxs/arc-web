@@ -1,82 +1,122 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 
-import { type CoinDTO } from "@/api/architecton/useWalletsInfo";
+import { useTranslation } from "@arc/i18n";
+import { AssetsModal } from "@arc/ui/features/market/assets-modal";
 
-import { AssetsModal } from "./AssetsModal";
+import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
 
-interface AssetsModalInitialProps {
-  assets?: CoinDTO[];
-  nfts?: string[];
-  title: string;
-  hidden?: boolean;
-  showResetButton?: boolean;
-  onSelect: (asset: CoinDTO | undefined) => void;
+// TODO: вынести в отдельный слой common types? вместе с utils, atoms, queries, etc? -----------------------------------
+
+export const AssetTypes = {
+  JETTON: "jetton",
+  NFT: "nft",
+} as const;
+
+export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+
+export interface SelectedAsset {
+  type: AssetType;
+  address: string;
 }
 
-export const useAssetsModal = () => {
-  const [initData, setInitData] = useState<AssetsModalInitialProps>({} as AssetsModalInitialProps);
+export type ModalMode = AssetType[];
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+interface UseAssetsModalOptions {
+  assetsAddresses: string[];
+}
+
+export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
+  const { t } = useTranslation();
+
   const [isOpen, setIsOpen] = useState(false);
-  const [currentAsset, setCurrentAsset] = useState<CoinDTO>();
-  const [currentNFT, setCurrentNFT] = useState<string>();
-  const [filteredAssets, setFilteredAssets] = useState<CoinDTO[]>();
+  const [mode, setMode] = useState<ModalMode>();
+  const [title, setTitle] = useState<string>(t("ASSETS.SELECT_ASSET"));
 
-  const init = (data: AssetsModalInitialProps) => {
-    setInitData(data);
-    setFilteredAssets(data.assets);
-    if (!data.hidden) {
+  const [assets, setAssets] = useState<string[]>(assetsAddresses);
+  const [showResetButton, setShowResetButton] = useState(false);
+
+  const [resolvePromise, setResolvePromise] = useState<((value: SelectedAsset | null) => void) | null>(null);
+
+  // -------------------------------------------------------------------------------------------------------------------
+  const queryResults = useMultiAssetDetails(assets);
+
+  // -------------------------------------------------------------------------------------------------------------------
+
+  const promptAsset = useCallback(
+    <T extends ModalMode>({
+      modeOverride,
+      titleOverride,
+      assetsOverride,
+      showResetButtonOverride,
+    }: {
+      modeOverride?: T;
+      titleOverride?: string;
+      assetsOverride?: string[];
+      showResetButtonOverride?: boolean;
+    } = {}) => {
+      if (modeOverride) setMode(modeOverride);
+      if (titleOverride) setTitle(titleOverride);
+      if (showResetButtonOverride) setShowResetButton(showResetButtonOverride);
+
+      if (assetsOverride) setAssets(assetsOverride);
+      if (!assetsOverride) setAssets(assetsAddresses);
+
       setIsOpen(true);
-    }
-  };
 
-  const openModal = () => {
-    setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-  };
-
-  const onAssetSelect = useCallback(
-    (asset: CoinDTO | undefined) => {
-      setCurrentAsset(asset);
-      initData?.onSelect(asset);
-      setIsOpen(false);
+      return new Promise<SelectedAsset | null>((resolve) => {
+        setResolvePromise(() => resolve);
+      });
     },
-    [initData],
+    [assetsAddresses],
   );
 
-  const onNFTSelect = useCallback((nft: string) => {
-    setCurrentNFT(nft);
+  const handleSelectAsset = useCallback(
+    async (selectedAsset: SelectedAsset | null) => {
+      setIsOpen(false);
+
+      if (resolvePromise) {
+        resolvePromise(selectedAsset);
+        setResolvePromise(null);
+      }
+    },
+    [resolvePromise],
+  );
+
+  const handleClose = useCallback(() => {
+    setResolvePromise(null);
     setIsOpen(false);
   }, []);
 
-  const data = useMemo(() => ({ currentAsset, currentNFT }), [currentAsset, currentNFT]);
+  const formattedAssets = queryResults
+    .map((assetQuery) => {
+      if (assetQuery.isSuccess && assetQuery.data) {
+        return {
+          type: AssetTypes.JETTON,
+          address: assetQuery.data.asset.contract_address,
+          name: assetQuery.data.asset.display_name,
+          image: assetQuery.data.asset.image_url,
+          isLoading: assetQuery.isLoading,
+        };
+      }
 
-  const onSearch = useCallback(
-    (value: string) => {
-      const lowerValue = value.toLowerCase();
-      const filteredAssets = initData?.assets?.filter((asset) => asset.meta?.name.toLowerCase().includes(lowerValue));
-      setFilteredAssets(filteredAssets);
-    },
-    [initData],
+      return null;
+    })
+    .filter((asset) => asset !== null);
+
+  const AssetsModalComponent = (
+    <AssetsModal
+      assets={formattedAssets}
+      isOpen={isOpen}
+      loaderComponent={<span />}
+      mode={mode}
+      showResetButton={showResetButton}
+      title={title}
+      onAssetSelect={handleSelectAsset}
+      onClose={handleClose}
+    />
   );
 
-  return {
-    init,
-    openModal,
-    AssetsModalComponent: (
-      <AssetsModal
-        assets={filteredAssets}
-        isOpen={isOpen}
-        nfts={initData?.nfts}
-        showResetButton={initData?.showResetButton}
-        title={initData?.title}
-        onAssetSelect={onAssetSelect}
-        onClose={closeModal}
-        onNFTSelect={onNFTSelect}
-        onSearch={onSearch}
-      />
-    ),
-    data,
-  };
+  return { promptAsset, AssetsModalComponent };
 };

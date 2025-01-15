@@ -7,12 +7,8 @@ import resourcesToBackend from "i18next-resources-to-backend";
 const importTranslation = (language: string, ns: string) => {
   console.log(`Импорт перевода: язык=${language}, пространство имен=${ns}`);
   return import(`./locale/${language}/${ns}.json`)
-    .then((module) => {
-      console.log(`Успешно импортирован: ./locale/${language}/${ns}.json`);
-      return module;
-    })
+    .then((module) => module)
     .catch((error) => {
-      console.error(`Ошибка при импорте: ./locale/${language}/${ns}.json`, error);
       throw error;
     });
 };

@@ -1,11 +1,12 @@
 import type { MyOrder, MyOrdersStatusType } from "@/api/market/useMyOrders";
 
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { useHapticFeedback, usePopup, useUtils } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
+import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
@@ -21,16 +22,20 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
-  const navigate = useNavigate();
-  const haptic = useHapticFeedback();
-  const activeWallet = useTonWallet();
+  const { formatDate, formatTime, formatTokenValue } = useFormatter();
 
+  const navigate = useNavigate();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const haptic = useHapticFeedback();
   const utils = useUtils();
   const popup = usePopup();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const [ordersListType, setOrdersListType] = useState<MyOrdersStatusType>("active");
 
-  const { formatDate, formatTime, formatTokenValue } = useFormatter();
+  const [ordersListType, setOrdersListType] = useQueryState<MyOrdersStatusType>("type", {
+    defaultValue: "active",
+    parse: (value) => value as MyOrdersStatusType,
+  });
+
+  const activeWallet = useTonWallet();
   const { sendTransaction, PincodeModalComponent } = useTransaction();
 
   const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
@@ -86,6 +91,7 @@ export const Market: React.FC = () => {
     [popup, sendCancelTransaction, t],
   );
 
+  // TODO: remove this, refactor
   const orders = useMemo(() => {
     if (!isLoading && !isPending && !!myOrders?.items.length) {
       return myOrders.items.map((currentOrder) => {

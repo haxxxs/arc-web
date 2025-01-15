@@ -1,44 +1,24 @@
-import type { CoinDTO } from "@/api/architecton/useWalletsInfo";
 import type { MarketOrderDTO } from "@/api/market/useMyOrders";
 
-import { useCallback, useMemo } from "react";
+import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { Address } from "@ton/core";
 import { useQueryState } from "nuqs";
 
-import { useTranslation } from "@arc/i18n";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
-import { TokenAmountInput } from "../Send/EnterAmount";
-
 export const OrdersList = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation("market");
+
   const { formatTokenValue } = useFormatter();
-  const { data: marketSupportedAssetsRaw } = useAssets();
-  const assetsModal = useAssetsModal();
-
-  const marketSupportedAssets = useMemo(() => {
-    const assetsArray = marketSupportedAssetsRaw?.assets.map((asset) => {
-      if (asset.type === "ton") {
-        return { ...asset, meta: { ...asset.meta, address: NATIVE_TON_ADDRESS } };
-      }
-
-      return asset;
-    });
-
-    return {
-      assets: assetsArray as CoinDTO[],
-      nfts: marketSupportedAssetsRaw?.nft,
-    };
-  }, [marketSupportedAssetsRaw]);
+  const { data: marketSupportedAssets } = useAssets();
 
   const [mode] = useQueryState("mode", {
     defaultValue: "buy",
@@ -68,51 +48,6 @@ export const OrdersList = () => {
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
-  const onFromAssetSelect = useCallback(
-    (_fromAsset?: CoinDTO) => {
-      setFromAsset(_fromAsset?.meta?.address || null);
-    },
-    [setFromAsset],
-  );
-
-  const onToAssetSelect = useCallback(
-    (_toAsset?: CoinDTO) => {
-      setToAsset(_toAsset?.meta?.address || null);
-    },
-    [setToAsset],
-  );
-
-  const assetModalInitData = useMemo(
-    () => ({
-      assets: marketSupportedAssets?.assets,
-      nfts: [],
-      title: t("ORDERS_LIST.BUYING_ASSET"),
-      hidden: false,
-      showResetButton: true,
-    }),
-    [marketSupportedAssets, t],
-  );
-
-  const handleChangeBuyingAsset = useCallback(() => {
-    if (marketSupportedAssets) {
-      assetsModal.init({
-        ...assetModalInitData,
-        onSelect: onFromAssetSelect,
-        showResetButton: fromAsset !== null,
-      });
-    }
-  }, [marketSupportedAssets, assetsModal, onFromAssetSelect, assetModalInitData, fromAsset]);
-
-  const handleChangeGivenAsset = useCallback(() => {
-    if (marketSupportedAssets) {
-      assetsModal.init({
-        ...assetModalInitData,
-        onSelect: onToAssetSelect,
-        showResetButton: toAsset !== null,
-      });
-    }
-  }, [marketSupportedAssets, assetsModal, onToAssetSelect, assetModalInitData, toAsset]);
-
   const handleChangeAmount = useCallback(
     (value: string) => {
       setfromAmount(value);
@@ -132,26 +67,57 @@ export const OrdersList = () => {
     [navigate, mode],
   );
 
+  const { promptAsset, AssetsModalComponent } = useAssetsModal({
+    assetsAddresses: marketSupportedAssets?.assets.map((asset) => asset.meta?.address || "") || [],
+  });
+
+  const handleFromAssetClick = useCallback(async () => {
+    const asset = await promptAsset({ showResetButtonOverride: !!fromAsset });
+
+    setFromAsset(asset?.address || null);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promptAsset, fromAsset]);
+
+  const handleToAssetClick = useCallback(async () => {
+    const asset = await promptAsset({ showResetButtonOverride: !!toAsset });
+
+    setToAsset(asset?.address || null);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [promptAsset, toAsset]);
+
+  const fromAssetData = fromAsset
+    ? marketSupportedAssets?.assets?.find((asset) =>
+        asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(fromAsset)) : undefined,
+      )
+    : undefined;
+
+  const toAssetData = toAsset
+    ? marketSupportedAssets?.assets?.find((asset) =>
+        asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(toAsset)) : undefined,
+      )
+    : undefined;
+
   return (
-    <OrdersListPage
-      assetsModalComponent={assetsModal.AssetsModalComponent}
-      filterTokenAmountInput={
-        <TokenAmountInput
-          className="text-text w-full min-w-[3ch] border-none bg-transparent p-0 text-left text-base outline-none"
-          disableStyle
-          value={`${fromAmount}`}
-          onChange={handleChangeAmount}
-        />
-      }
-      formatTokenValue={formatTokenValue}
-      fromAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === fromAsset)}
-      loaderComponent={LoaderComponent}
-      mode={mode}
-      orders={orders}
-      toAsset={marketSupportedAssets?.assets?.find((asset) => asset.meta?.address === toAsset)}
-      onChangeBuyingAsset={handleChangeBuyingAsset}
-      onChangeGivenAsset={handleChangeGivenAsset}
-      onOrderClick={handleOrderClick}
-    />
+    <>
+      <OrdersListPage
+        // TODO: избавиться от передачи проппом formatTokenValue, наверное вынесем utils в отеднльный слой packages с обязательным tree-shaking?
+        formatTokenValue={formatTokenValue}
+        fromAmount={fromAmount}
+        fromAsset={fromAssetData}
+        loaderComponent={LoaderComponent}
+        mode={mode}
+        orders={orders}
+        toAsset={toAssetData}
+        //
+        onChangeAmountFilter={handleChangeAmount}
+        onFromAssetClick={handleFromAssetClick}
+        onOrderClick={handleOrderClick}
+        onToAssetClick={handleToAssetClick}
+      />
+
+      {AssetsModalComponent}
+    </>
   );
 };

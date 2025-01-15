@@ -8,6 +8,7 @@ import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
+import { TokenAmountInput } from "@/primitives/token-input";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
@@ -15,22 +16,22 @@ import { OrdersListSkeleton } from "./components/orders-list-skeleton";
 import { MarketMode, OrderStatus } from "./types";
 
 interface OrdersListPageProps {
-  assetsModalComponent: React.ReactNode;
   fromAsset?: CoinDTO;
   toAsset?: CoinDTO;
+
   orders?: InfiniteData<MarketOrdersDTO | undefined, unknown>;
   mode?: string;
-  formatTokenValue: (value: number | bigint | undefined) => string;
   loaderComponent: React.ReactNode;
-  filterTokenAmountInput: React.ReactNode;
 
-  onChangeBuyingAsset: () => void;
-  onChangeGivenAsset: () => void;
+  formatTokenValue: (value: number | bigint | undefined) => string;
   onOrderClick: (order: MarketOrderDTO) => void;
+  fromAmount: string;
+  onChangeAmountFilter: (value: string) => void;
+  onFromAssetClick: () => void;
+  onToAssetClick: () => void;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
-  assetsModalComponent: AssetsModalComponent,
   loaderComponent: LoaderComponent,
 
   fromAsset,
@@ -38,45 +39,55 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   orders,
   mode,
   formatTokenValue,
-  filterTokenAmountInput,
 
-  onChangeBuyingAsset,
-  onChangeGivenAsset,
   onOrderClick,
+  fromAmount,
+  onChangeAmountFilter,
+  onFromAssetClick,
+  onToAssetClick,
 }) => {
   const { t } = useTranslation("market");
 
   return (
     <div className="flex flex-col gap-4">
       <div className="text-title-1 font-medium">{t("ORDERS_LIST.BUYING")}</div>
-      <div className="flex items-stretch gap-2">
+
+      <div className="flex w-full items-stretch gap-2 overflow-auto">
         <OrderFilter
           className="my-0 text-nowrap"
           title={mode === "buy" ? t("ORDERS_LIST.BUYING_ASSET") : t("ORDERS_LIST.SELLING_ASSET")}
           value={fromAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
           withIcon
-          onClick={onChangeBuyingAsset}
+          onClick={onFromAssetClick}
         />
+
         <OrderFilter
           className="my-0 text-nowrap"
           title={mode === "buy" ? t("ORDERS_LIST.GIVEN_ASSET") : t("ORDERS_LIST.RECEIVING_ASSET")}
           value={toAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
           withIcon
-          onClick={onChangeGivenAsset}
+          onClick={onToAssetClick}
         />
 
         <OrderFilter className="my-0 pr-3" title={t("ORDERS_LIST.AMOUNT")}>
-          <div>{filterTokenAmountInput}</div>
+          <TokenAmountInput
+            className="text-text w-full min-w-[3ch] border-none bg-transparent p-0 text-left text-base outline-none"
+            disableStyle
+            value={fromAmount}
+            onChange={onChangeAmountFilter}
+          />
         </OrderFilter>
       </div>
 
       <div className="flex flex-col">
+        {/* TODO: use isLoading? */}
         {!orders && <OrdersListSkeleton />}
+
         {orders?.pages.map((page, idx) => (
           <React.Fragment key={page?.page || idx}>
             {page?.items.map((order) => (
               <List key={order.uuid} className="mb-3">
-                <div className="flex items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
+                <div className="flex flex-wrap items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
                   <div className="relative h-[54px] w-[54px]">
                     <AssetIcon
                       className="h-12 w-12 rounded-full"
@@ -89,6 +100,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                       imageData={order.toAsset?.meta?.imageData}
                     />
                   </div>
+
                   <div className="flex grow flex-col">
                     {mode === MarketMode.BUY && (
                       <>
@@ -108,6 +120,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                         </div>
                       </>
                     )}
+
                     {mode === MarketMode.SELL && (
                       <>
                         <div className="flex items-center gap-1 text-sm">
@@ -127,8 +140,9 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                       </>
                     )}
                   </div>
+
                   <button
-                    className="bg-accent text-headline rounded-2xl px-4 py-1 text-white disabled:opacity-50"
+                    className="bg-accent text-headline ml-auto rounded-2xl px-4 py-1 text-white disabled:opacity-50"
                     disabled={order.status !== OrderStatus.ACTIVE}
                     type="button"
                     onClick={() => onOrderClick(order)}
@@ -136,6 +150,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     {mode === "buy" ? t("ORDERS_LIST.BUY") : t("ORDERS_LIST.SELL")}
                   </button>
                 </div>
+
                 <div className="flex flex-col px-4 py-3 text-base">
                   <div className="flex items-center">
                     <div className="text-text-secondary w-2/5">
@@ -143,6 +158,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     </div>
                     <div>{order?.userUsername}</div>
                   </div>
+
                   <div className="flex items-center">
                     <div className="text-text-secondary w-2/5">
                       {mode === "buy" ? t("ORDERS_LIST.STATS") : t("ORDERS_LIST.STATS")}
@@ -154,13 +170,13 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
             ))}
           </React.Fragment>
         ))}
+
         {orders?.pages[0]?.items.length === 0 && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
             {t("ORDERS_LIST.NO_ORDERS_FOUND")}
           </Box>
         )}
         {LoaderComponent}
-        {AssetsModalComponent}
       </div>
     </div>
   );

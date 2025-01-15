@@ -22,7 +22,10 @@ export type CreateOrderAsset = {
   address: string;
 };
 
-interface CoinMetaDTO {
+type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
+export type XOR<T, U> = T | U extends object ? (Without<T, U> & U) | (Without<U, T> & T) : T | U;
+
+export interface CoinMetaDTO {
   name: string;
   description?: string;
   address?: string;
@@ -117,4 +120,110 @@ export interface CreateOrderDTO {
   fromAsset: CoinDTO;
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
+}
+
+export interface NFTAttribute {
+  traitType: string;
+  value: string;
+}
+export interface NFTCollection {
+  name: string;
+  description: string;
+  attributes: NFTAttribute[];
+  url: string;
+}
+
+export interface NFTDetail {
+  ownerAddress: string;
+  ownerUrl: string;
+  nftAddress: string;
+  nftUrl: string;
+}
+
+export interface NFTMetaDTO {
+  address: string;
+  verified: boolean;
+  name: string;
+  description: string;
+  image: string;
+  trust: string;
+  collection: NFTCollection;
+  details: NFTDetail;
+}
+export interface NFTDTO {
+  type: string;
+  meta: NFTMetaDTO;
+}
+
+export interface NFTsDTO {
+  nfts: NFTDTO[];
+  page: number;
+}
+
+export interface DeDustAsset {
+  address: string; // jetton wallet address
+  asset: {
+    type: "jetton" | "native";
+    address: string; // jetton master address
+  };
+  balance: string; // in nano
+  mintless?: object;
+}
+
+export const AssetKinds = {
+  Ton: "ton",
+  Wton: "wton",
+  Jetton: "jetton",
+} as const;
+
+export type AssetKind = keyof typeof AssetKinds;
+export interface StonFiAsset {
+  balance?: string;
+  blacklisted: boolean;
+  community: boolean;
+  contract_address: string;
+  decimals: number;
+  default_symbol: boolean;
+  deprecated: boolean;
+  dex_price_usd?: string;
+  dex_usd_price?: string;
+  display_name: string;
+  image_url: string;
+  kind: AssetKind;
+  priority: number;
+  symbol: string;
+  tags: string[];
+  taxable: boolean;
+  third_party_price_usd?: string;
+  third_party_usd_price?: string;
+  wallet_address?: string;
+}
+
+export const AssetTypes = {
+  JETTON: "jetton",
+  NFT: "nft",
+} as const;
+
+export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+
+export interface Asset {
+  type: AssetType;
+  address: string;
+  name: string;
+  image: string;
+  description?: string;
+  isLoading?: boolean;
+}
+
+export interface SelectedAsset {
+  type: AssetType;
+  address: string;
+}
+
+export interface CreateOrderAssetData {
+  type: string;
+  asset?: StonFiAsset;
+  balance?: number | string;
+  isLoading?: boolean;
+  isNotSupported?: boolean;
 }

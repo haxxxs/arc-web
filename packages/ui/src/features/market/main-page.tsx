@@ -79,7 +79,7 @@ export const MainPage: React.FC<MainPageProps> = ({
 
   return (
     <>
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-2">
         <h1 className="text-title-1 text-text font-medium">{t("MAIN.TITLE")}</h1>
         <div className="flex flex-col">
           <Box className="flex w-full items-center justify-around gap-3">
@@ -104,8 +104,8 @@ export const MainPage: React.FC<MainPageProps> = ({
           </List>
         </div>
       </section>
-      <section className="mt-4">
-        <div className="mb-1.5 flex items-center justify-between">
+      <section className="mt-6">
+        <div className="mb-3 flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">{t("MAIN.MY_ORDERS")}</h2>
           <Dropdown
             className="right-0 z-10 w-32 drop-shadow-xl"

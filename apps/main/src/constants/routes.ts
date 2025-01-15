@@ -11,7 +11,9 @@ export const AppRoute = {
   send: "/send",
   market: "/market",
   wallet: "/wallet",
+  assets: "/assets",
   buyStars: "/buy-stars",
+  nfts: "/nfts",
 } as const;
 
 export const DepositRoute = {
@@ -47,4 +49,10 @@ export const SettingsRoute = {
   index: AppRoute.settings,
   walletSafety: `${AppRoute.settings}/wallet-safety`,
   connectedApps: `${AppRoute.settings}/connected-apps`,
+} as const;
+
+export const AssetsRoute = {
+  index: AppRoute.assets,
+  nfts: AppRoute.nfts,
+  nft: `${AppRoute.nfts}/:address`,
 } as const;

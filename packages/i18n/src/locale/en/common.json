@@ -49,5 +49,10 @@
     "QR_FAILED": "QR code generation failed",
 
     "BUY": "Buy"
+  },
+
+  "ASSETS": {
+    "CLEAR_FILTER": "Clear Filter",
+    "SELECT_ASSET": "Select asset"
   }
 }

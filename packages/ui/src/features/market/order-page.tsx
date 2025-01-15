@@ -1,13 +1,18 @@
+/* eslint-disable no-use-before-define */
+
 import type { MarketModeType, MarketOrderDTO } from "./types";
+
+import React from "react";
 
 import { useTranslation } from "@arc/i18n";
 
+import { ReceiveSquare2Icon } from "@/assets/icons/receive-square-2";
+import { SendSquare2Icon } from "@/assets/icons/send-square-2";
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
 import { AssetIcon } from "./components/asset-icon";
-import { OrderAssetSection } from "./components/order-asset-section";
 import { MarketMode } from "./types";
 
 interface OrderPageProps {
@@ -36,6 +41,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
           <div>{fromValue}</div>
         </Box>
       </OrderAssetSection>
+
       <OrderAssetSection
         isFromAsset={mode === MarketMode.BUY}
         title={mode === MarketMode.BUY ? t("ORDER_CONFIRM.YOU_PAY") : t("ORDER_CONFIRM.YOU_RECEIVE")}
@@ -50,6 +56,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
           <div>{toValue}</div>
         </Box>
       </OrderAssetSection>
+
       <Section title={t("ORDER_CONFIRM.INFO")}>
         <List className="text-base">
           <div className="flex w-full items-center justify-between border-b border-black/5 px-4 py-3">
@@ -73,3 +80,26 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
     </>
   );
 };
+
+interface OrderAssetSectionProps {
+  isFromAsset?: boolean;
+  title?: string;
+  children: React.ReactNode;
+  className?: string;
+}
+
+export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({ isFromAsset, title, children, className }) => (
+  <Section
+    className={className}
+    leftIcon={
+      isFromAsset ? (
+        <SendSquare2Icon className="stroke-accent fill-icon-fill" />
+      ) : (
+        <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
+      )
+    }
+    title={title}
+  >
+    {children}
+  </Section>
+);

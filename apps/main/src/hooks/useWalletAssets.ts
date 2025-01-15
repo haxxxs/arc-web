@@ -41,5 +41,5 @@ export const useWalletAssets = (walletAddress: string | undefined) => {
     [assetsData, queryResults],
   );
 
-  return { assets, isLoading: assets.length === 0 };
+  return { assets, isLoading: queryResults.some((query) => query.isPending) };
 };

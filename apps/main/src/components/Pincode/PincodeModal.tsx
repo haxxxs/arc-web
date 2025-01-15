@@ -23,6 +23,7 @@ interface PincodeModalProps {
 export const PincodeModal = memo(
   ({ mode, topLevelError, isOpen, setTopLevelError, onPinComplete, onClose }: PincodeModalProps) => {
     const { t } = useTranslation("wallet");
+
     const [pin, setPin] = useState("");
     const [firstPin, setFirstPin] = useState<string | null>(null);
     const [isConfirming, setIsConfirming] = useState(false);

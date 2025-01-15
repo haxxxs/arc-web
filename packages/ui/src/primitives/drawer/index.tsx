@@ -17,6 +17,13 @@ export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: Draw
   useEffect(() => {
     if (!isOpen) return;
 
+    // TODO: нужна доработка, если есть скролл у контента, то ест он выше чем высота самого drawer, то надо отключать эту логику
+    // вернее, сделать возможность ее отключить пропом либо закрывать только если scrollY === 0 (то есть только в самом верху,)
+    // чтобы пользователь мог свободно скроллить вверх-вниз, не закрывая drawer
+    if (height === "full") {
+      return;
+    }
+
     let startY: number;
     let currentY: number;
 
@@ -35,6 +42,7 @@ export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: Draw
     };
 
     const drawerElement = drawerRef.current;
+
     if (drawerElement) {
       drawerElement.addEventListener("touchstart", handleTouchStart);
       drawerElement.addEventListener("touchmove", handleTouchMove);
@@ -48,7 +56,7 @@ export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: Draw
         drawerElement.removeEventListener("touchend", handleTouchEnd);
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, height]);
 
   return (
     <div className="z-40 flex">

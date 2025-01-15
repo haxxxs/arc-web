@@ -66,6 +66,7 @@ export const Order: React.FC = () => {
       );
       return;
     }
+
     if (order) {
       try {
         toast.loading(t("ORDER.EXECUTE.LOADING"), { id: "execute-order" });

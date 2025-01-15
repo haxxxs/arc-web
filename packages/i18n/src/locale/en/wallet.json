@@ -39,7 +39,8 @@
 
   "ASSETS": {
     "TITLE": "Assets",
-    "EMPTY": "No assets"
+    "EMPTY": "No assets",
+    "SEE_ALL": "More tokens & NFTs"
   },
 
   "HISTORY": {

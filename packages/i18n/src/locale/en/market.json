@@ -25,7 +25,6 @@
     "ALL": "All",
     "AMOUNT": "Amount",
     "STATS_VALUE": "{{total}} trades",
-    "CLEAR_FILTER": "Clear Filter",
     "NO_ORDERS_FOUND": "No orders found",
     "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders"
   },
@@ -44,9 +43,9 @@
     "COMMISSION": "Commission",
     "LOCK_TIME": "Order Lock Cancel Time",
     "MINUTES_SHORT": "{{minutes}} min",
-    "LOADING": "Generating...",
-    "SUCCESS": "Generated!",
-    "ERROR": "Error, can't generate"
+    "LOADING": "Generating transaction...",
+    "SUCCESS": "Transaction successfully generated!",
+    "ERROR": "Error, can't generate transaction"
   },
 
   "ORDER": {
@@ -83,7 +82,8 @@
       "EXPIRED": "Expired",
       "EXECUTING": "Executing",
       "CANCELING": "Canceling"
-    }
+    },
+    "ASSET_NOT_FOUND": "Sorry, we couldn't find this asset. Please, select another one or try again later"
   },
 
   "POPUP": {
