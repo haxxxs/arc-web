@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { Address } from "@ton/core";
 import { useQueryState } from "nuqs";
 
-import { useTranslation } from "@arc/i18n";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
@@ -17,7 +16,7 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation("market");
+
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssets } = useAssets();
 
@@ -103,6 +102,7 @@ export const OrdersList = () => {
   return (
     <>
       <OrdersListPage
+        // TODO: избавиться от передачи проппом formatTokenValue, наверное вынесем utils в отеднльный слой packages с обязательным tree-shaking?
         formatTokenValue={formatTokenValue}
         fromAmount={fromAmount}
         fromAsset={fromAssetData}

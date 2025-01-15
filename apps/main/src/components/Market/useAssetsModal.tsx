@@ -3,14 +3,25 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "@arc/i18n";
 import { AssetsModal } from "@arc/ui/features/market/assets-modal";
 
-// prettier-ignore
-import { AssetTypes, type AssetType, type SelectedAsset } from "@arc/ui/features/market/types";
-
-// prettier-ignore-end
-
 import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
 
+// TODO: вынести в отдельный слой common types? вместе с utils, atoms, queries, etc? -----------------------------------
+
+export const AssetTypes = {
+  JETTON: "jetton",
+  NFT: "nft",
+} as const;
+
+export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+
+export interface SelectedAsset {
+  type: AssetType;
+  address: string;
+}
+
 export type ModalMode = AssetType[];
+
+// ---------------------------------------------------------------------------------------------------------------------
 
 interface UseAssetsModalOptions {
   assetsAddresses: string[];

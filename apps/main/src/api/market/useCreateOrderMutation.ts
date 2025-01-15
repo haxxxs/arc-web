@@ -1,8 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { useTranslation } from "@arc/i18n";
-
 import { authTokenAtom } from "@/atoms/user";
 import { isNativeAddress } from "@/utils/isNativeAddress";
 
