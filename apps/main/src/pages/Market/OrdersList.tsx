@@ -8,38 +8,21 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
+import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { useP2PAssetsModal } from "@/components/Market/useP2PAssetsModal";
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
-
-import { TokenAmountInput } from "../Send/EnterAmount";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
   const { t } = useTranslation("market");
   const { formatTokenValue } = useFormatter();
-  const { data: marketSupportedAssetsRaw } = useAssets();
+  const { data: marketSupportedAssets } = useAssets();
   const assetsModal = useP2PAssetsModal();
-
-  const marketSupportedAssets = useMemo(() => {
-    const assetsArray = marketSupportedAssetsRaw?.assets.map((asset) => {
-      if (asset.type === "ton") {
-        return { ...asset, meta: { ...asset.meta, address: NATIVE_TON_ADDRESS } };
-      }
-
-      return asset;
-    });
-
-    return {
-      assets: assetsArray as CoinDTO[],
-      nfts: marketSupportedAssetsRaw?.nft,
-    };
-  }, [marketSupportedAssetsRaw]);
 
   const [mode] = useQueryState("mode", {
     defaultValue: "buy",

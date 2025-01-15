@@ -1,0 +1,97 @@
+import { useCallback, useState } from "react";
+
+import { useTranslation } from "@arc/i18n";
+import { AssetsModal } from "@arc/ui/features/market/assets-modal";
+
+// prettier-ignore
+import { AssetTypes, type AssetType, type SelectedAsset } from "@arc/ui/features/market/types";
+
+// prettier-ignore-end
+
+import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
+
+export type ModalMode = AssetType[];
+
+interface UseAssetsModalOptions {
+  assetsAddresses: string[];
+}
+
+export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
+  const { t } = useTranslation();
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [mode, setMode] = useState<ModalMode>();
+  const [title, setTitle] = useState<string>(t("ASSETS.SELECT_ASSET"));
+
+  const [assets, setAssets] = useState<string[]>(assetsAddresses);
+
+  const [resolvePromise, setResolvePromise] = useState<((value: SelectedAsset | null) => void) | null>(null);
+
+  // -------------------------------------------------------------------------------------------------------------------
+  const queryResults = useMultiAssetDetails(assets);
+
+  // -------------------------------------------------------------------------------------------------------------------
+
+  const promptAsset = useCallback(
+    <T extends ModalMode>(modeOverride?: T, titleOverride?: string, assetsOverride?: string[]) => {
+      if (modeOverride) setMode(modeOverride);
+      if (titleOverride) setTitle(titleOverride);
+      if (assetsOverride) setAssets(assetsOverride);
+
+      setIsOpen(true);
+
+      return new Promise<SelectedAsset | null>((resolve) => {
+        setResolvePromise(() => resolve);
+      });
+    },
+    [],
+  );
+
+  const handleSelectAsset = useCallback(
+    async (selectedAsset: SelectedAsset | null) => {
+      setIsOpen(false);
+
+      if (resolvePromise) {
+        resolvePromise(selectedAsset);
+        setResolvePromise(null);
+      }
+    },
+    [resolvePromise],
+  );
+
+  const handleClose = useCallback(() => {
+    setResolvePromise(null);
+    setIsOpen(false);
+  }, []);
+
+  const formattedAssets = queryResults
+    .map((assetQuery) => {
+      if (assetQuery.isSuccess && assetQuery.data) {
+        return {
+          type: AssetTypes.JETTON,
+          address: assetQuery.data.asset.contract_address,
+          name: assetQuery.data.asset.display_name,
+          image: assetQuery.data.asset.image_url,
+          isLoading: assetQuery.isLoading,
+        };
+      }
+
+      return null;
+    })
+    .filter((asset) => asset !== null);
+
+  const AssetsModalComponent = (
+    <AssetsModal
+      assets={formattedAssets}
+      isOpen={isOpen}
+      loaderComponent={<span />}
+      mode={mode}
+      showResetButton={false}
+      title={title}
+      onAssetSelect={handleSelectAsset}
+      onClose={handleClose}
+    />
+  );
+
+  return { promptAsset, AssetsModalComponent };
+};

@@ -53,7 +53,7 @@ export const useAssetDetails = (assetAddress: string) =>
     enabled: !!assetAddress,
     staleTime: 120000,
     gcTime: 300000,
-    retry: 3,
+    retry: 1,
   });
 
 // try error, try suspensequeries

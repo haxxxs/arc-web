@@ -17,7 +17,7 @@
     "SCAN_ADDRESS": "Сканировать адрес TON",
     "SCAN_ADDRESS_ERROR": "Отсканированный QR-код не является действительным адресом TON",
     "NOT_ENOUGH_BALANCE": "Недостаточно средств",
-    "FROM_BALANCE": "Из баланса"
+    "FROM_BALANCE": "Доступно:"
   },
 
   "ACTIONS": {
@@ -39,7 +39,8 @@
 
   "ASSETS": {
     "TITLE": "Активы",
-    "EMPTY": "Нет активов"
+    "EMPTY": "Нет активов",
+    "SEE_ALL": "Больше токенов & NFT"
   },
 
   "HISTORY": {

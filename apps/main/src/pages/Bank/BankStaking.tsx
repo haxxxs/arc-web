@@ -6,13 +6,13 @@ import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { Staking } from "@arc/ui/features/bank/staking";
+import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
 import { PageLoader } from "@/components/Loader";
 import { ShowMainButton } from "@/components/MainButton";
-import { TokenAmountInput } from "@/pages/Send/EnterAmount";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankStaking = () => {

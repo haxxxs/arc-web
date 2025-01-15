@@ -39,7 +39,7 @@ export const Assets = () => {
 
   const tabHandler = (tab: "Assets" | "NFT") => {
     if (tab === "NFT") {
-      navigate("/nfts");
+      navigate("/nfts", { replace: true });
     }
   };
 

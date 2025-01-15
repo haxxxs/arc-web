@@ -63,7 +63,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
 
       <List
         className={assets.length <= 1 ? "p-0" : undefined}
-        expandText="See All"
+        expandText={t("ASSETS.SEE_ALL")}
         onExpand={() => {
           navigate(AppRoute.assets);
         }}

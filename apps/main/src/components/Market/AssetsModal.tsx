@@ -5,6 +5,7 @@ import { type InfiniteData } from "@tanstack/react-query";
 import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
+// TODO: remove this
 import { AssetIcon } from "@arc/ui/features/market/components/asset-icon";
 import { List } from "@arc/ui/list";
 import { SearchBlock } from "@arc/ui/search-block";

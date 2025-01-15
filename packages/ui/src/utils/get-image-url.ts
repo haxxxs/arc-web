@@ -1,8 +1,12 @@
-const IMAGES_BASE_URL = "https://app.architecton.site";
+const IMAGES_BASE_URL = "https://catalog.architecton.site";
 
 // TODO: test this and remove wen prod
 export function getImageUrl(path: string | null) {
   if (path?.startsWith("https")) {
+    return path;
+  }
+
+  if (path?.startsWith("data:image/gif;base64,") || path?.startsWith("data:image/png;base64,")) {
     return path;
   }
 

@@ -121,7 +121,8 @@ export const useMyOrders = (status: MyOrdersStatusType) => {
       return response.data;
     },
     enabled: !!status && !!authToken,
-    staleTime: 0,
+    staleTime: 60000,
+    gcTime: 300000,
     refetchInterval: 30 * 1000,
   });
 };

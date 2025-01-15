@@ -169,3 +169,61 @@ export interface DeDustAsset {
   balance: string; // in nano
   mintless?: object;
 }
+
+export const AssetKinds = {
+  Ton: "ton",
+  Wton: "wton",
+  Jetton: "jetton",
+} as const;
+
+export type AssetKind = keyof typeof AssetKinds;
+export interface StonFiAsset {
+  balance?: string;
+  blacklisted: boolean;
+  community: boolean;
+  contract_address: string;
+  decimals: number;
+  default_symbol: boolean;
+  deprecated: boolean;
+  dex_price_usd?: string;
+  dex_usd_price?: string;
+  display_name: string;
+  image_url: string;
+  kind: AssetKind;
+  priority: number;
+  symbol: string;
+  tags: string[];
+  taxable: boolean;
+  third_party_price_usd?: string;
+  third_party_usd_price?: string;
+  wallet_address?: string;
+}
+
+export const AssetTypes = {
+  JETTON: "jetton",
+  NFT: "nft",
+} as const;
+
+export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+
+export interface Asset {
+  type: AssetType;
+  address: string;
+  name: string;
+  image: string;
+  description?: string;
+  isLoading?: boolean;
+}
+
+export interface SelectedAsset {
+  type: AssetType;
+  address: string;
+}
+
+export interface CreateOrderAssetData {
+  type: string;
+  asset?: StonFiAsset;
+  balance?: number | string;
+  isLoading?: boolean;
+  isNotSupported?: boolean;
+}

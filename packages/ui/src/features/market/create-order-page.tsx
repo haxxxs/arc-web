@@ -1,3 +1,5 @@
+import type { CreateOrderAssetData, MarketModeType } from "./types";
+
 import React from "react";
 
 import { useTranslation } from "@arc/i18n";
@@ -9,44 +11,39 @@ import { Section } from "@/primitives/section";
 import SelectButton from "@/primitives/select-button";
 import { TabGroup } from "@/primitives/tab-group";
 
-import { CreateOrderAsset } from "./components/create-order-asset";
-import { CreateOrderNFT } from "./components/create-order-nft";
+import { AssetSection } from "./components/asset-section";
 import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
-import { type CoinDTO, type CoinMetaDTO, type NFTDTO, type NFTMetaDTO, type XOR } from "./types";
-
-const MarketMode = {
-  BUY: "buy",
-  SELL: "sell",
-} as const;
-
-type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
+import { MarketMode } from "./types";
 
 interface CreateOrderProps {
-  assetsModalComponent: React.ReactNode;
-  toAssetTokenInput: React.ReactNode;
-  fromAssetTokenInput: React.ReactNode;
+  isEnoughFirstAssetBalance: boolean;
+  isEnoughSecondAssetBalance: boolean;
   orderMode: MarketModeType;
-  fromAmount: string;
-  toAmount: string;
-  fromAsset?: XOR<CoinDTO, NFTDTO>;
-  toAsset?: XOR<CoinDTO, NFTDTO>;
+  firstAssetAmount: string;
+  secondAssetAmount: string;
+  firstAsset?: CreateOrderAssetData;
+  secondAsset?: CreateOrderAssetData;
   onSelectTab: (value: string) => void;
-  onFromAssetClick: () => void;
-  onToAssetClick: () => void;
+
+  onFirstAssetClick: () => void;
+  onSecondAssetClick: () => void;
+  onFirstAssetAmountChange: (value: string) => void;
+  onSecondAssetAmountChange: (value: string) => void;
 }
 
 export const CreateOrderPage: React.FC<CreateOrderProps> = ({
-  assetsModalComponent,
-  toAssetTokenInput,
-  fromAssetTokenInput,
+  isEnoughFirstAssetBalance,
+  isEnoughSecondAssetBalance,
   orderMode,
-  fromAsset,
-  toAsset,
-  fromAmount,
-  toAmount,
+  firstAsset,
+  secondAsset,
+  firstAssetAmount,
+  secondAssetAmount,
   onSelectTab,
-  onFromAssetClick,
-  onToAssetClick,
+  onFirstAssetClick,
+  onSecondAssetClick,
+  onFirstAssetAmountChange,
+  onSecondAssetAmountChange,
 }) => {
   const { t } = useTranslation("market");
 
@@ -55,15 +52,26 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
     { label: t("TYPE.SELL"), value: MarketMode.SELL },
   ];
 
-  const getAssetSymbol = (meta: CoinMetaDTO | NFTMetaDTO | undefined) => {
-    if (!meta) return;
-    if ("symbol" in meta) {
-      return meta.symbol;
-    }
-    return undefined;
+  const uiElementsMap = {
+    [MarketMode.BUY]: {
+      firstAssetSelect: t("ORDER.BUY_ASSET"),
+      secondAssetSelect: t("ORDER.GIVEN_ASSET"),
+      firstAssetTitle: t("ORDER.PURCHASE_AMOUNT"),
+      secondAssetTitle: t("ORDER.GIVEN_AMOUNT"),
+      firstAssetIcon: <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />,
+      secondAssetIcon: <SendSquare2Icon className="stroke-accent fill-icon-fill" />,
+    },
+    [MarketMode.SELL]: {
+      firstAssetSelect: t("ORDER.SELL_ASSET"),
+      secondAssetSelect: t("ORDER.RECEIVE_ASSET"),
+      firstAssetTitle: t("ORDER.SELL_AMOUNT"),
+      secondAssetTitle: t("ORDER.RECEIVE_AMOUNT"),
+      firstAssetIcon: <SendSquare2Icon className="stroke-accent fill-icon-fill" />,
+      secondAssetIcon: <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />,
+    },
   };
 
-  if (!fromAsset || !toAsset) {
+  if (!firstAsset || !secondAsset) {
     return <CreateOrderSkeleton />;
   }
 
@@ -81,51 +89,52 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
               onSelect={onSelectTab}
             />
           </div>
+
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
-            <div>{orderMode === MarketMode.SELL ? t("ORDER.SELL_ASSET") : t("ORDER.BUY_ASSET")}</div>
-            <SelectButton className="text-accent" placeholder="Select" onClick={onFromAssetClick}>
-              {fromAsset.type === "nft" ? "NFT" : getAssetSymbol(fromAsset?.meta)}
+            <div>{uiElementsMap[orderMode].firstAssetSelect}</div>
+
+            <SelectButton
+              isError={(!firstAsset.isLoading && !firstAsset.asset) || firstAsset.isNotSupported}
+              isLoading={firstAsset.isLoading}
+              placeholder="Select"
+              onClick={onFirstAssetClick}
+            >
+              {firstAsset.type === "nft" ? "NFT" : firstAsset.asset?.symbol}
             </SelectButton>
           </div>
+
           <div className="flex grow items-center justify-between px-4 py-3">
-            <div>{orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_ASSET") : t("ORDER.GIVEN_ASSET")}</div>
-            <SelectButton className="text-accent" placeholder="Select" onClick={onToAssetClick}>
-              {toAsset.type === "nft" ? "NFT" : getAssetSymbol(toAsset?.meta)}
+            <div>{uiElementsMap[orderMode].secondAssetSelect}</div>
+
+            <SelectButton
+              isError={(!secondAsset.isLoading && !secondAsset.asset) || secondAsset.isNotSupported}
+              isLoading={secondAsset.isLoading}
+              placeholder="Select"
+              onClick={onSecondAssetClick}
+            >
+              {secondAsset.type === "nft" ? "NFT" : secondAsset.asset?.symbol}
             </SelectButton>
           </div>
         </List>
       </Section>
-      <Section
-        leftIcon={
-          orderMode === MarketMode.BUY ? (
-            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
-          ) : (
-            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
-          )
-        }
-        title={orderMode === MarketMode.SELL ? t("ORDER.SELL_AMOUNT") : t("ORDER.PURCHASE_AMOUNT")}
-      >
-        {fromAsset.type === "nft" && <CreateOrderNFT asset={fromAsset as NFTDTO} />}
-        {fromAsset.type !== "nft" && (
-          <CreateOrderAsset amount={fromAmount} asset={fromAsset as CoinDTO} assetTokenInput={fromAssetTokenInput} />
-        )}
-      </Section>
-      <Section
-        leftIcon={
-          orderMode === MarketMode.BUY ? (
-            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
-          ) : (
-            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
-          )
-        }
-        title={orderMode === MarketMode.SELL ? t("ORDER.RECEIVE_AMOUNT") : t("ORDER.GIVEN_AMOUNT")}
-      >
-        {toAsset.type === "nft" && <CreateOrderNFT asset={toAsset as NFTDTO} />}
-        {toAsset.type !== "nft" && (
-          <CreateOrderAsset amount={toAmount} asset={toAsset as CoinDTO} assetTokenInput={toAssetTokenInput} />
-        )}
-      </Section>
-      {assetsModalComponent}
+
+      <AssetSection
+        amount={firstAssetAmount}
+        asset={firstAsset}
+        icon={uiElementsMap[orderMode].firstAssetIcon}
+        isValid={isEnoughFirstAssetBalance}
+        title={uiElementsMap[orderMode].firstAssetTitle}
+        onChange={onFirstAssetAmountChange}
+      />
+
+      <AssetSection
+        amount={secondAssetAmount}
+        asset={secondAsset}
+        icon={uiElementsMap[orderMode].secondAssetIcon}
+        isValid={isEnoughSecondAssetBalance}
+        title={uiElementsMap[orderMode].secondAssetTitle}
+        onChange={onSecondAssetAmountChange}
+      />
     </>
   );
 };

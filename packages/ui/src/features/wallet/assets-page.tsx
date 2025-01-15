@@ -23,6 +23,8 @@ interface AssetsPageProps {
   loaderComponent?: React.ReactNode;
 }
 
+// TODO: MOVE TO APPS/MAIN
+
 export const AssetsPage: React.FC<AssetsPageProps> = ({
   assetsList,
   walletNFTs,
