@@ -95,8 +95,10 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
           ))}
         </div>
 
+        {/* TODO: привести к единому виду, лучше спланировать архитектуру, чтобы была возможно масщтабируемость теоретическая (поудмат ьнужна ли она тут вообще */}
         {currentTab === "NFT" && nftsList}
 
+        {/* TODO: тут формат рендера должен быть как у нфт -- либо внещний либо прям тут */}
         {currentTab === "Tokens" && (
           <List>
             {showResetButton && (

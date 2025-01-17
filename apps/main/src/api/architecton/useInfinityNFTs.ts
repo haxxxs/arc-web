@@ -10,9 +10,6 @@ import { NFTS_LIST_PAGE_SIZE } from "@/constants/market";
 
 import axiosInstance from ".";
 
-type Without<T, U> = { [P in Exclude<keyof T, keyof U>]?: never };
-export type XOR<T, U> = T | U extends object ? (Without<T, U> & U) | (Without<U, T> & T) : T | U;
-
 export interface NFTAttribute {
   traitType: string;
   value: string;
