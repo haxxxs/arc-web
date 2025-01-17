@@ -21,8 +21,8 @@ interface CreateOrderProps {
   orderMode: MarketModeType;
   firstAssetAmount: string;
   secondAssetAmount: string;
-  firstAsset?: CreateOrderAssetData;
-  secondAsset?: CreateOrderAssetData;
+  firstAsset: CreateOrderAssetData;
+  secondAsset: CreateOrderAssetData;
   onSelectTab: (value: string) => void;
 
   onFirstAssetClick: () => void;
@@ -94,12 +94,12 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div>{uiElementsMap[orderMode].firstAssetSelect}</div>
 
             <SelectButton
-              isError={(!firstAsset.isLoading && !firstAsset.asset) || firstAsset.isNotSupported}
-              isLoading={firstAsset.isLoading}
+              isError={(!firstAsset?.isLoading && !firstAsset?.description) || firstAsset?.isNotSupported}
+              isLoading={firstAsset?.isLoading}
               placeholder="Select"
               onClick={onFirstAssetClick}
             >
-              {firstAsset.type === "nft" ? "NFT" : firstAsset.asset?.symbol}
+              {firstAsset?.type === "nft" ? "NFT" : firstAsset?.description}
             </SelectButton>
           </div>
 
@@ -107,12 +107,12 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
             <div>{uiElementsMap[orderMode].secondAssetSelect}</div>
 
             <SelectButton
-              isError={(!secondAsset.isLoading && !secondAsset.asset) || secondAsset.isNotSupported}
-              isLoading={secondAsset.isLoading}
+              isError={(!secondAsset?.isLoading && !secondAsset?.description) || secondAsset?.isNotSupported}
+              isLoading={secondAsset?.isLoading}
               placeholder="Select"
               onClick={onSecondAssetClick}
             >
-              {secondAsset.type === "nft" ? "NFT" : secondAsset.asset?.symbol}
+              {secondAsset?.type === "nft" ? "NFT" : secondAsset?.description}
             </SelectButton>
           </div>
         </List>

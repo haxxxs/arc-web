@@ -12,7 +12,7 @@ import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { Box } from "@/features/market/components/box";
 import { useOrderCancelCountdown } from "@/hooks/useOrderCancelCountdown";
-import { getImageUrl } from "@/utils/get-image-url";
+import { Image } from "@/primitives/image";
 
 import { OrderStatus } from "../types";
 import { StatusLabel } from "./order-status-label";
@@ -106,11 +106,8 @@ interface OrderAssetProps {
 
 export const OrderAsset: React.FC<OrderAssetProps> = ({ image, imageData, name, symbol, value, icon }) => (
   <div className="flex items-center gap-2">
-    <img
-      alt={name}
-      className="h-8 w-8 rounded-2xl"
-      src={(image && getImageUrl(image)) || (imageData && `data:image/png;base64, ${imageData}`)}
-    />
+    <Image alt={name || ""} className="h-8 w-8 rounded-2xl" src={image || imageData || ""} />
+
     <div className="flex grow items-end gap-1">
       <div className="flex items-center gap-1">
         {icon}

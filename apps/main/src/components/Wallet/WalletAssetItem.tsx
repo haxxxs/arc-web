@@ -1,6 +1,7 @@
 import { memo, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
@@ -79,7 +80,7 @@ export const AssetItem = memo(({ type, address, nanoBalance, filterValue }: Asse
   return (
     <ListItem
       leftBottomText={`$ ${priceUsd}`}
-      leftIcon={<img alt={assetName} className="h-11 w-11 rounded-full" src={assetIcon} />}
+      leftIcon={<Image alt={assetName || ""} className="h-11 w-11 rounded-full" src={assetIcon || ""} />}
       leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
       rightBottomText={`$ ${fullPriceUsd}`}
       rightTopText={<p className="font-medium">{amount}</p>}

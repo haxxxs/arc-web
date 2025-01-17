@@ -13,11 +13,11 @@ const generateBody = (body: CreateOrderRequestQuery) => {
     ...body,
     fromAsset: {
       ...body.fromAsset,
-      type: isNativeAddress(body.fromAsset.address) ? "ton" : "jetton",
+      type: isNativeAddress(body.fromAsset.address) ? "ton" : body.fromAsset.type,
     },
     toAsset: {
       ...body.toAsset,
-      type: isNativeAddress(body.toAsset.address) ? "ton" : "jetton",
+      type: isNativeAddress(body.toAsset.address) ? "ton" : body.toAsset.type,
     },
   };
 
@@ -26,8 +26,9 @@ const generateBody = (body: CreateOrderRequestQuery) => {
     return {
       ...parsedBody,
       fromAsset: parsedBody.toAsset,
-      toAsset: parsedBody.fromAsset,
       fromValue: body.toValue,
+
+      toAsset: parsedBody.fromAsset,
       toValue: body.fromValue,
     };
   }

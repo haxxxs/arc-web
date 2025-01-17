@@ -2,6 +2,7 @@ import React from "react";
 
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
+import { ListItem } from "@/primitives/list-item";
 import { SearchBlock } from "@/primitives/search-block";
 import { Section } from "@/primitives/section";
 import { cn } from "@/utils/cn";
@@ -55,23 +56,22 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
     {assetsList}
     {walletNFTs && (
       <>
-        {walletNFTs?.pages.map((page, idx) => (
-          <React.Fragment key={page?.page || idx}>
-            <List>
+        <List>
+          {walletNFTs?.pages.map((page, idx) => (
+            <React.Fragment key={page?.page || idx}>
               {page?.nfts.map((nft) => (
-                <button
+                <ListItem
                   key={nft.meta?.address}
-                  className="flex items-center gap-2 border-b border-b-black/5 px-4 py-3 last:border-b-0"
-                  type="button"
+                  leftBottomText={nft.meta?.collection.name}
+                  leftIcon={<AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image} />}
+                  leftTopText={<span className="text-base">{nft.meta?.name}</span>}
+                  withSeparator
                   onClick={() => onNFTClick(nft)}
-                >
-                  <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image as string} />
-                  <span className="text-base">{nft.meta?.name}</span>
-                </button>
+                />
               ))}
-            </List>
-          </React.Fragment>
-        ))}
+            </React.Fragment>
+          ))}
+        </List>
         {walletNFTs?.pages[0]?.nfts.length === 0 && (
           <Box className="text-text-secondary flex items-center justify-center px-3 py-20">No NFTs found</Box>
         )}

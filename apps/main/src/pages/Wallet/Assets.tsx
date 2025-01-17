@@ -64,7 +64,7 @@ export const Assets = () => {
     <AssetsPage
       assetsList={
         filteredAssetsList && (
-          <List>
+          <List className="mb-4">
             {filteredAssetsList.map((asset: DeDustAsset) => (
               <AssetItem
                 key={asset.address}

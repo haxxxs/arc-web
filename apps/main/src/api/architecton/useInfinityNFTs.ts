@@ -1,6 +1,6 @@
 /* eslint-disable import/order */
 
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
@@ -73,6 +73,37 @@ export const useInfinityNFTs = (search: string = "") => {
       const { page } = lastPage;
 
       return page !== null && page >= 0 ? page + 1 : undefined;
+    },
+  });
+};
+
+export const useAllNFTs = () => {
+  const wallet = useTonWallet();
+  const authToken = useAtomValue(authTokenAtom);
+
+  return useQuery({
+    queryKey: ["all-nfts", authToken],
+    queryFn: async () => {
+      const nftsAccumulator: NFTDTO[] = [];
+
+      const fetchPage = async (page: number) => {
+        const response = await axiosInstance.get(`/accounts/${wallet?.address}/nfts`, {
+          params: {
+            limit: NFTS_LIST_PAGE_SIZE,
+            page,
+          },
+        });
+
+        nftsAccumulator.push(...response.data.nfts);
+
+        if (response.data.nfts.length === NFTS_LIST_PAGE_SIZE) {
+          await fetchPage(page + 1);
+        }
+      };
+
+      await fetchPage(0);
+
+      return nftsAccumulator;
     },
   });
 };

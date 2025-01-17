@@ -9,10 +9,19 @@ type SectionProps = {
   rightButton?: string | React.ReactNode;
   leftIcon?: React.ReactNode;
   onRightButtonClick?: () => void;
+  onClick?: () => void;
 };
 
-export const Section = ({ children, title, rightButton, leftIcon, className, onRightButtonClick }: SectionProps) => (
-  <section className={cn("mb-4 flex flex-col", className)}>
+export const Section = ({
+  children,
+  title,
+  rightButton,
+  leftIcon,
+  className,
+  onRightButtonClick,
+  onClick,
+}: SectionProps) => (
+  <section className={cn("mb-4 flex flex-col", className)} role="presentation" onClick={onClick}>
     {(title || rightButton || leftIcon) && (
       <div className="mb-[14px] flex items-center justify-between">
         <div className="flex items-center justify-start gap-2">

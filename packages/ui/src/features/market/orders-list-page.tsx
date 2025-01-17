@@ -91,13 +91,11 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                   <div className="relative h-[54px] w-[54px]">
                     <AssetIcon
                       className="h-12 w-12 rounded-full"
-                      image={order.fromAsset?.meta?.image}
-                      imageData={order.fromAsset?.meta?.imageData}
+                      image={order.fromAsset?.meta?.image || order.fromAsset?.meta?.imageData}
                     />
                     <AssetIcon
                       className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
-                      image={order.toAsset?.meta?.image}
-                      imageData={order.toAsset?.meta?.imageData}
+                      image={order.toAsset?.meta?.image || order.toAsset?.meta?.imageData}
                     />
                   </div>
 

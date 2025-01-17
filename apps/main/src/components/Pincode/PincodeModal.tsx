@@ -114,7 +114,7 @@ export const PincodeModal = memo(
     const handleFingerprint = () => {
       // TODO: Implement fingerprint logic here
       haptic.impactOccurred("medium");
-      toast.error(t("COMMON.ERRORS.COMING_SOON"));
+      toast.error(t("ERRORS.COMING_SOON"));
     };
 
     return (

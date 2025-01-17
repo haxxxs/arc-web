@@ -1,3 +1,5 @@
+import type { AssetType } from "@/components/Market/useAssetsModal";
+
 import React, { useCallback, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -11,14 +13,15 @@ import { useTonWallet } from "@arc/sdk";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
 import { useAssets as useMarketSupportedAssets } from "@/api/market/useAssets";
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { AssetTypes, useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useWalletAssets } from "@/hooks/useWalletAssets";
 import { isValidAddress } from "@/utils/isValidAddress";
+
+import { useMarketAsset } from "./useMarketAsset";
 
 export const MarketMode = {
   BUY: "buy",
@@ -34,7 +37,7 @@ export const CreateOrder: React.FC = () => {
 
   const showMenu = useSetAtom(showMenuAtom);
 
-  const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useMarketSupportedAssets();
+  const { data: marketSupportedAssets } = useMarketSupportedAssets();
 
   const [orderMode, setOrderMode] = useQueryState<MarketModeType>("mode", {
     defaultValue: MarketMode.BUY,
@@ -55,14 +58,21 @@ export const CreateOrder: React.FC = () => {
     defaultValue: "",
     throttleMs: 340,
   });
+
   const [secondAssetValue, setSecondAssetValue] = useQueryState("secondAssetValue", {
     parse: (value) => value || "",
     defaultValue: "",
     throttleMs: 340,
   });
 
-  // -------------------------------------------------------------------------------------------------------------------
-  // FULL REFACTOR
+  const [firstAssetType, setFirstAssetType] = useQueryState<AssetType>("firstAssetType", {
+    defaultValue: AssetTypes.JETTON,
+    parse: (value) => (["jetton", "nft"].includes(value) ? (value as AssetType) : AssetTypes.JETTON),
+  });
+  const [secondAssetType, setSecondAssetType] = useQueryState<AssetType>("secondAssetType", {
+    defaultValue: AssetTypes.JETTON,
+    parse: (value) => (["jetton", "nft"].includes(value) ? (value as AssetType) : AssetTypes.JETTON),
+  });
 
   const activeWallet = useTonWallet();
   const { assets } = useWalletAssets(activeWallet?.address);
@@ -94,14 +104,14 @@ export const CreateOrder: React.FC = () => {
     assetsAddresses: getAssetsModalAssets(),
   });
 
-  // nft and assets modal. need to fetch this shit by default
-  // const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs();
-  // const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
-
-  // -------------------------------------------------------------------------------------------------------------------
-
-  const { data: firstAsset, isPending: isFirstAssetPending } = useAssetDetails(firstAssetAddress || "");
-  const { data: secondAsset, isPending: isSecondAssetPending } = useAssetDetails(secondAssetAddress || "");
+  const { data: firstAsset } = useMarketAsset({
+    type: firstAssetType,
+    address: firstAssetAddress || "",
+  });
+  const { data: secondAsset } = useMarketAsset({
+    type: secondAssetType,
+    address: secondAssetAddress || "",
+  });
 
   useEffect(() => {
     showMenu(false);
@@ -130,47 +140,15 @@ export const CreateOrder: React.FC = () => {
     setSecondAssetValue(currentValue);
   }, []);
 
-  const firstAssetFormatted = useMemo(
-    () => ({
-      type: "jetton",
-      asset: firstAsset?.asset,
-      balance: firstAssetAddress
-        ? assets.find((userAsset) => Address.parse(userAsset.address).equals(Address.parse(firstAssetAddress)))?.balance
-        : "",
-      isLoading: isAssetsLoading || isFirstAssetPending,
-      isNotSupported: !marketSupportedAssets?.assets.some((asset) => {
-        if (!asset.meta?.address || !firstAssetAddress) return false;
-        return Address.parse(asset.meta?.address).equals(Address.parse(firstAssetAddress));
-      }),
-    }),
-    [firstAsset, assets, firstAssetAddress, isFirstAssetPending, isAssetsLoading, marketSupportedAssets],
-  );
-
-  const secondAssetFormatted = useMemo(
-    () => ({
-      type: "jetton",
-      asset: secondAsset?.asset,
-      balance: secondAssetAddress
-        ? assets.find((userAsset) => Address.parse(userAsset.address).equals(Address.parse(secondAssetAddress)))
-            ?.balance
-        : "",
-      isLoading: isAssetsLoading || isSecondAssetPending,
-      isNotSupported: !marketSupportedAssets?.assets.some((asset) => {
-        if (!asset.meta?.address || !secondAssetAddress) return false;
-        return Address.parse(asset.meta?.address).equals(Address.parse(secondAssetAddress));
-      }),
-    }),
-    [secondAsset, assets, secondAssetAddress, isSecondAssetPending, isAssetsLoading, marketSupportedAssets],
-  );
-
   const onAdCreate = useCallback(() => {
     const qS = queryString.stringify({
       firstAssetAddress,
       secondAssetAddress,
-      firstAssetAmount: firstAssetValue,
-      secondAssetAmount: secondAssetValue,
-      firstAssetType: firstAssetFormatted?.type,
-      secondAssetType: secondAssetFormatted.type,
+      // NOTE: for NFT we need to send 1 token to next step
+      firstAssetAmount: firstAssetType === AssetTypes.JETTON ? firstAssetValue : 1,
+      secondAssetAmount: secondAssetType === AssetTypes.JETTON ? secondAssetValue : 1,
+      firstAssetType,
+      secondAssetType,
       orderMode,
     });
 
@@ -182,35 +160,45 @@ export const CreateOrder: React.FC = () => {
     secondAssetValue,
     orderMode,
     firstAssetValue,
-    firstAssetFormatted,
-    secondAssetFormatted,
+    firstAssetType,
+    secondAssetType,
   ]);
 
   const handleFromAssetClick = useCallback(async () => {
-    const asset = await promptAsset({ assetsOverride: getAssetsModalAssets("first") });
+    const asset = await promptAsset({
+      assetsOverride: getAssetsModalAssets("first"),
+      showNfts: orderMode === MarketMode.SELL,
+    });
 
     if (asset) {
       setFirstAssetAddress(asset.address);
       setFirstAssetValue("");
+      setFirstAssetType(asset.type);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [promptAsset, getAssetsModalAssets]);
 
   const handleToAssetClick = useCallback(async () => {
-    const asset = await promptAsset({ assetsOverride: getAssetsModalAssets("second") });
+    const asset = await promptAsset({
+      assetsOverride: getAssetsModalAssets("second"),
+      showNfts: orderMode === MarketMode.BUY,
+    });
 
     if (asset) {
       setSecondAssetAddress(asset.address);
       setSecondAssetValue("");
+      setSecondAssetType(asset.type);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [promptAsset, getAssetsModalAssets]);
 
   const isEnoughFirstAssetBalance = useMemo(() => {
+    if (firstAssetType === AssetTypes.NFT) return !!firstAsset?.balance;
+
     if (firstAssetValue && +firstAssetValue === 0) return false;
 
-    if (firstAssetFormatted.balance !== undefined && firstAssetValue) {
+    if (firstAsset?.balance !== undefined && firstAssetValue) {
       if (orderMode === MarketMode.BUY) {
         // NOTE: user can buy any amount of assets
         return true;
@@ -218,22 +206,23 @@ export const CreateOrder: React.FC = () => {
 
       if (orderMode === MarketMode.SELL) {
         // NOTE: user can sell only if he has enough balance
-        return firstAssetFormatted.balance >= firstAssetValue;
+        return firstAsset.balance >= firstAssetValue;
       }
 
       return false;
     }
 
     return true;
-  }, [firstAssetFormatted.balance, firstAssetValue, orderMode]);
+  }, [firstAsset?.balance, firstAssetValue, orderMode, firstAssetType]);
 
   const isEnoughSecondAssetBalance = useMemo(() => {
+    if (secondAssetType === AssetTypes.NFT) return !!secondAsset?.balance;
     if (secondAssetValue && +secondAssetValue === 0) return false;
 
-    if (secondAssetFormatted.balance !== undefined && secondAssetValue) {
+    if (secondAsset?.balance !== undefined && secondAssetValue) {
       if (orderMode === MarketMode.BUY) {
         // NOTE: user can buy only for available second assetamount
-        return secondAssetFormatted.balance >= secondAssetValue;
+        return secondAsset.balance >= secondAssetValue;
       }
 
       if (orderMode === MarketMode.SELL) {
@@ -245,13 +234,15 @@ export const CreateOrder: React.FC = () => {
     }
 
     return true;
-  }, [secondAssetFormatted.balance, secondAssetValue, orderMode]);
+  }, [secondAsset?.balance, secondAssetValue, orderMode, secondAssetType]);
 
   const isOrderValid = useMemo(() => {
     const balancesEnough = isEnoughFirstAssetBalance && isEnoughSecondAssetBalance;
     const assetsSelected = firstAssetAddress && secondAssetAddress;
     const assetsNotTheSame = firstAssetAddress !== secondAssetAddress;
-    const amountsExist = firstAssetValue !== "" && secondAssetValue !== "";
+    const firstAssetAmountExists = firstAssetType === AssetTypes.JETTON ? firstAssetValue !== "" : true;
+    const secondAssetAmountExists = secondAssetType === AssetTypes.JETTON ? secondAssetValue !== "" : true;
+    const amountsExist = firstAssetAmountExists && secondAssetAmountExists;
 
     return balancesEnough && assetsSelected && assetsNotTheSame && amountsExist;
   }, [
@@ -261,19 +252,39 @@ export const CreateOrder: React.FC = () => {
     secondAssetAddress,
     firstAssetValue,
     secondAssetValue,
+    firstAssetType,
+    secondAssetType,
   ]);
+
+  useEffect(() => {
+    if (orderMode === MarketMode.BUY) {
+      if (firstAssetType === AssetTypes.NFT) {
+        setFirstAssetAddress(NATIVE_TON_ADDRESS);
+        setFirstAssetValue("0");
+        setFirstAssetType(AssetTypes.JETTON);
+      }
+    }
+    if (orderMode === MarketMode.SELL) {
+      if (secondAssetType === AssetTypes.NFT) {
+        setSecondAssetAddress(NATIVE_TON_ADDRESS);
+        setSecondAssetValue("0");
+        setSecondAssetType(AssetTypes.JETTON);
+      }
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [orderMode]);
 
   return (
     <ShowMainButton hidden={!isOrderValid} title={t("CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
-        firstAsset={firstAssetFormatted}
+        firstAsset={firstAsset}
         firstAssetAmount={firstAssetValue}
         //
         isEnoughFirstAssetBalance={isEnoughFirstAssetBalance}
         isEnoughSecondAssetBalance={isEnoughSecondAssetBalance}
         orderMode={orderMode}
         //
-        secondAsset={secondAssetFormatted}
+        secondAsset={secondAsset}
         secondAssetAmount={secondAssetValue}
         //
         onFirstAssetAmountChange={onFirstAssetChange}
