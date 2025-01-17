@@ -50,7 +50,9 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="text-title-1 font-medium">{t("ORDERS_LIST.BUYING")}</div>
+      <div className="text-title-1 font-medium">
+        {mode === "buy" ? t("ORDERS_LIST.BUYING") : t("ORDERS_LIST.SELLING")}
+      </div>
 
       <div className="flex w-full items-stretch gap-2 overflow-auto">
         <OrderFilter
