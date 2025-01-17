@@ -1,9 +1,13 @@
 import { useCallback, useState } from "react";
 
+import { Address } from "@ton/core";
+
 import { useTranslation } from "@arc/i18n";
 import { AssetsModal } from "@arc/ui/features/market/assets-modal";
 
 import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
+
+import { NFTList } from "./NFTList";
 
 // TODO: вынести в отдельный слой common types? вместе с utils, atoms, queries, etc? -----------------------------------
 
@@ -45,18 +49,18 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
   // -------------------------------------------------------------------------------------------------------------------
 
   const promptAsset = useCallback(
-    <T extends ModalMode>({
-      modeOverride,
+    ({
+      showNfts,
       titleOverride,
       assetsOverride,
       showResetButtonOverride,
     }: {
-      modeOverride?: T;
+      showNfts?: boolean;
       titleOverride?: string;
       assetsOverride?: string[];
       showResetButtonOverride?: boolean;
     } = {}) => {
-      if (modeOverride) setMode(modeOverride);
+      setMode(showNfts ? [AssetTypes.JETTON, AssetTypes.NFT] : [AssetTypes.JETTON]);
       if (titleOverride) setTitle(titleOverride);
       if (showResetButtonOverride) setShowResetButton(showResetButtonOverride);
 
@@ -78,6 +82,18 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
 
       if (resolvePromise) {
         resolvePromise(selectedAsset);
+        setResolvePromise(null);
+      }
+    },
+    [resolvePromise],
+  );
+
+  const handleSelectNFT = useCallback(
+    async (nftAddress: string) => {
+      setIsOpen(false);
+
+      if (resolvePromise) {
+        resolvePromise({ type: AssetTypes.NFT, address: Address.parse(nftAddress).toString() });
         setResolvePromise(null);
       }
     },
@@ -107,10 +123,10 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
 
   const AssetsModalComponent = (
     <AssetsModal
-      assets={formattedAssets}
       isOpen={isOpen}
-      loaderComponent={<span />}
+      jettonsList={formattedAssets}
       mode={mode}
+      nftsList={<NFTList onClick={handleSelectNFT} />}
       showResetButton={showResetButton}
       title={title}
       onAssetSelect={handleSelectAsset}

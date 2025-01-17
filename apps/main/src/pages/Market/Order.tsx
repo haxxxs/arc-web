@@ -12,7 +12,7 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { MarketRoute } from "@/constants/routes";
+import { AppRoute, MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
@@ -86,6 +86,13 @@ export const Order: React.FC = () => {
     }
   }, [order, executeOrder, t, sendTransaction, navigate, activeWallet]);
 
+  const onNftClick = useCallback(
+    (address: string) => {
+      navigate(AppRoute.nfts + "/" + address);
+    },
+    [navigate],
+  );
+
   if (!order || !mode) {
     return null;
   }
@@ -97,6 +104,7 @@ export const Order: React.FC = () => {
         mode={mode}
         order={order}
         toValue={formatTokenValue(order.toValue)}
+        onNftClick={onNftClick}
       />
       {PincodeModalComponent}
     </ShowMainButton>

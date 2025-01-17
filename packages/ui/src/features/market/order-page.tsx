@@ -13,31 +13,40 @@ import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
 import { AssetIcon } from "./components/asset-icon";
-import { MarketMode } from "./types";
+import { AssetTypes, MarketMode } from "./types";
 
 interface OrderPageProps {
   fromValue: string;
   order: MarketOrderDTO;
   mode: MarketModeType;
   toValue: string;
+  onNftClick: (address: string) => void;
 }
 
-export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, toValue }) => {
+export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, toValue, onNftClick }) => {
   const { t } = useTranslation("market");
+
+  const fromAssetName =
+    order.fromAsset.type === AssetTypes.NFT ? order.fromAsset.meta?.name : order.fromAsset.meta?.symbol;
+  const toAssetName = order.toAsset.type === AssetTypes.NFT ? order.toAsset.meta?.name : order.toAsset.meta?.symbol;
+  const onFromAssetClick =
+    order.fromAsset.type === AssetTypes.NFT ? () => onNftClick(order.fromAsset.meta?.address || "") : undefined;
+  const onToAssetClick =
+    order.toAsset.type === AssetTypes.NFT ? () => onNftClick(order.toAsset.meta?.address || "") : undefined;
 
   return (
     <>
       <OrderAssetSection
         isFromAsset={mode === MarketMode.SELL}
         title={mode === MarketMode.BUY ? t("ORDER_CONFIRM.YOU_BUY") : t("ORDER_CONFIRM.YOU_SELL")}
+        onClick={onFromAssetClick}
       >
         <Box className="text-title-2 my-0 flex grow items-center gap-3 px-4 py-[13px] font-medium">
           <AssetIcon
             className="h-[46px] w-[46px] rounded-full"
-            image={order.fromAsset.meta?.image}
-            imageData={order.fromAsset.meta?.imageData}
+            image={order.fromAsset.meta?.image || order.fromAsset.meta?.imageData}
           />
-          <div className="grow text-nowrap">{order?.fromAsset?.meta?.symbol}</div>
+          <div className="grow text-nowrap">{fromAssetName}</div>
           <div>{fromValue}</div>
         </Box>
       </OrderAssetSection>
@@ -45,14 +54,14 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
       <OrderAssetSection
         isFromAsset={mode === MarketMode.BUY}
         title={mode === MarketMode.BUY ? t("ORDER_CONFIRM.YOU_PAY") : t("ORDER_CONFIRM.YOU_RECEIVE")}
+        onClick={onToAssetClick}
       >
         <Box className="text-title-2 my-0 flex grow items-center gap-3 px-4 py-[13px] font-medium">
           <AssetIcon
             className="h-[46px] w-[46px] rounded-full"
-            image={order.toAsset.meta?.image}
-            imageData={order.toAsset.meta?.imageData}
+            image={order.toAsset.meta?.image || order.toAsset.meta?.imageData}
           />
-          <div className="grow text-nowrap">{order?.toAsset?.meta?.symbol}</div>
+          <div className="grow">{toAssetName}</div>
           <div>{toValue}</div>
         </Box>
       </OrderAssetSection>
@@ -86,9 +95,16 @@ interface OrderAssetSectionProps {
   title?: string;
   children: React.ReactNode;
   className?: string;
+  onClick?: () => void;
 }
 
-export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({ isFromAsset, title, children, className }) => (
+export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({
+  isFromAsset,
+  title,
+  children,
+  className,
+  onClick,
+}) => (
   <Section
     className={className}
     leftIcon={
@@ -99,6 +115,7 @@ export const OrderAssetSection: React.FC<OrderAssetSectionProps> = ({ isFromAsse
       )
     }
     title={title}
+    onClick={onClick}
   >
     {children}
   </Section>

@@ -15,6 +15,7 @@ import { PetIcon } from "@/assets/icons/pet";
 import { Send2Icon } from "@/assets/icons/send-2";
 import { VerifiedIcon } from "@/assets/icons/verified";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
+import { Image } from "@/primitives/image";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
@@ -84,7 +85,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
     <div>
       <div className="flex w-full gap-4 rounded-[20px]">
         <div className="relative flex h-24 w-24">
-          <img
+          <Image
             alt={data.title}
             className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": data.isPartner })}
             src={getImageUrl(data.icon)}
@@ -146,7 +147,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 isSnapPoint && "snap-start",
               )}
             >
-              <img alt={data.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
+              <Image alt={data.title} className="h-full w-full rounded-2xl object-cover" src={getImageUrl(item)} />
             </li>
           )}
           showDots={false}
@@ -227,7 +228,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 leftBottomText={
                   <p className="text-text text-base">{(item.type === "website" && item.url) || item.title}</p>
                 }
-                leftIcon={<img alt={item.title} className="h-12 w-12 rounded-full" src={getImageUrl(item.icon)} />}
+                leftIcon={<Image alt={item.title} className="h-12 w-12 rounded-full" src={getImageUrl(item.icon)} />}
                 leftTopText={
                   <div className="flex items-center gap-1">
                     {item.type === "telegram" && <Send2Icon className="stroke-accent" />}

@@ -1,25 +1,29 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useMemo } from "react";
+import toast from "react-hot-toast";
+import { useParams } from "react-router-dom";
 
-import { useUtils } from "@telegram-apps/sdk-react";
+import { useHapticFeedback, useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 
-import { type NFTDTO } from "@/api/architecton/useInfinityNFTs";
+import { useNFTDetails } from "@/api/architecton/useNFTDetails";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
-import { AppRoute } from "@/constants/routes";
+import { PageLoader } from "@/components/Loader";
 
 export const NftDetail = () => {
-  const navigate = useNavigate();
+  const { t } = useTranslation("wallet");
+  const haptic = useHapticFeedback();
+
   const setShowMenu = useSetAtom(showMenuAtom);
+
+  const { address = "" } = useParams<{ address: string }>();
+  const { data: nft, isPending } = useNFTDetails(address);
 
   const utils = useUtils();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-
-  const { state } = useLocation();
-  const [nft, setNFT] = useState<NFTDTO>();
 
   useEffect(() => {
     setShowMenu(false);
@@ -30,20 +34,10 @@ export const NftDetail = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (state.nft) {
-      setNFT(state.nft);
-    }
-  }, [state.nft]);
-
-  const onSendClick = useCallback(
-    (nftAddress?: string) => {
-      if (nftAddress) {
-        navigate(`${AppRoute.send}?assetAddress=${nftAddress}`);
-      }
-    },
-    [navigate],
-  );
+  const onSendClick = useCallback(() => {
+    haptic.impactOccurred("medium");
+    toast.error(t("ERRORS.COMING_SOON"));
+  }, [haptic, t]);
 
   const onBrowseClick = useCallback(
     (nftAddress?: string) => {
@@ -94,6 +88,10 @@ export const NftDetail = () => {
       };
     return undefined;
   }, [nft]);
+
+  if (isPending) {
+    return <PageLoader />;
+  }
 
   return (
     <NftDetailPage

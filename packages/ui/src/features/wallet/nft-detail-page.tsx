@@ -1,6 +1,7 @@
 import { GlobalSearchIcon } from "@/assets/icons/global-search";
 import { Box } from "@/features/market/components/box";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
+import { Image } from "@/primitives/image";
 import { Section } from "@/primitives/section";
 import { cn } from "@/utils/cn";
 
@@ -22,7 +23,12 @@ export const NftDetailPage: React.FC<{
     <>
       <Section className="pb-4">
         <Box className="flex h-fit flex-col gap-1 rounded-2xl">
-          <img alt="" className="w-full rounded-t-2xl object-contain" src={nft.meta?.image} />
+          <Image
+            alt={nft.meta?.collection.name}
+            className="w-full rounded-t-2xl object-contain"
+            src={nft.meta?.image}
+          />
+
           <div className="flex flex-col">
             <div className="flex flex-col gap-1 border-b border-b-black/5 px-4 pb-3 pt-2 last:border-b-0 dark:border-b-white/5">
               <div className="text-title-2">{nft.meta?.name}</div>
@@ -40,7 +46,7 @@ export const NftDetailPage: React.FC<{
         </Box>
         <div className="flex flex-col gap-2 py-2">
           <button
-            className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white disabled:opacity-50"
+            className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white opacity-50"
             type="button"
             onClick={() => onSendClick(nft.meta?.address)}
           >
@@ -56,29 +62,35 @@ export const NftDetailPage: React.FC<{
           </button>
         </div>
       </Section>
+
       <Section title="Attributes" onRightButtonClick={() => {}}>
-        <HorizontalScroller<NFTAttribute[]>
-          className="-left-4 w-screen"
-          items={[nft.meta.collection?.attributes]}
-          renderItem={({ item: page, isSnapPoint }) => (
-            <div
-              key="nft-attributes"
-              className={cn(
-                "flex flex-shrink-0 items-start justify-center gap-2 pl-4 last:pr-4",
-                isSnapPoint && "snap-start",
-              )}
-            >
-              {page?.map((attribute) => (
-                <Box key={`${attribute.traitType}_${attribute.value}`} className="my-0 rounded-xl px-3 py-1">
-                  <div className="text-caption-3 text-text-secondary">{attribute.traitType}</div>
-                  <div className="text-base">{attribute.value}</div>
-                </Box>
-              ))}
-            </div>
-          )}
-          showDots={false}
-        />
+        {nft.meta.collection?.attributes.length ? (
+          <HorizontalScroller<NFTAttribute[]>
+            className="-left-4 w-screen"
+            items={[nft.meta.collection?.attributes]}
+            renderItem={({ item: page, isSnapPoint }) => (
+              <div
+                key="nft-attributes"
+                className={cn(
+                  "flex flex-shrink-0 items-start justify-center gap-2 pl-4 last:pr-4",
+                  isSnapPoint && "snap-start",
+                )}
+              >
+                {page?.map((attribute) => (
+                  <Box key={`${attribute.traitType}_${attribute.value}`} className="my-0 rounded-xl px-3 py-1">
+                    <div className="text-caption-3 text-text-secondary">{attribute.traitType}</div>
+                    <div className="text-base">{attribute.value}</div>
+                  </Box>
+                ))}
+              </div>
+            )}
+            showDots={false}
+          />
+        ) : (
+          <Box className="p-4">Attributes not found</Box>
+        )}
       </Section>
+
       <Section title="Details">
         <Box className="my-0 mb-3">
           <div className="flex items-center justify-between border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">

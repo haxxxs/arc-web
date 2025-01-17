@@ -5,6 +5,7 @@ import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
+import { Image } from "@arc/ui/image";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
@@ -97,7 +98,11 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
         <div className="mt-auto flex items-center gap-2 pt-3">
           <div className="h-8 w-8 flex-shrink-0">
-            <img alt={asset?.asset.display_name} className="h-full w-full rounded-full" src={asset?.asset.image_url} />
+            <Image
+              alt={asset?.asset.display_name || ""}
+              className="h-full w-full rounded-full"
+              src={asset?.asset.image_url || ""}
+            />
           </div>
 
           <div className="flex w-full flex-col gap-0.5">

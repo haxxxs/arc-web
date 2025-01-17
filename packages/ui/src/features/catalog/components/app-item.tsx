@@ -3,6 +3,7 @@ import React from "react";
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
 import AppIcon from "@/features/catalog/components/app-icon";
+import { Image } from "@/primitives/image";
 import { ListItem } from "@/primitives/list-item";
 import { cn } from "@/utils/cn";
 
@@ -43,7 +44,12 @@ export const AppItem: React.FC<AppItemProps> = ({
         )}
 
         <div className="relative">
-          <img alt="" className={cn("h-14 w-14 rounded-2xl", { "border-accent border-[3px]": isPartner })} src={icon} />
+          <Image
+            // TODO: fix alt
+            alt=""
+            className={cn("h-14 w-14 rounded-2xl", { "border-accent border-[3px]": isPartner })}
+            src={icon}
+          />
           {isPartner && (
             <>
               <div className="bg-accent bg-background-primary border-accent absolute bottom-1 right-1 z-10 flex h-4 w-4 translate-x-1/2 translate-y-1/2 transform items-center justify-center rounded-full border-2">
