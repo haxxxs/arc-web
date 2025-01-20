@@ -13,7 +13,7 @@ import { TokenAmountInput } from "@/primitives/token-input";
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
 import { OrdersListSkeleton } from "./components/orders-list-skeleton";
-import { MarketMode, OrderStatus } from "./types";
+import { OrderStatus } from "./types";
 
 interface OrdersListPageProps {
   fromAsset?: CoinDTO;
@@ -29,6 +29,7 @@ interface OrdersListPageProps {
   onChangeAmountFilter: (value: string) => void;
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
+  onOrderInformationClick?: (addr?: string) => void;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -45,8 +46,12 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   onChangeAmountFilter,
   onFromAssetClick,
   onToAssetClick,
+  onOrderInformationClick,
 }) => {
   const { t } = useTranslation("market");
+
+  const FromAssetPrefix = mode === "buy" ? PlusIcon : MinusIcon;
+  const ToAssetPrefix = mode === "buy" ? MinusIcon : PlusIcon;
 
   return (
     <div className="flex flex-col gap-4">
@@ -102,43 +107,25 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                   </div>
 
                   <div className="flex grow flex-col">
-                    {mode === MarketMode.BUY && (
-                      <>
-                        <div className="flex items-center gap-1 text-sm">
-                          <PlusIcon className="stroke-current" />
-                          <div className="flex items-end gap-1">
-                            <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                            <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
-                          </div>
+                    <div className="flex items-center gap-1 text-sm">
+                      <FromAssetPrefix className="stroke-current" />
+                      <div className="flex items-end gap-1">
+                        <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
+                        <div className="pb-0">
+                          {order.fromAsset.type === "nft" ? order.fromAsset.meta?.name : order.fromAsset.meta?.symbol}
                         </div>
-                        <div className="text-text-secondary flex items-center gap-1 text-sm">
-                          <MinusIcon className="fill-text-secondary stroke-text-secondary h-3 w-3" />
-                          <div className="flex items-end gap-1">
-                            <div>{formatTokenValue(order.toValue)}</div>
-                            <div className="text-caption-3 pb-0.5">{order.toAsset.meta?.symbol}</div>
-                          </div>
-                        </div>
-                      </>
-                    )}
+                      </div>
+                    </div>
 
-                    {mode === MarketMode.SELL && (
-                      <>
-                        <div className="flex items-center gap-1 text-sm">
-                          <MinusIcon className="fill-text stroke-text h-3 w-3" />
-                          <div className="flex items-end gap-1">
-                            <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                            <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
-                          </div>
+                    <div className="text-text-secondary flex items-center gap-1 text-sm">
+                      <ToAssetPrefix className="fill-text-secondary stroke-text-secondary h-3 w-3" />
+                      <div className="flex items-end gap-1">
+                        <div>{formatTokenValue(order.toValue)}</div>
+                        <div className="text-caption-3 pb-0.5">
+                          {order.toAsset.type === "nft" ? order.toAsset.meta?.name : order.toAsset.meta?.symbol}
                         </div>
-                        <div className="text-text-secondary flex items-center gap-1 text-sm">
-                          <PlusIcon className="stroke-current" />
-                          <div className="flex items-end gap-1">
-                            <div>{formatTokenValue(order.toValue)}</div>
-                            <div className="text-caption-3 pb-0.5">{order.toAsset.meta?.symbol}</div>
-                          </div>
-                        </div>
-                      </>
-                    )}
+                      </div>
+                    </div>
                   </div>
 
                   <button
@@ -165,6 +152,25 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     </div>
                     <div>{t("ORDERS_LIST.STATS_VALUE", { total: order?.userTotalOrders })}</div>
                   </div>
+
+                  {(order.fromAsset.type === "nft" || order.toAsset.type === "nft") && (
+                    <div className="-mx-4 flex shrink-0 flex-col items-center">
+                      <div className="mt-3 h-[1px] w-full bg-black/5 dark:bg-white/5" />
+                      <button
+                        className="text-accent text-headline w-full border-0 bg-transparent pt-3"
+                        type="button"
+                        onClick={() =>
+                          onOrderInformationClick?.(
+                            order.fromAsset.type === "nft"
+                              ? order.fromAsset.meta?.address
+                              : order.toAsset.meta?.address,
+                          )
+                        }
+                      >
+                        Information
+                      </button>
+                    </div>
+                  )}
                 </div>
               </List>
             ))}

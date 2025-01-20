@@ -13,7 +13,7 @@ export const CreateOrderNFT: React.FC<CreateOrderNFTProps> = ({ asset, className
   <Box>
     <div className={cn("flex grow items-center gap-3 px-4 py-3", className)}>
       <AssetIcon className="h-[46px] w-[46px] rounded-xl" image={asset?.meta?.image} />
-      <div className="text-title-2 grow">{asset.meta?.name}</div>
+      <div className="text-title-2 grow">{asset.meta?.description || asset.meta?.name}</div>
     </div>
   </Box>
 );

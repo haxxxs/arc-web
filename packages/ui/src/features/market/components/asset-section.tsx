@@ -67,7 +67,7 @@ export const AssetSection = memo(
           <Box>
             <div className={cn("flex grow items-center gap-3 px-4 py-3")}>
               <Image alt={asset.title || ""} className="h-[46px] w-[46px] rounded-xl" src={getImageUrl(asset.image)} />
-              <div className="text-title-2 grow">{asset.title}</div>
+              <div className="text-title-2 grow">{asset.description || asset.title}</div>
             </div>
           </Box>
         )}

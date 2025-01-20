@@ -39,46 +39,51 @@ export const NftDetail = () => {
     toast.error(t("ERRORS.COMING_SOON"));
   }, [haptic, t]);
 
-  const onBrowseClick = useCallback(
-    (nftAddress?: string) => {
-      if (!nftAddress) {
-        return;
-      }
-      const url = `https://tonviewer.com/${nftAddress}?section=nft`;
-      if (isTma) {
-        utils.openLink(url);
-      } else {
-        window.open(url, "__blank");
-      }
-    },
-    [isTma, utils],
-  );
+  const onBrowseClick = useCallback(() => {
+    const nftAddress = nft?.meta?.details?.nftAddress;
 
-  const onOwnerClick = useCallback(
-    (ownerUrl?: string) => {
-      if (ownerUrl) {
-        if (isTma) {
-          utils.openLink(ownerUrl);
-        } else {
-          window.open(ownerUrl, "__blank");
-        }
-      }
-    },
-    [isTma, utils],
-  );
+    if (!nftAddress) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
 
-  const onNFTClick = useCallback(
-    (nftUrl?: string) => {
-      if (nftUrl) {
-        if (isTma) {
-          utils.openLink(nftUrl);
-        } else {
-          window.open(nftUrl, "__blank");
-        }
-      }
-    },
-    [isTma, utils],
-  );
+    const url = `https://tonviewer.com/${nftAddress}?section=nft`;
+    if (isTma) {
+      utils.openLink(url, { tryInstantView: true });
+    } else {
+      window.open(url, "__blank");
+    }
+  }, [t, isTma, utils, nft]);
+
+  const onOwnerClick = useCallback(() => {
+    const ownerUrl = nft?.meta?.details?.ownerUrl;
+
+    if (!ownerUrl) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
+
+    if (isTma) {
+      utils.openLink(ownerUrl);
+    } else {
+      window.open(ownerUrl, "__blank");
+    }
+  }, [isTma, utils, t, nft]);
+
+  const onCollectionClick = useCallback(() => {
+    const collectionUrl = nft?.meta?.collection.url;
+
+    if (!collectionUrl) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
+
+    if (isTma) {
+      utils.openLink(collectionUrl);
+    } else {
+      window.open(collectionUrl, "__blank");
+    }
+  }, [isTma, utils, t, nft]);
 
   const parsedAddresses = useMemo(() => {
     if (nft && nft.meta.details)
@@ -98,7 +103,7 @@ export const NftDetail = () => {
       nft={nft}
       parsedAddresses={parsedAddresses}
       onBrowseClick={onBrowseClick}
-      onNFTClick={onNFTClick}
+      onCollectionClick={onCollectionClick}
       onOwnerClick={onOwnerClick}
       onSendClick={onSendClick}
     />

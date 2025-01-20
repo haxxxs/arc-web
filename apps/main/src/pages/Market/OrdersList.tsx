@@ -1,21 +1,25 @@
 import type { MarketOrderDTO } from "@/api/market/useMyOrders";
 
 import { useCallback } from "react";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { Address } from "@ton/core";
 import { useQueryState } from "nuqs";
 
+import { useTranslation } from "@arc/i18n";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssets } from "@/api/market/useAssets";
 import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { AppRoute } from "@/constants/routes";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssets } = useAssets();
@@ -87,6 +91,17 @@ export const OrdersList = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [promptAsset, toAsset]);
 
+  const handleOrderInformationClick = useCallback(
+    (addr?: string) => {
+      if (!addr) {
+        toast.error(t("ERRORS.CANT_FETCH"));
+      }
+
+      navigate(AppRoute.nfts + "/" + addr);
+    },
+    [navigate, t],
+  );
+
   const fromAssetData = fromAsset
     ? marketSupportedAssets?.assets?.find((asset) =>
         asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(fromAsset)) : undefined,
@@ -114,6 +129,7 @@ export const OrdersList = () => {
         onChangeAmountFilter={handleChangeAmount}
         onFromAssetClick={handleFromAssetClick}
         onOrderClick={handleOrderClick}
+        onOrderInformationClick={handleOrderInformationClick}
         onToAssetClick={handleToAssetClick}
       />
 

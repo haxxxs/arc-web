@@ -10,11 +10,11 @@ import { type NFTAttribute, type NFTDTO } from "../market/types";
 export const NftDetailPage: React.FC<{
   nft?: NFTDTO;
   parsedAddresses?: { ownerAddress: string; nftAddress: string };
-  onSendClick: (address?: string) => void;
-  onBrowseClick: (address?: string) => void;
-  onOwnerClick: (url?: string) => void;
-  onNFTClick: (url?: string) => void;
-}> = ({ nft, parsedAddresses, onSendClick, onBrowseClick, onOwnerClick, onNFTClick }) => {
+  onSendClick: () => void;
+  onBrowseClick: () => void;
+  onOwnerClick: () => void;
+  onCollectionClick: () => void;
+}> = ({ nft, parsedAddresses, onSendClick, onBrowseClick, onOwnerClick, onCollectionClick }) => {
   if (!nft) {
     return <Box className="p-4">NFT not found</Box>;
   }
@@ -48,14 +48,14 @@ export const NftDetailPage: React.FC<{
           <button
             className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white opacity-50"
             type="button"
-            onClick={() => onSendClick(nft.meta?.address)}
+            onClick={onSendClick}
           >
             Send NFT
           </button>
           <button
             className="border-accent text-accent text-headline flex flex-row items-center justify-center gap-1 rounded-2xl border px-6 py-2.5"
             type="button"
-            onClick={() => onBrowseClick(nft.meta?.address)}
+            onClick={onBrowseClick}
           >
             <GlobalSearchIcon className="stroke-accent h-6 w-6" />
             <span>Browse Asset</span>
@@ -96,16 +96,17 @@ export const NftDetailPage: React.FC<{
           <div className="flex items-center justify-between border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
             <div>Owner</div>
             {(parsedAddresses && (
-              <button className="text-accent" type="button" onClick={() => onOwnerClick(nft.meta?.details?.ownerUrl)}>
+              <button className="text-accent" type="button" onClick={onOwnerClick}>
                 {`${parsedAddresses.ownerAddress.slice(0, 4)}...${parsedAddresses.ownerAddress.slice(parsedAddresses.ownerAddress.length - 6)}`}
               </button>
             )) ||
               "--"}
           </div>
+
           <div className="flex items-center justify-between px-4 py-3">
             <div>Contract Address</div>
             {(parsedAddresses && (
-              <button className="text-accent" type="button" onClick={() => onNFTClick(nft.meta?.details?.nftUrl)}>
+              <button className="text-accent" type="button" onClick={onCollectionClick}>
                 {`${parsedAddresses.nftAddress.slice(0, 4)}...${parsedAddresses.nftAddress.slice(parsedAddresses.nftAddress.length - 4)}`}
               </button>
             )) ||

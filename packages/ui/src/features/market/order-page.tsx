@@ -46,7 +46,12 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
             className="h-[46px] w-[46px] rounded-full"
             image={order.fromAsset.meta?.image || order.fromAsset.meta?.imageData}
           />
-          <div className="grow text-nowrap">{fromAssetName}</div>
+          <div className="flex grow flex-col gap-1">
+            <div className="">{fromAssetName}</div>
+            {order.fromAsset.type === "nft" && (
+              <div className="text-caption-1 text-text-secondary">Click for details</div>
+            )}
+          </div>
           <div>{fromValue}</div>
         </Box>
       </OrderAssetSection>
@@ -61,7 +66,12 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
             className="h-[46px] w-[46px] rounded-full"
             image={order.toAsset.meta?.image || order.toAsset.meta?.imageData}
           />
-          <div className="grow">{toAssetName}</div>
+          <div className="flex grow flex-col gap-1">
+            <div className="">{toAssetName}</div>
+            {order.toAsset.type === "nft" && (
+              <div className="text-caption-1 text-text-secondary">Click for details</div>
+            )}
+          </div>
           <div>{toValue}</div>
         </Box>
       </OrderAssetSection>

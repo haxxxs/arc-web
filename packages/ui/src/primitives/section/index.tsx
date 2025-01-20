@@ -28,6 +28,7 @@ export const Section = ({
           {leftIcon}
           {title && <h2 className="text-title-1 font-medium">{title}</h2>}
         </div>
+
         {rightButton && (
           <span aria-hidden className="text-base" onClick={onRightButtonClick}>
             {rightButton}

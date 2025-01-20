@@ -60,7 +60,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             image={order.toAsset.meta?.image}
             imageData={order.toAsset.meta?.imageData}
             name={order.toAsset.meta?.name}
-            symbol={order.toAsset.meta?.symbol}
+            symbol={order.toAsset.type === "nft" ? order.toAsset.meta?.name : order.toAsset.meta?.symbol}
             value={order.formatedToValue}
           />
 
@@ -69,7 +69,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
             image={order.fromAsset.meta?.image}
             imageData={order.fromAsset.meta?.imageData}
             name={order.fromAsset.meta?.name}
-            symbol={order.fromAsset.meta?.symbol}
+            symbol={order.fromAsset.type === "nft" ? order.fromAsset.meta?.name : order.fromAsset.meta?.symbol}
             value={order.formatedFromValue}
           />
         </div>
