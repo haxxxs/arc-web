@@ -85,7 +85,7 @@ export const Market: React.FC = () => {
           }
         });
     },
-    [popup, sendCancelTransaction, t],
+    [sendCancelTransaction, t],
   );
 
   // TODO: remove this, refactor
