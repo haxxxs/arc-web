@@ -17,7 +17,8 @@
     "SCAN_ADDRESS": "Scan TON address",
     "SCAN_ADDRESS_ERROR": "Scanned QR code is not a valid TON address",
     "NOT_ENOUGH_BALANCE": "Not enough balance",
-    "FROM_BALANCE": "From Balance"
+    "FROM_BALANCE": "From Balance",
+    "CLEAR": "Clear"
   },
 
   "ACTIONS": {

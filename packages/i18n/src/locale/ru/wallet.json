@@ -17,7 +17,8 @@
     "SCAN_ADDRESS": "Сканировать адрес TON",
     "SCAN_ADDRESS_ERROR": "Отсканированный QR-код не является действительным адресом TON",
     "NOT_ENOUGH_BALANCE": "Недостаточно средств",
-    "FROM_BALANCE": "Доступно:"
+    "FROM_BALANCE": "Доступно:",
+    "CLEAR": "Очистить"
   },
 
   "ACTIONS": {

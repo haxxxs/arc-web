@@ -28,7 +28,7 @@ export const RecentAddresses: React.FC<RecentAddressesProps> = ({ onAddressClick
             type="button"
             onClick={() => setRecentAddresses([])}
           >
-            Clear
+            {t("SEND.CLEAR")}
           </button>
         )}
       </div>
