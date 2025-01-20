@@ -26,7 +26,8 @@
     "AMOUNT": "Amount",
     "STATS_VALUE": "{{total}} trades",
     "NO_ORDERS_FOUND": "No orders found",
-    "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders"
+    "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders",
+    "INFORMATION": "Information"
   },
 
   "CREATE_AD": "Create Ad",
@@ -83,7 +84,8 @@
       "EXECUTING": "Executing",
       "CANCELING": "Canceling"
     },
-    "ASSET_NOT_FOUND": "Sorry, we couldn't find this asset. Please, select another one or try again later"
+    "ASSET_NOT_FOUND": "Sorry, we couldn't find this asset. Please, select another one or try again later",
+    "CLICK_FOR_DETAILS": "Click for details"
   },
 
   "POPUP": {

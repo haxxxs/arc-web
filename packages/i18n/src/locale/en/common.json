@@ -48,7 +48,9 @@
 
     "QR_FAILED": "QR code generation failed",
 
-    "BUY": "Buy"
+    "BUY": "Buy",
+
+    "SEARCH": "Search"
   },
 
   "ASSETS": {

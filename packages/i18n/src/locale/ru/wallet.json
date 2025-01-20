@@ -40,7 +40,18 @@
   "ASSETS": {
     "TITLE": "Активы",
     "EMPTY": "Нет активов",
-    "SEE_ALL": "Больше токенов & NFT"
+    "SEE_ALL": "Больше токенов и NFT",
+    "ABOUT_COLLECTION": "О коллекции",
+    "SEND_NFT": "Отправить NFT",
+    "BROWSE_ASSET": "Посмотреть актив",
+    "ATTRIBUTES": "Атрибуты",
+    "DETAILS": "Детали",
+    "OWNER": "Владелец",
+    "CONTRACT_ADDRESS": "Адрес контракта",
+    "NFT": "NFT",
+    "ASSETS": "Активы",
+    "NFT_NOT_FOUND": "NFT не найден",
+    "ATTRIBUTES_NOT_FOUND": "Атрибуты не найдены"
   },
 
   "HISTORY": {

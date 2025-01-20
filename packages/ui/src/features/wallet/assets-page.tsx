@@ -1,5 +1,7 @@
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
@@ -36,47 +38,52 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
   onTabClick,
   onNFTClick,
   loaderComponent: LoaderComponent,
-}) => (
-  <Section className="mt-4">
-    <SearchBlock value={searchValue} onChange={onSearchChange} />
-    {tabs.length && (
-      <div className="my-2 mt-4 flex items-end gap-2">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            className={cn("text-title-1", { "text-title-2 text-text-secondary": currentTab !== tab })}
-            type="button"
-            onClick={() => onTabClick(tab)}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-    )}
-    {assetsList}
-    {walletNFTs && (
-      <>
-        <List>
-          {walletNFTs?.pages.map((page, idx) => (
-            <React.Fragment key={page?.page || idx}>
-              {page?.nfts.map((nft) => (
-                <ListItem
-                  key={nft.meta?.address}
-                  leftBottomText={nft.meta?.collection.name}
-                  leftIcon={<AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image} />}
-                  leftTopText={<span className="text-base">{nft.meta?.name}</span>}
-                  withSeparator
-                  onClick={() => onNFTClick(nft)}
-                />
-              ))}
-            </React.Fragment>
+}) => {
+  const { t } = useTranslation("wallet");
+
+  return (
+    <Section className="mt-4">
+      <SearchBlock value={searchValue} onChange={onSearchChange} />
+      {tabs.length && (
+        <div className="my-2 mt-4 flex items-end gap-2">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              className={cn("text-title-1", { "text-title-2 text-text-secondary": currentTab !== tab })}
+              type="button"
+              onClick={() => onTabClick(tab)}
+            >
+              {t(`ASSETS.${tab.toUpperCase()}`)}
+            </button>
           ))}
-        </List>
-        {walletNFTs?.pages[0]?.nfts.length === 0 && (
-          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">No NFTs found</Box>
-        )}
-        {LoaderComponent}
-      </>
-    )}
-  </Section>
-);
+        </div>
+      )}
+      {assetsList}
+
+      {walletNFTs && (
+        <>
+          <List>
+            {walletNFTs?.pages.map((page, idx) => (
+              <React.Fragment key={page?.page || idx}>
+                {page?.nfts.map((nft) => (
+                  <ListItem
+                    key={nft.meta?.address}
+                    leftBottomText={nft.meta?.collection.name}
+                    leftIcon={<AssetIcon className="h-[46px] w-[46px] rounded-xl" image={nft.meta?.image} />}
+                    leftTopText={<span className="text-base">{nft.meta?.name}</span>}
+                    withSeparator
+                    onClick={() => onNFTClick(nft)}
+                  />
+                ))}
+              </React.Fragment>
+            ))}
+          </List>
+          {walletNFTs?.pages[0]?.nfts.length === 0 && (
+            <Box className="text-text-secondary flex items-center justify-center px-3 py-20">No NFTs found</Box>
+          )}
+          {LoaderComponent}
+        </>
+      )}
+    </Section>
+  );
+};

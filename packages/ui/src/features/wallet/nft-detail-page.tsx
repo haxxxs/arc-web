@@ -1,3 +1,5 @@
+import { useTranslation } from "@arc/i18n";
+
 import { GlobalSearchIcon } from "@/assets/icons/global-search";
 import { Box } from "@/features/market/components/box";
 import { HorizontalScroller } from "@/primitives/horizontal-scroller";
@@ -15,8 +17,10 @@ export const NftDetailPage: React.FC<{
   onOwnerClick: () => void;
   onCollectionClick: () => void;
 }> = ({ nft, parsedAddresses, onSendClick, onBrowseClick, onOwnerClick, onCollectionClick }) => {
+  const { t } = useTranslation("wallet");
+
   if (!nft) {
-    return <Box className="p-4">NFT not found</Box>;
+    return <Box className="p-4">{t("ASSETS.NFT_NOT_FOUND")}</Box>;
   }
 
   return (
@@ -36,7 +40,7 @@ export const NftDetailPage: React.FC<{
             </div>
             {nft.meta?.collection?.description && (
               <div className="flex flex-col gap-1 px-4 py-3">
-                <div className="text-headline">About Collection</div>
+                <div className="text-headline">{t("ASSETS.ABOUT_COLLECTION")}</div>
                 <div className="text-text-secondary text-subhead tracking-[0.2px]">
                   {nft.meta?.collection.description}
                 </div>
@@ -50,7 +54,7 @@ export const NftDetailPage: React.FC<{
             type="button"
             onClick={onSendClick}
           >
-            Send NFT
+            {t("ASSETS.SEND_NFT")}
           </button>
           <button
             className="border-accent text-accent text-headline flex flex-row items-center justify-center gap-1 rounded-2xl border px-6 py-2.5"
@@ -58,12 +62,12 @@ export const NftDetailPage: React.FC<{
             onClick={onBrowseClick}
           >
             <GlobalSearchIcon className="stroke-accent h-6 w-6" />
-            <span>Browse Asset</span>
+            <span>{t("ASSETS.BROWSE_ASSET")}</span>
           </button>
         </div>
       </Section>
 
-      <Section title="Attributes" onRightButtonClick={() => {}}>
+      <Section title={t("ASSETS.ATTRIBUTES")} onRightButtonClick={() => {}}>
         {nft.meta.collection?.attributes.length ? (
           <HorizontalScroller<NFTAttribute[]>
             className="-left-4 w-screen"
@@ -87,14 +91,14 @@ export const NftDetailPage: React.FC<{
             showDots={false}
           />
         ) : (
-          <Box className="p-4">Attributes not found</Box>
+          <Box className="p-4">{t("ASSETS.ATTRIBUTES_NOT_FOUND")}</Box>
         )}
       </Section>
 
-      <Section title="Details">
+      <Section title={t("ASSETS.DETAILS")}>
         <Box className="my-0 mb-3">
           <div className="flex items-center justify-between border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
-            <div>Owner</div>
+            <div>{t("ASSETS.OWNER")}</div>
             {(parsedAddresses && (
               <button className="text-accent" type="button" onClick={onOwnerClick}>
                 {`${parsedAddresses.ownerAddress.slice(0, 4)}...${parsedAddresses.ownerAddress.slice(parsedAddresses.ownerAddress.length - 6)}`}
@@ -104,7 +108,7 @@ export const NftDetailPage: React.FC<{
           </div>
 
           <div className="flex items-center justify-between px-4 py-3">
-            <div>Contract Address</div>
+            <div>{t("ASSETS.CONTRACT_ADDRESS")}</div>
             {(parsedAddresses && (
               <button className="text-accent" type="button" onClick={onCollectionClick}>
                 {`${parsedAddresses.nftAddress.slice(0, 4)}...${parsedAddresses.nftAddress.slice(parsedAddresses.nftAddress.length - 4)}`}

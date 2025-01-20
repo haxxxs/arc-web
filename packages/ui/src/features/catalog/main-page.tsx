@@ -98,7 +98,7 @@ export const MainPage: React.FC<MainPageProps> = ({
         <input
           ref={inputRef}
           className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
-          placeholder={t("MAIN.SEARCH")}
+          placeholder={t("UI.SEARCH")}
           value={searchValue}
           onChange={(e) => handleSearchChange(e.target.value)}
         />

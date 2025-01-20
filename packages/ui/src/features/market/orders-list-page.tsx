@@ -167,7 +167,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                           )
                         }
                       >
-                        Information
+                        {t("ORDERS_LIST.INFORMATION")}
                       </button>
                     </div>
                   )}

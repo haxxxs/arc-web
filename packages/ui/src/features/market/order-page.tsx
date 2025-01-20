@@ -49,7 +49,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
           <div className="flex grow flex-col gap-1">
             <div className="">{fromAssetName}</div>
             {order.fromAsset.type === "nft" && (
-              <div className="text-caption-1 text-text-secondary">Click for details</div>
+              <div className="text-caption-1 text-text-secondary">{t("ORDER.CLICK_FOR_DETAILS")}</div>
             )}
           </div>
           <div>{fromValue}</div>
@@ -69,7 +69,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
           <div className="flex grow flex-col gap-1">
             <div className="">{toAssetName}</div>
             {order.toAsset.type === "nft" && (
-              <div className="text-caption-1 text-text-secondary">Click for details</div>
+              <div className="text-caption-1 text-text-secondary">{t("ORDER.CLICK_FOR_DETAILS")}</div>
             )}
           </div>
           <div>{toValue}</div>

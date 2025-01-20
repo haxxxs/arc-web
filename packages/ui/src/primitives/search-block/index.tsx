@@ -1,8 +1,12 @@
 import React, { useRef } from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
 
 export const SearchBlock: React.FC<{ value?: string; onChange: (v: string) => void }> = ({ value, onChange }) => {
+  const { t } = useTranslation();
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleSearchFocus = () => {
@@ -20,7 +24,7 @@ export const SearchBlock: React.FC<{ value?: string; onChange: (v: string) => vo
       <input
         ref={inputRef}
         className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 outline-none"
-        placeholder="Search"
+        placeholder={t("UI.SEARCH")}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

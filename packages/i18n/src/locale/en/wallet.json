@@ -40,7 +40,18 @@
   "ASSETS": {
     "TITLE": "Assets",
     "EMPTY": "No assets",
-    "SEE_ALL": "More tokens & NFTs"
+    "SEE_ALL": "More tokens & NFTs",
+    "ABOUT_COLLECTION": "About collection",
+    "SEND_NFT": "Send NFT",
+    "BROWSE_ASSET": "Browse Asset",
+    "ATTRIBUTES": "Attributes",
+    "DETAILS": "Details",
+    "OWNER": "Owner",
+    "CONTRACT_ADDRESS": "Contract Address",
+    "NFT": "NFT",
+    "ASSETS": "Assets",
+    "NFT_NOT_FOUND": "NFT not found",
+    "ATTRIBUTES_NOT_FOUND": "Attributes not found"
   },
 
   "HISTORY": {
