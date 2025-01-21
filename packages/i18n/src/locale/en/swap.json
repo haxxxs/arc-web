@@ -1,0 +1,11 @@
+{
+  "SWAP": "Swap",
+  "BALANCE": "Balance",
+  "SEND": "Send",
+  "RECEIVE": "Receive",
+  "SELECT_TOKEN": "Select a token",
+  "RECEIVE_INCL_FEE": "You receive (icnl. fee)",
+  "ROUTE": "Route",
+  "CLEAR": "Clear",
+  "MAX": "Max"
+}
