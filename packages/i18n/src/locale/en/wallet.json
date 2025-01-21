@@ -52,7 +52,8 @@
     "NFT": "NFT",
     "ASSETS": "Assets",
     "NFT_NOT_FOUND": "NFT not found",
-    "ATTRIBUTES_NOT_FOUND": "Attributes not found"
+    "ATTRIBUTES_NOT_FOUND": "Attributes not found",
+    "NO_NFTS": "No NFTs found"
   },
 
   "HISTORY": {
