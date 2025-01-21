@@ -7,12 +7,14 @@ import { type UUID } from "crypto";
 import { useHapticFeedback, usePopup } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress, useNetwork, useTonWallets } from "@arc/sdk";
 import { LogoutIcon } from "@arc/ui/icons/logout";
 import { ListItem } from "@arc/ui/list-item";
 
 export const WalletItem = memo(
   ({ id, address, title, version }: { id: UUID; address: string; title: string; version: string }) => {
+    const { t } = useTranslation("wallet");
     const { network } = useNetwork();
     const popup = usePopup();
     const haptic = useHapticFeedback();
@@ -26,11 +28,11 @@ export const WalletItem = memo(
       e.stopPropagation();
       popup
         .open({
-          title: "Disconnect wallet?",
-          message: "Are you sure you want to disconnect this wallet?",
+          title: t("WALLET_LIST.ASK_DISCONNECT"),
+          message: t("WALLET_LIST.ASK_DISCONNECT_MESSAGE"),
           buttons: [
-            { id: "disconnect", type: "destructive", text: "Disconnect" },
-            { id: "cancel", type: "default", text: "Cancel" },
+            { id: "disconnect", type: "destructive", text: t("WALLET_LIST.ASK_DISCONNECT_DISCONNECT") },
+            { id: "cancel", type: "default", text: t("UI.CANCEL") },
           ],
         })
         .then((buttonId) => {

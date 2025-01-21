@@ -2,167 +2,188 @@ import type { CoinDTO, InfiniteData, MarketOrderDTO, MarketOrdersDTO } from "./t
 
 import React from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
-import { Box } from "@/primitives/box";
+import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
+import { TokenAmountInput } from "@/primitives/token-input";
 
 import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
 import { OrdersListSkeleton } from "./components/orders-list-skeleton";
-import { MarketMode, OrderStatus } from "./types";
-
-interface OrdersListTextData {
-  pageTitle: string;
-  primaryAssetLabel: string;
-  secondaryAssetLabel: string;
-  buttonText: string;
-  ownerLabel: string;
-  stats: string;
-}
+import { OrderStatus } from "./types";
 
 interface OrdersListPageProps {
-  assetsModalComponent: React.ReactNode;
   fromAsset?: CoinDTO;
   toAsset?: CoinDTO;
-  textData?: OrdersListTextData;
+
   orders?: InfiniteData<MarketOrdersDTO | undefined, unknown>;
   mode?: string;
-  formatTokenValue: (value: number | bigint | undefined) => string;
   loaderComponent: React.ReactNode;
-  filterTokenAmountInput: React.ReactNode;
-  translate: (key: string, options?: Record<string, unknown>) => string;
-  onChangeBuyingAsset: () => void;
-  onChangeGivenAsset: () => void;
+
+  formatTokenValue: (value: number | bigint | undefined) => string;
   onOrderClick: (order: MarketOrderDTO) => void;
+  fromAmount: string;
+  onChangeAmountFilter: (value: string) => void;
+  onFromAssetClick: () => void;
+  onToAssetClick: () => void;
+  onOrderInformationClick?: (addr?: string) => void;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
-  assetsModalComponent: AssetsModalComponent,
   loaderComponent: LoaderComponent,
 
   fromAsset,
   toAsset,
-  textData,
   orders,
   mode,
   formatTokenValue,
-  filterTokenAmountInput,
-  translate,
-  onChangeBuyingAsset,
-  onChangeGivenAsset,
+
   onOrderClick,
-}) => (
-  <div className="flex flex-col gap-4">
-    <div className="text-title-1 font-medium">{textData?.pageTitle}</div>
-    <div className="flex items-stretch gap-2">
-      <OrderFilter
-        className="my-0 text-nowrap"
-        title={textData?.primaryAssetLabel}
-        value={fromAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
-        withIcon
-        onClick={onChangeBuyingAsset}
-      />
-      <OrderFilter
-        className="my-0 text-nowrap"
-        title={textData?.secondaryAssetLabel}
-        value={toAsset?.meta?.symbol || translate("MARKET.ORDERS_LIST.ALL")}
-        withIcon
-        onClick={onChangeGivenAsset}
-      />
+  fromAmount,
+  onChangeAmountFilter,
+  onFromAssetClick,
+  onToAssetClick,
+  onOrderInformationClick,
+}) => {
+  const { t } = useTranslation("market");
 
-      <OrderFilter className="my-0 pr-3" title={translate("MARKET.ORDERS_LIST.AMOUNT")}>
-        <div>{filterTokenAmountInput}</div>
-      </OrderFilter>
-    </div>
+  const FromAssetPrefix = mode === "buy" ? PlusIcon : MinusIcon;
+  const ToAssetPrefix = mode === "buy" ? MinusIcon : PlusIcon;
 
-    <div className="flex flex-col">
-      {!orders && <OrdersListSkeleton />}
-      {orders?.pages.map((page, idx) => (
-        <React.Fragment key={page?.page || idx}>
-          {page?.items.map((order) => (
-            <List key={order.uuid} className="mb-3">
-              <div className="flex items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
-                <div className="relative h-[54px] w-[54px]">
-                  <AssetIcon
-                    className="h-12 w-12 rounded-full"
-                    image={order.fromAsset?.meta?.image}
-                    imageData={order.fromAsset?.meta?.imageData}
-                  />
-                  <AssetIcon
-                    className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
-                    image={order.toAsset?.meta?.image}
-                    imageData={order.toAsset?.meta?.imageData}
-                  />
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="text-title-1 font-medium">
+        {mode === "buy" ? t("ORDERS_LIST.BUYING") : t("ORDERS_LIST.SELLING")}
+      </div>
+
+      <div className="flex w-full items-stretch gap-2 overflow-auto">
+        <OrderFilter
+          className="my-0 text-nowrap"
+          title={mode === "buy" ? t("ORDERS_LIST.BUYING_ASSET") : t("ORDERS_LIST.SELLING_ASSET")}
+          value={fromAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
+          withIcon
+          onClick={onFromAssetClick}
+        />
+
+        <OrderFilter
+          className="my-0 text-nowrap"
+          title={mode === "buy" ? t("ORDERS_LIST.GIVEN_ASSET") : t("ORDERS_LIST.RECEIVING_ASSET")}
+          value={toAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
+          withIcon
+          onClick={onToAssetClick}
+        />
+
+        <OrderFilter className="my-0 pr-3" title={t("ORDERS_LIST.AMOUNT")}>
+          <TokenAmountInput
+            className="text-text w-full min-w-[3ch] border-none bg-transparent p-0 text-left text-base outline-none"
+            disableStyle
+            value={fromAmount}
+            onChange={onChangeAmountFilter}
+          />
+        </OrderFilter>
+      </div>
+
+      <div className="flex flex-col">
+        {/* TODO: use isLoading? */}
+        {!orders && <OrdersListSkeleton />}
+
+        {orders?.pages.map((page, idx) => (
+          <React.Fragment key={page?.page || idx}>
+            {page?.items.map((order) => (
+              <List key={order.uuid} className="mb-3">
+                <div className="flex flex-wrap items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
+                  <div className="relative h-[54px] w-[54px]">
+                    <AssetIcon
+                      className="h-12 w-12 rounded-full"
+                      image={order.fromAsset?.meta?.image || order.fromAsset?.meta?.imageData}
+                    />
+                    <AssetIcon
+                      className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
+                      image={order.toAsset?.meta?.image || order.toAsset?.meta?.imageData}
+                    />
+                  </div>
+
+                  <div className="flex grow flex-col">
+                    <div className="flex items-center gap-1 text-sm">
+                      <FromAssetPrefix className="stroke-current" />
+                      <div className="flex items-end gap-1">
+                        <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
+                        <div className="pb-0">
+                          {order.fromAsset.type === "nft" ? order.fromAsset.meta?.name : order.fromAsset.meta?.symbol}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="text-text-secondary flex items-center gap-1 text-sm">
+                      <ToAssetPrefix className="fill-text-secondary stroke-text-secondary h-3 w-3" />
+                      <div className="flex items-end gap-1">
+                        <div>{formatTokenValue(order.toValue)}</div>
+                        <div className="text-caption-3 pb-0.5">
+                          {order.toAsset.type === "nft" ? order.toAsset.meta?.name : order.toAsset.meta?.symbol}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button
+                    className="bg-accent text-headline ml-auto rounded-2xl px-4 py-1 text-white disabled:opacity-50"
+                    disabled={order.status !== OrderStatus.ACTIVE}
+                    type="button"
+                    onClick={() => onOrderClick(order)}
+                  >
+                    {mode === "buy" ? t("ORDERS_LIST.BUY") : t("ORDERS_LIST.SELL")}
+                  </button>
                 </div>
-                <div className="flex grow flex-col">
-                  {mode === MarketMode.BUY && (
-                    <>
-                      <div className="flex items-center gap-1 text-sm">
-                        <PlusIcon className="stroke-current" />
-                        <div className="flex items-end gap-1">
-                          <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                          <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
-                        </div>
-                      </div>
-                      <div className="text-text-secondary flex items-center gap-1 text-sm">
-                        <MinusIcon className="fill-text-secondary stroke-text-secondary h-3 w-3" />
-                        <div className="flex items-end gap-1">
-                          <div>{formatTokenValue(order.toValue)}</div>
-                          <div className="text-caption-3 pb-0.5">{order.toAsset.meta?.symbol}</div>
-                        </div>
-                      </div>
-                    </>
+
+                <div className="flex flex-col px-4 py-3 text-base">
+                  <div className="flex items-center">
+                    <div className="text-text-secondary w-2/5">
+                      {mode === "buy" ? t("ORDERS_LIST.SELLER") : t("ORDERS_LIST.BUYER")}
+                    </div>
+                    <div>{order?.userUsername}</div>
+                  </div>
+
+                  <div className="flex items-center">
+                    <div className="text-text-secondary w-2/5">
+                      {mode === "buy" ? t("ORDERS_LIST.STATS") : t("ORDERS_LIST.STATS")}
+                    </div>
+                    <div>{t("ORDERS_LIST.STATS_VALUE", { total: order?.userTotalOrders })}</div>
+                  </div>
+
+                  {(order.fromAsset.type === "nft" || order.toAsset.type === "nft") && (
+                    <div className="-mx-4 flex shrink-0 flex-col items-center">
+                      <div className="mt-3 h-[1px] w-full bg-black/5 dark:bg-white/5" />
+                      <button
+                        className="text-accent text-headline w-full border-0 bg-transparent pt-3"
+                        type="button"
+                        onClick={() =>
+                          onOrderInformationClick?.(
+                            order.fromAsset.type === "nft"
+                              ? order.fromAsset.meta?.address
+                              : order.toAsset.meta?.address,
+                          )
+                        }
+                      >
+                        {t("ORDERS_LIST.INFORMATION")}
+                      </button>
+                    </div>
                   )}
-                  {mode === MarketMode.SELL && (
-                    <>
-                      <div className="flex items-center gap-1 text-sm">
-                        <MinusIcon className="fill-text stroke-text h-3 w-3" />
-                        <div className="flex items-end gap-1">
-                          <div className="text-title-2">{formatTokenValue(order.fromValue)}</div>
-                          <div className="pb-0">{order.fromAsset.meta?.symbol}</div>
-                        </div>
-                      </div>
-                      <div className="text-text-secondary flex items-center gap-1 text-sm">
-                        <PlusIcon className="stroke-current" />
-                        <div className="flex items-end gap-1">
-                          <div>{formatTokenValue(order.toValue)}</div>
-                          <div className="text-caption-3 pb-0.5">{order.toAsset.meta?.symbol}</div>
-                        </div>
-                      </div>
-                    </>
-                  )}
                 </div>
-                <button
-                  className="bg-accent text-headline rounded-2xl px-4 py-1 text-white disabled:opacity-50"
-                  disabled={order.status !== OrderStatus.ACTIVE}
-                  type="button"
-                  onClick={() => onOrderClick(order)}
-                >
-                  {textData?.buttonText}
-                </button>
-              </div>
-              <div className="flex flex-col px-4 py-3 text-base">
-                <div className="flex items-center">
-                  <div className="text-text-secondary w-2/5">{textData?.ownerLabel}</div>
-                  <div>{order?.userUsername}</div>
-                </div>
-                <div className="flex items-center">
-                  <div className="text-text-secondary w-2/5">{textData?.stats}</div>
-                  <div>{translate("MARKET.ORDERS_LIST.STATS_VALUE", { total: order?.userTotalOrders })}</div>
-                </div>
-              </div>
-            </List>
-          ))}
-        </React.Fragment>
-      ))}
-      {orders?.pages[0]?.items.length === 0 && (
-        <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
-          {translate("MARKET.ORDERS_LIST.NO_ORDERS_FOUND")}
-        </Box>
-      )}
-      {LoaderComponent}
-      {AssetsModalComponent}
+              </List>
+            ))}
+          </React.Fragment>
+        ))}
+
+        {orders?.pages[0]?.items.length === 0 && (
+          <Box className="text-text-secondary flex items-center justify-center px-3 py-20">
+            {t("ORDERS_LIST.NO_ORDERS_FOUND")}
+          </Box>
+        )}
+        {LoaderComponent}
+      </div>
     </div>
-  </div>
-);
+  );
+};

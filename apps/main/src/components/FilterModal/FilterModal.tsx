@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import toast from "react-hot-toast";
 
+import { useTranslation } from "@arc/i18n";
 import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
@@ -26,6 +27,7 @@ const DEFAULT_FILTERS: FilterOptions = {
 };
 
 export const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onFilterChange }) => {
+  const { t } = useTranslation("catalog");
   const [filters, setFilters] = React.useState<FilterOptions>(DEFAULT_FILTERS);
 
   useEffect(() => {
@@ -44,28 +46,29 @@ export const FilterModal: React.FC<FilterModalProps> = ({ isOpen, onClose, onFil
   };
 
   return (
-    <Drawer height="md" isOpen={isOpen} title="Filter settings" onClose={onClose}>
+    <Drawer height="md" isOpen={isOpen} title={t("FILTER.TITLE")} onClose={onClose}>
       <div className="h-full w-full px-4 py-2">
         <List withGap>
           <ListItem
-            leftTopText={<p className="text-text">Sort by name</p>}
-            rightTopText={<p className="text-accent">{filters.sortByName ? "ON" : "OFF"}</p>}
+            leftTopText={<p className="text-text">{t("FILTER.SORT_BY_NAME")}</p>}
+            rightTopText={<p className="text-accent">{filters.sortByName ? t("FILTER.ON") : t("FILTER.OFF")}</p>}
             onClick={() => toggleFilter("sortByName")}
           />
           <ListItem
             className="opacity-50"
-            leftTopText={<p className="text-text">Sort by rating</p>}
-            rightTopText={<p className="text-accent">{filters.sortByRating ? "ON" : "OFF"}</p>}
-            onClick={() => toast("This filter is coming soon. Stay tuned for updates!")}
+            leftTopText={<p className="text-text">{t("FILTER.SORT_BY_RATING")}</p>}
+            rightTopText={<p className="text-accent">{filters.sortByRating ? t("FILTER.ON") : t("FILTER.OFF")}</p>}
+            onClick={() => toast(t("FILTER.COMING_SOON"))}
           />
           <ListItem
             className="opacity-50"
-            leftTopText={<p className="text-text">Sort by newest</p>}
-            rightTopText={<p className="text-accent">{filters.sortByNewest ? "ON" : "OFF"}</p>}
-            onClick={() => toast("This filter is coming soon. Stay tuned for updates!")}
+            leftTopText={<p className="text-text">{t("FILTER.SORT_BY_NEWEST")}</p>}
+            rightTopText={<p className="text-accent">{filters.sortByNewest ? t("FILTER.ON") : t("FILTER.OFF")}</p>}
+            onClick={() => toast(t("FILTER.COMING_SOON"))}
           />
+          {/* TODO: remove JSON.stringify */}
           {!(JSON.stringify(filters) === JSON.stringify(DEFAULT_FILTERS)) && (
-            <ListItem leftTopText={<p className="text-accent">Clear filter</p>} onClick={clearFilters} />
+            <ListItem leftTopText={<p className="text-accent">{t("FILTER.CLEAR_FILTER")}</p>} onClick={clearFilters} />
           )}
         </List>
       </div>

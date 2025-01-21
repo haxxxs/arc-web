@@ -1,9 +1,12 @@
-import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
+import { Image } from "@arc/ui/image";
+import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
@@ -14,6 +17,7 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress: string }) => {
+  const { t } = useTranslation("wallet");
   const { data: asset } = useAssetDetails(assetAddress);
   const balanceInNano = useAssetBalance(assetAddress);
 
@@ -51,7 +55,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
   return (
     <ShowMainButton
       hidden={!isEnoughBalance || !amount || amount === "0"}
-      title="Continue"
+      title={t("UI.CONTINUE")}
       onClick={() => {
         navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount })}`);
       }}
@@ -60,7 +64,9 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
         <div className="flex items-center gap-2">
           <ArrowCircleUp2Icon className="bg-accent flex h-8 w-8 items-center justify-center rounded-full stroke-white p-1" />
 
-          <h2 className="text-title-2 text-text font-medium">Send to {trimAddress(toAddress)}</h2>
+          <h2 className="text-title-2 text-text font-medium">
+            {t("SEND.SEND_TO", { address: trimAddress(toAddress) })}
+          </h2>
         </div>
 
         <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
@@ -87,15 +93,20 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
             ≈ $ {amountInUsd}
           </div>
         )}
-        {!isEnoughBalance && <div className="text-negative text-headline">Not enough balance</div>}
+
+        {!isEnoughBalance && <div className="text-negative text-headline">{t("SEND.NOT_ENOUGH_BALANCE")}</div>}
 
         <div className="mt-auto flex items-center gap-2 pt-3">
           <div className="h-8 w-8 flex-shrink-0">
-            <img alt={asset?.asset.display_name} className="h-full w-full rounded-full" src={asset?.asset.image_url} />
+            <Image
+              alt={asset?.asset.display_name || ""}
+              className="h-full w-full rounded-full"
+              src={asset?.asset.image_url || ""}
+            />
           </div>
 
           <div className="flex w-full flex-col gap-0.5">
-            <div className="text-caption-1 text-text-secondary">From Balance</div>
+            <div className="text-caption-1 text-text-secondary">{t("SEND.FROM_BALANCE")}</div>
             <div className="text-subhead text-text">
               {balance} {asset?.asset.symbol}
             </div>
@@ -105,60 +116,3 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
     </ShowMainButton>
   );
 };
-
-interface TokenAmountInputProps {
-  className?: string;
-  disableStyle?: boolean;
-  value: string;
-  decimals?: number;
-  placeholder?: string;
-  onChange: (value: string) => void;
-  onBlur?: () => void;
-}
-
-export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
-  ({ className, disableStyle = false, onChange, value, decimals = 9, placeholder, onBlur }, ref) => {
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-      let newValue = event.target.value;
-
-      newValue = newValue.replace(",", ".");
-
-      const regex = new RegExp(`^(\\d*\\.?\\d{0,${decimals}})$`);
-
-      if (regex.test(newValue) || newValue === "") {
-        onChange(newValue);
-      }
-    };
-
-    const style = useMemo(() => {
-      if (disableStyle) return {};
-
-      const fontSize = value.length < 10 ? 40 : 40 - (value.length - 10);
-
-      return {
-        width: `${value.length}ch`,
-        lineHeight: 1,
-        fontSize: fontSize > 30 ? fontSize : "30px",
-      };
-    }, [value, disableStyle]);
-
-    return (
-      <input
-        ref={ref}
-        autoComplete="off"
-        autoCorrect="off"
-        className={cn("min-w-[1ch]", className)}
-        inputMode="decimal"
-        placeholder={placeholder ?? "0"}
-        spellCheck="false"
-        style={style}
-        type="text"
-        value={value}
-        onBlur={onBlur}
-        onChange={handleInputChange}
-      />
-    );
-  },
-);
-
-TokenAmountInput.displayName = "TokenAmountInput";

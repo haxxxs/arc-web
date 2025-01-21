@@ -3,8 +3,10 @@ import { useEffect, useMemo } from "react";
 import { useSetAtom } from "jotai";
 import { useQueryState } from "nuqs";
 
+import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
+import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { useBankContracts } from "@/api/contracts";
 import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
@@ -14,9 +16,8 @@ import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
-import { TokenAmountInput } from "../Send/EnterAmount";
-
 export const BankBuy: React.FC = () => {
+  const { t } = useTranslation("bank");
   const showMenu = useSetAtom(showMenuAtom);
 
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
@@ -117,7 +118,7 @@ export const BankBuy: React.FC = () => {
     <ShowMainButton
       disabled={!isEnoughBalance || !bnkAmountIsValid}
       loading={isTonAssetLoading || isBnkAssetLoading}
-      title="Buy"
+      title={t("UI.BUY")}
       onClick={handleBuy}
     >
       <Buy

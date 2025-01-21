@@ -6,6 +6,7 @@ import { type Platform } from "@telegram-apps/sdk";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { BankIcon } from "@arc/ui/icons/bank";
@@ -30,6 +31,7 @@ interface LayoutProps {
 }
 
 export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
+  const { i18n, t } = useTranslation("wallet");
   const navigate = useNavigate();
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
@@ -39,7 +41,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   // TODO: Придумать куда это вынести
   const items = [
     {
-      label: "Wallet",
+      label: t("MENU.WALLET"),
       icon: <Wallet2Icon />,
       onClick: () => {
         haptic.impactOccurred("medium");
@@ -52,7 +54,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.wallet,
     },
     {
-      label: "Apps",
+      label: t("MENU.APPS"),
       icon: <BriefcaseIcon />,
       onClick: () => {
         haptic.impactOccurred("medium");
@@ -62,7 +64,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.catalog,
     },
     {
-      label: "Market",
+      label: t("MENU.MARKET"),
       icon: <Convert3DCubeIcon />,
       onClick: () => {
         haptic.impactOccurred("medium");
@@ -72,12 +74,13 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.market,
     },
     {
-      label: "Buy $BNK",
+      label: t("MENU.BUY"),
       icon: <BankIcon />,
-      onClick: () => {
+      onClick: async () => {
         haptic.impactOccurred("medium");
         if (!activeWallet) {
-          toast(<NoWalletErrorToast i18nKey="BANK.TOAST.NO_WALLET_ERROR" onClick={() => toast.dismiss("buy-bank")} />, {
+          await i18n.loadNamespaces("bank");
+          toast(<NoWalletErrorToast onClick={() => toast.dismiss("buy-bank")} />, {
             id: "buy-bank",
             duration: 10000,
             icon: <KeySquareIcon className="stroke-accent h-8 w-8 fill-none" />,
@@ -90,7 +93,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
       disabled: location.pathname === AppRoute.bank,
     },
     {
-      label: "Account",
+      label: t("MENU.ACCOUNT"),
       icon: <UserIcon />,
       onClick: () => {
         haptic.impactOccurred("medium");

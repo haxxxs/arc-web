@@ -170,9 +170,7 @@ export const getManifestResponse = async (manifestUrl: string) => {
     return manifest;
   } catch {
     // NOTE: Request file with CORS header;
-    const { data: manifest } = await axios.get<DAppManifest>(
-      `https://manifest-proxy.nkuznetsov.workers.dev/${manifestUrl}`,
-    );
+    const { data: manifest } = await axios.get<DAppManifest>(`https://corsproxy.architecton.site/${manifestUrl}`);
 
     return manifest;
   }

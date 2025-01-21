@@ -1,5 +1,6 @@
 import { useAtom } from "jotai";
 
+import { Trans, useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
@@ -13,28 +14,27 @@ interface RecentAddressesProps {
 }
 
 export const RecentAddresses: React.FC<RecentAddressesProps> = ({ onAddressClick }) => {
+  const { t } = useTranslation("wallet");
   const [recentAddresses, setRecentAddresses] = useAtom(recentAddressesAtom);
   const { formatRelativeTime, formatTokenValue } = useFormatter();
 
   return (
     <>
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-title-2 text-text font-medium">Recent</h3>
+        <h3 className="text-title-2 text-text font-medium">{t("SEND.RECENT")}</h3>
         {recentAddresses.length > 0 && (
           <button
             className="text-headline text-accent font-medium"
             type="button"
             onClick={() => setRecentAddresses([])}
           >
-            Clear
+            {t("SEND.CLEAR")}
           </button>
         )}
       </div>
 
       {recentAddresses.length === 0 ? (
-        <div className="text-text-secondary mb-4">
-          Your recent wallets will be displayed here. The list is empty for now, but not for long!
-        </div>
+        <div className="text-text-secondary mb-4">{t("SEND.RECENT_EMPTY")}</div>
       ) : (
         <div className="mb-4 w-full">
           <List>
@@ -42,13 +42,16 @@ export const RecentAddresses: React.FC<RecentAddressesProps> = ({ onAddressClick
               <ListItem
                 key={addr.address}
                 leftBottomText={
-                  <>
-                    Sent{" "}
-                    <strong>
-                      {formatTokenValue(Number(addr.lastTokenAmount))} {addr.lastTokenSymbol}
-                    </strong>{" "}
-                    {formatRelativeTime(new Date(addr.lastTxDate))}
-                  </>
+                  <Trans
+                    components={{ strong: <strong /> }}
+                    i18nKey="SEND.SENT"
+                    ns="wallet"
+                    values={{
+                      amount: formatTokenValue(Number(addr.lastTokenAmount)),
+                      symbol: addr.lastTokenSymbol,
+                      time: formatRelativeTime(new Date(addr.lastTxDate)),
+                    }}
+                  />
                 }
                 leftIcon={
                   <div className="bg-accent relative flex h-11 w-11 items-center justify-center rounded-full">

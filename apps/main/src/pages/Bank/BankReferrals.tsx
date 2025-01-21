@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { Referrals } from "@arc/ui/features/bank/referrals";
 
@@ -12,6 +13,7 @@ import { showMenuAtom } from "@/atoms/ui";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankReferrals: React.FC = () => {
+  const { t } = useTranslation("bank");
   const haptic = useHapticFeedback();
 
   const { formatTokenValue } = useFormatter();
@@ -21,15 +23,15 @@ export const BankReferrals: React.FC = () => {
 
   const { data: banksInfo } = useBanksInfo();
 
-  const refLink = `https://t.me/architec_ton_bot/v2dev?startapp=ref=${activeWallet?.address}`;
+  const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
 
   const handleCopyRefLink = () => {
     haptic.impactOccurred("light");
     const promise = navigator.clipboard.writeText(refLink);
     toast.promise(promise, {
-      loading: "Copying...",
-      success: "Successfully copied!",
-      error: "Failed to copy",
+      loading: t("UI.COPYING"),
+      success: t("UI.SUCCESSFULLY_COPIED"),
+      error: t("UI.FAILED_TO_COPY"),
     });
   };
 

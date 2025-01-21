@@ -1,0 +1,111 @@
+import { useCallback, useEffect, useMemo } from "react";
+import toast from "react-hot-toast";
+import { useParams } from "react-router-dom";
+
+import { useHapticFeedback, useUtils } from "@telegram-apps/sdk-react";
+import { Address } from "@ton/core";
+import { useAtomValue, useSetAtom } from "jotai";
+
+import { useTranslation } from "@arc/i18n";
+import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
+
+import { useNFTDetails } from "@/api/architecton/useNFTDetails";
+import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { PageLoader } from "@/components/Loader";
+
+export const NftDetail = () => {
+  const { t } = useTranslation("wallet");
+  const haptic = useHapticFeedback();
+
+  const setShowMenu = useSetAtom(showMenuAtom);
+
+  const { address = "" } = useParams<{ address: string }>();
+  const { data: nft, isPending } = useNFTDetails(address);
+
+  const utils = useUtils();
+  const isTma = useAtomValue(isTmaEnvironmentAtom);
+
+  useEffect(() => {
+    setShowMenu(false);
+
+    return () => {
+      setShowMenu(true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onSendClick = useCallback(() => {
+    haptic.impactOccurred("medium");
+    toast.error(t("ERRORS.COMING_SOON"));
+  }, [haptic, t]);
+
+  const onBrowseClick = useCallback(() => {
+    const nftAddress = nft?.meta?.details?.nftAddress;
+
+    if (!nftAddress) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
+
+    const url = `https://tonviewer.com/${nftAddress}?section=nft`;
+    if (isTma) {
+      utils.openLink(url, { tryInstantView: true });
+    } else {
+      window.open(url, "__blank");
+    }
+  }, [t, isTma, utils, nft]);
+
+  const onOwnerClick = useCallback(() => {
+    const ownerUrl = nft?.meta?.details?.ownerUrl;
+
+    if (!ownerUrl) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
+
+    if (isTma) {
+      utils.openLink(ownerUrl);
+    } else {
+      window.open(ownerUrl, "__blank");
+    }
+  }, [isTma, utils, t, nft]);
+
+  const onCollectionClick = useCallback(() => {
+    const collectionUrl = nft?.meta?.collection.url;
+
+    if (!collectionUrl) {
+      toast.error(t("ERRORS.CANT_FETCH"));
+      return;
+    }
+
+    if (isTma) {
+      utils.openLink(collectionUrl);
+    } else {
+      window.open(collectionUrl, "__blank");
+    }
+  }, [isTma, utils, t, nft]);
+
+  const parsedAddresses = useMemo(() => {
+    if (nft && nft.meta.details)
+      return {
+        ownerAddress: Address.parse(nft.meta.details.ownerAddress).toString(),
+        nftAddress: Address.parse(nft.meta.details.nftAddress).toString(),
+      };
+    return undefined;
+  }, [nft]);
+
+  if (isPending) {
+    return <PageLoader />;
+  }
+
+  return (
+    <NftDetailPage
+      nft={nft}
+      parsedAddresses={parsedAddresses}
+      onBrowseClick={onBrowseClick}
+      onCollectionClick={onCollectionClick}
+      onOwnerClick={onOwnerClick}
+      onSendClick={onSendClick}
+    />
+  );
+};

@@ -1,5 +1,7 @@
 import React, { useRef } from "react";
 
+import { useTranslation } from "@arc/i18n";
+
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
 import { TabGroup } from "@/primitives/tab-group";
 
@@ -73,6 +75,8 @@ export const MainPage: React.FC<MainPageProps> = ({
   onAppClick,
   onAdClick,
 }) => {
+  const { t } = useTranslation("catalog");
+
   const inputRef = useRef<HTMLInputElement>(null);
   const handleSearchChange = (value: string) => {
     onSearchChange(value);
@@ -94,13 +98,18 @@ export const MainPage: React.FC<MainPageProps> = ({
         <input
           ref={inputRef}
           className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
-          placeholder="Search"
+          placeholder={t("UI.SEARCH")}
           value={searchValue}
           onChange={(e) => handleSearchChange(e.target.value)}
         />
       </div>
 
-      <TabGroup items={tabs} size="md" value={activeTab} onSelect={onSelectTab} />
+      <TabGroup
+        items={tabs.map((tab) => ({ label: t(tab.label), value: tab.value }))}
+        size="md"
+        value={activeTab}
+        onSelect={onSelectTab}
+      />
 
       <div className="-ml-4 mb-1 w-[calc(100%+2rem)]">
         <Marketings isLoading={isMarketingsLoading} marketings={marketings} onAdClick={onAdClick} />

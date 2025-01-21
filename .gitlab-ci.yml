@@ -28,15 +28,12 @@ deploy_dev:
 
   script: |
     eval $(ssh-agent -s)
-
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
-
     ssh -p22 deployer@89.169.141.104 << 'EOF'
       cd /srv/arc-web
       git pull origin dev
-
       docker compose -f docker-compose.dev.yml build --no-cache
       docker compose -f docker-compose.dev.yml down
       docker compose -f docker-compose.dev.yml up
@@ -45,8 +42,6 @@ deploy_dev:
   only:
     refs:
       - dev
-
-
 
 build_docker_image_main:
   stage: build
@@ -82,17 +77,36 @@ build_docker_image_dev:
 
 build_front_dev:
   stage: build
-  image: node:18
+  needs: ["build_docker_image_dev"]
+  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
   tags:
     - docker
   services:
     - docker:dind
   script:
-    - npm install -g pnpm
-    - pnpm i
-    - pnpm run build
+    - cd /arc-web
+    - npm run build
+    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
   artifacts:
     paths:
-      - ./apps/main/dist/
+      - /builds/mainapp/arc-web/apps/main/dist/
   only:
     - dev
+
+build_front_dev:
+  stage: build
+  needs: ["build_docker_image_dev"]
+  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+  tags:
+    - docker
+  services:
+    - docker:dind
+  script:
+    - cd /arc-web
+    - npm run build
+    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
+  artifacts:
+    paths:
+      - /builds/mainapp/arc-web/apps/main/dist/
+  only:
+    - main

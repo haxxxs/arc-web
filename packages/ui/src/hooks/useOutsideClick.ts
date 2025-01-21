@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
 
+// TODO: настроить импорт для общих хуков, вроде этого
+// TODO: постраться переделать компонент, чтобы листенер был на ref.current, а не на document
 export const useOutsideClick = <T extends HTMLElement>(callback: () => void) => {
   const ref = useRef<T>(null);
 

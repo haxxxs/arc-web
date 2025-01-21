@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useHapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
+import { useTranslation } from "@arc/i18n";
 import { trimAddress, useTonWallet } from "@arc/sdk";
 import { BankMainPage } from "@arc/ui/features/bank/main-page";
 
@@ -19,6 +20,7 @@ const ARC_DECIMALS = 9;
 const headerBgPic = "/images/balance-bg.svg";
 
 export const Bank: React.FC = () => {
+  const { t } = useTranslation("bank");
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
   const showMenu = useSetAtom(showMenuAtom);
@@ -44,9 +46,9 @@ export const Bank: React.FC = () => {
     haptic.impactOccurred("light");
     const promise = navigator.clipboard.writeText(activeWallet.address);
     toast.promise(promise, {
-      loading: "Copying...",
-      success: "Successfully copied!",
-      error: "Failed to copy",
+      loading: t("UI.COPYING"),
+      success: t("UI.SUCCESSFULLY_COPIED"),
+      error: t("UI.FAILED_TO_COPY"),
     });
   };
 
@@ -103,14 +105,14 @@ export const Bank: React.FC = () => {
       isHideBuyButton={false}
       isLoading={isPending || isLoading}
       referralsAmount={formatTokenValue(banksInfo?.referrals)}
-      stakingLabel={isUnstakeMode ? "Unstake" : "Stake"}
+      stakingLabel={isUnstakeMode ? t("UNSTAKE") : t("STAKE")}
       walletAddress={trimAddress(activeWallet?.address)}
       //
       onBuyClick={() => navigate(BankRoute.buy)}
       onCopyAddress={handleCopyAddress}
       onReferralsClick={() => navigate(BankRoute.referrals)}
       onStakeClick={() => navigate(BankRoute.stake)}
-      onTasksClick={() => toast.error("Coming soon", { icon: "🚧" })}
+      onTasksClick={() => toast.error(t("ERRORS.COMING_SOON"), { icon: "🚧" })}
     />
   );
 };

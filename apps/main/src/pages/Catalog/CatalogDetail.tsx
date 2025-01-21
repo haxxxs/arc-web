@@ -6,18 +6,19 @@ import { useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
-import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 
 export const CatalogDetail: React.FC = () => {
+  const { t } = useTranslation("catalog");
   const { id } = useParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
@@ -32,8 +33,6 @@ export const CatalogDetail: React.FC = () => {
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
   const send = useSendTransaction();
-
-  const takeParticipation = useTakeParticipationMutation();
 
   useEffect(() => {
     if (isVoteModalOpen) {
@@ -59,41 +58,22 @@ export const CatalogDetail: React.FC = () => {
   );
 
   const onDisabledRatingCategoryClick = useCallback(() => {
-    toast.error("Custom categories coming soon!", { icon: null });
-  }, []);
+    toast.error(t("ERRORS.COMING_SOON"), { icon: null });
+  }, [t]);
 
   const onVoteClick = useCallback(() => {
     if (!activeWallet) {
-      toast.error("Please, create your wallet first");
+      toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
     setIsVoteModalOpen(true);
-  }, [activeWallet]);
-
-  const onTakeParticipationClick = useCallback(async () => {
-    if (!id) {
-      return;
-    }
-
-    if (!activeWallet) {
-      toast.error("Please, create your wallet first");
-      return;
-    }
-
-    const promise = takeParticipation.mutateAsync(id);
-
-    toast.promise(promise, {
-      loading: "Taking participation",
-      success: "Participation taken successfully",
-      error: "Sorry, we couldn't take your participation. Please try again.",
-    });
-  }, [id, takeParticipation, activeWallet]);
+  }, [activeWallet, t]);
 
   const onVoteConfirm = useCallback(
     async (tx: VoteTransactionResponse) => {
       if (!activeWallet) {
-        toast.error("No wallet connected");
+        toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
         return;
       }
 
@@ -114,23 +94,23 @@ export const CatalogDetail: React.FC = () => {
           });
 
           toast.promise(promise, {
-            loading: "Sending vote transaction",
-            success: "Vote transaction sent successfully",
-            error: "We couldn't send the transaction. Please try again.",
+            loading: t("TRANSACTION.LOADING"),
+            success: t("TRANSACTION.SUCCESS"),
+            error: t("TRANSACTION.ERROR"),
           });
 
           return;
         } else {
-          toast.error("You are cancelling the vote transaction");
+          toast.error(t("TRANSACTION.CANCEL"));
         }
 
         console.error("No mnemonics provided");
       } catch (error) {
         console.error(error);
-        toast.error("We couldn't send the transaction. Please try again.", { id: "error-send-transaction" });
+        toast.error(t("ERRORS.CANT_SEND_TRANSACTION"), { id: "error-send-transaction" });
       }
     },
-    [activeWallet, send, promptPincode],
+    [activeWallet, send, promptPincode, t],
   );
 
   return (
@@ -143,7 +123,6 @@ export const CatalogDetail: React.FC = () => {
         isLoading={isLoading}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onResourceClick={appOpeningHandler}
-        onTakeParticipationClick={onTakeParticipationClick}
         onVoteClick={onVoteClick}
       />
 

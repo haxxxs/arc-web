@@ -6,9 +6,15 @@ interface InfinityScrollParams {
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
   fetchNextPage: CallableFunction;
+  needToReload?: boolean;
 }
 
-export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPage }: InfinityScrollParams) => {
+export const useInfinityScroll = ({
+  hasNextPage,
+  isFetchingNextPage,
+  fetchNextPage,
+  needToReload,
+}: InfinityScrollParams) => {
   const observerRef = useRef<HTMLDivElement | null>(null);
 
   const handleObserver: IntersectionObserverCallback = useCallback(
@@ -35,7 +41,7 @@ export const useInfinityScroll = ({ hasNextPage, isFetchingNextPage, fetchNextPa
       };
     }
     return undefined;
-  }, [handleObserver]);
+  }, [handleObserver, needToReload]);
 
   return {
     LoaderComponent: (

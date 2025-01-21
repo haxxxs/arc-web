@@ -22,9 +22,9 @@ export type CreateOrderAsset = {
   address: string;
 };
 
-interface CoinMetaDTO {
+export interface CoinMetaDTO {
   name: string;
-  description: string;
+  description?: string;
   address?: string;
   url?: string;
   image?: string;
@@ -37,7 +37,7 @@ export interface CoinDTO {
   type: string;
   amount: number;
   usdPrice: number;
-  changePrice: number;
+  changePrice?: number;
   meta?: CoinMetaDTO;
 }
 
@@ -117,4 +117,84 @@ export interface CreateOrderDTO {
   fromAsset: CoinDTO;
   toAsset: CoinDTO;
   rawTxn: OrderTxParams;
+}
+
+export interface NFTAttribute {
+  traitType: string;
+  value: string;
+}
+export interface NFTCollection {
+  name: string;
+  description: string;
+  attributes: NFTAttribute[];
+  url: string;
+}
+
+export interface NFTDetail {
+  ownerAddress: string;
+  ownerUrl: string;
+  nftAddress: string;
+  nftUrl: string;
+}
+
+export interface NFTMetaDTO {
+  address: string;
+  verified: boolean;
+  name: string;
+  description: string;
+  image: string;
+  trust: string;
+  collection: NFTCollection;
+  details: NFTDetail;
+}
+export interface NFTDTO {
+  type: string;
+  meta: NFTMetaDTO;
+}
+
+export interface NFTsDTO {
+  nfts: NFTDTO[];
+  page: number;
+}
+
+export interface DeDustAsset {
+  address: string; // jetton wallet address
+  asset: {
+    type: "jetton" | "native";
+    address: string; // jetton master address
+  };
+  balance: string; // in nano
+  mintless?: object;
+}
+
+export const AssetTypes = {
+  JETTON: "jetton",
+  NFT: "nft",
+} as const;
+
+export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+
+export interface Asset {
+  type: AssetType;
+  address: string;
+  name: string;
+  image: string;
+  description?: string;
+  isLoading?: boolean;
+}
+
+export interface SelectedAsset {
+  type: AssetType;
+  address: string;
+}
+
+export interface CreateOrderAssetData {
+  type: string;
+  address: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  balance?: number | string;
+  isLoading?: boolean;
+  isNotSupported?: boolean;
 }

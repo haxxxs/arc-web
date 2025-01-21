@@ -1,0 +1,60 @@
+{
+  "ERRORS": {
+    "OPERATION_CANCELLED": "You have successfully canceled the operation",
+    "WALLET_NOT_CONNECTED": "Please, create or connect your wallet first",
+    "CANT_FETCH": "Failed to fetch data. Please try again",
+    "AUTH": "Authentication was unsuccessful. You may experience limited functionality. We apologize for the inconvenience and encourage you to try again.",
+    "CANT_GENERATE_TRANSACTION": "We couldn't generate the transaction. Please try again.",
+    "CANT_SEND_TRANSACTION": "We couldn't send the transaction. Please try again.",
+    "COMING_SOON": "This feature is coming soon. Stay tuned for updates!",
+    "CANT_READ_CLIPBOARD": "We couldn't access the clipboard. Please try pasting manually."
+  },
+
+  "TRANSACTION": {
+    "LOADING": "Sending transaction...",
+    "SUCCESS": "Transaction sent successfully",
+    "ERROR": "Transaction failed. Please try again",
+    "CANCEL": "You are canceled operation"
+  },
+
+  "CHECKOUT": {
+    "TITLE": "Checkout",
+    "WALLET": "Wallet",
+    "ADDRESS": "Address",
+    "SUMMARY": "Summary",
+    "RECIPIENT": "Recipient",
+    "CURRENCY": "Currency",
+    "AMOUNT": "Amount",
+    "COMMISSION": "Commission",
+    "COMMENT": "Comment"
+  },
+
+  "UI": {
+    "CONFIRM": "Confirm",
+    "CANCEL": "Cancel",
+    "RETRY": "Retry",
+    "CONTINUE": "Continue",
+    "BACK": "Back",
+    "NEXT": "Next",
+
+    "PASTE": "Paste",
+
+    "N/A": "N/A",
+
+    "COPY_ADDRESS": "Copy address",
+    "COPYING": "Copying...",
+    "SUCCESSFULLY_COPIED": "Successfully copied!",
+    "FAILED_TO_COPY": "Failed to copy",
+
+    "QR_FAILED": "QR code generation failed",
+
+    "BUY": "Buy",
+
+    "SEARCH": "Search"
+  },
+
+  "ASSETS": {
+    "CLEAR_FILTER": "Clear Filter",
+    "SELECT_ASSET": "Select asset"
+  }
+}

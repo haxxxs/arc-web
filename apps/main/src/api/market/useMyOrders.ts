@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 
 import { authTokenAtom } from "@/atoms/user";
@@ -101,6 +102,7 @@ export interface MyOrder extends MarketOrderDTO {
 export type MyOrdersStatusType = "active" | "history";
 
 export const useMyOrders = (status: MyOrdersStatusType) => {
+  const { t } = useTranslation();
   const authToken = useAtomValue(authTokenAtom);
   const wallet = useTonWallet();
 
@@ -112,14 +114,15 @@ export const useMyOrders = (status: MyOrdersStatusType) => {
       }
 
       if (!wallet) {
-        throw new Error("no wallet connected");
+        throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
       }
 
       const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);
       return response.data;
     },
     enabled: !!status && !!authToken,
-    staleTime: 0,
+    staleTime: 60000,
+    gcTime: 300000,
     refetchInterval: 30 * 1000,
   });
 };
