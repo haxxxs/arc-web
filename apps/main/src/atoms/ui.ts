@@ -19,7 +19,6 @@ export const mainButtonAtom = atom<{
   loading?: boolean;
   disabled?: boolean;
   hidden?: boolean;
-  hasSecondaryButton?: boolean;
 }>({});
 
 export const secondaryButtonAtom = atom<{

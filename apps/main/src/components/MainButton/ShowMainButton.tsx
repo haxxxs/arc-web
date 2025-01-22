@@ -16,25 +16,24 @@ interface ButtonProps {
 
 export interface ShowMainButtonProps extends ButtonProps {
   children?: React.ReactNode;
-  hasSecondaryButton?: boolean;
   secondary?: ButtonProps;
 }
 
 export const ShowMainButton: React.FC<ShowMainButtonProps> = memo(
-  ({ onClick, loading, disabled, title, hidden, hasSecondaryButton, secondary, children }) => {
+  ({ onClick, loading, disabled, title, hidden, secondary, children }) => {
     const setMainButton = useSetAtom(mainButtonAtom);
     const setSecondaryButton = useSetAtom(secondaryButtonAtom);
 
     useEffect(() => {
-      setMainButton({ onClick, loading, disabled, title, hidden, hasSecondaryButton });
-      if (hasSecondaryButton && secondary) {
+      setMainButton({ onClick, loading, disabled, title, hidden });
+      if (secondary) {
         setSecondaryButton(secondary);
       }
       return () => {
         setMainButton({});
         setSecondaryButton({});
       };
-    }, [onClick, loading, disabled, title, hidden, hasSecondaryButton, secondary]);
+    }, [onClick, loading, disabled, title, hidden, secondary]);
 
     return children;
   },

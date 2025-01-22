@@ -148,7 +148,7 @@ export const MainButton = memo(() => {
           title={mainProps.title}
           onClick={mainProps.onClick}
         />
-        {mainProps.hasSecondaryButton && (
+        {(secondaryProps.title || secondaryProps.onClick) && (
           <SecondaryButtonTMA
             disabled={secondaryProps.disabled}
             hidden={secondaryProps.hidden}
@@ -170,7 +170,7 @@ export const MainButton = memo(() => {
         title={mainProps.title}
         onClick={mainProps.onClick}
       />
-      {mainProps.hasSecondaryButton && (
+      {(secondaryProps.title || secondaryProps.onClick) && (
         <WebButton
           disabled={secondaryProps.disabled}
           hidden={secondaryProps.hidden}
