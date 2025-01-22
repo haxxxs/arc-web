@@ -5,21 +5,19 @@ import { useCallback, useState } from "react";
 
 import { useTonWallet } from "@arc/sdk";
 
-import { useTitanMessage, useTitanQuote } from "@/api/titan/useTitanMessage";
+import { useTitanQuote } from "@/api/titan/useTitanMessage";
 
 import { useTransaction } from "./useTransaction";
 
 export const useSwapTransaction = () => {
   const activeWallet = useTonWallet();
   const [swapQuoteParams, setSwapQuoteParams] = useState<SwapQuoteParams>();
-  const { data: quote } = useTitanQuote(swapQuoteParams);
-  const { mutateAsync: getTransactionMessages } = useTitanMessage(quote);
+  const { data: quoteMessages } = useTitanQuote(swapQuoteParams);
   const { sendTransaction, PincodeModalComponent } = useTransaction();
 
   const sendSwapTransaction = useCallback(async () => {
-    if (quote && activeWallet) {
-      const { messages } = (await getTransactionMessages(activeWallet?.address)) || {};
-      const [message] = messages || [];
+    if (quoteMessages?.quote && quoteMessages?.messages && activeWallet) {
+      const [message] = quoteMessages.messages;
       if (message) {
         sendTransaction({
           body: message.payload,
@@ -29,7 +27,7 @@ export const useSwapTransaction = () => {
         } as TxParams);
       }
     }
-  }, [quote, activeWallet, getTransactionMessages, sendTransaction]);
+  }, [quoteMessages, activeWallet, sendTransaction]);
 
-  return { quoteData: quote, setSwapQuoteParams, sendSwapTransaction, PincodeModalComponent };
+  return { quoteData: quoteMessages, setSwapQuoteParams, sendSwapTransaction, PincodeModalComponent };
 };

@@ -5,10 +5,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { SwapPage } from "@arc/ui/features/wallet/swap-page";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
+import { COMMISSION_ADDRESS } from "@/api/titan";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { SwapAssetsModal } from "@/components/Swap/SwapAssetsModal";
@@ -40,6 +42,8 @@ export const Swap = () => {
   const [modalType, setModalType] = useState<"send" | "receive">();
   const [searchValue, setSearchValue] = useState<string>("");
 
+  const activeWallet = useTonWallet();
+
   const sendAssetAmountInUSD = useMemo(
     () => Number(sendAmount || 0) * Number(sendAsset?.priceUsd || 0),
     [sendAmount, sendAsset?.priceUsd],
@@ -65,12 +69,13 @@ export const Swap = () => {
 
   const cleanReceiveAmount = useMemo(
     () =>
-      quoteData
+      quoteData?.quote
         ? formatCurrency(
-            Number(formatFromNano(quoteData.minimumAmountOut, receiveAsset?.decimals)) * Number(receiveAsset?.priceUsd),
+            Number(formatFromNano(quoteData.quote.minimumAmountOut, receiveAsset?.decimals)) *
+              Number(receiveAsset?.priceUsd),
           )
         : 0,
-    [quoteData, receiveAsset, formatFromNano, formatCurrency],
+    [quoteData?.quote, receiveAsset, formatFromNano, formatCurrency],
   );
 
   useEffect(() => {
@@ -79,12 +84,13 @@ export const Swap = () => {
         inputMint: sendAsset.address,
         outputMint: receiveAsset.address,
         amount: formatToNano(sendAmount, sendAsset.decimals),
-        // TODO: добавить данные параметры после получения ответа из поддержки Titan
-        // referralAddress,
-        // referralBps: 100,
+        senderAddress: activeWallet?.address,
+        referralAddress: COMMISSION_ADDRESS,
+        referralBps: 100,
+        dexs: "DeDust,StonFi_v2",
       });
     }
-  }, [receiveAsset, sendAmount, sendAsset, setSwapQuoteParams]);
+  }, [receiveAsset, sendAmount, sendAsset, setSwapQuoteParams, activeWallet]);
 
   const handleChangeReceiveAmount = (value: string) => {
     setReceiveAmount(value);

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import titanAxiosInstance from ".";
 
@@ -13,6 +13,7 @@ export interface SwapQuoteParams {
   minPoolLiquidity?: number;
   referralAddress?: string;
   referralBps?: number;
+  senderAddress?: string;
 }
 
 interface SwapQuotePathDetailsEdge {
@@ -41,7 +42,7 @@ interface SwapQuotePathDetails {
   edge: SwapQuotePathDetailsEdge[];
 }
 
-export interface SwapQuoteDTO {
+export interface SwapQuote {
   amountIn: string;
   expectedAmountOut: string;
   minimumAmountOut: string;
@@ -55,6 +56,19 @@ export interface SwapMessage {
   amount: string;
   sendMode: number;
   payload: string;
+}
+
+interface SimulationResult {
+  amountOut: string;
+  resultType: string;
+  seqno: number;
+}
+
+export interface SwapQuoteDTO {
+  messages: SwapMessage[];
+  quote: SwapQuote;
+  validUntil: number;
+  simulationResults: SimulationResult[];
 }
 
 export interface SwapMessagesDTO {
@@ -74,26 +88,9 @@ export const useTitanQuote = (params?: SwapQuoteParams) =>
       if (!isValidQuoteParams(params)) {
         return null;
       }
-      const response = await titanAxiosInstance.get<SwapQuoteDTO>("/quote", {
+      const response = await titanAxiosInstance.get<SwapQuoteDTO>("/quoteAndMessages", {
         params,
       });
-      return response.data;
-    },
-  });
-
-export const useTitanMessage = (quote?: SwapQuoteDTO | null) =>
-  useMutation({
-    mutationKey: ["titan-message", quote],
-    mutationFn: async (senderAddress: string, destinationAddress?: string) => {
-      if (!quote) {
-        return null;
-      }
-      const response = await titanAxiosInstance.post<SwapMessagesDTO>("/swap-messages", {
-        senderAddress,
-        destinationAddress,
-        swapDetails: quote,
-      });
-
       return response.data;
     },
   });
