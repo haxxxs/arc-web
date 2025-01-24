@@ -51,6 +51,7 @@ export const useConnectionResponseMutation = () => {
 
   return useMutation<undefined, Error, AppConnectionProps>({
     mutationFn: async ({ params, replyItems, manifest }) => {
+      console.debug({ params, replyItems, activeAccount });
       if (replyItems && manifest && activeAccount) {
         const response = connectWalletResponse({
           replyItems,
@@ -79,6 +80,7 @@ export const useConnectionResponseMutation = () => {
 
         toast.success(t("TONCONNECT.SUCCESSFULLY_CONNECTED"));
       } else {
+        console.debug("reject");
         await sendEventToBridge({
           response: connectRejectResponse(),
           sessionKeyPair: params.sessionKeyPair,
