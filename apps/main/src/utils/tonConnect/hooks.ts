@@ -51,7 +51,6 @@ export const useConnectionResponseMutation = () => {
 
   return useMutation<undefined, Error, AppConnectionProps>({
     mutationFn: async ({ params, replyItems, manifest }) => {
-      console.debug({ params, replyItems, activeAccount });
       if (replyItems && manifest && activeAccount) {
         const response = connectWalletResponse({
           replyItems,
@@ -59,6 +58,9 @@ export const useConnectionResponseMutation = () => {
           appVersion: "2.0.0",
           maxMessages: getMaxMessages(activeAccount.walletVersion),
         });
+
+        console.debug("sendEventToBridge");
+        console.debug({ response });
 
         await sendEventToBridge({
           response,

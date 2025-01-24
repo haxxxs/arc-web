@@ -47,6 +47,8 @@ export const InitTcConnectionsListener = () => {
     if (params.needReturnBack) {
       console.debug("needReturnBack");
       // await sleep(1000);
+      // setParams(null);
+      // await sleep(1000);
       // postEvent("web_app_close");
     }
 

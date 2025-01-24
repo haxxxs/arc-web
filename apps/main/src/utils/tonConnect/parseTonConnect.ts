@@ -27,14 +27,15 @@ export function parseTonConnectConnection(options: { url: string }): TonConnectP
     const request = JSON.parse(decodeURIComponent(query["r"])) as ConnectRequest;
     const clientSessionId = query["id"];
     const sessionCrypto = new SessionCrypto();
-    const needReturnBack = query["ret"] === "back";
+    // const needReturnBack = query["ret"] === "back";
 
     return {
       protocolVersion,
       request,
       clientSessionId,
       sessionKeyPair: sessionCrypto.stringifyKeypair(),
-      needReturnBack,
+      //  console.debug(REMOVE THIS)
+      needReturnBack: false,
     };
   } catch (e) {
     if (e instanceof Error) {
