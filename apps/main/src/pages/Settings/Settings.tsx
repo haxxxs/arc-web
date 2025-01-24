@@ -2,7 +2,7 @@ import React from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
+import { useLaunchParams, openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
@@ -25,7 +25,6 @@ export const Settings: React.FC = () => {
   const navigate = useNavigate();
   const { network } = useNetwork();
   const lp = useLaunchParams();
-  const utils = useUtils();
   const activeWallet = useTonWallet();
   const { i18n, t } = useTranslation("wallet");
 
@@ -118,7 +117,7 @@ export const Settings: React.FC = () => {
           className="py-3.5"
           leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
           leftTopText={<div className="text-text text-base">{t("SETTINGS.OPEN_PREVIOUS_WALLET_VERSION")}</div>}
-          onClick={() => utils.openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
+          onClick={() => openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
         />
       </List>
 

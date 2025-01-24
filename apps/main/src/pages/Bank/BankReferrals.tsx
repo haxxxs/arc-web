@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
@@ -14,7 +14,6 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankReferrals: React.FC = () => {
   const { t } = useTranslation("bank");
-  const haptic = useHapticFeedback();
 
   const { formatTokenValue } = useFormatter();
   const activeWallet = useTonWallet();
@@ -26,7 +25,7 @@ export const BankReferrals: React.FC = () => {
   const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
 
   const handleCopyRefLink = () => {
-    haptic.impactOccurred("light");
+    hapticFeedback.impactOccurred("light");
     const promise = navigator.clipboard.writeText(refLink);
     toast.promise(promise, {
       loading: t("UI.COPYING"),

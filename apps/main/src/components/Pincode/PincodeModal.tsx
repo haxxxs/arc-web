@@ -3,7 +3,7 @@
 import { memo, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 
 import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
@@ -29,8 +29,6 @@ export const PincodeModal = memo(
     const [isConfirming, setIsConfirming] = useState(false);
     const [error, setError] = useState(false);
 
-    const haptic = useHapticFeedback();
-
     const getTitle = () => {
       if (error || topLevelError) return t("PINCODE.WRONG");
       if (mode === "change") return t("PINCODE.CURRENT");
@@ -42,7 +40,7 @@ export const PincodeModal = memo(
     useEffect(() => {
       if (!error && !topLevelError) return;
 
-      haptic.notificationOccurred("error");
+      hapticFeedback.notificationOccurred("error");
 
       const timer = setTimeout(() => {
         setError(false);
@@ -51,7 +49,7 @@ export const PincodeModal = memo(
       }, 700);
 
       return () => clearTimeout(timer);
-    }, [error, haptic, topLevelError, setTopLevelError]);
+    }, [error, topLevelError, setTopLevelError]);
 
     useEffect(() => {
       if (pin.length !== 4) return;
@@ -100,20 +98,20 @@ export const PincodeModal = memo(
     }, [isOpen, setTopLevelError]);
 
     const handleNumberClick = (number: number) => {
-      haptic.impactOccurred("medium");
+      hapticFeedback.impactOccurred("medium");
       if (pin.length < 4) {
         setPin((prevPin) => prevPin + number);
       }
     };
 
     const handleDelete = () => {
-      haptic.impactOccurred("medium");
+      hapticFeedback.impactOccurred("medium");
       setPin((prevPin) => prevPin.slice(0, -1));
     };
 
     const handleFingerprint = () => {
       // TODO: Implement fingerprint logic here
-      haptic.impactOccurred("medium");
+      hapticFeedback.impactOccurred("medium");
       toast.error(t("ERRORS.COMING_SOON"));
     };
 

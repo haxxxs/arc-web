@@ -2,7 +2,7 @@ import type { VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMu
 
 import { memo, useEffect, useMemo, useState } from "react";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 
 import { Drawer } from "@arc/ui/drawer";
 
@@ -26,7 +26,6 @@ interface VoteModalProps {
 export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: VoteModalProps) => {
   const { mutateAsync: generateVoteTransaction, isPending } = useVoteTransactionMutation();
   const { formatFromNano, formatTokenValue } = useFormatter();
-  const haptic = useHapticFeedback();
 
   const [isConfirming, setIsConfirming] = useState(false);
   const [amount, setAmount] = useState("0");
@@ -40,17 +39,17 @@ export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: 
 
   const handleMinusClick = () => {
     if (Number(amount) <= 0) return;
-    haptic.impactOccurred("medium");
+    hapticFeedback.impactOccurred('medium');
     setAmount((prev) => String(Number(prev) - 1));
   };
 
   const handlePlusClick = () => {
-    haptic.impactOccurred("medium");
+    hapticFeedback.impactOccurred('medium');
     setAmount((prev) => String(Number(prev) + 1));
   };
 
   const openConfirmation = () => {
-    haptic.impactOccurred("medium");
+    hapticFeedback.impactOccurred('medium');
     setIsConfirming(true);
   };
 

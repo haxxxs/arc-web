@@ -4,7 +4,7 @@ import type { StarsPack } from "@/api/architecton/useStarsPacks";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
+import { useLaunchParams, openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
@@ -34,7 +34,6 @@ export const BuyStarsPage = () => {
   const showMenu = useSetAtom(showMenuAtom);
 
   const lp = useLaunchParams();
-  const utils = useUtils();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   const createOrder = useCreateStarsOrder();
@@ -66,12 +65,12 @@ export const BuyStarsPage = () => {
   const arcPayOpeningHandler = useCallback(
     (url: string, isTelegramHost = true) => {
       if (isTma && isTelegramHost) {
-        utils.openTelegramLink(url);
+        openTelegramLink(url);
       } else {
         window.open(url, "_blank", "noopener,noreferrer");
       }
     },
-    [isTma, utils],
+    [isTma],
   );
 
   const handleRefreshRate = useCallback(async () => {
