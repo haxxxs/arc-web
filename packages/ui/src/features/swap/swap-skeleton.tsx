@@ -18,7 +18,7 @@ export const SwapSkeleton: React.FC = memo(() => (
 
     <div className="text-headline flex flex-row justify-between">
       <div className="flex w-full flex-row items-end justify-between gap-2">
-        <Skeleton className="h-[30px] w-20 rounded-xl" />
+        <Skeleton className="h-[35px] w-20 rounded-xl" />
         <Skeleton className="w-20" size="headline" />
       </div>
     </div>

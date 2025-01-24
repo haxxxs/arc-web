@@ -49,6 +49,8 @@ export interface SwapQuote {
   inputMint: string;
   outputMint: string;
   pathDetails: SwapQuotePathDetails[];
+  estimatedGasCost: number;
+  weightedPriceImpact: number;
 }
 
 export interface SwapMessage {
@@ -81,9 +83,9 @@ const isValidQuoteParams = (params?: SwapQuoteParams) => {
   return !!params.inputMint && !!params.outputMint && !Number.isNaN(params.amount) && params.amount > 0;
 };
 
-export const useTitanQuote = (params?: SwapQuoteParams) =>
+export const useTitanQuoteAndMessage = (params?: SwapQuoteParams, quoteKey?: number, walletAddress?: string) =>
   useQuery({
-    queryKey: ["titan-message", params?.inputMint, params?.outputMint, Number(params?.amount)],
+    queryKey: ["titan-message", quoteKey, walletAddress],
     queryFn: async () => {
       if (!isValidQuoteParams(params)) {
         return null;
@@ -93,4 +95,6 @@ export const useTitanQuote = (params?: SwapQuoteParams) =>
       });
       return response.data;
     },
+    retry: false,
+    enabled: !!walletAddress,
   });

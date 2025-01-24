@@ -7,5 +7,12 @@
   "RECEIVE_INCL_FEE": "You receive (icnl. fee)",
   "ROUTE": "Route",
   "CLEAR": "Clear",
-  "MAX": "Max"
+  "MAX": "Max",
+  "PRICE_IMPACT": "Price impact",
+  "MIN_RECEIVED": "Minimum received",
+  "BLOCKCHAIN_FEE": "Blockchain fee",
+
+  "ERRORS": {
+    "QUOTE": "Unexpected error"
+  }
 }

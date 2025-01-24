@@ -16,20 +16,13 @@ export interface TitanTokens extends TitanTokensMetadata {
   address: string;
 }
 
-type TitanTokensDTO = Record<string, TitanTokensMetadata>;
-
-export const useTitanAssetsList = (walletAddress: string | undefined) =>
-  useQuery<TitanTokens[]>({
+export const useTitanAssetsList = (walletAddress?: string) =>
+  useQuery<string[]>({
     queryKey: ["titan-assetsList", walletAddress],
     queryFn: async () => {
-      const response = await titanAxiosInstance.get<TitanTokensDTO>(`/tokensMetadata`);
+      const response = await titanAxiosInstance.get<string[]>(`/tokens`);
 
-      const data = { ...response.data };
-      const tokens: TitanTokens[] = [];
-      Object.keys(data).forEach((address: string) => {
-        if (data[address]) tokens.push({ ...data[address], address });
-      });
-      return tokens;
+      return response.data;
     },
     enabled: !!walletAddress,
   });
