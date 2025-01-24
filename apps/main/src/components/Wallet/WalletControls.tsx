@@ -66,7 +66,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
 
     // TODO: env var (Same that in referer)
-    if (scanResult.startsWith("https://t.me/arc")) {
+    if (scanResult.startsWith("https://t.me/") && scanResult.includes("tonconnect")) {
       // @ts-expect-error conflict of ts and eslint config
       const startappParam = queryString.parseUrl(scanResult).query.startapp;
 
