@@ -17,10 +17,13 @@ import { COMMISSION_ADDRESS } from "@/api/titan";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { SwapAssetsModal } from "@/components/Swap/SwapAssetsModal";
+import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useSwapAssets } from "@/hooks/useSwapAssets";
 import { useSwapTransaction } from "@/hooks/useSwapTransaction";
 import { formatToNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+
+const preferredTokens = [BNK_JETTON_ADDRESS, ARC_JETTON_ADDRESS, TETHER_USDT_ADDRESS];
 
 export const Swap = () => {
   const { t } = useTranslation("swap");
@@ -69,7 +72,9 @@ export const Swap = () => {
   const receiveAsset = useMemo(
     () =>
       assetsList.find((_asset) =>
-        receiveAssetAddress ? _asset.address === receiveAssetAddress : _asset.type !== "native",
+        receiveAssetAddress
+          ? _asset.address === receiveAssetAddress
+          : preferredTokens.find((address) => address === _asset.address),
       ),
     [assetsList, receiveAssetAddress],
   );
@@ -122,18 +127,21 @@ export const Swap = () => {
 
   const filteredModalAssets = useMemo(() => {
     if (!searchValue) return assetsList;
-    return assetsList.filter((_asset: TitanAsset) => _asset.name.toLowerCase().includes(searchValue.toLowerCase()));
+
+    const _searchValue = searchValue.toLowerCase() === "usdt" ? "usd" : searchValue;
+
+    return assetsList.filter((_asset: TitanAsset) => _asset.name.toLowerCase().includes(_searchValue.toLowerCase()));
   }, [searchValue, assetsList]);
 
   const setAssetAddress = useCallback(
     (address: string) => {
       if (modalType === "send") {
         setSendAssetAddress(address);
+        setSendAmount("0");
+        setReceiveAmount("0");
       } else if (modalType === "receive") {
         setReceiveAssetAddress(address);
       }
-      setSendAmount("0");
-      setReceiveAmount("0");
       handleModalClose();
     },
     [modalType, setSendAssetAddress, setReceiveAssetAddress, setSendAmount, setReceiveAmount],
@@ -222,7 +230,7 @@ export const Swap = () => {
             className={cn(
               "text text-text placeholder:text-text-secondary flex-grow bg-transparent text-[30px] font-medium outline-none",
               {
-                "text-negative caret-text": !isEnoughBalance || isError,
+                "text-negative caret-text": !isEnoughBalance || (isError && Number(sendAmount) > 0),
               },
             )}
             decimals={sendAsset?.decimals}

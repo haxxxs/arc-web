@@ -82,6 +82,7 @@ export const useSwapAssets = () => {
   );
 
   return {
+    walletAssetsList,
     assetsList: formattedAssetsList,
     isLoading: isTitanAssetsLoading || isAssetsLoading || isMarkteSupportAssetsLoading || isMultiAssetLoading,
   };
