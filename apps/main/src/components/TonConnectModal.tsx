@@ -74,7 +74,7 @@ export const TonConnectModal = ({
             </div>
           </div>
 
-          <div className="text-title-2 text-text mt-4">
+          <div className="text-title-2 text-text mt-4 text-center">
             <Trans
               components={{
                 name: manifest?.name ? (

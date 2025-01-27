@@ -93,7 +93,9 @@ export const TonConnectTransactionModal = ({
                 src={transaction?.connection.manifest.iconUrl}
               />
             </div>
-            <div className="text-title-2 text-text mt-4 font-medium">{transaction?.connection.manifest?.name}</div>
+            <div className="text-title-2 text-text mt-4 text-center font-medium">
+              {transaction?.connection.manifest?.name}
+            </div>
           </div>
 
           <div className="text-text mt-2 w-4/5 text-center text-base">{t("TONCONNECT.APP_ASK_CONFIRM")}</div>
