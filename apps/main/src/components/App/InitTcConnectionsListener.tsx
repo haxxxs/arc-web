@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
+import { postEvent } from "@telegram-apps/sdk";
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
+import { sleep } from "@/utils/sleep";
 import { useConnectionResponseMutation } from "@/utils/tonConnect/hooks";
 import { type ConnectItemReply, type DAppManifest } from "@/utils/tonConnect/types";
 
@@ -45,11 +47,8 @@ export const InitTcConnectionsListener = () => {
     });
 
     if (params.needReturnBack) {
-      console.debug("needReturnBack");
-      // await sleep(1000);
-      // setParams(null);
-      // await sleep(1000);
-      // postEvent("web_app_close");
+      await sleep(1000);
+      postEvent("web_app_close");
     }
 
     setParams(null);

@@ -59,9 +59,6 @@ export const useConnectionResponseMutation = () => {
           maxMessages: getMaxMessages(activeAccount.walletVersion),
         });
 
-        console.debug("sendEventToBridge");
-        console.debug({ response });
-
         await sendEventToBridge({
           response,
           sessionKeyPair: params.sessionKeyPair,
@@ -82,7 +79,6 @@ export const useConnectionResponseMutation = () => {
 
         toast.success(t("TONCONNECT.SUCCESSFULLY_CONNECTED"));
       } else {
-        console.debug("reject");
         await sendEventToBridge({
           response: connectRejectResponse(),
           sessionKeyPair: params.sessionKeyPair,
