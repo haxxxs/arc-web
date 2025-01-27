@@ -174,10 +174,9 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
                 <div
                   className={cn(
                     "flex items-center justify-end gap-0.5",
-                    swapInfo.priceImpact > 0 && "before:content-['+']",
-                    swapInfo.priceImpact > -1 && "text-positive",
-                    swapInfo.priceImpact <= -1 && swapInfo.priceImpact > -5 && "text-warning",
-                    swapInfo.priceImpact <= -5 && "text-negative",
+                    swapInfo.priceImpact < 1 && "text-positive",
+                    swapInfo.priceImpact >= 1 && swapInfo.priceImpact < 5 && "text-warning",
+                    swapInfo.priceImpact >= 5 && "text-negative",
                   )}
                 >
                   {`${swapInfo.priceImpact}%` || "-"}
