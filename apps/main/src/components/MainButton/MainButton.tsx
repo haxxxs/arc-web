@@ -117,7 +117,7 @@ const WebButton = memo(
             <button
               className={cn(
                 "w-full rounded-2xl p-3 font-medium disabled:opacity-50",
-                isSecondary ? "bg-background-secondary text-negative" : "bg-accent text-white",
+                isSecondary ? "bg-background-secondary text-accent" : "bg-accent text-white",
               )}
               disabled={loading || disabled}
               type="button"
