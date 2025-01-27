@@ -1,5 +1,4 @@
 import type { SwapQuoteParams } from "@/api/titan/useTitanQuoteAndMessage";
-import type { TxParams } from "./useTransaction";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
@@ -7,11 +6,9 @@ import toast from "react-hot-toast";
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 
-import { useTitanQuoteAndMessage } from "@/api/titan/useTitanQuoteAndMessage";
+import { useTitanQuote } from "@/api/titan/useTitanQuoteAndMessage";
 
-import { useTransaction } from "./useTransaction";
-
-export const useSwapTransaction = () => {
+export const useSwapQoute = () => {
   const { t } = useTranslation("swap");
   const activeWallet = useTonWallet();
   const ref = useRef<NodeJS.Timeout | null>(null);
@@ -20,11 +17,10 @@ export const useSwapTransaction = () => {
   const [quoteKey, setQuoteKey] = useState<number>(0);
 
   const {
-    data: quoteMessages,
+    data: quote,
     isFetching,
-    isError: isQueryError,
-  } = useTitanQuoteAndMessage(quoteParams, quoteKey, activeWallet?.address);
-  const { sendTransaction, PincodeModalComponent } = useTransaction();
+    isError: isQuoteQueryError,
+  } = useTitanQuote(quoteParams, quoteKey, activeWallet?.address);
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -51,34 +47,18 @@ export const useSwapTransaction = () => {
   useEffect(() => {
     if (!isFetching) {
       setIsLoading(false);
-      setIsError(isQueryError);
+      setIsError(isQuoteQueryError);
     }
-  }, [isFetching, isQueryError]);
+  }, [isFetching, isQuoteQueryError]);
 
   useEffect(() => {
     if (isError) toast.error(t("ERRORS.QUOTE"), { id: "quote-error" });
   }, [isError, t]);
 
-  const sendSwapTransaction = useCallback(async () => {
-    if (quoteMessages?.quote && quoteMessages?.messages && activeWallet) {
-      const [message] = quoteMessages.messages;
-      if (message) {
-        sendTransaction({
-          body: message.payload,
-          mode: message.sendMode,
-          to: message.address,
-          value: BigInt(message.amount),
-        } as TxParams);
-      }
-    }
-  }, [quoteMessages, activeWallet, sendTransaction]);
-
   return {
-    quoteData: quoteMessages,
+    quoteData: quote,
     isLoading,
     isError,
     setSwapQuoteParams,
-    sendSwapTransaction,
-    PincodeModalComponent,
   };
 };

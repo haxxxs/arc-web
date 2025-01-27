@@ -19,9 +19,11 @@ import { ShowMainButton } from "@/components/MainButton";
 import { SwapAssetsModal } from "@/components/Swap/SwapAssetsModal";
 import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useSwapAssets } from "@/hooks/useSwapAssets";
-import { useSwapTransaction } from "@/hooks/useSwapTransaction";
+import { useSwapTransaction } from "@/pages/Swap/useSwapTransaction";
 import { formatToNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+
+import { useSwapQoute } from "./useSwapQoute";
 
 const preferredTokens = [BNK_JETTON_ADDRESS, ARC_JETTON_ADDRESS, TETHER_USDT_ADDRESS];
 
@@ -29,14 +31,9 @@ export const Swap = () => {
   const { t } = useTranslation("swap");
   const showMenu = useSetAtom(showMenuAtom);
   const { formatCurrency, formatFromNano, formatTokenValue } = useFormatter();
-  const {
-    quoteData,
-    isLoading: isQuoteDataLoading,
-    isError,
-    setSwapQuoteParams,
-    sendSwapTransaction,
-    PincodeModalComponent,
-  } = useSwapTransaction();
+  const { quoteData, isLoading: isQuoteDataLoading, isError, setSwapQuoteParams } = useSwapQoute();
+
+  const { isLoading: isTransactionLoading, prepareSwapTransaction, PincodeModalComponent } = useSwapTransaction();
 
   const { assetsList, isLoading } = useSwapAssets();
 
@@ -104,11 +101,11 @@ export const Swap = () => {
 
   const swapInfo = useMemo(
     () =>
-      quoteData?.quote && Number(receiveAmount) && !isQuoteDataLoading
+      quoteData && Number(receiveAmount) && !isQuoteDataLoading
         ? {
-            minReceived: Number(formatFromNano(quoteData.quote.minimumAmountOut, receiveAsset?.decimals)),
-            priceImpact: quoteData.quote.weightedPriceImpact,
-            blockchainFee: Number(formatFromNano(quoteData.quote.estimatedGasCost, 9)),
+            minReceived: Number(formatFromNano(quoteData.minimumAmountOut, receiveAsset?.decimals)),
+            priceImpact: quoteData.weightedPriceImpact,
+            blockchainFee: Number(formatFromNano(quoteData.estimatedGasCost, 9)),
           }
         : {},
 
@@ -156,10 +153,10 @@ export const Swap = () => {
   }, [receiveAsset, sendAsset, setSendAssetAddress, setReceiveAssetAddress, setSendAmount, receiveAmount]);
 
   useEffect(() => {
-    if (Number.isNaN(sendAmount) || Number(sendAmount) === 0 || isError || !isEnoughBalance) {
+    if (Number.isNaN(sendAmount) || Number(sendAmount) === 0 || isError) {
       setReceiveAmount("0");
     } else if (!isQuoteDataLoading) {
-      setReceiveAmount(formatFromNano(quoteData?.quote.expectedAmountOut, receiveAsset?.decimals).toString());
+      setReceiveAmount(formatFromNano(quoteData?.expectedAmountOut, receiveAsset?.decimals).toString());
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isQuoteDataLoading, sendAmount, receiveAsset, quoteData, formatFromNano, isError, isEnoughBalance]);
@@ -169,7 +166,17 @@ export const Swap = () => {
       setSwapQuoteParams({
         inputMint: sendAsset.address,
         outputMint: receiveAsset.address,
-        amount: formatToNano((isEnoughBalance && sendAmount) || 0, sendAsset.decimals),
+        amount: formatToNano(sendAmount || 0, sendAsset.decimals),
+      });
+    }
+  }, [receiveAsset, sendAmount, sendAsset, setSwapQuoteParams, activeWallet]);
+
+  const sendTransaction = useCallback(() => {
+    if (sendAsset && receiveAsset && isEnoughBalance) {
+      prepareSwapTransaction({
+        inputMint: sendAsset.address,
+        outputMint: receiveAsset.address,
+        amount: formatToNano(sendAmount || 0, sendAsset.decimals),
         senderAddress: activeWallet?.address,
         referralAddress: COMMISSION_ADDRESS,
         maxEdgeLength: 1,
@@ -178,7 +185,7 @@ export const Swap = () => {
         dexs: "DeDust,StonFi_v2",
       });
     }
-  }, [receiveAsset, sendAmount, sendAsset, isEnoughBalance, setSwapQuoteParams, activeWallet]);
+  }, [receiveAsset, sendAmount, sendAsset, isEnoughBalance, prepareSwapTransaction, activeWallet]);
 
   useEffect(() => {
     showMenu(false);
@@ -193,9 +200,9 @@ export const Swap = () => {
     <ShowMainButton
       disabled={!isEnoughBalance || Number(receiveAmount) === 0 || isLoading || isQuoteDataLoading}
       hidden={isModalOpen}
-      loading={isLoading || isQuoteDataLoading}
+      loading={isLoading || isQuoteDataLoading || isTransactionLoading}
       title={t("SWAP")}
-      onClick={sendSwapTransaction}
+      onClick={sendTransaction}
     >
       <SwapPage
         exchangeRate={exchangeRate}
