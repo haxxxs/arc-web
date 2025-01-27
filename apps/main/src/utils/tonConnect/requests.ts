@@ -17,7 +17,8 @@ import {
 
 export const defaultTtl = 300;
 
-export const BRIDGE_API_FQDN = "https://tonconnect.architecton.site/bridge";
+// export const BRIDGE_API_FQDN = "https://tonconnect.architecton.site/bridge";
+export const BRIDGE_API_FQDN = "https://wallet-bridge.fintopio.com/bridge";
 
 export const sendEventToBridge = async <T extends RpcMethod>({
   response,
