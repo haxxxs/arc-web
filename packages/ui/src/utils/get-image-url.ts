@@ -10,6 +10,10 @@ const IPFS_PREFIX = "ipfs://";
 export function getImageUrl(path: string | null | undefined) {
   if (!path) return IMAGE_PLACEHOLDER;
 
+  if(path.startsWith("public")) {
+    return path;
+  }
+
   if (path.startsWith("https")) {
     return path;
   }

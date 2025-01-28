@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai";
 
-import { InlineStarIcon } from "@arc/ui/icons/inline-star";
-import { PartyPopperIcon } from "@arc/ui/icons/party-popper";
+import { Image } from "@arc/ui/image";
 
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -48,13 +47,13 @@ export const Congratulations = () => {
       <div className="flex h-full w-full justify-center">
         <div className="flex w-3/4 flex-col items-center justify-center gap-2">
           <div className="bg-background-secondary absolute mb-60 flex h-32 w-32 items-center justify-center rounded-full">
-            <PartyPopperIcon className="z-10 h-24 w-24" />
+            <Image alt="popper" className="z-10 h-24 w-24" src="public/images/party-popper.svg" />
           </div>
           <div className="text-title-1 mt-20 font-medium">Congratulations!</div>
           <div className="flex flex-col gap-6">
             <p className="text-text text-center">
               Thank you for your purchase! Your stars are on their way{" "}
-              <InlineStarIcon className="inline-flex h-6 w-6" />{" "}
+              <Image alt="star" className="inline-flex h-6 w-6" src="public/images/star.svg" />
             </p>
             <p className="text-text text-center">
               If you have any questions, please feel free to contact our support team
