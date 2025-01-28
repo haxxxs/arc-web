@@ -8,9 +8,10 @@ import { CrownIcon } from "@/assets/icons/crown";
 import { CupIcon } from "@/assets/icons/cup";
 import { GhostIcon } from "@/assets/icons/ghost";
 import { GlobalIcon } from "@/assets/icons/global";
+import { HeartIcon } from "@/assets/icons/heart";
+import { LinkIcon } from "@/assets/icons/link";
 import { Lock1Icon } from "@/assets/icons/lock-1";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
-import { LogoOutlineIcon } from "@/assets/icons/logo-outline";
 import { PetIcon } from "@/assets/icons/pet";
 import { Send2Icon } from "@/assets/icons/send-2";
 import { VerifiedIcon } from "@/assets/icons/verified";
@@ -53,6 +54,7 @@ interface DetailPageProps {
   onResourceClick: (url: string, isTelegramHost?: boolean) => void;
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
+  onCopyLink?: (url: string) => void;
 }
 
 const resourceTypesMap = {
@@ -68,6 +70,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onResourceClick,
   onDisabledRatingCategoryClick,
   onVoteClick,
+  onCopyLink,
 }) => {
   const { t } = useTranslation("catalog");
   const [isTextHidden, setTextHidden] = useState(false);
@@ -83,23 +86,23 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
   return (
     <div>
-      <div className="flex w-full gap-4 rounded-[20px]">
-        <div className="relative flex h-24 w-24">
-          <Image
-            alt={data.title}
-            className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": data.isPartner })}
-            src={getImageUrl(data.icon)}
-          />
-          {data.isPartner && (
-            <div className="bg-accent bg-background-primary border-accent absolute bottom-1 right-1 z-10 flex h-6 w-6 translate-x-1/2 translate-y-1/2 transform items-center justify-center rounded-full border-2">
-              <LogoFillIcon className="h-4 fill-white stroke-white" />
-            </div>
-          )}
-          {data.isPartner && <AppIcon borderRadius="20px" />}
-        </div>
+      <div className="flex w-full flex-col gap-4">
+        <div className="flex gap-4">
+          <div className="relative flex h-24 w-24">
+            <Image
+              alt={data.title}
+              className={cn("h-24 w-24 rounded-[20px] object-cover", { "border-accent border-[3px]": data.isPartner })}
+              src={getImageUrl(data.icon)}
+            />
+            {data.isPartner && (
+              <div className="bg-accent bg-background-primary border-accent absolute bottom-1 right-1 z-10 flex h-6 w-6 translate-x-1/2 translate-y-1/2 transform items-center justify-center rounded-full border-2">
+                <LogoFillIcon className="h-4 fill-white stroke-white" />
+              </div>
+            )}
+            {data.isPartner && <AppIcon borderRadius="20px" />}
+          </div>
 
-        <div className="flex w-full flex-col justify-around">
-          <div className="flex min-h-24 flex-col">
+          <div className="flex flex-col">
             <span className="text-text mt-2 flex font-medium">
               <span className="text-title-1 text-text max-w-[calc(100%-24px)] [word-break:break-word]">
                 {data.title}
@@ -110,28 +113,46 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                 )}
               </span>
             </span>
-            <span className="text-subhead text-text-secondary mb-2 mt-1 font-medium">
+            <span className="text-subhead text-text-secondary mt-1 font-medium">
               <span className="whitespace-wrap">{data.subtitle}</span>
             </span>
-            <div className="mt-auto flex items-end justify-between gap-4">
-              <button
-                className="bg-accent border-accent flex items-center justify-center rounded-2xl border-2 px-4 py-1"
-                type="button"
-                onClick={() => data.url && onResourceClick(data.url)}
-              >
-                <p className="text-headline font-medium text-white">{t("DETAIL.PLAY")}</p>
-              </button>
-
-              <button
-                className="border-accent right-4 flex items-center justify-center rounded-2xl border-2 px-6 py-1"
-                type="button"
-                onClick={onVoteClick}
-              >
-                <LogoOutlineIcon className="stroke-accent h-4 w-4" />
-                <p className="text-headline text-accent ml-1 font-medium">{t("DETAIL.VOTE")}</p>
-              </button>
-            </div>
           </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            className="bg-accent border-accent flex items-center justify-center rounded-2xl border-2 px-5 py-2"
+            type="button"
+            onClick={() => data.url && onResourceClick(data.url)}
+          >
+            <p className="text-headline font-medium text-white">{t("DETAIL.PLAY")}</p>
+          </button>
+
+          <button
+            className="border-accent flex items-center justify-center gap-2 rounded-2xl border-2 px-6 py-2"
+            type="button"
+            onClick={onVoteClick}
+          >
+            <LogoFillIcon className="fill-accent h-5 w-5" />
+            <p className="text-headline text-accent font-medium">{t("DETAIL.VOTE")}</p>
+          </button>
+          <button
+            className="border-accent flex items-center justify-center rounded-2xl opacity-50 border-2 px-2 py-2"
+            type="button"
+            // onClick={onVoteClick}
+          >
+            <HeartIcon className="stroke-accent h-5 w-5" />
+          </button>
+          <button
+            className="border-accent flex items-center justify-center rounded-2xl border-2 px-2 py-2"
+            type="button"
+            onClick={() => {
+              if (data.url) {
+                onCopyLink?.(data.url);
+              }
+            }}
+          >
+            <LinkIcon className="stroke-accent h-5 w-5" />
+          </button>
         </div>
       </div>
 
@@ -178,7 +199,6 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           </div>
         </div>
       )}
-
       <div>
         <h2 className="text-title-2 text-text mt-5 font-medium">{t("DETAIL.RATINGS")}</h2>
         <List className="mb-4 mt-2" withGap>
