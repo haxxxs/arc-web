@@ -112,7 +112,9 @@
     "TESTNET_WARNING": "TonConnect в данный момент не поддерживается на тестовой сети",
     "WALLET_NOT_FOUND": "Запрашиваемый кошелек не найден",
     "WALLET_ADDRESS_NOT_VALID": "Запрашиваемый адрес кошелька недействителен",
-    "MANIFEST_NOT_VALID": "Манифест недействителен"
+    "MANIFEST_NOT_VALID": "Манифест недействителен",
+    "TRANSACTION_EXPIRED": "Транзакция просрочена",
+    "CANT_CONNECT": "Не удалось подключиться"
   },
 
   "DEPOSIT": {

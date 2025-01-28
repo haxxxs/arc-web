@@ -16,7 +16,7 @@ import { TonConnectModal } from "../TonConnectModal";
 import { WalletsListModal } from "../Wallet/WalletsListModal";
 
 export const InitTcConnectionsListener = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation("wallet");
   const [params, setParams] = useAtom(tonConnectParamsAtom);
   const [walletsListIsOpen, setWalletsListIsOpen] = useState(false);
 
@@ -40,15 +40,20 @@ export const InitTcConnectionsListener = () => {
       setParams(null);
     }
 
-    await await handleTonConnect({
-      params,
-      replyItems,
-      manifest,
-    });
+    try {
+      await await handleTonConnect({
+        params,
+        replyItems,
+        manifest,
+      });
 
-    if (params.needReturnBack) {
-      await sleep(1000);
-      postEvent("web_app_close");
+      if (params.needReturnBack) {
+        await sleep(1000);
+        postEvent("web_app_close");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(t("TONCONNECT.CANT_CONNECT"));
     }
 
     setParams(null);

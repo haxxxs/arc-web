@@ -112,7 +112,9 @@
     "TESTNET_WARNING": "TON Connect is not supported on testnet at his moment",
     "WALLET_NOT_FOUND": "Requested wallet not found",
     "WALLET_ADDRESS_NOT_VALID": "Requested wallet address is not valid",
-    "MANIFEST_NOT_VALID": "Manifest is not valid"
+    "MANIFEST_NOT_VALID": "Manifest is not valid",
+    "TRANSACTION_EXPIRED": "Transaction expired",
+    "CANT_CONNECT": "Can't connect"
   },
 
   "DEPOSIT": {
