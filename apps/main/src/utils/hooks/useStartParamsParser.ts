@@ -41,7 +41,7 @@ export const useStartParamsParser = (lp: LaunchParams) => {
       return;
     }
 
-    if (startParamsString.startsWith(StartParamsCodes.CONGRATULATIONS)) {
+    if (startParamsString === StartParamsCodes.BUY_STARS_SUCCESS) {
       navigate(AppRoute.congratulations);
       return;
     }

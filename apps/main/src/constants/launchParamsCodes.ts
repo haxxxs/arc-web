@@ -7,7 +7,7 @@ export const StartParamsCodes = {
   OPEN_TOP: "top",
   OPEN_TOP_WITH_SORT: "topsorted",
   OPEN_FAVS: "favs",
-  CONGRATULATIONS: "congrats",
+  BUY_STARS_SUCCESS: "buy_stars_success",
 
   TON_CONNECT: "tonconnect",
 } as const;
