@@ -1,4 +1,6 @@
-import { type FC } from "react";
+import type { FC } from "react";
+
+import { useMemo, useState } from "react";
 
 import { useTranslation } from "@arc/i18n";
 import { Drawer } from "@arc/ui/drawer";
@@ -6,49 +8,71 @@ import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 import { SearchBlock } from "@arc/ui/search-block";
 
-import { type TitanAsset } from "@/hooks/useSwapAssets";
-import { formatCurrency, formatFromNano, formatTokenValue } from "@/utils/format";
+import { formatCurrency, formatTokenValue } from "@/utils/format";
 
+interface SwapAsset {
+  address: string;
+  decimals: number;
+  name: string;
+  symbol: string;
+  image: string;
+  price: string;
+  balance: number;
+  type: "native" | "jetton";
+  amountInDollars: number;
+}
 interface SwapAssetsModalProps {
   isModalOpen: boolean;
-  searchValue: string;
-  filteredModalAssets?: TitanAsset[];
+  assetsList?: SwapAsset[];
 
   handleModalClose: () => void;
-  onSearchChange: (v: string) => void;
   setAssetAddress: (address: string) => void;
 }
 
 export const SwapAssetsModal: FC<SwapAssetsModalProps> = ({
   isModalOpen,
-  searchValue,
-  filteredModalAssets,
+  assetsList,
   handleModalClose,
-  onSearchChange,
   setAssetAddress,
 }) => {
   const { t } = useTranslation("swap");
 
+  const [searchValue, setSearchValue] = useState<string>("");
+
+  const onClose = () => {
+    setSearchValue("");
+    handleModalClose();
+  };
+
+  const onAssetClick = (address: string) => {
+    setSearchValue("");
+    setAssetAddress(address);
+  };
+
+  const filteredModalAssets = useMemo(() => {
+    if (!searchValue) return assetsList;
+
+    const _searchValue = searchValue.toLowerCase() === "usdt" ? "usd" : searchValue;
+
+    return assetsList?.filter((_asset) => _asset.name.toLowerCase().includes(_searchValue.toLowerCase()));
+  }, [searchValue, assetsList]);
+
   return (
-    <Drawer height="full" isBorderHidden isOpen={isModalOpen} title={t("SELECT_TOKEN")} onClose={handleModalClose}>
+    <Drawer height="full" isBorderHidden isOpen={isModalOpen} title={t("SELECT_TOKEN")} onClose={onClose}>
       <div className="flex h-full flex-col p-4">
-        <SearchBlock value={searchValue} onChange={onSearchChange} />
+        <SearchBlock value={searchValue} onChange={setSearchValue} />
         <div className="-mx-4 my-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
         <div className="overflow-hidden overflow-y-auto">
-          {filteredModalAssets?.map((asset: TitanAsset) => (
+          {filteredModalAssets?.map((asset: SwapAsset) => (
             <div key={asset.address} className="bg-background-secondary my-2 mb-4 rounded-2xl">
               <ListItem
-                leftBottomText={`$ ${formatCurrency(Number(asset.priceUsd))}`}
+                leftBottomText={`$ ${formatCurrency(Number(asset.price))}`}
                 leftIcon={<Image alt={asset.name || ""} className="h-11 w-11 rounded-full" src={asset.image || ""} />}
-                leftTopText={<p className="words-break break-all font-medium">{asset.name}</p>}
-                rightBottomText={`$ ${formatCurrency(Number(asset.priceUsd) * Number(formatFromNano(asset.balance, asset.decimals)))}`}
-                rightTopText={
-                  <p className="font-medium">
-                    {formatTokenValue(Number(formatFromNano(asset.balance, asset.decimals)))}
-                  </p>
-                }
+                leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
+                rightBottomText={`$ ${formatCurrency(Number(asset.amountInDollars))}`}
+                rightTopText={<p className="font-medium">{formatTokenValue(Number(asset.balance))}</p>}
                 withSeparator
-                onClick={() => setAssetAddress(asset.address)}
+                onClick={() => onAssetClick(asset.address)}
               />
             </div>
           ))}

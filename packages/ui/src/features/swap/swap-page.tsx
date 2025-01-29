@@ -27,11 +27,10 @@ interface SwapPageProps {
   receiveAssetAmountInUSD: string;
 
   exchangeRate: string;
-  swapInfo: {
-    priceImpact?: number;
-    minReceived?: number;
-    blockchainFee?: number;
-  };
+  priceImpact?: number;
+  minReceived?: number;
+  blockchainFee?: number;
+  showInfo: boolean;
 
   onClearClick: () => void;
   onMaxClick: () => void;
@@ -58,7 +57,10 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
     receiveAssetAmountInUSD,
 
     exchangeRate,
-    swapInfo,
+    // priceImpact,
+    minReceived,
+    blockchainFee,
+    showInfo,
 
     onClearClick,
     onMaxClick,
@@ -116,14 +118,16 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
               <div className="text-headline flex flex-row justify-between">
                 <div className="flex w-full flex-row items-end justify-between gap-2">
                   {sendInput}
-                  <div className="text-text-secondary text-nowrap font-medium">{`$${sendAssetAmountInUSD}`}</div>
+                  <div className="text-text-secondary text-nowrap font-medium">
+                    {sendAssetAmountInUSD && `$${sendAssetAmountInUSD}`}
+                  </div>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        <div className="z-40 -mx-4 flex h-[1px] shrink-0 items-center justify-center bg-black/5 dark:bg-white/5">
+        <div className="z-40 -mx-4 my-3 flex h-[1px] shrink-0 items-center justify-center bg-black/5 dark:bg-white/5">
           <button
             className="dark:bg-background-secondary flex h-10 w-10 items-center justify-center rounded-2xl border border-black/5 bg-white dark:border-white/5"
             type="button"
@@ -157,7 +161,9 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
               <div className="flex w-full flex-row items-end justify-between gap-2">
                 {receiveInput}
                 {(isLoading && <Skeleton className="w-20" size="headline" />) || (
-                  <div className="text-text-secondary text-nowrap font-medium">{`$${receiveAssetAmountInUSD}`}</div>
+                  <div className="text-text-secondary text-nowrap font-medium">
+                    {receiveAssetAmountInUSD && `$${receiveAssetAmountInUSD}`}
+                  </div>
                 )}
               </div>
             </div>
@@ -166,33 +172,33 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
 
         <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
 
-        {(isLoading && <SwapInfoSkeleton />) ||
-          (swapInfo.priceImpact && (
+        {/* {(isLoading && <SwapInfoSkeleton />) ||
+          (priceImpact && (
             <>
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("PRICE_IMPACT")}</div>
                 <div
                   className={cn(
                     "flex items-center justify-end gap-0.5",
-                    swapInfo.priceImpact < 1 && "text-positive",
-                    swapInfo.priceImpact >= 1 && swapInfo.priceImpact < 5 && "text-warning",
-                    swapInfo.priceImpact >= 5 && "text-negative",
+                    priceImpact < 1 && "text-positive",
+                    priceImpact >= 1 && priceImpact < 5 && "text-warning",
+                    priceImpact >= 5 && "text-negative",
                   )}
                 >
-                  {`${swapInfo.priceImpact}%` || "-"}
+                  {`${priceImpact}%` || "-"}
                 </div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             </>
-          ))}
+          ))} */}
 
         {(isLoading && <SwapInfoSkeleton />) ||
-          (swapInfo.minReceived && (
+          (showInfo && !!minReceived && (
             <>
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("MIN_RECEIVED")}</div>
-                <div className={cn(swapInfo.minReceived && "flex items-center gap-1 before:content-['≈']")}>
-                  {`${swapInfo.minReceived} ${receiveAssetSymbol}` || "-"}
+                <div className={cn(minReceived && "flex items-center gap-1 before:content-['≈']")}>
+                  {`${minReceived} ${receiveAssetSymbol}` || "-"}
                 </div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
@@ -200,11 +206,11 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
           ))}
 
         {(isLoading && <SwapInfoSkeleton />) ||
-          (swapInfo.blockchainFee && (
+          (showInfo && !!blockchainFee && (
             <>
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("BLOCKCHAIN_FEE")}</div>
-                <div>{`${swapInfo.blockchainFee} TON` || "-"}</div>
+                <div>{`${blockchainFee} TON` || "-"}</div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             </>

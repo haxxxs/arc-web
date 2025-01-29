@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 
 import titanAxiosInstance from ".";
 
@@ -78,32 +78,10 @@ export interface SwapMessagesDTO {
   messages: SwapMessage[];
 }
 
-const isValidQuoteParams = (params?: SwapQuoteParams) => {
-  if (!params) return false;
-  return !!params.inputMint && !!params.outputMint && !Number.isNaN(params.amount) && params.amount > 0;
-};
-
-export const useTitanQuote = (params?: SwapQuoteParams, quoteKey?: number, walletAddress?: string) =>
-  useQuery({
-    queryKey: ["titan-quote", quoteKey, walletAddress],
-    queryFn: async () => {
-      if (!isValidQuoteParams(params)) {
-        return null;
-      }
-      const response = await titanAxiosInstance.get<SwapQuote>("/quote", {
-        params,
-      });
-      return response.data;
-    },
-    retry: false,
-    enabled: !!walletAddress,
-  });
-
-export const useTitanQuoteAndMessage = (params?: SwapQuoteParams, quoteKey?: number, walletAddress?: string) =>
-  useQuery({
-    queryKey: ["titan-message", quoteKey, walletAddress],
-    queryFn: async () => {
-      if (!isValidQuoteParams(params)) {
+export const useTitanQuoteAndMessage = (walletAddress?: string) =>
+  useMutation({
+    mutationFn: async (params?: SwapQuoteParams) => {
+      if (!walletAddress) {
         return null;
       }
       const response = await titanAxiosInstance.get<SwapQuoteDTO>("/quoteAndMessages", {
@@ -111,6 +89,4 @@ export const useTitanQuoteAndMessage = (params?: SwapQuoteParams, quoteKey?: num
       });
       return response.data;
     },
-    retry: false,
-    enabled: !!walletAddress,
   });

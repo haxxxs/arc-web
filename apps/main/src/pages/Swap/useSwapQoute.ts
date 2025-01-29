@@ -4,23 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
 import { useTranslation } from "@arc/i18n";
-import { useTonWallet } from "@arc/sdk";
 
-import { useTitanQuote } from "@/api/titan/useTitanQuoteAndMessage";
+import { useTitanQuote } from "@/api/titan/useTitanQuote";
 
 export const useSwapQoute = () => {
   const { t } = useTranslation("swap");
-  const activeWallet = useTonWallet();
   const ref = useRef<NodeJS.Timeout | null>(null);
 
-  const [quoteParams, setQuoteParams] = useState<SwapQuoteParams>();
-  const [quoteKey, setQuoteKey] = useState<number>(0);
-
-  const {
-    data: quote,
-    isFetching,
-    isError: isQuoteQueryError,
-  } = useTitanQuote(quoteParams, quoteKey, activeWallet?.address);
+  const { data: quote, mutate: getQuote, isSuccess, isError: isQuoteQueryError } = useTitanQuote();
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -33,30 +24,29 @@ export const useSwapQoute = () => {
         setIsError(false);
 
         ref.current = setTimeout(() => {
-          setQuoteParams(params);
-          setQuoteKey((_quoteKey) => _quoteKey + 1);
+          getQuote(params);
         }, 2000);
       } else if (ref.current) {
         setIsLoading(false);
         clearTimeout(ref.current);
       }
     },
-    [ref],
+    [ref, getQuote],
   );
 
   useEffect(() => {
-    if (!isFetching) {
+    if (isSuccess || isQuoteQueryError) {
       setIsLoading(false);
       setIsError(isQuoteQueryError);
     }
-  }, [isFetching, isQuoteQueryError]);
+  }, [isSuccess, isQuoteQueryError]);
 
   useEffect(() => {
     if (isError) toast.error(t("ERRORS.QUOTE"), { id: "quote-error" });
   }, [isError, t]);
 
   return {
-    quoteData: quote,
+    quote,
     isLoading,
     isError,
     setSwapQuoteParams,
