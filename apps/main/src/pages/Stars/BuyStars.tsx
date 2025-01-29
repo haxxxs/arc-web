@@ -9,7 +9,7 @@ import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
-import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
+import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { TonIcon } from "@arc/ui/icons/shape";
 
 import { useCreateStarsOrder } from "@/api/architecton/useCreateStarsOrder";
@@ -155,7 +155,7 @@ export const BuyStarsPage = () => {
     <ShowMainButton
       disabled={isButtonDisabled}
       loading={createOrder.isPending}
-      title={t("UI.BUY")}
+      title={t("STARS.BUY")}
       onClick={handleBuyClick}
     >
       <div className="flex h-full flex-col">
@@ -205,7 +205,7 @@ export const BuyStarsPage = () => {
                             setCustomAmount("");
                           }}
                         >
-                          <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-3">
                             <div
                               className={cn(
                                 "flex h-5 w-5 items-center justify-center rounded-full border-2",
@@ -215,8 +215,7 @@ export const BuyStarsPage = () => {
                               {selectedPackage === pack && <div className="bg-accent h-2 w-2 rounded-full" />}
                             </div>
                             <div className="flex items-center gap-2">
-                              <GradientStarIcon className="stroke-background-secondary absolute h-6 w-6 translate-x-[-4px]" />
-                              <GradientStarIcon className="stroke-background-secondary h-6 w-6" />
+                              <StarsIcon className="stroke-background-secondary fill-accent h-6 w-6" />
                               <span className="text-headline font-medium">
                                 {t("STARS.STARS_AMOUNT", { amount: formatTokenValue(pack.amount) })}
                               </span>
