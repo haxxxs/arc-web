@@ -39,7 +39,7 @@ if (import.meta.env.DEV) {
       ["hash", "89d6079ad6762351f38c6dbbc41bb53048019256a9443988af7a48bcad16ba31"],
       ["auth_date", "1716922846"],
       ["signature", "123"],
-      ["start_param", "buy_stars_success"],
+      // ["start_param", "tonconnect-ret__back"],
       ["chat_type", "sender"],
       ["chat_instance", "8428209589180549439"],
     ]).toString();
@@ -71,5 +71,4 @@ if (import.meta.env.DEV) {
       "⚠️ As long as the current environment was not considered as the Telegram-based one, it was mocked. Take a note, that you should not do it in production and current behavior is only specific to the development process. Environment mocking is also applied only in development mode. So, after building the application, you will not see this behavior and related warning, leading to crashing the application outside Telegram.",
     );
   }
-
 }
