@@ -1,0 +1,196 @@
+{
+  "PINCODE": {
+    "ENTER": "أدخل رمز PIN",
+    "CONFIRM": "قم بتأكيد رمز PIN",
+    "WRONG": "رمز PIN غير صحيح",
+    "CURRENT": "أدخل رمز PIN الحالي",
+    "REQUIRED": "لحماية أمانك، يلزم إدخال رمز PIN للمتابعة. الرجاء إدخال رمز PIN."
+  },
+
+  "SEND": {
+    "RECENT": "مؤخرًا",
+    "RECENT_EMPTY": "سيتم عرض محافظك الأخيرة هنا. القائمة فارغة حاليًا، لكنها ستتغير قريبًا!",
+    "SENT": "تم الإرسال <strong>{{amount}} {{symbol}}</strong> {{time}}",
+    "CHOOSE_ASSET": "اختر الأصل للتحويل",
+    "SEND_TO": "إرسال إلى {{address}}",
+    "ERROR_WHEN_CREATE_TRANSACTION_BODY": "خطأ في إنشاء جسم المعاملة",
+    "SCAN_ADDRESS": "مسح عنوان TON",
+    "SCAN_ADDRESS_ERROR": "رمز QR الممسوح ليس عنوان TON صالحًا",
+    "NOT_ENOUGH_BALANCE": "رصيد غير كافٍ",
+    "FROM_BALANCE": "المتاح:",
+    "CLEAR": "مسح"
+  },
+
+  "ACTIONS": {
+    "ADD": "إيداع",
+    "SEND": "تحويل",
+    "SWAP": "تبديل",
+    "BANK": "الاستثمار"
+  },
+
+  "WELCOME": {
+    "TITLE": "مرحبًا بك في <0>Architec.TON</0>",
+    "FEES_TITLE": "رسوم معاملات منخفضة",
+    "FEES_DESCRIPTION": "تقدم محفظتنا بعضًا من أقل رسوم المعاملات على شبكة بلوكشين TON. نحن نعمل على جعلك تدفع أقل.",
+    "GAMES_TITLE": "توحيد مشاريع الألعاب",
+    "GAMES_DESCRIPTION": "دعم واسع لرموز العديد من مشاريع الألعاب المبنية على بلوكشين TON. توكنيز المنتجات اليومية.",
+    "SECURITY_TITLE": "مستوى أمان البيانات",
+    "SECURITY_DESCRIPTION": "مستوى عالٍ من أمان البيانات الشخصية. مسؤولية كاملة عن لامركزية جميع المعلومات."
+  },
+
+  "ASSETS": {
+    "TITLE": "الأصول",
+    "EMPTY": "لا توجد أصول",
+    "SEE_ALL": "المزيد من الرموز وNFT",
+    "ABOUT_COLLECTION": "حول المجموعة",
+    "SEND_NFT": "إرسال NFT",
+    "BROWSE_ASSET": "تصفح الأصل",
+    "ATTRIBUTES": "السمات",
+    "DETAILS": "التفاصيل",
+    "OWNER": "المالك",
+    "CONTRACT_ADDRESS": "عنوان العقد",
+    "NFT": "NFT",
+    "ASSETS": "الأصول",
+    "NFT_NOT_FOUND": "لم يتم العثور على NFT",
+    "ATTRIBUTES_NOT_FOUND": "لم يتم العثور على السمات",
+    "NO_NFTS": "ليس لديك أي NFT حتى الآن"
+  },
+
+  "HISTORY": {
+    "TITLE": "التاريخ",
+    "EMPTY": "سجل المعاملات فارغ",
+    "RECEIVED": "تم الاستلام",
+    "SENT": "تم الإرسال",
+    "SEE_ALL": "عرض الكل"
+  },
+
+  "CONTROLS": {
+    "SCAN_QR": "مسح عنوان TON أو رمز QR لـ TonConnect",
+    "SCAN_QR_ERROR_ADDRESS": "رمز QR الممسوح ليس عنوان TON صالحًا",
+    "SCAN_QR_ERROR_TONCONNECT": "رمز QR الممسوح ليس رابط TonConnect صالحًا",
+    "SCAN_QR_CANCEL": "لقد ألغيت المسح",
+    "CONNECT_WALLET": "قم بتوصيل محفظتك"
+  },
+
+  "WALLET_LIST": {
+    "ASK_DISCONNECT": "هل تريد قطع الاتصال بالمحفظة؟",
+    "ASK_DISCONNECT_MESSAGE": "هل أنت متأكد أنك تريد قطع الاتصال بهذه المحفظة؟",
+    "ASK_DISCONNECT_DISCONNECT": "قطع الاتصال",
+    "TITLE": "المحافظ",
+    "ADD_NEW": "إضافة جديد"
+  },
+
+  "WALLET_MIGRATION": {
+    "TITLE": "مرحبًا بك في المحفظة الإصدار الثاني 🎉",
+    "TONCONNECT_TITLE": "مرحبًا بك في المحفظة الإصدار الثاني",
+    "MESSAGE": "تم نقل بياناتك بنجاح. استمتع بتجربة محسنة!",
+    "TONCONNECT_MESSAGE": "نأسف لإبلاغك بأن دعم TonConnect قد توقف.",
+    "TONCONNECT_MESSAGE_2": "يمكنك إنشاء محفظة جديدة في تطبيقنا الصغير أو استيراد عبارة سرية موجودة من محفظة Architec.ton.",
+    "TONCONNECT_MESSAGE_3": "إذا لزم الأمر، يمكنك الوصول إلى الإصدار السابق من التطبيق الصغير مع دعم TonConnect من قسم 'الإعدادات'.",
+    "WOOHOO": "مرحى",
+    "OKAY": "حسنًا"
+  },
+
+  "MENU": {
+    "WALLET": "المحفظة",
+    "APPS": "الكاتالوج",
+    "MARKET": "السوق",
+    "BUY": "سك $BNK",
+    "ACCOUNT": "الحساب"
+  },
+
+  "TONCONNECT": {
+    "CONNECT_TO": "الاتصال بـ <name>{{appName}}</name>؟",
+    "APP_REQUESTING": "{{appName}} يطلب الوصول <name/> إلى عنوان محفظتك:",
+    "WARNING": "تأكد من التحقق من عنوان الخدمة قبل توصيل المحفظة",
+    "MANIFEST_ERROR": "فشل في الحصول على معلومات التطبيق",
+    "CONNECT": "الاتصال",
+    "APP_ASK_CONFIRM": "يطلب تأكيد المعاملة التالية:",
+    "MULTI_MESSAGE_WARNING": "عذرًا، <strong>محفظة Architec.ton</strong> لا تدعم حاليًا المعاملات متعددة الرسائل",
+    "SUCCESSFULLY_CONNECTED": "تم الاتصال بنجاح",
+    "CONNECTION_CANCELLED": "تم إلغاء الاتصال",
+    "TESTNET_WARNING": "TonConnect غير مدعوم حاليًا على شبكة الاختبار",
+    "WALLET_NOT_FOUND": "لم يتم العثور على المحفظة المطلوبة",
+    "WALLET_ADDRESS_NOT_VALID": "عنوان المحفظة المطلوب غير صالح",
+    "MANIFEST_NOT_VALID": "البيان غير صالح",
+    "TRANSACTION_EXPIRED": "انتهت صلاحية المعاملة",
+    "CANT_CONNECT": "فشل الاتصال"
+  },
+
+  "DEPOSIT": {
+    "TITLE": "كيف تريد إضافة العملة المشفرة؟",
+    "EXTERNAL_TITLE": "استلام من محفظة أخرى",
+    "EXTERNAL_DESCRIPTION": "محفظة خارجية",
+    "BANK_CARD_TITLE": "شراء باستخدام بطاقة بنكية",
+    "BANK_CARD_DESCRIPTION": "شراء بدون وسطاء",
+    "NO_INTERMEDIARIES_DESCRIPTION": "سوق P2P",
+    "NO_INTERMEDIARIES_TITLE": "شراء بدون وسطاء",
+    "QR_FAILED": "فشل في إنشاء رمز QR",
+    "YOUR_ADDRESS": "عنوانك",
+    "DEPOSIT_DESCRIPTION": "يجب أن يتم الإيداع حصريًا عبر شبكة <span>TON</span>"
+  },
+
+  "IMPORT": {
+    "ADD_WALLET": "إضافة محفظة",
+    "CREATE_TITLE": "إنشاء محفظة",
+    "CREATE_DESCRIPTION": "قم بإنشاء محفظة مستخدم جديدة بنقرتين",
+    "EXISTING_TITLE": "محفظة موجودة",
+    "EXISTING_DESCRIPTION": "أضف محفظة موجودة باستخدام مفتاح سري مكون من 24 كلمة",
+    "CANT_CREATE_WALLET": "فشل في إنشاء محفظة جديدة. الرجاء المحاولة مرة أخرى.",
+    "NO_24_WORDS": "يبدو أن النص المنسوخ لا يحتوي على 24 كلمة. الرجاء التحقق والمحاولة مرة أخرى.",
+    "NO_CLIPBOARD_ACCESS": "فشل في الوصول إلى الحافظة. الرجاء المحاولة للصق يدويًا.",
+    "EXISTING": "محفظة موجودة",
+    "ISSUE_WITH_GENERATE": "حدثت مشكلة أثناء إنشاء المفتاح السري الخاص بك. الرجاء إعادة تشغيل التطبيق والمحاولة مرة أخرى.",
+    "YOUR_SECRET_KEY": "المفتاح السري الخاص بك",
+    "COPY_TO_CLIPBOARD": "نسخ"
+  },
+
+  "SETTINGS": {
+    "TITLE": "الإعدادات",
+    "CONNECTED_APPS": "التطبيقات المتصلة",
+    "DELETE_CONNECTION": "حذف الاتصال",
+    "DELETE_CONNECTION_MESSAGE": "هل أنت متأكد؟",
+    "ACCOUNT": "الحساب",
+    "WALLET_SAFETY": "أمان المحفظة",
+    "WALLET_LANGUAGE": "لغة المحفظة",
+    "MAIN_CURRENCY": "العملة الرئيسية",
+    "NOTIFICATIONS": "الإشعارات",
+    "ON": "تشغيل",
+    "OFF": "إيقاف",
+    "OPEN_PREVIOUS_WALLET_VERSION": "فتح المحفظة الإصدار الأول",
+    "TESTNET_WARNING": "الأصول وإرسال المعاملات غير متاحة حاليًا على شبكة الاختبار",
+    "PIN_CHANGED": "تم تغيير رمز PIN",
+    "CHANGE_PIN_CODE": "تغيير رمز PIN",
+    "VIEW_SECRET_KEY": "عرض المفتاح السري",
+    "BIO_DATA": "البيانات الحيوية",
+    "BIOMETRIC_WARNING": "يمكن دائمًا استبدال التحقق من البيانات الحيوية بإدخال رمز PIN"
+  },
+
+  "WALLET": "المحفظة",
+  "WALLET_FROM_V1": "المحفظة من الإصدار الأول",
+
+  "STARS": {
+    "TITLE": "نجوم Telegram",
+    "DESCRIPTION": "بدون KYC، سريع، آمن",
+    "BUY": "شراء",
+    "REFRESH_ERROR": "فشل في تحديث السعر. الرجاء المحاولة مرة أخرى.",
+    "MINIMUM_STARS_AMOUNT": "الحد الأدنى لعدد النجوم - {stars}",
+    "USER_ID_NOT_FOUND": "لم يتم العثور على المستخدم. الرجاء المحاولة مرة أخرى.",
+    "FAILED_GET_RATE": "فشل في الحصول على السعر الحالي. الرجاء المحاولة مرة أخرى.",
+    "FAILED_CREATE_ORDER": "فشل في إنشاء الطلب. الرجاء المحاولة مرة أخرى.",
+    "BUY_FOR_MYSELF": "شراء لنفسي",
+    "BUY_TG_STARS": "شراء نجوم Telegram",
+    "CHOOSE_QUANTITY": "اختر عدد النجوم",
+    "OR_SELECT_PACKAGE": "أو اختر حزمة",
+    "STARS_AMOUNT": "{{amount}} نجوم",
+    "SHOW_LESS_OPTIONS": "عرض خيارات أقل",
+    "SEE_MORE_OPTIONS": "عرض المزيد من الخيارات",
+    "CHOOSE_RECIPIENT": "اختر المستلم",
+    "ENTER_TG_USERNAME": "أدخل اسم مستخدم Telegram...",
+    "TG_USERNAME": "اسم مستخدم Telegram",
+    "ENTER_AMOUNT_FROM_TO": "أدخل عدد النجوم من 50 إلى 1,000,000",
+    "AMOUNT": "عدد النجوم",
+    "UPDATE_RATE_IN": "تحديث في {{timer}} ثانية",
+    "STAR_RATE": "1 نجمة ≈ {{rate}} TON"
+  }
+}

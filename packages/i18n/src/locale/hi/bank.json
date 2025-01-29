@@ -1,0 +1,45 @@
+{
+  "ERRORS": {
+    "CANT_CALCULATE_STAKE_ADDRESS": "स्टेकिंग डेटा प्राप्त करने में असमर्थ, कृपया पुनः प्रयास करें",
+    "NO_WALLET_ERROR": "$BNK खरीदने के लिए <0>बनाएं</0> या <1>मौजूदा वॉलेट आयात करें</1>"
+  },
+
+  "STAKE": "स्टेक करें",
+  "UNSTAKE": "निकालें",
+
+  "WALLET_ADDRESS": "वॉलेट पता",
+
+  "BUY_BANK": "BNK खरीदें",
+  "SEND": "भेजें",
+  "RECEIVE": "प्राप्त करें",
+  "BALANCE": "शेष",
+  "CLEAR": "साफ करें",
+  "MAX": "अधिकतम",
+
+  "BUY_DISCLAIMER": "स्वचालित राउंडिंग के साथ एकतरफा लेनदेन। BNK के लिए वर्तमान <span>शर्तें</span>।",
+
+  "STAKING": "स्टेकिंग",
+  "QUESTS": "क्वेस्ट",
+  "TASKS": "कार्य",
+  "REFERRALS": "रेफरल",
+  "MINTING": "मिंटिंग",
+  "BANKERS": "होल्डर्स",
+  "FREE_BANKS": "उपलब्ध",
+  "HISTORY": "इतिहास",
+  "SEE_ALL": "सभी देखें",
+  "EMPTY_TRANSACTION_HISTORY": "अभी यहां कुछ नहीं है, लेकिन जल्द ही $BNK के साथ आपके लेनदेन का इतिहास दिखाई देगा",
+  "EARNING_PROGRAM_DESCRIPTION": "आपके दोस्त के हर <span>मिंट</span> के लिए, आपको <span>BNK</span> में अतिरिक्त <span>100%</span> मिलता है",
+  "EARNING_PROGRAM_DESCRIPTION_2": "उदाहरण के लिए, यदि आपका दोस्त 100 $BNK मिंट करता है, तो आपको अतिरिक्त 100 $BNK मिलते हैं। यहां जितने अधिक लोग होंगे, आपका आवंटन उतना ही अधिक होगा — एक वैश्विक बैंकर बनें!",
+  "YOUR_REWARD": "आपका इनाम",
+  "BOUGHT_A_BANK": "$BNK खरीदा",
+  "REFERRAL": "रेफरल",
+  "STAKE_ALL": "पूरा बैलेंस",
+  "AVAILABLE_BALANCE": "उपलब्ध शेष",
+  "MIN_DEPOSIT": "न्यूनतम जमा",
+  "YOUR_REWARDS": "आपके इनाम",
+  "LAST_ACTION": "अंतिम क्रिया",
+  "DEPOSIT": "जमा",
+  "CLAIM": "ARC प्राप्त करें",
+  "EARNING_PROGRAM": "आय प्रोग्राम",
+  "PERSONS": "रेफरल"
+}

@@ -1,0 +1,47 @@
+{
+  "ERRORS": {
+    "CANT_GENERATE_VOTE_TRANSACTION": "无法生成投票交易，请稍后再试"
+  },
+  "FILTER": {
+    "TITLE": "过滤器设置",
+    "SORT_BY_NAME": "按名称排序",
+    "SORT_BY_RATING": "按评分排序",
+    "SORT_BY_NEWEST": "按最新排序",
+    "CLEAR_FILTER": "重置过滤器",
+    "COMING_SOON": "此过滤器即将推出，请继续关注！",
+    "ON": "开",
+    "OFF": "关"
+  },
+  "VOTE": {
+    "VOTES_AMOUNT": "{{votes}} 票支持项目",
+    "PROJECT": "项目",
+    "CATEGORY": "类别",
+    "NUMBER_OF_VOTES": "票数",
+    "AMOUNT": "金额",
+    "GAS": "Gas",
+    "VOTE_FOR_PROJECT": "为项目投票",
+    "VOTE_FOR_PROJECT_DESCRIPTION": "为您喜欢的项目投票，并在我们的内部排名中推广它们。投票将作为对项目团队的捐赠 💸",
+    "SETUP_VOTE": "为您喜欢的项目投票，并<0/>在我们的内部排名中推广它们。<1/> 投票将作为对项目团队的捐赠 💸<2/><3/>您想为项目 <4>{{appTitle}}</4> 投票。",
+    "CATEGORIES_COMING_SOON": "类别即将推出"
+  },
+  "MAIN": {
+    "ALL": "全部",
+    "TOP_RATED": "最佳",
+    "CATEGORIES": "类别",
+    "TOP": "最佳"
+  },
+  "DETAIL": {
+    "DESCRIPTION": "描述",
+    "PROJECT_RESOURCES": "资源",
+    "OVERALL_VOTES": "总票数",
+    "HIGH_QUALITY_GAMEPLAY": "顶级游戏体验",
+    "BEAUTIFUL_PERSONAGES": "美丽的角色",
+    "LARGE_NUMBER_OF_LEVELS": "大量关卡",
+    "START_A_NEW_RATING": "创建新类别...",
+    "PLAY": "玩",
+    "VOTE": "投票",
+    "MORE": "更多",
+    "HIDE": "隐藏",
+    "RATINGS": "评分"
+  }
+}

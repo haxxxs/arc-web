@@ -1,0 +1,95 @@
+{
+  "MAIN": {
+    "TITLE": "سوق P2P",
+    "CREATE_ORDER": "إنشاء طلب",
+    "NEED_HELP": "إذا كان لديك أي أسئلة حول سوق P2P",
+    "NEED_HELP_ACTION": "هل تحتاج إلى مساعدة؟",
+    "MY_ORDERS": "طلباتي",
+    "NO_ORDERS_FOUND": "ستظهر طلباتك هنا",
+    "BUY": "شراء",
+    "SELL": "بيع"
+  },
+  "ORDERS_LIST": {
+    "BUYING": "شراء",
+    "BUYING_ASSET": "الأصول المشتراة",
+    "GIVEN_ASSET": "الأصول المقدمة",
+    "BUY": "شراء",
+    "SELLER": "البائع",
+    "STATS": "إحصائيات",
+    "SELLING": "بيع",
+    "SELLING_ASSET": "الأصول المبيعة",
+    "RECEIVING_ASSET": "الأصول المستلمة",
+    "BUYER": "المشتري",
+    "SELL": "بيع",
+    "ALL": "الكل",
+    "AMOUNT": "المبلغ",
+    "STATS_VALUE": "{{total}} صفقات",
+    "NO_ORDERS_FOUND": "لم يتم العثور على طلبات",
+    "NO_WALLET_CONNECTED": "يرجى إنشاء أو استيراد محفظة لعرض الطلبات",
+    "INFORMATION": "معلومات"
+  },
+  "CREATE_AD": "إنشاء إعلان",
+  "CONFIRM": "تأكيد",
+  "ORDER_CONFIRM": {
+    "YOU_SELL": "أنت تبيع",
+    "YOU_BUY": "أنت تشتري",
+    "YOU_GIVE": "أنت تقدم",
+    "YOU_RECEIVE": "أنت تتلقى",
+    "YOU_PAY": "أنت تدفع",
+    "INFO": "معلومات",
+    "GAS": "غاز",
+    "COMMISSION": "عمولة",
+    "LOCK_TIME": "وقت قفل الطلب",
+    "MINUTES_SHORT": "{{minutes}} دقيقة",
+    "LOADING": "جارٍ التوليد...",
+    "SUCCESS": "تم التوليد!",
+    "ERROR": "خطأ، لم يتم التوليد"
+  },
+  "ORDER": {
+    "TITLE": "طلب",
+    "CANCEL": "إلغاء",
+    "USERNAME": "اسم المستخدم",
+    "TOTAL_TRADES": "إجمالي الصفقات",
+    "COMMISSION": "عمولة",
+    "GAS": "غاز",
+    "CREATE": "إنشاء طلب",
+    "WANT_TO": "أريد",
+    "YOUR_BALANCE": "رصيدك",
+    "SELL_ASSET": "سأقدم",
+    "RECEIVE_ASSET": "سأتلقى",
+    "SELL_AMOUNT": "سأقدم",
+    "RECEIVE_AMOUNT": "سأتلقى",
+    "BUY_ASSET": "أشتري",
+    "GIVEN_ASSET": "أبيع",
+    "PURCHASE_AMOUNT": "سأتلقى",
+    "GIVEN_AMOUNT": "سأقدم",
+    "TYPE": "نوع",
+    "DATE": "تاريخ",
+    "TIME": "وقت",
+    "UNLOCK": "إلغاء القفل",
+    "EXECUTE": {
+      "LOADING": "معالجة الطلب...",
+      "SUCCESS": "تم إرسال المعاملة بنجاح",
+      "ERROR": "فشل إرسال المعاملة. يرجى المحاولة مرة أخرى",
+      "NO_WALLET_ERROR": "للعمل مع الطلبات <0>أنشئ</0> أو <1>استورد</1> محفظة"
+    },
+    "STATUS": {
+      "DONE": "منتهية",
+      "CANCELLED": "ملغاة",
+      "EXPIRED": "منتهية الصلاحية",
+      "EXECUTING": "قيد التنفيذ",
+      "CANCELING": "قيد الإلغاء"
+    },
+    "ASSET_NOT_FOUND": "عذراً، لم نتمكن من العثور على هذا الأصل. يرجى اختيار أخر أو المحاولة لاحقاً"
+  },
+  "POPUP": {
+    "CANCEL_MESSAGE": "هل أنت متأكد أنك تريد إلغاء الطلب؟",
+    "CONFIRM": "تأكيد"
+  },
+  "TYPE": {
+    "BUY": "شراء",
+    "SELL": "بيع"
+  },
+  "ACTIVE": "نشط",
+  "HISTORY": "التاريخ"
+}

@@ -1,0 +1,196 @@
+{
+  "PINCODE": {
+    "ENTER": "PIN कोड दर्ज करें",
+    "CONFIRM": "PIN कोड की पुष्टि करें",
+    "WRONG": "गलत PIN कोड",
+    "CURRENT": "वर्तमान PIN कोड दर्ज करें",
+    "REQUIRED": "आपकी सुरक्षा के लिए आगे बढ़ने के लिए PIN कोड की आवश्यकता है। कृपया PIN कोड दर्ज करें।"
+  },
+
+  "SEND": {
+    "RECENT": "हाल ही के",
+    "RECENT_EMPTY": "आपके हाल के वॉलेट यहां दिखाई देंगे। सूची अभी खाली है, लेकिन जल्द ही बदल जाएगी!",
+    "SENT": "<strong>{{amount}} {{symbol}}</strong> {{time}} भेजा गया",
+    "CHOOSE_ASSET": "ट्रांसफर के लिए एसेट चुनें",
+    "SEND_TO": "{{address}} पर भेजें",
+    "ERROR_WHEN_CREATE_TRANSACTION_BODY": "ट्रांजैक्शन बॉडी बनाते समय त्रुटि",
+    "SCAN_ADDRESS": "TON पता स्कैन करें",
+    "SCAN_ADDRESS_ERROR": "स्कैन किया गया QR कोड मान्य TON पता नहीं है",
+    "NOT_ENOUGH_BALANCE": "पर्याप्त शेष नहीं है",
+    "FROM_BALANCE": "उपलब्ध:",
+    "CLEAR": "साफ करें"
+  },
+
+  "ACTIONS": {
+    "ADD": "जमा",
+    "SEND": "ट्रांसफर",
+    "SWAP": "स्वैप",
+    "BANK": "स्टेकिंग"
+  },
+
+  "WELCOME": {
+    "TITLE": "<0>Architec.TON</0> में आपका स्वागत है",
+    "FEES_TITLE": "कम लेनदेन शुल्क",
+    "FEES_DESCRIPTION": "हमारा वॉलेट TON ब्लॉकचेन नेटवर्क पर सबसे कम लेनदेन शुल्क प्रदान करता है। हम यह सुनिश्चित करने के लिए काम कर रहे हैं कि आप और भी कम भुगतान करें।",
+    "GAMES_TITLE": "गेमिंग प्रोजेक्ट्स का एकीकरण",
+    "GAMES_DESCRIPTION": "TON ब्लॉकचेन पर बने बड़ी संख्या में गेमिंग प्रोजेक्ट्स के टोकनों का व्यापक समर्थन। रोजमर्रा के उत्पादों का टोकनाइजेशन।",
+    "SECURITY_TITLE": "डेटा सुरक्षा स्तर",
+    "SECURITY_DESCRIPTION": "व्यक्तिगत डेटा की उच्च स्तर की सुरक्षा। सभी जानकारी के विकेंद्रीकरण की पूरी जिम्मेदारी।"
+  },
+
+  "ASSETS": {
+    "TITLE": "एसेट्स",
+    "EMPTY": "कोई एसेट्स नहीं",
+    "SEE_ALL": "अधिक टोकन और NFT",
+    "ABOUT_COLLECTION": "संग्रह के बारे में",
+    "SEND_NFT": "NFT भेजें",
+    "BROWSE_ASSET": "एसेट देखें",
+    "ATTRIBUTES": "गुण",
+    "DETAILS": "विवरण",
+    "OWNER": "मालिक",
+    "CONTRACT_ADDRESS": "कॉन्ट्रैक्ट पता",
+    "NFT": "NFT",
+    "ASSETS": "एसेट्स",
+    "NFT_NOT_FOUND": "NFT नहीं मिला",
+    "ATTRIBUTES_NOT_FOUND": "गुण नहीं मिले",
+    "NO_NFTS": "आपके पास अभी तक कोई NFT नहीं है"
+  },
+
+  "HISTORY": {
+    "TITLE": "इतिहास",
+    "EMPTY": "लेनदेन इतिहास खाली है",
+    "RECEIVED": "प्राप्त हुआ",
+    "SENT": "भेजा गया",
+    "SEE_ALL": "सभी देखें"
+  },
+
+  "CONTROLS": {
+    "SCAN_QR": "TON पता या TonConnect QR कोड स्कैन करें",
+    "SCAN_QR_ERROR_ADDRESS": "स्कैन किया गया QR कोड मान्य TON पता नहीं है",
+    "SCAN_QR_ERROR_TONCONNECT": "स्कैन किया गया QR कोड मान्य TonConnect लिंक नहीं है",
+    "SCAN_QR_CANCEL": "आपने स्कैनिंग रद्द कर दी है",
+    "CONNECT_WALLET": "अपना वॉलेट कनेक्ट करें"
+  },
+
+  "WALLET_LIST": {
+    "ASK_DISCONNECT": "वॉलेट डिस्कनेक्ट करें?",
+    "ASK_DISCONNECT_MESSAGE": "क्या आप वाकई इस वॉलेट को डिस्कनेक्ट करना चाहते हैं?",
+    "ASK_DISCONNECT_DISCONNECT": "डिस्कनेक्ट",
+    "TITLE": "वॉलेट्स",
+    "ADD_NEW": "नया जोड़ें"
+  },
+
+  "WALLET_MIGRATION": {
+    "TITLE": "वॉलेट V2 में आपका स्वागत है 🎉",
+    "TONCONNECT_TITLE": "वॉलेट V2 में आपका स्वागत है",
+    "MESSAGE": "आपका डेटा सफलतापूर्वक स्थानांतरित कर दिया गया है। बेहतर अनुभव का आनंद लें!",
+    "TONCONNECT_MESSAGE": "हमें खेद है कि TonConnect का समर्थन बंद कर दिया गया है।",
+    "TONCONNECT_MESSAGE_2": "आप हमारे Mini App में एक नया वॉलेट बना सकते हैं या Architec.ton वॉलेट से मौजूदा सीक्रेट फ्रेज़ आयात कर सकते हैं।",
+    "TONCONNECT_MESSAGE_3": "यदि आवश्यक हो, तो आप TonConnect समर्थन के साथ Mini App के पिछले संस्करण तक 'सेटिंग्स' सेक्शन में पहुंच सकते हैं।",
+    "WOOHOO": "वाह",
+    "OKAY": "ठीक है"
+  },
+
+  "MENU": {
+    "WALLET": "वॉलेट",
+    "APPS": "कैटलॉग",
+    "MARKET": "मार्केट",
+    "BUY": "$BNK मिंट करें",
+    "ACCOUNT": "खाता"
+  },
+
+  "TONCONNECT": {
+    "CONNECT_TO": "<name>{{appName}}</name> से कनेक्ट करें?",
+    "APP_REQUESTING": "{{appName}} आपके वॉलेट पते तक पहुंच के लिए अनुरोध कर रहा है:",
+    "WARNING": "वॉलेट कनेक्ट करने से पहले सेवा के पते की जांच अवश्य करें",
+    "MANIFEST_ERROR": "ऐप्लिकेशन की जानकारी प्राप्त करने में विफल",
+    "CONNECT": "कनेक्ट करें",
+    "APP_ASK_CONFIRM": "निम्नलिखित लेनदेन की पुष्टि के लिए अनुरोध कर रहा है:",
+    "MULTI_MESSAGE_WARNING": "क्षमा करें, <strong>Architec.ton वॉलेट</strong> वर्तमान में मल्टी-मैसेज लेनदेन का समर्थन नहीं करता है",
+    "SUCCESSFULLY_CONNECTED": "सफलतापूर्वक कनेक्ट हो गया",
+    "CONNECTION_CANCELLED": "कनेक्शन रद्द कर दिया गया",
+    "TESTNET_WARNING": "टेस्टनेट पर TonConnect वर्तमान में समर्थित नहीं है",
+    "WALLET_NOT_FOUND": "अनुरोधित वॉलेट नहीं मिला",
+    "WALLET_ADDRESS_NOT_VALID": "अनुरोधित वॉलेट पता मान्य नहीं है",
+    "MANIFEST_NOT_VALID": "मैनिफेस्ट मान्य नहीं है",
+    "TRANSACTION_EXPIRED": "लेनदेन समय सीमा समाप्त",
+    "CANT_CONNECT": "कनेक्ट नहीं हो सका"
+  },
+
+  "DEPOSIT": {
+    "TITLE": "आप क्रिप्टोकरेंसी कैसे जोड़ना चाहते हैं?",
+    "EXTERNAL_TITLE": "दूसरे वॉलेट से प्राप्त करें",
+    "EXTERNAL_DESCRIPTION": "बाहरी वॉलेट",
+    "BANK_CARD_TITLE": "बैंक कार्ड से खरीदें",
+    "BANK_CARD_DESCRIPTION": "बिना बिचौलियों के खरीदें",
+    "NO_INTERMEDIARIES_DESCRIPTION": "P2P मार्केट",
+    "NO_INTERMEDIARIES_TITLE": "बिना बिचौलियों के खरीदें",
+    "QR_FAILED": "QR कोड जेनरेट करने में विफल",
+    "YOUR_ADDRESS": "आपका पता",
+    "DEPOSIT_DESCRIPTION": "जमा केवल <span>TON</span> नेटवर्क के माध्यम से किया जाना चाहिए"
+  },
+
+  "IMPORT": {
+    "ADD_WALLET": "वॉलेट जोड़ें",
+    "CREATE_TITLE": "वॉलेट बनाएं",
+    "CREATE_DESCRIPTION": "दो क्लिक में एक नया उपयोगकर्ता वॉलेट बनाएं",
+    "EXISTING_TITLE": "मौजूदा वॉलेट",
+    "EXISTING_DESCRIPTION": "24-शब्दों वाली सीक्रेट की का उपयोग करके मौजूदा वॉलेट जोड़ें",
+    "CANT_CREATE_WALLET": "नया वॉलेट बनाने में विफल। कृपया पुनः प्रयास करें।",
+    "NO_24_WORDS": "लगता है कि डाले गए टेक्स्ट में 24 शब्द नहीं हैं। कृपया जांचें और पुनः प्रयास करें।",
+    "NO_CLIPBOARD_ACCESS": "क्लिपबोर्ड तक पहुंचने में विफल। कृपया मैन्युअल रूप से पेस्ट करें।",
+    "EXISTING": "मौजूदा वॉलेट",
+    "ISSUE_WITH_GENERATE": "आपकी सीक्रेट की जेनरेट करते समय समस्या हुई। कृपया ऐप्लिकेशन को पुनः शुरू करें और पुनः प्रयास करें।",
+    "YOUR_SECRET_KEY": "आपकी सीक्रेट की",
+    "COPY_TO_CLIPBOARD": "कॉपी करें"
+  },
+
+  "SETTINGS": {
+    "TITLE": "सेटिंग्स",
+    "CONNECTED_APPS": "कनेक्टेड ऐप्स",
+    "DELETE_CONNECTION": "कनेक्शन हटाएं",
+    "DELETE_CONNECTION_MESSAGE": "क्या आप सुनिश्चित हैं?",
+    "ACCOUNT": "खाता",
+    "WALLET_SAFETY": "वॉलेट सुरक्षा",
+    "WALLET_LANGUAGE": "वॉलेट भाषा",
+    "MAIN_CURRENCY": "मुख्य मुद्रा",
+    "NOTIFICATIONS": "सूचनाएं",
+    "ON": "चालू",
+    "OFF": "बंद",
+    "OPEN_PREVIOUS_WALLET_VERSION": "वॉलेट V1 खोलें",
+    "TESTNET_WARNING": "वर्तमान में टेस्टनेट पर एसेट्स और लेनदेन भेजना उपलब्ध नहीं है",
+    "PIN_CHANGED": "PIN कोड बदल गया",
+    "CHANGE_PIN_CODE": "PIN कोड बदलें",
+    "VIEW_SECRET_KEY": "सीक्रेट की देखें",
+    "BIO_DATA": "बायोमेट्रिक",
+    "BIOMETRIC_WARNING": "बायोमेट्रिक डेटा की जांच हमेशा PIN कोड दर्ज करके बदली जा सकती है"
+  },
+
+  "WALLET": "वॉलेट",
+  "WALLET_FROM_V1": "V1 से वॉलेट",
+
+  "STARS": {
+    "TITLE": "Telegram सितारे",
+    "DESCRIPTION": "बिना KYC, तेज़, सुरक्षित",
+    "BUY": "खरीदें",
+    "REFRESH_ERROR": "दर ताज़ा करने में विफल। पुनः प्रयास करें।",
+    "MINIMUM_STARS_AMOUNT": "न्यूनतम सितारों की संख्या - {stars}",
+    "USER_ID_NOT_FOUND": "उपयोगकर्ता नहीं मिला। पुनः प्रयास करें।",
+    "FAILED_GET_RATE": "वर्तमान दर प्राप्त करने में विफल। पुनः प्रयास करें।",
+    "FAILED_CREATE_ORDER": "ऑर्डर बनाने में विफल। पुनः प्रयास करें।",
+    "BUY_FOR_MYSELF": "अपने लिए खरीदें",
+    "BUY_TG_STARS": "Telegram सितारे खरीदें",
+    "CHOOSE_QUANTITY": "सितारों की संख्या चुनें",
+    "OR_SELECT_PACKAGE": "या पैकेज चुनें",
+    "STARS_AMOUNT": "{{amount}} सितारे",
+    "SHOW_LESS_OPTIONS": "कम विकल्प दिखाएं",
+    "SEE_MORE_OPTIONS": "अधिक विकल्प दिखाएं",
+    "CHOOSE_RECIPIENT": "प्राप्तकर्ता चुनें",
+    "ENTER_TG_USERNAME": "Telegram उपयोगकर्ता नाम दर्ज करें...",
+    "TG_USERNAME": "Telegram उपयोगकर्ता नाम",
+    "ENTER_AMOUNT_FROM_TO": "50 से 1,000,000 के बीच सितारों की संख्या दर्ज करें",
+    "AMOUNT": "सितारों की संख्या",
+    "UPDATE_RATE_IN": "अद्यतन {{timer}} सेकंड में",
+    "STAR_RATE": "1 सितारा ≈ {{rate}} TON"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "ERRORS": {
+    "OPERATION_CANCELLED": "您已成功取消操作",
+    "WALLET_NOT_CONNECTED": "请先创建或连接您的钱包",
+    "CANT_FETCH": "无法获取数据。请再试一次",
+    "AUTH": "认证失败。您可能会遇到功能受限的情况。对于给您带来的不便，我们深表歉意，并建议您再试一次。",
+    "CANT_GENERATE_TRANSACTION": "无法生成交易。请再试一次。",
+    "CANT_SEND_TRANSACTION": "无法发送交易。请再试一次。",
+    "COMING_SOON": "此功能即将推出。请继续关注！",
+    "CANT_READ_CLIPBOARD": "无法访问剪贴板。请手动粘贴。"
+  },
+
+  "TRANSACTION": {
+    "LOADING": "正在发送交易...",
+    "SUCCESS": "交易成功发送",
+    "ERROR": "交易失败。请再试一次",
+    "CANCEL": "您已取消操作"
+  },
+
+  "CHECKOUT": {
+    "TITLE": "支付",
+    "WALLET": "钱包",
+    "ADDRESS": "地址",
+    "SUMMARY": "摘要",
+    "RECIPIENT": "收款人",
+    "CURRENCY": "货币",
+    "AMOUNT": "金额",
+    "COMMISSION": "手续费",
+    "COMMENT": "备注"
+  },
+
+  "UI": {
+    "CONFIRM": "确认",
+    "CANCEL": "取消",
+    "RETRY": "重试",
+    "CONTINUE": "继续",
+    "BACK": "返回",
+    "NEXT": "下一步",
+
+    "PASTE": "粘贴",
+
+    "N/A": "不适用",
+
+    "COPY_ADDRESS": "复制地址",
+    "COPYING": "正在复制...",
+    "SUCCESSFULLY_COPIED": "复制成功！",
+    "FAILED_TO_COPY": "复制失败",
+
+    "QR_FAILED": "无法生成二维码",
+
+    "BUY": "购买",
+
+    "SEARCH": "搜索"
+  },
+
+  "ASSETS": {
+    "CLEAR_FILTER": "清除筛选",
+    "SELECT_ASSET": "选择资产"
+  }
+}

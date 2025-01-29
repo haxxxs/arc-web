@@ -12,5 +12,6 @@ export interface I18nNamespaces {
   wallet: typeof wallet;
 }
 
+export { LANGUAGES_LIST } from "./LIST";
 export { default as i18n } from "./i18n";
 export { Trans, useTranslation } from "react-i18next";

@@ -1,0 +1,196 @@
+{
+  "PINCODE": {
+    "ENTER": "Ingrese el código PIN",
+    "CONFIRM": "Confirme el código PIN",
+    "WRONG": "Código PIN incorrecto",
+    "CURRENT": "Ingrese el código PIN actual",
+    "REQUIRED": "Para su seguridad, se requiere un código PIN para continuar. Por favor, ingrese el código PIN."
+  },
+
+  "SEND": {
+    "RECENT": "Recientes",
+    "RECENT_EMPTY": "Sus billeteras recientes aparecerán aquí. La lista está vacía por ahora, ¡pero pronto cambiará!",
+    "SENT": "Enviado <strong>{{amount}} {{symbol}}</strong> {{time}}",
+    "CHOOSE_ASSET": "Seleccione el activo para transferir",
+    "SEND_TO": "Enviar a {{address}}",
+    "ERROR_WHEN_CREATE_TRANSACTION_BODY": "Error al crear el cuerpo de la transacción",
+    "SCAN_ADDRESS": "Escanear dirección TON",
+    "SCAN_ADDRESS_ERROR": "El código QR escaneado no es una dirección TON válida",
+    "NOT_ENOUGH_BALANCE": "Saldo insuficiente",
+    "FROM_BALANCE": "Disponible:",
+    "CLEAR": "Limpiar"
+  },
+
+  "ACTIONS": {
+    "ADD": "Depositar",
+    "SEND": "Transferir",
+    "SWAP": "Intercambiar",
+    "BANK": "Staking"
+  },
+
+  "WELCOME": {
+    "TITLE": "Bienvenido a <0>Architec.TON</0>",
+    "FEES_TITLE": "Bajas comisiones por transacciones",
+    "FEES_DESCRIPTION": "Nuestra billetera ofrece algunas de las comisiones más bajas por transacciones en la red blockchain TON. Trabajamos para que pague aún menos.",
+    "GAMES_TITLE": "Unificación de proyectos de juegos",
+    "GAMES_DESCRIPTION": "Amplio soporte para tokens de una gran cantidad de proyectos de juegos creados en la blockchain TON. Tokenización de productos cotidianos.",
+    "SECURITY_TITLE": "Nivel de seguridad de los datos",
+    "SECURITY_DESCRIPTION": "Alto nivel de seguridad de los datos personales. Responsabilidad total por la descentralización de toda la información."
+  },
+
+  "ASSETS": {
+    "TITLE": "Activos",
+    "EMPTY": "No hay activos",
+    "SEE_ALL": "Más tokens y NFT",
+    "ABOUT_COLLECTION": "Sobre la colección",
+    "SEND_NFT": "Enviar NFT",
+    "BROWSE_ASSET": "Ver activo",
+    "ATTRIBUTES": "Atributos",
+    "DETAILS": "Detalles",
+    "OWNER": "Propietario",
+    "CONTRACT_ADDRESS": "Dirección del contrato",
+    "NFT": "NFT",
+    "ASSETS": "Activos",
+    "NFT_NOT_FOUND": "NFT no encontrado",
+    "ATTRIBUTES_NOT_FOUND": "Atributos no encontrados",
+    "NO_NFTS": "Aún no tienes NFT"
+  },
+
+  "HISTORY": {
+    "TITLE": "Historial",
+    "EMPTY": "El historial de transacciones está vacío",
+    "RECEIVED": "Recibido",
+    "SENT": "Enviado",
+    "SEE_ALL": "Mostrar todo"
+  },
+
+  "CONTROLS": {
+    "SCAN_QR": "Escanear dirección TON o código QR de TonConnect",
+    "SCAN_QR_ERROR_ADDRESS": "El código QR escaneado no es una dirección TON válida",
+    "SCAN_QR_ERROR_TONCONNECT": "El código QR escaneado no es un enlace TonConnect válido",
+    "SCAN_QR_CANCEL": "Canceló el escaneo",
+    "CONNECT_WALLET": "Conectar su billetera"
+  },
+
+  "WALLET_LIST": {
+    "ASK_DISCONNECT": "¿Desconectar la billetera?",
+    "ASK_DISCONNECT_MESSAGE": "¿Está seguro de que desea desconectar esta billetera?",
+    "ASK_DISCONNECT_DISCONNECT": "Desconectar",
+    "TITLE": "Billeteras",
+    "ADD_NEW": "Agregar nueva"
+  },
+
+  "WALLET_MIGRATION": {
+    "TITLE": "Bienvenido a la Billetera V2 🎉",
+    "TONCONNECT_TITLE": "Bienvenido a la Billetera V2",
+    "MESSAGE": "Sus datos se han migrado con éxito. ¡Disfrute de una experiencia mejorada!",
+    "TONCONNECT_MESSAGE": "Lamentamos informar que el soporte para TonConnect ha sido descontinuado.",
+    "TONCONNECT_MESSAGE_2": "Puede crear una nueva billetera en nuestra Mini App o importar una frase secreta existente desde la billetera Architec.ton.",
+    "TONCONNECT_MESSAGE_3": "Si es necesario, puede acceder a la versión anterior de la Mini App con soporte para TonConnect en la sección «Configuración».",
+    "WOOHOO": "¡Hurra!",
+    "OKAY": "De acuerdo"
+  },
+
+  "MENU": {
+    "WALLET": "Billetera",
+    "APPS": "Catálogo",
+    "MARKET": "Mercado",
+    "BUY": "Mint $BNK",
+    "ACCOUNT": "Cuenta"
+  },
+
+  "TONCONNECT": {
+    "CONNECT_TO": "¿Conectar a <name>{{appName}}</name>?",
+    "APP_REQUESTING": "{{appName}} solicita acceso <name/> a la dirección de su billetera:",
+    "WARNING": "Asegúrese de verificar la dirección del servicio antes de conectar su billetera",
+    "MANIFEST_ERROR": "No se pudo obtener la información de la aplicación",
+    "CONNECT": "Conectar",
+    "APP_ASK_CONFIRM": "Solicita confirmación de la siguiente transacción:",
+    "MULTI_MESSAGE_WARNING": "Lo sentimos, <strong>Architec.ton Wallet</strong> actualmente no admite transacciones con múltiples mensajes",
+    "SUCCESSFULLY_CONNECTED": "Conectado con éxito",
+    "CONNECTION_CANCELLED": "Conexión cancelada",
+    "TESTNET_WARNING": "TonConnect actualmente no es compatible con la red de prueba",
+    "WALLET_NOT_FOUND": "La billetera solicitada no se encontró",
+    "WALLET_ADDRESS_NOT_VALID": "La dirección de la billetera solicitada no es válida",
+    "MANIFEST_NOT_VALID": "El manifiesto no es válido",
+    "TRANSACTION_EXPIRED": "La transacción ha expirado",
+    "CANT_CONNECT": "No se pudo conectar"
+  },
+
+  "DEPOSIT": {
+    "TITLE": "¿Cómo desea agregar criptomonedas?",
+    "EXTERNAL_TITLE": "Recibir desde otra billetera",
+    "EXTERNAL_DESCRIPTION": "Billetera externa",
+    "BANK_CARD_TITLE": "Comprar con tarjeta bancaria",
+    "BANK_CARD_DESCRIPTION": "Comprar sin intermediarios",
+    "NO_INTERMEDIARIES_DESCRIPTION": "Mercado P2P",
+    "NO_INTERMEDIARIES_TITLE": "Comprar sin intermediarios",
+    "QR_FAILED": "No se pudo generar el código QR",
+    "YOUR_ADDRESS": "Su dirección",
+    "DEPOSIT_DESCRIPTION": "El depósito debe realizarse exclusivamente a través de la red <span>TON</span>"
+  },
+
+  "IMPORT": {
+    "ADD_WALLET": "Agregar billetera",
+    "CREATE_TITLE": "Crear billetera",
+    "CREATE_DESCRIPTION": "Cree una nueva billetera personalizada en dos clics",
+    "EXISTING_TITLE": "Billetera existente",
+    "EXISTING_DESCRIPTION": "Agregue una billetera existente utilizando una clave secreta de 24 palabras",
+    "CANT_CREATE_WALLET": "No se pudo crear una nueva billetera. Por favor, inténtelo de nuevo.",
+    "NO_24_WORDS": "Parece que el texto pegado no contiene 24 palabras. Por favor, verifique e inténtelo de nuevo.",
+    "NO_CLIPBOARD_ACCESS": "No se pudo acceder al portapapeles. Por favor, intente pegarlo manualmente.",
+    "EXISTING": "Billetera existente",
+    "ISSUE_WITH_GENERATE": "Hubo un problema al generar su clave secreta. Por favor, reinicie la aplicación e inténtelo de nuevo.",
+    "YOUR_SECRET_KEY": "Su clave secreta",
+    "COPY_TO_CLIPBOARD": "Copiar"
+  },
+
+  "SETTINGS": {
+    "TITLE": "Configuración",
+    "CONNECTED_APPS": "Aplicaciones conectadas",
+    "DELETE_CONNECTION": "Eliminar conexión",
+    "DELETE_CONNECTION_MESSAGE": "¿Está seguro?",
+    "ACCOUNT": "Cuenta",
+    "WALLET_SAFETY": "Seguridad de la billetera",
+    "WALLET_LANGUAGE": "Idioma de la billetera",
+    "MAIN_CURRENCY": "Moneda principal",
+    "NOTIFICATIONS": "Notificaciones",
+    "ON": "Activado",
+    "OFF": "Desactivado",
+    "OPEN_PREVIOUS_WALLET_VERSION": "Abrir billetera V1",
+    "TESTNET_WARNING": "Actualmente, los activos y el envío de transacciones no están disponibles en la red de prueba",
+    "PIN_CHANGED": "Código PIN cambiado",
+    "CHANGE_PIN_CODE": "Cambiar código PIN",
+    "VIEW_SECRET_KEY": "Ver clave secreta",
+    "BIO_DATA": "Biometría",
+    "BIOMETRIC_WARNING": "La verificación biométrica siempre puede ser reemplazada por la entrada del código PIN"
+  },
+
+  "WALLET": "Billetera",
+  "WALLET_FROM_V1": "Billetera desde V1",
+
+  "STARS": {
+    "TITLE": "Estrellas de Telegram",
+    "DESCRIPTION": "Sin KYC, rápido, seguro",
+    "BUY": "Comprar",
+    "REFRESH_ERROR": "No se pudo actualizar la tasa. Inténtelo de nuevo.",
+    "MINIMUM_STARS_AMOUNT": "La cantidad mínima de estrellas es {stars}",
+    "USER_ID_NOT_FOUND": "Usuario no encontrado. Inténtelo de nuevo.",
+    "FAILED_GET_RATE": "No se pudo obtener la tasa actual. Inténtelo de nuevo.",
+    "FAILED_CREATE_ORDER": "No se pudo crear el pedido. Inténtelo de nuevo.",
+    "BUY_FOR_MYSELF": "Comprar para mí",
+    "BUY_TG_STARS": "Comprar estrellas de Telegram",
+    "CHOOSE_QUANTITY": "Seleccione la cantidad de estrellas",
+    "OR_SELECT_PACKAGE": "O seleccione un paquete",
+    "STARS_AMOUNT": "{{amount}} estrellas",
+    "SHOW_LESS_OPTIONS": "Mostrar menos opciones",
+    "SEE_MORE_OPTIONS": "Mostrar más opciones",
+    "CHOOSE_RECIPIENT": "Seleccione el destinatario",
+    "ENTER_TG_USERNAME": "Ingrese el nombre de usuario de Telegram...",
+    "TG_USERNAME": "Nombre de usuario de Telegram",
+    "ENTER_AMOUNT_FROM_TO": "Ingrese la cantidad de estrellas de 50 a 1 000 000",
+    "AMOUNT": "Cantidad de estrellas",
+    "UPDATE_RATE_IN": "actualizar en {{timer}} s.",
+    "STAR_RATE": "1 estrella ≈ {{rate}} TON"
+  }
+}

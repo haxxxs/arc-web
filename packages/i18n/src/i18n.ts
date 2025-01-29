@@ -5,7 +5,8 @@ import languageDetector from "i18next-browser-languagedetector";
 import resourcesToBackend from "i18next-resources-to-backend";
 
 const importTranslation = (language: string, ns: string) => {
-  console.log(`Импорт перевода: язык=${language}, пространство имен=${ns}`);
+  console.debug(`Импорт перевода: язык=${language}, пространство имен=${ns}`);
+
   return import(`./locale/${language}/${ns}.json`)
     .then((module) => module)
     .catch((error) => {

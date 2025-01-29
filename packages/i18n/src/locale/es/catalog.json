@@ -1,0 +1,53 @@
+{
+  "ERRORS": {
+    "CANT_GENERATE_VOTE_TRANSACTION": "No se pudo generar la transacción para votar. Por favor, inténtalo más tarde"
+  },
+
+  "FILTER": {
+    "TITLE": "Configuración del filtro",
+    "SORT_BY_NAME": "Ordenar por nombre",
+    "SORT_BY_RATING": "Ordenar por calificación",
+    "SORT_BY_NEWEST": "Ordenar por novedad",
+    "CLEAR_FILTER": "Restablecer filtro",
+    "COMING_SOON": "Este filtro estará disponible pronto. ¡Mantente atento a las actualizaciones!",
+    "ON": "ON",
+    "OFF": "OFF"
+  },
+
+  "VOTE": {
+    "VOTES_AMOUNT": "{{votes}} Votos para el proyecto",
+    "PROJECT": "Proyecto",
+    "CATEGORY": "Categoría",
+    "NUMBER_OF_VOTES": "Número de votos",
+    "AMOUNT": "Cantidad",
+    "GAS": "Gas",
+
+    "VOTE_FOR_PROJECT": "Votar por el proyecto",
+    "VOTE_FOR_PROJECT_DESCRIPTION": "Vota por tus proyectos favoritos y promuévelos en nuestro ranking interno. Los votos actúan como donaciones para el equipo del proyecto 💸",
+    "SETUP_VOTE": "Vota por tus proyectos favoritos y <0/> promuévelos en nuestro ranking interno.<1/> Los votos actúan como donaciones para el equipo del proyecto 💸<2/><3/>¿Quieres votar por el proyecto <4>{{appTitle}}</4>?",
+
+    "CATEGORIES_COMING_SOON": "Las categorías estarán disponibles pronto"
+  },
+
+  "MAIN": {
+    "ALL": "Todos",
+    "TOP_RATED": "Mejor calificados",
+    "CATEGORIES": "Categorías",
+    "TOP": "Mejores"
+  },
+
+  "DETAIL": {
+    "DESCRIPTION": "Descripción",
+    "PROJECT_RESOURCES": "Recursos del proyecto",
+    "OVERALL_VOTES": "Votos totales",
+    "HIGH_QUALITY_GAMEPLAY": "Jugabilidad de alta calidad",
+    "BEAUTIFUL_PERSONAGES": "Personajes hermosos",
+    "LARGE_NUMBER_OF_LEVELS": "Gran cantidad de niveles",
+    "START_A_NEW_RATING": "Crear una nueva categoría...",
+    "PLAY": "Jugar",
+    "VOTE": "Votar",
+    "MORE": "Más",
+    "HIDE": "Ocultar",
+    "RATINGS": "Calificaciones"
+  }
+}
