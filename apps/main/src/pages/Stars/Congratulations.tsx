@@ -48,7 +48,7 @@ export const Congratulations = () => {
       }}
     >
       <div className="flex h-full w-full justify-center">
-        <div className="flex w-3/4 flex-col items-center justify-center gap-2">
+        <div className="flex w-4/5 flex-col items-center justify-center gap-2">
           <div className="bg-background-secondary mb-2 flex items-center justify-center rounded-full p-6">
             <Image alt="popper" className="z-10 h-24 w-24" src="public/images/party-popper.svg" />
           </div>
@@ -58,7 +58,6 @@ export const Congratulations = () => {
               {t("STARS.THANKS_FOR_PURCHASE")}{" "}
               <Image alt="star" className="inline-flex h-6 w-6" src="public/images/star.svg" />
             </p>
-            <p className="text-text text-center">{t("STARS.QUESTIONS")}</p>
           </div>
         </div>
       </div>
