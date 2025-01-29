@@ -9,6 +9,7 @@ import { Image } from "@arc/ui/image";
 
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
+import { AppRoute } from "@/constants/routes";
 
 export const Congratulations = () => {
   const showMenu = useSetAtom(showMenuAtom);
@@ -43,7 +44,7 @@ export const Congratulations = () => {
       }}
       title={t("STARS.BACK_TO_THE_WALLET")}
       onClick={() => {
-        navigate("/");
+        navigate(AppRoute.wallet, { replace: true });
       }}
     >
       <div className="flex h-full w-full justify-center">
