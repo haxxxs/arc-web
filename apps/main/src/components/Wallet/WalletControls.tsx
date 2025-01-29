@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, useLaunchParams, qrScanner } from "@telegram-apps/sdk-react";
+import { hapticFeedback, qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -17,7 +17,7 @@ import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
-import { formatCurrency } from "@/utils/format";
+import { useFormatter } from "@/utils/hooks/useFormatter";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
@@ -34,6 +34,7 @@ interface WalletControlsProps {
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
   const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
+  const { formatCurrency } = useFormatter();
 
   const navigate = useNavigate();
 
