@@ -104,7 +104,11 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
           <div className="flex flex-col">
             <span className="text-text mt-2 flex font-medium">
-              <span className="text-title-1 text-text max-w-[calc(100%-24px)] [word-break:break-word]">
+              <span
+                className={cn("text-title-1 [word-break:break-word]", {
+                  "max-w-[calc(100%-24px)]": data.isPartner,
+                })}
+              >
                 {data.title}
                 {data.isPartner && (
                   <span className="ml-1 inline-flex">
@@ -136,7 +140,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             <p className="text-headline text-accent font-medium">{t("DETAIL.VOTE")}</p>
           </button>
           <button
-            className="border-accent flex items-center justify-center rounded-2xl opacity-50 border-2 px-2 py-2"
+            className="border-accent flex items-center justify-center rounded-2xl border-2 px-2 py-2 opacity-50"
             type="button"
             // onClick={onVoteClick}
           >
