@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
-import { useUtils } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -22,7 +22,6 @@ export const CatalogDetail: React.FC = () => {
   const { id } = useParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const utils = useUtils();
   const showMenu = useSetAtom(showMenuAtom);
 
   const { data, isLoading, isError } = useApp(id);
@@ -49,12 +48,12 @@ export const CatalogDetail: React.FC = () => {
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
       if (isTma && isTelegramHost) {
-        utils.openTelegramLink(url);
+        openTelegramLink(url);
       } else {
         window.open(url, "_blank");
       }
     },
-    [isTma, utils],
+    [isTma],
   );
 
   const onDisabledRatingCategoryClick = useCallback(() => {
@@ -113,6 +112,19 @@ export const CatalogDetail: React.FC = () => {
     [activeWallet, send, promptPincode, t],
   );
 
+  const onCopyLink = useCallback(() => {
+    if (!data) return;
+
+    const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
+    
+    const promise = navigator.clipboard.writeText(telegramLink);
+    toast.promise(promise, {
+      loading: t("UI.COPYING"),
+      success: t("UI.SUCCESSFULLY_COPIED"),
+      error: t("UI.FAILED_TO_COPY"),
+    });
+  }, [data]);
+
   return (
     <>
       <ScrollToTopOnMount />
@@ -121,6 +133,7 @@ export const CatalogDetail: React.FC = () => {
         data={data}
         isError={isError}
         isLoading={isLoading}
+        onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}

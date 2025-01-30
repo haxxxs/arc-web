@@ -4,7 +4,7 @@ import { memo } from "react";
 
 import { type UUID } from "crypto";
 
-import { useHapticFeedback, usePopup } from "@telegram-apps/sdk-react";
+import { hapticFeedback, popup } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
@@ -16,8 +16,6 @@ export const WalletItem = memo(
   ({ id, address, title, version }: { id: UUID; address: string; title: string; version: string }) => {
     const { t } = useTranslation("wallet");
     const { network } = useNetwork();
-    const popup = usePopup();
-    const haptic = useHapticFeedback();
 
     const humanizedAddress = Address.parse(address).toString({ testOnly: network === "testnet", bounceable: false });
 
@@ -43,7 +41,7 @@ export const WalletItem = memo(
     };
 
     const handleSelectWallet = () => {
-      haptic.impactOccurred("medium");
+      hapticFeedback.impactOccurred("medium");
       selectWallet(id);
     };
 

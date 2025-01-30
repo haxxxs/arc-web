@@ -14,6 +14,7 @@ export const AppRoute = {
   assets: "/assets",
   buyStars: "/buy-stars",
   nfts: "/nfts",
+  congratulations: '/congratulations',
 } as const;
 
 export const DepositRoute = {
@@ -48,6 +49,7 @@ export const MarketRoute = {
 export const SettingsRoute = {
   index: AppRoute.settings,
   walletSafety: `${AppRoute.settings}/wallet-safety`,
+  walletLanguage: `${AppRoute.settings}/wallet-language`,
   connectedApps: `${AppRoute.settings}/connected-apps`,
 } as const;
 

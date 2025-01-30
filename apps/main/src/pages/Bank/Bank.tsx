@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback  } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
@@ -24,7 +24,6 @@ export const Bank: React.FC = () => {
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
   const showMenu = useSetAtom(showMenuAtom);
-  const haptic = useHapticFeedback();
   const { formatDate, formatTokenValue, formatFromNano } = useFormatter();
 
   const { isLoading, stakedAmount, calculatedAmount } = useBankContracts(activeWallet?.address);
@@ -43,7 +42,7 @@ export const Bank: React.FC = () => {
   const handleCopyAddress = () => {
     if (!activeWallet) return;
 
-    haptic.impactOccurred("light");
+    hapticFeedback.impactOccurred("light");
     const promise = navigator.clipboard.writeText(activeWallet.address);
     toast.promise(promise, {
       loading: t("UI.COPYING"),

@@ -4,30 +4,36 @@ import { memo, useEffect } from "react";
 
 import { useSetAtom } from "jotai";
 
-import { mainButtonAtom } from "@/atoms/ui";
+import { mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
 
-interface ShowMainButtonProps {
+interface ButtonProps {
   onClick?: () => void;
   hidden?: boolean;
   loading?: boolean;
   disabled?: boolean;
   title?: string;
-  children: React.ReactNode;
+}
+
+export interface ShowMainButtonProps extends ButtonProps {
+  children?: React.ReactNode;
+  secondary?: ButtonProps;
 }
 
 export const ShowMainButton: React.FC<ShowMainButtonProps> = memo(
-  ({ onClick, loading, disabled, title, hidden, children }) => {
+  ({ onClick, loading, disabled, title, hidden, secondary, children }) => {
     const setMainButton = useSetAtom(mainButtonAtom);
-
-    useEffect(() => {
-      setMainButton({ onClick, loading, disabled, title });
-
-      return () => setMainButton({});
-    }, []);
+    const setSecondaryButton = useSetAtom(secondaryButtonAtom);
 
     useEffect(() => {
       setMainButton({ onClick, loading, disabled, title, hidden });
-    }, [onClick, loading, disabled, title, hidden]);
+      if (secondary) {
+        setSecondaryButton(secondary);
+      }
+      return () => {
+        setMainButton({});
+        setSecondaryButton({});
+      };
+    }, [onClick, loading, disabled, title, hidden, secondary]);
 
     return children;
   },

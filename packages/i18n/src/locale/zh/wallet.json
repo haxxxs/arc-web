@@ -1,0 +1,201 @@
+{
+  "PINCODE": {
+    "ENTER": "输入PIN码",
+    "CONFIRM": "确认PIN码",
+    "WRONG": "错误的PIN码",
+    "CURRENT": "输入当前PIN码",
+    "REQUIRED": "为了您的安全，需要输入PIN码才能继续。请输入PIN码。"
+  },
+
+  "SEND": {
+    "RECENT": "最近",
+    "RECENT_EMPTY": "您最近的钱包将显示在这里。列表目前为空，但很快就会改变！",
+    "SENT": "已发送 <strong>{{amount}} {{symbol}}</strong> {{time}}",
+    "CHOOSE_ASSET": "选择要转账的资产",
+    "SEND_TO": "发送到 {{address}}",
+    "ERROR_WHEN_CREATE_TRANSACTION_BODY": "创建交易体时出错",
+    "SCAN_ADDRESS": "扫描TON地址",
+    "SCAN_ADDRESS_ERROR": "扫描的QR码不是有效的TON地址",
+    "NOT_ENOUGH_BALANCE": "余额不足",
+    "FROM_BALANCE": "可用：",
+    "CLEAR": "清除"
+  },
+
+  "ACTIONS": {
+    "ADD": "存款",
+    "SEND": "转账",
+    "SWAP": "交换",
+    "BANK": "质押"
+  },
+
+  "WELCOME": {
+    "TITLE": "欢迎来到 <0>Architec.TON</0>",
+    "FEES_TITLE": "低交易费用",
+    "FEES_DESCRIPTION": "我们的钱包提供TON区块链网络中最低的交易费用之一。我们正在努力让您支付更少。",
+    "GAMES_TITLE": "整合游戏项目",
+    "GAMES_DESCRIPTION": "广泛支持基于TON区块链的大量游戏项目的代币。日常产品的代币化。",
+    "SECURITY_TITLE": "数据安全级别",
+    "SECURITY_DESCRIPTION": "个人数据的高安全性。对所有信息去中心化的完全责任。"
+  },
+
+  "ASSETS": {
+    "TITLE": "资产",
+    "EMPTY": "没有资产",
+    "SEE_ALL": "更多代币和NFT",
+    "ABOUT_COLLECTION": "关于收藏",
+    "SEND_NFT": "发送NFT",
+    "BROWSE_ASSET": "查看资产",
+    "ATTRIBUTES": "属性",
+    "DETAILS": "详情",
+    "OWNER": "所有者",
+    "CONTRACT_ADDRESS": "合约地址",
+    "NFT": "NFT",
+    "ASSETS": "资产",
+    "NFT_NOT_FOUND": "未找到NFT",
+    "ATTRIBUTES_NOT_FOUND": "未找到属性",
+    "NO_NFTS": "您还没有NFT"
+  },
+
+  "HISTORY": {
+    "TITLE": "历史",
+    "EMPTY": "交易历史为空",
+    "RECEIVED": "已接收",
+    "SENT": "已发送",
+    "SEE_ALL": "显示全部"
+  },
+
+  "CONTROLS": {
+    "SCAN_QR": "扫描TON地址或TonConnect QR码",
+    "SCAN_QR_ERROR_ADDRESS": "扫描的QR码不是有效的TON地址",
+    "SCAN_QR_ERROR_TONCONNECT": "扫描的QR码不是有效的TonConnect链接",
+    "SCAN_QR_CANCEL": "您已取消扫描",
+    "CONNECT_WALLET": "连接您的钱包"
+  },
+
+  "WALLET_LIST": {
+    "ASK_DISCONNECT": "断开钱包连接？",
+    "ASK_DISCONNECT_MESSAGE": "您确定要断开此钱包的连接吗？",
+    "ASK_DISCONNECT_DISCONNECT": "断开连接",
+    "TITLE": "钱包",
+    "ADD_NEW": "添加新钱包"
+  },
+
+  "WALLET_MIGRATION": {
+    "TITLE": "欢迎来到钱包V2 🎉",
+    "TONCONNECT_TITLE": "欢迎来到钱包V2",
+    "MESSAGE": "您的数据已成功迁移。享受改进的体验！",
+    "TONCONNECT_MESSAGE": "我们很遗憾地通知您，TonConnect的支持已停止。",
+    "TONCONNECT_MESSAGE_2": "您可以在我们的Mini App中创建新钱包，或从Architec.ton钱包导入现有的秘密短语。",
+    "TONCONNECT_MESSAGE_3": "如果需要，您可以在“设置”部分访问支持TonConnect的旧版Mini App。",
+    "WOOHOO": "哇哦",
+    "OKAY": "好的"
+  },
+
+  "MENU": {
+    "WALLET": "钱包",
+    "APPS": "目录",
+    "MARKET": "市场",
+    "BUY": "购买$BNK",
+    "ACCOUNT": "账户"
+  },
+
+  "TONCONNECT": {
+    "CONNECT_TO": "连接到 <name>{{appName}}</name>？",
+    "APP_REQUESTING": "{{appName}} 请求访问 <name/> 您的钱包地址：",
+    "WARNING": "在连接钱包之前，请务必检查服务地址",
+    "MANIFEST_ERROR": "无法获取应用程序信息",
+    "CONNECT": "连接",
+    "APP_ASK_CONFIRM": "请求确认以下交易：",
+    "MULTI_MESSAGE_WARNING": "抱歉，<strong>Architec.ton Wallet</strong> 目前不支持多消息交易",
+    "SUCCESSFULLY_CONNECTED": "成功连接",
+    "CONNECTION_CANCELLED": "连接已取消",
+    "TESTNET_WARNING": "TonConnect目前在测试网络上不受支持",
+    "WALLET_NOT_FOUND": "未找到请求的钱包",
+    "WALLET_ADDRESS_NOT_VALID": "请求的钱包地址无效",
+    "MANIFEST_NOT_VALID": "清单无效",
+    "TRANSACTION_EXPIRED": "交易已过期",
+    "CANT_CONNECT": "无法连接"
+  },
+
+  "DEPOSIT": {
+    "TITLE": "您想如何添加加密货币？",
+    "EXTERNAL_TITLE": "从其他钱包获取",
+    "EXTERNAL_DESCRIPTION": "外部钱包",
+    "BANK_CARD_TITLE": "使用银行卡购买",
+    "BANK_CARD_DESCRIPTION": "无中介购买",
+    "NO_INTERMEDIARIES_DESCRIPTION": "P2P市场",
+    "NO_INTERMEDIARIES_TITLE": "无中介购买",
+    "QR_FAILED": "无法生成QR码",
+    "YOUR_ADDRESS": "您的地址",
+    "DEPOSIT_DESCRIPTION": "存款必须通过 <span>TON</span> 网络进行"
+  },
+
+  "IMPORT": {
+    "ADD_WALLET": "添加钱包",
+    "CREATE_TITLE": "创建钱包",
+    "CREATE_DESCRIPTION": "两下点击创建新的用户钱包",
+    "EXISTING_TITLE": "现有钱包",
+    "EXISTING_DESCRIPTION": "使用24个单词的秘密密钥添加现有钱包",
+    "CANT_CREATE_WALLET": "无法创建新钱包。请重试。",
+    "NO_24_WORDS": "粘贴的文本似乎不包含24个单词。请检查并重试。",
+    "NO_CLIPBOARD_ACCESS": "无法访问剪贴板。请手动粘贴。",
+    "EXISTING": "现有钱包",
+    "ISSUE_WITH_GENERATE": "生成您的秘密密钥时出现问题。请重新启动应用程序并重试。",
+    "YOUR_SECRET_KEY": "您的秘密密钥",
+    "COPY_TO_CLIPBOARD": "复制"
+  },
+
+  "SETTINGS": {
+    "TITLE": "设置",
+    "CONNECTED_APPS": "已连接的应用程序",
+    "DELETE_CONNECTION": "删除连接",
+    "DELETE_CONNECTION_MESSAGE": "您确定吗？",
+    "ACCOUNT": "账户",
+    "WALLET_SAFETY": "钱包安全",
+    "WALLET_LANGUAGE": "钱包语言",
+    "MAIN_CURRENCY": "主要货币",
+    "NOTIFICATIONS": "通知",
+    "ON": "开启",
+    "OFF": "关闭",
+    "OPEN_PREVIOUS_WALLET_VERSION": "打开钱包V1",
+    "TESTNET_WARNING": "目前在测试网络中无法使用资产和发送交易",
+    "PIN_CHANGED": "PIN码已更改",
+    "CHANGE_PIN_CODE": "更改PIN码",
+    "VIEW_SECRET_KEY": "查看秘密密钥",
+    "BIO_DATA": "生物识别",
+    "BIOMETRIC_WARNING": "生物识别验证始终可以通过输入PIN码来替代"
+  },
+
+  "WALLET": "钱包",
+  "WALLET_FROM_V1": "来自V1的钱包",
+
+  "STARS": {
+    "TITLE": "支持项目",
+    "DESCRIPTION": "支持奖励",
+    "BUY": "支持",
+    "REFRESH_ERROR": "无法刷新汇率。请重试。",
+    "MINIMUM_STARS_AMOUNT": "最低支持奖励数量为 {{stars}}",
+    "USER_ID_NOT_FOUND": "未找到用户。请重试。",
+    "FAILED_GET_RATE": "无法获取当前汇率。请重试。",
+    "FAILED_CREATE_ORDER": "无法创建订单。请重试。",
+    "BUY_FOR_MYSELF": "成为赞助商",
+    "BUY_TG_STARS": "支持项目",
+    "CHOOSE_QUANTITY": "选择支持奖励数量",
+    "OR_SELECT_PACKAGE": "或选择套餐",
+    "STARS_AMOUNT": "{{amount}} 奖励",
+    "SHOW_LESS_OPTIONS": "显示较少选项",
+    "SEE_MORE_OPTIONS": "显示更多选项",
+    "CHOOSE_RECIPIENT": "赞助商名称",
+    "ENTER_TG_USERNAME": "输入Telegram用户名...",
+    "TG_USERNAME": "Telegram用户名",
+    "ENTER_AMOUNT_FROM_TO": "支持奖励数量从50到1,000,000",
+    "AMOUNT": "支持奖励数量",
+    "UPDATE_RATE_IN": "更新 {{timer}} 秒",
+    "STAR_RATE": "1 奖励 ≈ {{rate}} TON",
+    "CONTACT_SUPPORT": "联系支持",
+    "BACK_TO_THE_WALLET": "返回钱包",
+    "CONGRATULATIONS": "恭喜",
+    "THANKS_FOR_PURCHASE": "感谢您的支持！我们将从项目中发送奖励给您",
+    "QUESTIONS": "如果您有任何问题，请联系支持"
+  }
+}

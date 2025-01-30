@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useHapticFeedback, useLaunchParams, useQRScanner } from "@telegram-apps/sdk-react";
+import { hapticFeedback, qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -17,7 +17,7 @@ import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
-import { formatCurrency } from "@/utils/format";
+import { useFormatter } from "@/utils/hooks/useFormatter";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
@@ -34,8 +34,7 @@ interface WalletControlsProps {
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
   const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
-  const haptic = useHapticFeedback();
-  const qrScanner = useQRScanner();
+  const { formatCurrency } = useFormatter();
 
   const navigate = useNavigate();
 
@@ -66,7 +65,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
 
     // TODO: env var (Same that in referer)
-    if (scanResult.startsWith("https://t.me/arc")) {
+    if (scanResult.startsWith("https://t.me/") && scanResult.includes("tonconnect")) {
       // @ts-expect-error conflict of ts and eslint config
       const startappParam = queryString.parseUrl(scanResult).query.startapp;
 
@@ -96,7 +95,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
 
   const handleCopyAddress = () => {
     if (walletAddress) {
-      haptic.impactOccurred("light");
+      hapticFeedback.impactOccurred("light");
       const promise = navigator.clipboard.writeText(walletAddress);
       toast.promise(promise, {
         loading: t("UI.COPYING"),
