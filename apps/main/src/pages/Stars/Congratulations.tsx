@@ -50,13 +50,13 @@ export const Congratulations = () => {
       <div className="flex h-full w-full justify-center">
         <div className="flex w-4/5 flex-col items-center justify-center gap-2">
           <div className="bg-background-secondary mb-2 flex items-center justify-center rounded-full p-6">
-            <Image alt="popper" className="z-10 h-24 w-24" src={`${import.meta.env.BASE_URL}images/party-popper.svg`} />
+            <Image alt="popper" className="z-10 h-24 w-24" src="/images/party-popper.svg" />
           </div>
           <div className="text-title-1 font-medium">{t("STARS.CONGRATULATIONS")}!</div>
           <div className="flex flex-col gap-6">
             <p className="text-text text-center">
               {t("STARS.THANKS_FOR_PURCHASE")}{" "}
-              <Image alt="star" className="inline-flex h-6 w-6" src={`${import.meta.env.BASE_URL}images/star.svg`} />
+              <Image alt="star" className="inline-flex h-6 w-6" src="/images/star.svg" />
             </p>
           </div>
         </div>

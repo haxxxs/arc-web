@@ -14,6 +14,10 @@ export function getImageUrl(path: string | null | undefined) {
     return path;
   }
 
+  if (path.startsWith("/images/")) {
+    return path;
+  }
+
   if (path.startsWith("data:image/gif;base64,") || path?.startsWith("data:image/png;base64,")) {
     return path;
   }
