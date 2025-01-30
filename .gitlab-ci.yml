@@ -93,9 +93,9 @@ build_front_dev:
   only:
     - dev
 
-build_front_dev:
+build_front_main:
   stage: build
-  needs: ["build_docker_image_dev"]
+  needs: ["build_docker_image_main"]
   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
   tags:
     - docker
