@@ -2,6 +2,7 @@ import type { TxParams } from "@/hooks/useTransaction";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 import { useQueryState } from "nuqs";
@@ -19,6 +20,7 @@ import { useTitanQuoteAndMessage } from "@/api/titan/useTitanQuoteAndMessage";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { SwapAssetsModal } from "@/components/Swap/SwapAssetsModal";
+import { AppRoute } from "@/constants/routes";
 import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useSwapAssets } from "@/hooks/useSwapAssets";
 import { useTransaction } from "@/hooks/useTransaction";
@@ -29,6 +31,7 @@ import { useSwapQoute } from "./useSwapQoute";
 
 export const Swap = () => {
   const { t } = useTranslation("swap");
+  const navigate = useNavigate();
   const activeWallet = useTonWallet();
   const showMenu = useSetAtom(showMenuAtom);
   const { formatCurrency, formatFromNano, formatTokenValue } = useFormatter();
@@ -171,7 +174,9 @@ export const Swap = () => {
           mode: message.sendMode,
           to: message.address,
           value: BigInt(message.amount),
-        } as TxParams);
+        } as TxParams).then(() => {
+          navigate(AppRoute.wallet);
+        });
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
