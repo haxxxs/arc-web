@@ -1,0 +1,60 @@
+{
+  "ERRORS": {
+    "OPERATION_CANCELLED": "Has cancelado la operación con éxito",
+    "WALLET_NOT_CONNECTED": "Por favor, primero crea o conecta tu billetera",
+    "CANT_FETCH": "No se pudieron obtener los datos. Por favor, inténtalo de nuevo",
+    "AUTH": "La autenticación falló. Es posible que encuentres funcionalidad limitada. Disculpa las molestias y te recomendamos que lo intentes de nuevo.",
+    "CANT_GENERATE_TRANSACTION": "No se pudo generar la transacción. Por favor, inténtalo de nuevo.",
+    "CANT_SEND_TRANSACTION": "No se pudo enviar la transacción. Por favor, inténtalo de nuevo.",
+    "COMING_SOON": "Esta función estará disponible pronto. ¡Mantente atento a las actualizaciones!",
+    "CANT_READ_CLIPBOARD": "No se pudo acceder al portapapeles. Por favor, intenta pegarlo manualmente."
+  },
+
+  "TRANSACTION": {
+    "LOADING": "Enviando transacción...",
+    "SUCCESS": "Transacción enviada con éxito",
+    "ERROR": "La transacción falló. Por favor, inténtalo de nuevo",
+    "CANCEL": "Has cancelado la operación"
+  },
+
+  "CHECKOUT": {
+    "TITLE": "Pago",
+    "WALLET": "Billetera",
+    "ADDRESS": "Dirección",
+    "SUMMARY": "Resumen",
+    "RECIPIENT": "Destinatario",
+    "CURRENCY": "Moneda",
+    "AMOUNT": "Cantidad",
+    "COMMISSION": "Comisión",
+    "COMMENT": "Comentario"
+  },
+
+  "UI": {
+    "CONFIRM": "Confirmar",
+    "CANCEL": "Cancelar",
+    "RETRY": "Reintentar",
+    "CONTINUE": "Continuar",
+    "BACK": "Atrás",
+    "NEXT": "Siguiente",
+
+    "PASTE": "Pegar",
+
+    "N/A": "N/D",
+
+    "COPY_ADDRESS": "Copiar dirección",
+    "COPYING": "Copiando...",
+    "SUCCESSFULLY_COPIED": "¡Copiado con éxito!",
+    "FAILED_TO_COPY": "No se pudo copiar",
+
+    "QR_FAILED": "No se pudo generar el código QR",
+
+    "BUY": "Comprar",
+
+    "SEARCH": "Buscar"
+  },
+
+  "ASSETS": {
+    "CLEAR_FILTER": "Limpiar filtro",
+    "SELECT_ASSET": "Seleccionar activo"
+  }
+}

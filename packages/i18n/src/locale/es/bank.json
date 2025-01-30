@@ -1,0 +1,45 @@
+{
+  "ERRORS": {
+    "CANT_CALCULATE_STAKE_ADDRESS": "No se pudieron obtener los datos para el staking, inténtalo de nuevo",
+    "NO_WALLET_ERROR": "<0>Crea</0> o <1>importa</1> una billetera existente para comprar $BNK"
+  },
+
+  "STAKE": "Hacer staking",
+  "UNSTAKE": "Retirar",
+
+  "WALLET_ADDRESS": "Dirección de la billetera",
+
+  "BUY_BANK": "Comprar BNK",
+  "SEND": "Enviar",
+  "RECEIVE": "Recibir",
+  "BALANCE": "Saldo",
+  "CLEAR": "Limpiar",
+  "MAX": "Máx",
+
+  "BUY_DISCLAIMER": "Transacción unilateral con redondeo automático. <span>Condiciones</span> actuales para BNK.",
+
+  "STAKING": "Staking",
+  "QUESTS": "Misiones",
+  "TASKS": "Tareas",
+  "REFERRALS": "Referidos",
+  "MINTING": "Minting",
+  "BANKERS": "Tenedores",
+  "FREE_BANKS": "Disponible",
+  "HISTORY": "Historial",
+  "SEE_ALL": "Ver todo",
+  "EMPTY_TRANSACTION_HISTORY": "Por ahora está vacío, pero pronto aparecerá el historial de tus transacciones con $BNK",
+  "EARNING_PROGRAM_DESCRIPTION": "Por cada <span>minting</span> de tu amigo, recibes un <span>100%</span> adicional en <span>BNK</span>",
+  "EARNING_PROGRAM_DESCRIPTION_2": "Por ejemplo, si tu amigo mintea 100 $BNK, recibes 100 $BNK adicionales. ¡Cuanta más gente haya aquí, mayor será tu asignación — conviértete en un banquero global!",
+  "YOUR_REWARD": "Tu recompensa",
+  "BOUGHT_A_BANK": "Compraste $BNK",
+  "REFERRAL": "Referidos",
+  "STAKE_ALL": "Todo el saldo",
+  "AVAILABLE_BALANCE": "Saldo disponible",
+  "MIN_DEPOSIT": "Depósito mínimo",
+  "YOUR_REWARDS": "Tus recompensas",
+  "LAST_ACTION": "Última acción",
+  "DEPOSIT": "Depósito",
+  "CLAIM": "Obtener ARC",
+  "EARNING_PROGRAM": "Programa de ganancias",
+  "PERSONS": "referidos"
+}

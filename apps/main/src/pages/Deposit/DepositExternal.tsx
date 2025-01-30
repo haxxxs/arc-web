@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useHapticFeedback } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
@@ -20,7 +20,6 @@ interface QRCodeStylingInterface {
 export const DepositExternal = () => {
   const { t } = useTranslation("wallet");
   const wallet = useTonWallet();
-  const haptic = useHapticFeedback();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -84,7 +83,7 @@ export const DepositExternal = () => {
 
   const copyAddress = () => {
     if (wallet?.address) {
-      haptic.impactOccurred("light");
+      hapticFeedback.impactOccurred("light");
       const promise = navigator.clipboard.writeText(wallet.address);
       toast.promise(promise, {
         loading: t("UI.COPYING"),

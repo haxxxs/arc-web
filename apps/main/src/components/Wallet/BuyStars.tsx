@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
-import { FewStarsIcon } from "@arc/ui/icons/telegram-stars-2";
+import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
@@ -18,31 +18,14 @@ export const BuyStars = memo(() => {
       className="mb-8 mt-4"
       leftBottomText={t("STARS.DESCRIPTION")}
       leftIcon={
-        <div
-          className="rounded-full p-2"
-          style={{
-            background: "linear-gradient(220deg, #D954AD 0%, #9873FE 50%, #57D1FA 100%)",
-          }}
-        >
-          <FewStarsIcon className="h-8 w-8 fill-white" />
+        <div className="rounded-full p-2 bg-accent">
+          <StarsIcon className="h-7 w-7 fill-white" />
         </div>
       }
-      leftTopText={
-        <h1
-          className="font-medium"
-          style={{
-            background: "linear-gradient(200deg, #57D1FA 0%, #9873FE 52%, #D954AD 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}
-        >
-          {t("STARS.TITLE")}
-        </h1>
-      }
+      leftTopText={<h1 className="text-accent font-medium">{t("STARS.TITLE")}</h1>}
       rightIcon={
         <button
-          className="text-headline bg-accent rounded-xl px-6 py-2 font-medium text-white disabled:opacity-50"
+          className="text-headline bg-accent rounded-[10px] px-4 py-1 font-medium text-white disabled:opacity-50"
           disabled={!activeWallet}
           type="button"
         >

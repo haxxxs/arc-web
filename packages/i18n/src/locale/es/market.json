@@ -1,0 +1,103 @@
+{
+  "MAIN": {
+    "TITLE": "Mercado P2P",
+    "CREATE_ORDER": "Crear orden",
+    "NEED_HELP": "Si tienes preguntas sobre el mercado P2P",
+    "NEED_HELP_ACTION": "¿Necesitas ayuda?",
+    "MY_ORDERS": "Mis órdenes",
+    "NO_ORDERS_FOUND": "Tus órdenes aparecerán aquí",
+    "BUY": "Compra",
+    "SELL": "Venta"
+  },
+
+  "ORDERS_LIST": {
+    "BUYING": "Compra",
+    "BUYING_ASSET": "Activo Comprado",
+    "GIVEN_ASSET": "Activo Ofrecido",
+    "BUY": "Comprar",
+    "SELLER": "Vendedor",
+    "STATS": "Estadísticas",
+    "SELLING": "Venta",
+    "SELLING_ASSET": "Activo Vendido",
+    "RECEIVING_ASSET": "Activo Recibido",
+    "BUYER": "Comprador",
+    "SELL": "Vender",
+    "ALL": "Todo",
+    "AMOUNT": "Cantidad",
+    "STATS_VALUE": "{{total}} transacciones",
+    "NO_ORDERS_FOUND": "No se encontraron órdenes",
+    "NO_WALLET_CONNECTED": "Por favor, crea o importa una billetera para ver las órdenes",
+    "INFORMATION": "Información"
+  },
+
+  "CREATE_AD": "Crear anuncio",
+  "CONFIRM": "Confirmar",
+
+  "ORDER_CONFIRM": {
+    "YOU_SELL": "Vendes",
+    "YOU_BUY": "Compras",
+    "YOU_GIVE": "Das",
+    "YOU_RECEIVE": "Recibes",
+    "YOU_PAY": "Pagas",
+    "INFO": "Información",
+    "GAS": "Gas",
+    "COMMISSION": "Comisión",
+    "LOCK_TIME": "Tiempo de bloqueo de la orden",
+    "MINUTES_SHORT": "{{minutes}} min",
+    "LOADING": "Generando...",
+    "SUCCESS": "¡Generado!",
+    "ERROR": "Error, no se pudo generar"
+  },
+
+  "ORDER": {
+    "TITLE": "Orden",
+    "CANCEL": "Cancelar",
+    "USERNAME": "Nombre de usuario",
+    "TOTAL_TRADES": "Total de transacciones",
+    "COMMISSION": "Comisión",
+    "GAS": "Gas",
+    "CREATE": "Crear orden",
+    "WANT_TO": "Quiero",
+    "YOUR_BALANCE": "Tu saldo",
+    "SELL_ASSET": "Doy",
+    "RECEIVE_ASSET": "Recibo",
+    "SELL_AMOUNT": "Doy",
+    "RECEIVE_AMOUNT": "Recibo",
+    "BUY_ASSET": "Compro",
+    "GIVEN_ASSET": "Vendo",
+    "PURCHASE_AMOUNT": "Recibo",
+    "GIVEN_AMOUNT": "Doy",
+    "TYPE": "Tipo",
+    "DATE": "Fecha",
+    "TIME": "Hora",
+    "UNLOCK": "Bloquear",
+    "EXECUTE": {
+      "LOADING": "Procesando orden...",
+      "SUCCESS": "Transacción enviada con éxito",
+      "ERROR": "La transacción falló. Por favor, inténtalo de nuevo",
+      "NO_WALLET_ERROR": "Para trabajar con órdenes <0>crea</0> o <1>importa</1> una billetera"
+    },
+    "STATUS": {
+      "DONE": "Completado",
+      "CANCELLED": "Cancelado",
+      "EXPIRED": "Expirado",
+      "EXECUTING": "Ejecutando",
+      "CANCELING": "Cancelando"
+    },
+
+    "ASSET_NOT_FOUND": "Lo sentimos, no pudimos encontrar este activo. Por favor, selecciona otro o intenta más tarde"
+  },
+
+  "POPUP": {
+    "CANCEL_MESSAGE": "¿Estás seguro de que quieres cancelar la orden?",
+    "CONFIRM": "Confirmar"
+  },
+
+  "TYPE": {
+    "BUY": "Comprar",
+    "SELL": "Vender"
+  },
+
+  "ACTIVE": "Activas",
+  "HISTORY": "Historial"
+}

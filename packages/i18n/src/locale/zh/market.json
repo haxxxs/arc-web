@@ -1,0 +1,102 @@
+{
+  "MAIN": {
+    "TITLE": "P2P 市场",
+    "CREATE_ORDER": "创建订单",
+    "NEED_HELP": "如果您对 P2P 市场有任何疑问",
+    "NEED_HELP_ACTION": "需要帮助吗？",
+    "MY_ORDERS": "我的订单",
+    "NO_ORDERS_FOUND": "您的订单将显示在这里",
+    "BUY": "购买",
+    "SELL": "出售"
+  },
+
+  "ORDERS_LIST": {
+    "BUYING": "购买",
+    "BUYING_ASSET": "购买资产",
+    "GIVEN_ASSET": "提供资产",
+    "BUY": "购买",
+    "SELLER": "卖家",
+    "STATS": "统计",
+    "SELLING": "出售",
+    "SELLING_ASSET": "出售资产",
+    "RECEIVING_ASSET": "接收资产",
+    "BUYER": "买家",
+    "SELL": "出售",
+    "ALL": "全部",
+    "AMOUNT": "金额",
+    "STATS_VALUE": "{{total}} 笔交易",
+    "NO_ORDERS_FOUND": "未找到订单",
+    "NO_WALLET_CONNECTED": "请创建或导入钱包以查看订单",
+    "INFORMATION": "信息"
+  },
+
+  "CREATE_AD": "创建广告",
+  "CONFIRM": "确认",
+
+  "ORDER_CONFIRM": {
+    "YOU_SELL": "您出售",
+    "YOU_BUY": "您购买",
+    "YOU_GIVE": "您提供",
+    "YOU_RECEIVE": "您接收",
+    "YOU_PAY": "您支付",
+    "INFO": "信息",
+    "GAS": "Gas",
+    "COMMISSION": "手续费",
+    "LOCK_TIME": "订单锁定时间",
+    "MINUTES_SHORT": "{{minutes}} 分钟",
+    "LOADING": "生成中...",
+    "SUCCESS": "已生成！",
+    "ERROR": "错误，生成失败"
+  },
+
+  "ORDER": {
+    "TITLE": "订单",
+    "CANCEL": "取消",
+    "USERNAME": "用户名",
+    "TOTAL_TRADES": "总交易数",
+    "COMMISSION": "手续费",
+    "GAS": "Gas",
+    "CREATE": "创建订单",
+    "WANT_TO": "我想要",
+    "YOUR_BALANCE": "您的余额",
+    "SELL_ASSET": "我提供",
+    "RECEIVE_ASSET": "我接收",
+    "SELL_AMOUNT": "我提供",
+    "RECEIVE_AMOUNT": "我接收",
+    "BUY_ASSET": "我购买",
+    "GIVEN_ASSET": "我出售",
+    "PURCHASE_AMOUNT": "我接收",
+    "GIVEN_AMOUNT": "我提供",
+    "TYPE": "类型",
+    "DATE": "日期",
+    "TIME": "时间",
+    "UNLOCK": "解锁",
+    "EXECUTE": {
+      "LOADING": "处理订单中...",
+      "SUCCESS": "交易成功发送",
+      "ERROR": "交易失败。请再试一次",
+      "NO_WALLET_ERROR": "要处理订单，请<0>创建</0>或<1>导入</1>钱包"
+    },
+    "STATUS": {
+      "DONE": "已完成",
+      "CANCELLED": "已取消",
+      "EXPIRED": "已过期",
+      "EXECUTING": "执行中",
+      "CANCELING": "取消中"
+    },
+    "ASSET_NOT_FOUND": "抱歉，我们无法找到该资产。请选择其他资产或稍后再试"
+  },
+
+  "POPUP": {
+    "CANCEL_MESSAGE": "您确定要取消订单吗？",
+    "CONFIRM": "确认"
+  },
+
+  "TYPE": {
+    "BUY": "购买",
+    "SELL": "出售"
+  },
+
+  "ACTIVE": "活跃",
+  "HISTORY": "历史"
+}

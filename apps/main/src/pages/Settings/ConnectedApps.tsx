@@ -1,6 +1,6 @@
 import React from "react";
 
-import { usePopup } from "@telegram-apps/sdk-react";
+import { popup } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
@@ -15,7 +15,6 @@ export const ConnectedApps: React.FC = () => {
   const { t } = useTranslation("wallet");
   const [connectedApps, setConnectedApps] = useAtom(connectionsAtom);
   const activeWallet = useTonWallet();
-  const popup = usePopup();
 
   const handleDisconnectApp = (clientSessionId: string) => {
     popup

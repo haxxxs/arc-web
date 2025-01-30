@@ -79,7 +79,7 @@ export const AssetsPage: React.FC<AssetsPageProps> = ({
             ))}
           </List>
           {walletNFTs?.pages[0]?.nfts.length === 0 && (
-            <Box className="text-text-secondary flex items-center justify-center px-3 py-20">No NFTs found</Box>
+            <Box className="text-text-secondary flex items-center justify-center px-3 py-20">{t("ASSETS.NO_NFTS")}</Box>
           )}
           {LoaderComponent}
         </>

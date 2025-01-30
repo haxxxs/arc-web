@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams, useQRScanner, useUtils } from "@telegram-apps/sdk-react";
+import { useLaunchParams, qrScanner, readTextFromClipboard } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
@@ -21,7 +21,6 @@ import { serializeSendParams } from "@/utils/serialize";
 export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
   const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
-  const qrScanner = useQRScanner();
   const navigate = useNavigate();
   const [address, setAddress] = useState("");
 
@@ -85,7 +84,6 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [isFocused, setIsFocused] = useState(false);
-  const utils = useUtils();
 
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress(e.target.value);
@@ -100,7 +98,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
         onAddressChange(text);
       });
     } catch (err) {
-      const clipboardText = await utils.readTextFromClipboard();
+      const clipboardText = await readTextFromClipboard();
       if (clipboardText !== null) {
         setAddress(clipboardText);
         onAddressChange(clipboardText);

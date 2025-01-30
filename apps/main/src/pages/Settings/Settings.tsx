@@ -2,10 +2,10 @@ import React from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
+import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
-import { useTranslation } from "@arc/i18n";
+import { LANGUAGES_LIST, useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
 import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
@@ -25,14 +25,13 @@ export const Settings: React.FC = () => {
   const navigate = useNavigate();
   const { network } = useNetwork();
   const lp = useLaunchParams();
-  const utils = useUtils();
   const activeWallet = useTonWallet();
   const { i18n, t } = useTranslation("wallet");
 
   const allConnectedApps = useAtomValue(allConnectionsAtom);
 
   const handleSwitchLanguage = () => {
-    i18n.changeLanguage(i18n.language === "ru" ? "en" : "ru");
+    navigate(SettingsRoute.walletLanguage);
   };
 
   const handleComingFeatureClick = () => {
@@ -88,7 +87,11 @@ export const Settings: React.FC = () => {
         <ListItem
           leftIcon={<TranslateIcon className="stroke-accent h-6 w-6 fill-none" />}
           leftTopText={<div className="text-text text-base">{t("SETTINGS.WALLET_LANGUAGE")}</div>}
-          rightTopText={<div className="text-accent text-base">{i18n.language === "ru" ? "Русский" : "English"}</div>}
+          rightTopText={
+            <div className="text-accent text-base">
+              {LANGUAGES_LIST.find(({ lang }) => lang === i18n.language)?.name || "English"}
+            </div>
+          }
           onClick={handleSwitchLanguage}
         />
         <ListItem
@@ -118,7 +121,7 @@ export const Settings: React.FC = () => {
           className="py-3.5"
           leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
           leftTopText={<div className="text-text text-base">{t("SETTINGS.OPEN_PREVIOUS_WALLET_VERSION")}</div>}
-          onClick={() => utils.openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
+          onClick={() => openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
         />
       </List>
 

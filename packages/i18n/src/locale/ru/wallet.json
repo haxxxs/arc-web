@@ -52,7 +52,8 @@
     "NFT": "NFT",
     "ASSETS": "Активы",
     "NFT_NOT_FOUND": "NFT не найден",
-    "ATTRIBUTES_NOT_FOUND": "Атрибуты не найдены"
+    "ATTRIBUTES_NOT_FOUND": "Атрибуты не найдены",
+    "NO_NFTS": "У вас пока нет NFT"
   },
 
   "HISTORY": {
@@ -102,16 +103,18 @@
     "CONNECT_TO": "Подключиться к <name>{{appName}}</name>?",
     "APP_REQUESTING": "{{appName}} запрашивает доступ <name/> к вашему адресу кошелька:",
     "WARNING": "Обязательно проверьте адрес сервиса перед подключением кошелька",
-    "MANIFEST_ERROR": "Не удалось получить манифест приложения",
+    "MANIFEST_ERROR": "Не удалось получить информацию о приложении",
     "CONNECT": "Подключиться",
-    "APP_ASK_CONFIRM": "Попросить вас подтвердить следующую транзакцию:",
+    "APP_ASK_CONFIRM": "Запрашивает подтверждение следующей транзакции:",
     "MULTI_MESSAGE_WARNING": "Извините, <strong>Architec.ton Wallet</strong> в данный момент не поддерживает транзакции с несколькими сообщениями",
     "SUCCESSFULLY_CONNECTED": "Успешно подключено",
     "CONNECTION_CANCELLED": "Подключение отменено",
     "TESTNET_WARNING": "TonConnect в данный момент не поддерживается на тестовой сети",
     "WALLET_NOT_FOUND": "Запрашиваемый кошелек не найден",
     "WALLET_ADDRESS_NOT_VALID": "Запрашиваемый адрес кошелька недействителен",
-    "MANIFEST_NOT_VALID": "Манифест недействителен"
+    "MANIFEST_NOT_VALID": "Манифест недействителен",
+    "TRANSACTION_EXPIRED": "Транзакция просрочена",
+    "CANT_CONNECT": "Не удалось подключиться"
   },
 
   "DEPOSIT": {
@@ -167,27 +170,32 @@
   "WALLET_FROM_V1": "Кошелек из V1",
 
   "STARS": {
-    "TITLE": "Звёзды Telegram",
-    "DESCRIPTION": "Без KYC, быстро, безопасно",
-    "BUY": "Купить",
+    "TITLE": "Поддержать проект",
+    "DESCRIPTION": "Бонусы за поддержку",
+    "BUY": "Поддержать",
     "REFRESH_ERROR": "Не удалось обновить курс. Попробуйте снова.",
-    "MINIMUM_STARS_AMOUNT": "Минимальное количество звёзд - {stars}",
+    "MINIMUM_STARS_AMOUNT": "Минимальное количество бонусов - {{stars}}",
     "USER_ID_NOT_FOUND": "Пользователь не найден. Попробуйте снова.",
     "FAILED_GET_RATE": "Не удалось получить текущий курс. Попробуйте снова.",
     "FAILED_CREATE_ORDER": "Не удалось создать ордер. Попробуйте снова.",
-    "BUY_FOR_MYSELF": "Купить для себя",
-    "BUY_TG_STARS": "Купить звёзды Telegram",
-    "CHOOSE_QUANTITY": "Выберите количество звёзд",
+    "BUY_FOR_MYSELF": "Стать спонсором",
+    "BUY_TG_STARS": "Поддержать проект",
+    "CHOOSE_QUANTITY": "Выберите количество бонусов поддержки",
     "OR_SELECT_PACKAGE": "Или выберите пакет",
-    "STARS_AMOUNT": "{{amount}} звёзд",
+    "STARS_AMOUNT": "{{amount}} бонусов",
     "SHOW_LESS_OPTIONS": "Показать меньше опций",
     "SEE_MORE_OPTIONS": "Показать больше опций",
-    "CHOOSE_RECIPIENT": "Выберите получателя",
+    "CHOOSE_RECIPIENT": "Имя спонсора",
     "ENTER_TG_USERNAME": "Введите имя пользователя Telegram...",
     "TG_USERNAME": "Имя пользователя Telegram",
-    "ENTER_AMOUNT_FROM_TO": "Введите количество звёзд от 50 до 1 000 000",
-    "AMOUNT": "Количество звёзд",
+    "ENTER_AMOUNT_FROM_TO": "Количество бонусов от 50 до 1,000,000",
+    "AMOUNT": "Количество бонусов",
     "UPDATE_RATE_IN": "обн. {{timer}} с.",
-    "STAR_RATE": "1 звезда ≈ {{rate}} TON"
+    "STAR_RATE": "1 бонус ≈ {{rate}} TON",
+    "CONTACT_SUPPORT": "Обратиться в службу поддержки",
+    "BACK_TO_THE_WALLET": "Назад в кошелек",
+    "CONGRATULATIONS": "Поздравляем",
+    "THANKS_FOR_PURCHASE": "Спасибо за вашу поддержку! Мы отправим вам бонус от проекта",
+    "QUESTIONS": "Если у вас есть вопросы, пожалуйста обращайтесь в службу поддержки"
   }
 }
