@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@arc/i18n";
 import { cn } from "@arc/ui/cn";
 import { CloseIcon } from "@arc/ui/icons/close";
-import { GradientStarIcon } from "@arc/ui/icons/gradient-star";
+import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { LoaderIcon } from "@arc/ui/icons/loader";
 import { TonIcon } from "@arc/ui/icons/shape";
 
@@ -114,8 +114,7 @@ export const StarsAmountInput = ({
         {value && !isFocused ? (
           <>
             <div className="flex cursor-pointer items-center gap-2 px-4 py-3">
-              <GradientStarIcon className="stroke-background-secondary absolute z-10 h-6 w-6" />
-              <GradientStarIcon className="stroke-background-secondary h-6 w-6 translate-x-[4px]" />
+              <StarsIcon className="stroke-background-secondary fill-accent h-6 w-6" />
               <div className="flex flex-col">
                 <div className="text-text-secondary text-caption-2">{t("STARS.AMOUNT")}</div>
                 {formatTokenValue(Number(value))}
