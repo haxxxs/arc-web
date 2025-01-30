@@ -191,6 +191,11 @@
     "ENTER_AMOUNT_FROM_TO": "Enter amount from 50 to 1,000,000",
     "AMOUNT": "Amount",
     "UPDATE_RATE_IN": "upd {{timer}} s.",
-    "STAR_RATE": "1 Star ≈ {{rate}} TON"
+    "STAR_RATE": "1 Star ≈ {{rate}} TON",
+    "CONTACT_SUPPORT": "Contact Support",
+    "BACK_TO_THE_WALLET": "Back to the Wallet",
+    "CONGRATULATIONS": "Congratulations",
+    "THANKS_FOR_PURCHASE": "Thank you for your donation! We will send you a bonus from the project",
+    "QUESTIONS": "If you have any questions, please feel free to contact our support team"
   }
 }

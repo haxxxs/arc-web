@@ -41,6 +41,11 @@ export const useStartParamsParser = (lp: LaunchParams) => {
       return;
     }
 
+    if (startParamsString === StartParamsCodes.BUY_STARS_SUCCESS) {
+      navigate(AppRoute.congratulations);
+      return;
+    }
+
     if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
       import("eruda").then((lib) => lib.default.init());
       startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
