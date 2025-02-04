@@ -14,9 +14,10 @@ export const SendRoutes = () => {
   const showMenu = useSetAtom(showMenuAtom);
 
   const [searchParams] = useSearchParams();
-  const assetAddress = searchParams.get("assetAddress");
-  const toAddress = searchParams.get("toAddress");
-  const amount = searchParams.get("amount");
+  const assetAddress = searchParams.get("assetAddress") || undefined;
+  const toAddress = searchParams.get("toAddress") || undefined;
+  const amount = searchParams.get("amount") || undefined;
+  const isNFT = searchParams.get("isNFT") || undefined;
 
   useEffect(() => {
     showMenu(false);
@@ -27,16 +28,16 @@ export const SendRoutes = () => {
   }, [showMenu]);
 
   if (!assetAddress) {
-    return <ChooseAsset toAddress={toAddress} />;
+    return <ChooseAsset amount={amount} toAddress={toAddress} />;
   }
 
   if (!toAddress) {
-    return <EnterAddress assetAddress={assetAddress} />;
+    return <EnterAddress amount={amount} assetAddress={assetAddress} isNFT={isNFT === "true"} />;
   }
 
   if (!amount) {
     return <EnterAmount assetAddress={assetAddress} toAddress={toAddress} />;
   }
 
-  return <Confirm amount={amount} assetAddress={assetAddress} toAddress={toAddress} />;
+  return <Confirm amount={amount} assetAddress={assetAddress} isNFT={isNFT} toAddress={toAddress} />;
 };

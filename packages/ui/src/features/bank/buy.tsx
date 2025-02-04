@@ -20,6 +20,7 @@ interface BankBuyProps {
   onClearClick: () => void;
   onHalfClick: () => void;
   onMaxClick: () => void;
+  onDisclaimerClick: () => void;
 }
 
 export const Buy: React.FC<BankBuyProps> = memo(
@@ -37,6 +38,7 @@ export const Buy: React.FC<BankBuyProps> = memo(
     onClearClick,
     onHalfClick,
     onMaxClick,
+    onDisclaimerClick,
   }) => {
     const { t } = useTranslation("bank");
 
@@ -123,7 +125,15 @@ export const Buy: React.FC<BankBuyProps> = memo(
 
         <div className="flex flex-row items-center justify-between gap-2 py-3">
           <div className="text-text-secondary text-base">
-            <Trans components={{ span: <span className="text-accent" /> }} i18nKey="BUY_DISCLAIMER" ns="bank" />
+            <Trans
+              components={{
+                span: (
+                  <button className="text-accent border-0 bg-transparent" type="button" onClick={onDisclaimerClick} />
+                ),
+              }}
+              i18nKey="BUY_DISCLAIMER"
+              ns="bank"
+            />
           </div>
           <div>
             <InfoCircleIcon className="stroke-accent h-6 w-6" />

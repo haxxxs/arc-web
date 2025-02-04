@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { useLaunchParams, qrScanner, readTextFromClipboard } from "@telegram-apps/sdk-react";
+import { qrScanner, readTextFromClipboard, useLaunchParams } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
@@ -18,7 +18,15 @@ import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
 
-export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
+export const EnterAddress = ({
+  assetAddress,
+  amount,
+  isNFT,
+}: {
+  assetAddress: string;
+  amount?: string;
+  isNFT?: boolean;
+}) => {
   const { t } = useTranslation("wallet");
   const lp = useLaunchParams();
   const navigate = useNavigate();
@@ -35,6 +43,9 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
 
   const showScanner = platformSupportsQRScan(lp.platform);
 
+  const navigateToNextStep = (toAddress: string) =>
+    navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount, isNFT })}`);
+
   const handleQRScan = async () => {
     const scanResult = await qrScanner.open({ text: t("SEND.SCAN_ADDRESS") });
 
@@ -50,12 +61,12 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
       return;
     }
 
-    navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: parsedResult })}`);
+    navigateToNextStep(parsedResult);
   };
 
   const handleContinue = () => {
     if (isValidAddress()) {
-      navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: address })}`);
+      navigateToNextStep(address);
     }
   };
 
@@ -66,7 +77,7 @@ export const EnterAddress = ({ assetAddress }: { assetAddress: string }) => {
 
       <RecentAddresses
         onAddressClick={(addr) => {
-          navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress: addr })}`);
+          navigateToNextStep(addr);
         }}
       />
     </ShowMainButton>

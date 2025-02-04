@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { hapticFeedback, openLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
@@ -12,9 +12,12 @@ import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 import { useNFTDetails } from "@/api/architecton/useNFTDetails";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { PageLoader } from "@/components/Loader";
+import { AppRoute } from "@/constants/routes";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const NftDetail = () => {
   const { t } = useTranslation("wallet");
+  const navigate = useNavigate();
 
   const setShowMenu = useSetAtom(showMenuAtom);
 
@@ -34,8 +37,10 @@ export const NftDetail = () => {
 
   const onSendClick = useCallback(() => {
     hapticFeedback.impactOccurred("medium");
-    toast.error(t("ERRORS.COMING_SOON"));
-  }, [t]);
+    navigate(
+      `${AppRoute.send}${serializeSendParams({ assetAddress: address, toAddress: undefined, amount: "1", isNFT: true })}`,
+    );
+  }, [navigate, address]);
 
   const onBrowseClick = useCallback(() => {
     const nftAddress = nft?.meta?.details?.nftAddress;

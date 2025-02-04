@@ -50,7 +50,7 @@ export const NftDetailPage: React.FC<{
         </Box>
         <div className="flex flex-col gap-2 py-2">
           <button
-            className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white opacity-50"
+            className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white"
             type="button"
             onClick={onSendClick}
           >

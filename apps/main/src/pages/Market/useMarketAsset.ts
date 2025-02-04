@@ -27,7 +27,6 @@ export const useMarketAsset = ({ type, address }: { type: AssetType; address: st
   const activeWallet = useTonWallet();
   const { assets } = useWalletAssets(activeWallet?.address);
   const { data: marketSupportedAssets, isLoading: isAssetsLoading } = useMarketSupportedAssets();
-
   const { data: asset, isPending: isAssetPending } = useAssetDetails(type === AssetTypes.NFT ? "" : address);
   const { data: nft, isPending: isNftPending } = useNFTDetails(type === AssetTypes.NFT ? address : "");
 
@@ -83,5 +82,7 @@ export const useMarketAsset = ({ type, address }: { type: AssetType; address: st
     type,
   ]);
 
-  return { data: formattedAsset };
+  const isLoading = type === AssetTypes.JETTON ? isAssetPending : isNftPending;
+
+  return { data: formattedAsset, isLoading };
 };

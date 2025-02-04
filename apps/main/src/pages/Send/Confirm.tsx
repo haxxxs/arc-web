@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -11,12 +12,14 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { useTransferBuilder } from "@/api/node/useTransferBuilder";
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { addRecentAddress, recentAddressesAtom } from "@/atoms/recentAddresses";
 import { ShowMainButton } from "@/components/MainButton";
+import { AssetTypes } from "@/components/Market/useAssetsModal";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 import { isNativeAddress } from "@/utils/isNativeAddress";
+
+import { useMarketAsset } from "../Market/useMarketAsset";
 
 const comment = false;
 
@@ -24,10 +27,12 @@ export const Confirm = ({
   assetAddress,
   toAddress,
   amount,
+  isNFT,
 }: {
   assetAddress: string;
   toAddress: string;
   amount: string;
+  isNFT?: string;
 }) => {
   const { t } = useTranslation("wallet");
   const navigate = useNavigate();
@@ -36,12 +41,17 @@ export const Confirm = ({
   const activeWallet = useTonWallet();
   const { formatTokenValue } = useFormatter();
 
-  const { data: asset, isFetching: isFetchingAsset } = useAssetDetails(assetAddress);
+  // TODO: rename, relocate: now its not only for market, its for any asset in our format
+  const { data: asset, isLoading: isFetchingAsset } = useMarketAsset({
+    type: isNFT ? AssetTypes.NFT : AssetTypes.JETTON,
+    address: assetAddress,
+  });
 
   const { transfer, isFetching } = useTransferBuilder({
     toAddress,
     fromAsset: assetAddress,
     amount,
+    isNFT: isNFT === "true",
   });
 
   const send = useSendTransaction();
@@ -85,8 +95,8 @@ export const Confirm = ({
           address: toAddress,
           lastTxDate: Date.now(),
           lastTokenAmount: amount,
-          lastTokenSymbol: asset?.asset?.symbol || "TON",
-          lastTokenImage: asset?.asset?.image_url,
+          lastTokenSymbol: isNFT ? "NFT" : asset.title || "TON",
+          lastTokenImage: asset.image,
           lastNetwork: network,
         };
         setRecentAddresses((previousAddresses) => addRecentAddress(previousAddresses, newRecentAddress));
@@ -110,14 +120,22 @@ export const Confirm = ({
 
   const generationFailed = !activeWallet || (!transfer && !isFetching);
 
-  const averageFee = isNativeAddress(assetAddress) ? 0.0055 : 0.037;
+  const averageFee = useMemo(() => {
+    if (isNativeAddress(assetAddress)) {
+      return 0.0055;
+    } else if (isNFT) {
+      return 0.06;
+    } else {
+      return 0.037;
+    }
+  }, [assetAddress, isNFT]);
 
   const currency = isFetchingAsset ? (
     <div className="bg-separator h-4 w-12 animate-pulse rounded-2xl" />
   ) : (
     <div className="flex items-center gap-2">
-      <span>{asset?.asset?.symbol}</span>
-      <img alt={asset?.asset?.symbol} className="h-4 w-4 rounded-full" src={asset?.asset?.image_url} />
+      <span>{asset.description}</span>
+      <img alt={asset.title} className="h-4 w-4 rounded-full" src={asset.image} />
     </div>
   );
 
@@ -136,8 +154,8 @@ export const Confirm = ({
 
         <List>
           <ListItem leftTopText={t("CHECKOUT.RECIPIENT")} rightTopText={trimAddress(toAddress)} withSeparator />
-          <ListItem leftTopText={t("CHECKOUT.CURRENCY")} rightTopText={currency} withSeparator />
-          {!Number.isNaN(Number(amount)) && (
+          <ListItem leftTopText={isNFT ? "NFT" : t("CHECKOUT.CURRENCY")} rightTopText={currency} withSeparator />
+          {!isNFT && !Number.isNaN(Number(amount)) && (
             <ListItem
               leftTopText={t("CHECKOUT.AMOUNT")}
               rightTopText={formatTokenValue(Number(amount))}
