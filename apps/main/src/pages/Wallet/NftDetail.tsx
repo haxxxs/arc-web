@@ -7,6 +7,7 @@ import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 
 import { useNFTDetails } from "@/api/architecton/useNFTDetails";
@@ -20,7 +21,7 @@ export const NftDetail = () => {
   const navigate = useNavigate();
 
   const setShowMenu = useSetAtom(showMenuAtom);
-
+  const wallet = useTonWallet();
   const { address = "" } = useParams<{ address: string }>();
   const { data: nft, isPending } = useNFTDetails(address);
 
@@ -93,9 +94,10 @@ export const NftDetail = () => {
       return {
         ownerAddress: Address.parse(nft.meta.details.ownerAddress).toString(),
         nftAddress: Address.parse(nft.meta.details.nftAddress).toString(),
+        isOwner: wallet ? Address.parse(nft.meta.details.ownerAddress).equals(Address.parse(wallet.address)) : false,
       };
     return undefined;
-  }, [nft]);
+  }, [nft, wallet]);
 
   if (isPending) {
     return <PageLoader />;
