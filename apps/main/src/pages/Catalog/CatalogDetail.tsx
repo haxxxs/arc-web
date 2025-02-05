@@ -143,20 +143,25 @@ export const CatalogDetail: React.FC = () => {
   }, []);
 
   const handleAddComment = useCallback(
-    (title: string, text: string, tgName: string) => {
-      if (!tgName) {
-        toast.error("Could not get Telegram username");
-        return;
+    async (title: string, text: string, tgName: string) => {
+      try {
+        addComment({
+          title,
+          text,
+          tgName,
+        });
+        
+        setIsNewCommentOpen(false);
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      } catch (error: any) {
+        if (error.response?.status === 400) {
+          toast.error("You have already left a comment for this app");
+          return;
+        }
+        toast.error("Failed to add comment. Please try again.");
       }
-
-      addComment({
-        title,
-        text,
-        tgName
-      });
-      setIsNewCommentOpen(false);
     },
-    [addComment]
+    [addComment],
   );
 
   const newCommentRef = useRef<NewCommentPageHandle>(null);
