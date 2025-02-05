@@ -9,6 +9,7 @@ import { cn } from "@/utils/cn";
 import { getImageUrl } from "@/utils/get-image-url";
 
 import AppIcon from "./components/app-icon";
+import { DetailSkeleton } from "./components/detail-skeleton";
 
 export interface NewCommentPageProps {
   appTitle?: string;
@@ -16,6 +17,8 @@ export interface NewCommentPageProps {
   appIcon?: string | null;
   appPartner?: boolean;
   isOpen: boolean;
+  isLoading: boolean;
+  isError: boolean;
 }
 
 export interface NewCommentPageHandle {
@@ -30,12 +33,18 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
   appSubtitle,
   appIcon,
   isOpen,
+  isLoading,
+  isError,
 }, ref) => {
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
   const [isCommentFocused, setIsCommentFocused] = useState(false);
   const [textareaHeight, setTextareaHeight] = useState<string | undefined>(undefined);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  if (isError) return "Error";
+  // TODO: обновить скелетон под комменты
+  if (isLoading || !appTitle) return <DetailSkeleton />;
 
   useImperativeHandle(ref, () => ({
     getCommentData: () => ({ title, comment })
@@ -53,7 +62,7 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
     const parts = [];
     const matches = Array.from(comment.matchAll(URL_REGEX));
 
-    matches.forEach((match, i) => {
+    matches.forEach((match) => {
       const url = match[0];
       const startIndex = match.index!;
 
@@ -64,7 +73,7 @@ const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentP
       const fullUrl = url.startsWith("http") ? url : `https://${url}`;
       parts.push(
         <a
-          key={i}
+          key={match.index}
           className="text-accent hover:underline"
           href={fullUrl}
           rel="noopener noreferrer"

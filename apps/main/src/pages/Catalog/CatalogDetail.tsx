@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState, useRef } from "react";
+/* eslint-disable react/jsx-sort-props */
+import { useCallback, useEffect,  useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -11,23 +12,20 @@ import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
-import { type NewCommentPageHandle, NewCommentPageRef } from "@arc/ui/features/catalog/new-comment-page";
 
-import { useAddComment } from "@/api/catalog/useAddComment";
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
-import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
+import { CatalogRoute } from "@/constants/routes";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
-  const { mutate: addComment } = useAddComment(id);
-  const lp = useLaunchParams();
+  const navigate = useNavigate();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const showMenu = useSetAtom(showMenuAtom);
@@ -35,7 +33,6 @@ export const CatalogDetail: React.FC = () => {
   const { data, isLoading, isError } = useApp(id);
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
-  const [isNewCommentOpen, setIsNewCommentOpen] = useState(false);
 
   const activeWallet = useTonWallet();
 
@@ -43,7 +40,7 @@ export const CatalogDetail: React.FC = () => {
   const send = useSendTransaction();
 
   useEffect(() => {
-    if (isVoteModalOpen || isNewCommentOpen) {
+    if (isVoteModalOpen) {
       showMenu(false);
     } else {
       showMenu(true);
@@ -52,7 +49,7 @@ export const CatalogDetail: React.FC = () => {
     return () => {
       showMenu(true);
     };
-  }, [showMenu, isVoteModalOpen, isNewCommentOpen]);
+  }, [showMenu, isVoteModalOpen]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -137,38 +134,15 @@ export const CatalogDetail: React.FC = () => {
     setIsNewCommentOpen(true);
   }, []);
 
-  const handleAddComment = useCallback(
-    async (title: string, text: string, tgName: string) => {
-      try {
-        addComment({
-          title,
-          text,
-          tgName,
-        });
-        
-        setIsNewCommentOpen(false);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } catch (error: any) {
-        if (error.response?.status === 400) {
-          toast.error("You have already left a comment for this app");
-          return;
-        }
-        toast.error("Failed to add comment. Please try again.");
-      }
-    },
-    [addComment],
-  );
+  const handleSeeAllCommentsClick = useCallback(() => {
+    navigate(`/catalog/${id}/comments`);
+  }, [id, navigate]);
 
-  const newCommentRef = useRef<NewCommentPageHandle>(null);
-
-  const handleConfirmComment = useCallback(() => {
-    const commentData = newCommentRef.current?.getCommentData();
-    if (!commentData?.title.trim() || !commentData?.comment.trim()) {
-      toast.error("Please enter both a header and a comment.");
-      return;
-    }
-    handleAddComment(commentData.title, commentData.comment, lp.initData?.user?.username || "");
-  }, [handleAddComment, lp.initData]);
+  const handleNewCommentClick = useCallback(() => {
+    if (!id) return;
+    const newCommentPath = CatalogRoute.newComment.replace(':id', id);
+    navigate(newCommentPath);
+  }, [id, navigate]);
 
   return (
     <>
@@ -183,32 +157,21 @@ export const CatalogDetail: React.FC = () => {
         onNewCommentClick={handleNewComment}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
+        onTakeParticipationClick={onTakeParticipationClick}
+        onSeeAllCommentsClick={handleSeeAllCommentsClick}
+        onNewCommentClick={handleNewCommentClick}
       />
 
       {data && (
-        <>
-          <VoteModal
-            appId={data.id}
-            appTitle={data.title}
-            isOpen={isVoteModalOpen}
-            onClose={() => {
-              setIsVoteModalOpen(false);
-            }}
-            onConfirm={onVoteConfirm}
-          />
-          {isNewCommentOpen && (
-            <ShowMainButton title="Submit" onClick={handleConfirmComment}>
-              <NewCommentPageRef
-                ref={newCommentRef}
-                appIcon={data.icon}
-                appPartner={data.isPartner}
-                appSubtitle={data.subtitle}
-                appTitle={data.title}
-                isOpen={isNewCommentOpen}
-              />
-            </ShowMainButton>
-          )}
-        </>
+        <VoteModal
+          appId={data.id}
+          appTitle={data.title}
+          isOpen={isVoteModalOpen}
+          onClose={() => {
+            setIsVoteModalOpen(false);
+          }}
+          onConfirm={onVoteConfirm}
+        />
       )}
       {PincodeModalComponent}
     </>
