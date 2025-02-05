@@ -61,6 +61,7 @@ interface DetailPageProps {
   onVoteClick: () => void;
   onTakeParticipationClick: () => void;
   onNewCommentClick: () => void;
+  onSeeAllCommentsClick: () => void;
 }
 
 const resourceTypesMap = {
@@ -78,6 +79,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onVoteClick,
   onTakeParticipationClick,
   onNewCommentClick,
+  onSeeAllCommentsClick,
 }) => {
   const [isTextHidden, setTextHidden] = useState(false);
 
@@ -208,10 +210,14 @@ export const DetailPage: React.FC<DetailPageProps> = ({
       <div className="mt-6">
         <div className="flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">Comments</h2>
-          <a className="text-accent font-medium" href="#">
+          <button 
+            className="bg-transparent text-accent font-medium"
+            type="button"
+            onClick={onSeeAllCommentsClick}
+          >
             See All
-          </a>
-        </div>
+          </button>
+        </div>  
         <div className="mt-4">
           {[
             {
@@ -220,8 +226,8 @@ export const DetailPage: React.FC<DetailPageProps> = ({
               text: "Здесь сам отзыв, сколько там говорили, вроде как 140 символов максимальное ограничение, и звёзды ещё",
               timestamp: "4 year ago"
             },
-          ].map((comment, index) => (
-            <div key={index} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
+          ].map((comment) => (
+            <div key={comment.title} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
                   <span className="text-white text-sm">{comment.username.charAt(0)}</span>
