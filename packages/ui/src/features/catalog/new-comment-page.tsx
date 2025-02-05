@@ -236,9 +236,9 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
           {t("COMMENTS.PLATFORM_RESERVES_THE_RIGHT_TO_DELETE_COMMENTS_THAT_VIOLATE")}{" "}
           <a className="text-accent" href="https://telegram.org/tos" rel="noopener noreferrer" target="_blank">
             {t("COMMENTS.TELEGRAM_TERMS_OF_SERVICE")}
-          </a >
-        </div >
-      </div >
-    </div >
+          </a>
+        </div>
+      </div>
+    </div>
   );
 };

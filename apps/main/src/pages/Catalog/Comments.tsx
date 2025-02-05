@@ -19,7 +19,7 @@ export const Comments: React.FC = () => {
   const navigate = useNavigate();
   const commentState = useAtomValue(catalogCommentStateAtom);
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useAllComments({ 
+  const { data, isLoading } = useAllComments({
     appId: id,
     page,
     size: 20
@@ -28,7 +28,7 @@ export const Comments: React.FC = () => {
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
-  
+
   const handleNewComment = useCallback(() => {
     if (!id) return;
     if (commentState.commentAlreadyLeaved) {
@@ -64,6 +64,6 @@ export const Comments: React.FC = () => {
         hasMore={data ? data.page < data.pages : false}
         formatRelativeTime={formatRelativeTime}
       />
-    </> 
+    </>
   );
 };

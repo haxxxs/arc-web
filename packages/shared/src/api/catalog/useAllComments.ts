@@ -28,15 +28,22 @@ interface UseAllCommentsOptions {
   size?: number;
 }
 
-export const useAllComments = ({ appId, page, size }: UseAllCommentsOptions = {}) => {
+export const useAllComments = ({
+  appId,
+  page,
+  size,
+}: UseAllCommentsOptions = {}) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<CommentsResponse>({
     queryKey: ["catalog/comments", appId, page, size],
     queryFn: async () => {
-      const response = await catalogAxiosInstance.get<CommentsResponse>(`/app/${appId}/comment/all`, {
-        params: { page, size },
-      });
+      const response = await catalogAxiosInstance.get<CommentsResponse>(
+        `/app/${appId}/comment/all`,
+        {
+          params: { page, size },
+        }
+      );
       return response.data;
     },
     staleTime: 120000,
