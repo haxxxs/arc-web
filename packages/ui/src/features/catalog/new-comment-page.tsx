@@ -1,6 +1,6 @@
-import type { FC } from "react";
-
-import { useState, useMemo, useRef } from "react";
+/* eslint-disable jsx-a11y/no-static-element-interactions */
+/* eslint-disable jsx-a11y/click-events-have-key-events */
+import { type ForwardRefRenderFunction, useState, useMemo, useRef, useImperativeHandle, forwardRef } from "react";
 
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
 import { Warning2Icon } from "@/assets/icons/warning-2";
@@ -10,32 +10,36 @@ import { getImageUrl } from "@/utils/get-image-url";
 
 import AppIcon from "./components/app-icon";
 
-interface NewCommentPageProps {
+export interface NewCommentPageProps {
   appTitle?: string;
   appSubtitle?: string;
   appIcon?: string | null;
   appPartner?: boolean;
   isOpen: boolean;
-  onClose: () => void;
-  onConfirm: (title: string, comment: string) => void;
+}
+
+export interface NewCommentPageHandle {
+  getCommentData: () => { title: string; comment: string };
 }
 
 const URL_REGEX = /(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+(?:\/[^\s]*)?/g;
 
-export const NewCommentPage: FC<NewCommentPageProps> = ({
+const NewCommentPage: ForwardRefRenderFunction<NewCommentPageHandle, NewCommentPageProps> = ({
   appTitle,
   appPartner,
   appSubtitle,
   appIcon,
   isOpen,
-  onClose,
-  onConfirm,
-}) => {
+}, ref) => {
   const [title, setTitle] = useState("");
   const [comment, setComment] = useState("");
   const [isCommentFocused, setIsCommentFocused] = useState(false);
   const [textareaHeight, setTextareaHeight] = useState<string | undefined>(undefined);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useImperativeHandle(ref, () => ({
+    getCommentData: () => ({ title, comment })
+  }));
 
   const hasExternalLink = useMemo(() => {
     const matches = comment.match(URL_REGEX);
@@ -186,7 +190,7 @@ export const NewCommentPage: FC<NewCommentPageProps> = ({
                   setTimeout(() => {
                     if (textareaRef.current) {
                       textareaRef.current.focus();
-                      const length = comment.length;
+                      const {length} = comment;
                       (textareaRef.current as HTMLTextAreaElement).setSelectionRange(length, length);
                     }
                   }, 0);
@@ -219,10 +223,12 @@ export const NewCommentPage: FC<NewCommentPageProps> = ({
         <div className="text-text-secondary mt-auto text-sm">
           The platform reserves the right to delete comments that violate{" "}
           <a className="text-accent" href="https://telegram.org/tos" rel="noopener noreferrer" target="_blank">
-            Telegram's Terms of Service
+            Telegram&apos;s Terms of Service
           </a>
         </div>
       </div>
     </div>
   );
 };
+
+export const NewCommentPageRef = forwardRef(NewCommentPage);

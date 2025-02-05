@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -11,8 +11,12 @@ import { useSendTransaction, useTonWallet } from "@arc/sdk";
 import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
-import { NewCommentPage } from "@arc/ui/features/catalog/new-comment-page";
+import { type NewCommentPageHandle, NewCommentPageRef } from "@arc/ui/features/catalog/new-comment-page";
 
+import { useAddComment } from "@/api/catalog/useAddComment";
+import { useApp } from "@/api/catalog/useApp";
+import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
+import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
@@ -22,7 +26,8 @@ import { VoteModal } from "@/components/VoteModal/VoteModal";
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
-  const navigate = useNavigate();
+  const { mutate: addComment } = useAddComment(id);
+  const lp = useLaunchParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const showMenu = useSetAtom(showMenuAtom);
@@ -132,10 +137,33 @@ export const CatalogDetail: React.FC = () => {
     setIsNewCommentOpen(true);
   }, []);
 
-  const handleNewCommentSubmit = useCallback((title: string, comment: string) => {
-    console.log("Submitting comment:", { title, comment });
-    setIsNewCommentOpen(false);
-  }, []);
+  const handleAddComment = useCallback(
+    (title: string, text: string, tgName: string) => {
+      if (!tgName) {
+        toast.error("Could not get Telegram username");
+        return;
+      }
+
+      addComment({
+        title,
+        text,
+        tgName
+      });
+      setIsNewCommentOpen(false);
+    },
+    [addComment]
+  );
+
+  const newCommentRef = useRef<NewCommentPageHandle>(null);
+
+  const handleConfirmComment = useCallback(() => {
+    const commentData = newCommentRef.current?.getCommentData();
+    if (!commentData?.title.trim() || !commentData?.comment.trim()) {
+      toast.error("Please enter both a header and a comment.");
+      return;
+    }
+    handleAddComment(commentData.title, commentData.comment, lp.initData?.user?.username || "");
+  }, [handleAddComment, lp.initData]);
 
   return (
     <>
@@ -164,21 +192,19 @@ export const CatalogDetail: React.FC = () => {
             onConfirm={onVoteConfirm}
           />
           {isNewCommentOpen && (
-            <ShowMainButton title="Submit" onClick={() => handleNewCommentSubmit("Sample Title", "Sample Comment")}>
-              <NewCommentPage
+            <ShowMainButton title="Submit" onClick={handleConfirmComment}>
+              <NewCommentPageRef
+                ref={newCommentRef}
                 appIcon={data.icon}
                 appPartner={data.isPartner}
                 appSubtitle={data.subtitle}
                 appTitle={data.title}
                 isOpen={isNewCommentOpen}
-                onClose={() => setIsNewCommentOpen(false)}
-                onConfirm={handleNewCommentSubmit}
               />
             </ShowMainButton>
           )}
         </>
       )}
-
       {PincodeModalComponent}
     </>
   );
