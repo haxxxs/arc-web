@@ -27,7 +27,8 @@
     "STATS_VALUE": "{{total}} сделок",
     "NO_ORDERS_FOUND": "Ордера не найдены",
     "NO_WALLET_CONNECTED": "Пожалуйста, создайте или импортируйте кошелёк для просмотра ордеров",
-    "INFORMATION": "Информация"
+    "INFORMATION": "Информация",
+    "COLLECTION": "Коллекция"
   },
 
   "CREATE_AD": "Создать объявление",

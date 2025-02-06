@@ -27,7 +27,8 @@
     "STATS_VALUE": "{{total}} trades",
     "NO_ORDERS_FOUND": "No orders found",
     "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders",
-    "INFORMATION": "Information"
+    "INFORMATION": "Information",
+    "COLLECTION": "Collection"
   },
 
   "CREATE_AD": "Create Ad",

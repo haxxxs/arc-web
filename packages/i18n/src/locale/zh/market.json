@@ -27,7 +27,8 @@
     "STATS_VALUE": "{{total}} 笔交易",
     "NO_ORDERS_FOUND": "未找到订单",
     "NO_WALLET_CONNECTED": "请创建或导入钱包以查看订单",
-    "INFORMATION": "信息"
+    "INFORMATION": "信息",
+    "COLLECTION": "收藏"
   },
 
   "CREATE_AD": "创建广告",
