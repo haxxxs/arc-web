@@ -16,16 +16,18 @@ export const useInfinityOrders = ({
   fromAsset = null,
   toAsset = null,
   fromAmount = "",
+  search = "",
 }: {
   orderType?: string;
   fromAsset?: string | null;
   toAsset?: string | null;
   fromAmount?: string;
+  search?: string;
 }) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount],
+    queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount, search],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
@@ -37,6 +39,7 @@ export const useInfinityOrders = ({
           from_asset: isNativeAddress(fromAsset) ? "ton" : fromAsset,
           to_asset: isNativeAddress(toAsset) ? "ton" : toAsset,
           from_amount: Number(fromAmount) ? fromAmount : undefined,
+          search_text: search || undefined,
           page: pageParam,
           size: ORDERS_LIST_PAGE_SIZE,
         },
