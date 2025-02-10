@@ -34,10 +34,13 @@ interface Resource {
 }
 
 interface Comment {
-  username: string;
+  tgName: string;
   title: string;
   text: string;
-  timestamp: string;
+  appId: string;
+  isVisible: boolean;
+  createdAt: string;
+  modifiedAt: string;
 }
 
 interface App {
@@ -53,10 +56,10 @@ interface App {
   gallery: string[];
   resources: Resource[];
   url: string;
-  comments?: Comment[];
 }
 
 interface DetailPageProps {
+  comment: Comment[] | undefined;
   data: App | undefined;
   isError: boolean;
   isLoading: boolean;
@@ -67,6 +70,7 @@ interface DetailPageProps {
   onTakeParticipationClick: () => void;
   onNewCommentClick: () => void;
   onSeeAllCommentsClick: () => void;
+  formatRelativeTime?: (date: Date | undefined, lang?: string) => string;
 }
 
 const resourceTypesMap = {
@@ -76,6 +80,7 @@ const resourceTypesMap = {
 };
 
 export const DetailPage: React.FC<DetailPageProps> = ({
+  comment,
   data,
   isError,
   isLoading,
@@ -86,9 +91,14 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onTakeParticipationClick,
   onNewCommentClick,
   onSeeAllCommentsClick,
+  formatRelativeTime,
 }) => {
   const { t } = useTranslation("catalog");
   const [isTextHidden, setTextHidden] = useState(false);
+  const formatCommentTime = (dateString: string) => {
+    if (!formatRelativeTime) return dateString;
+    return formatRelativeTime(new Date(dateString));
+  };
 
   useEffect(() => {
     if (data?.description) {
@@ -218,51 +228,53 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           </div>
         </div>
       )}
-      {/* TODO:Как появится бек сделать проверку на наличие комментов  */}
       <div className="mt-6">
         <div className="flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">Comments</h2>
-          <button 
-            className="bg-transparent text-accent font-medium"
-            type="button"
-            onClick={onSeeAllCommentsClick}
-          >
-            See All
-          </button>
-        </div>  
+          {comment && comment.length > 0 && (
+            <button
+              className="bg-transparent text-accent font-medium"
+              type="button"
+              onClick={onSeeAllCommentsClick}
+            >
+              See All
+            </button>
+          )}
+        </div>
         <div className="mt-4">
-          {[
-            {
-              username: "Username23222",
-              title: "Здесь заголовок отзыва, не знаю, 64 символа максимум например",
-              text: "Здесь сам отзыв, сколько там говорили, вроде как 140 символов максимальное ограничение, и звёзды ещё",
-              timestamp: "4 year ago"
-            },
-          ].map((comment) => (
-            <div key={comment.title} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
-                  <span className="text-white text-sm">{comment.username.charAt(0)}</span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-headline font-medium">{comment.username}</span>
-                    <span className="text-text-secondary">{comment.timestamp}</span>
+          {!comment ? (
+            <div className="bg-background-secondary rounded-2xl p-4 mb-4">
+              No comments yet 
+            </div>
+          ) : (
+            comment?.map((item) => (
+              <div key={item.title} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
+                <div className="flex items-center gap-2 mb-2">
+                  <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+                    <span className="text-white text-sm">{item.tgName.charAt(0)}</span>
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-headline font-medium">{item.tgName}</span>
+                      <span className="text-text-secondary">{formatCommentTime(item.createdAt)}</span>
+                    </div>
                   </div>
                 </div>
+                <h3 className="text-text font-medium mb-2">{item.title}</h3>
+                <p className="text-text">{item.text}</p>
               </div>
-              <h3 className="text-text font-medium mb-2">{comment.title}</h3>
-              <p className="text-text">{comment.text}</p>
-            </div>
-          ))}
-          <button
-            className="text-headline bg-background-secondary text-accent flex w-full items-center justify-center gap-2 rounded-2xl py-3 font-medium mt-4"
-            type="button"
-            onClick={onNewCommentClick}
-          >
-            <Edit2Icon className="stroke-accent" />
-            New Comment
-          </button>
+            ))
+          )}
+          <div className="flex flex-col gap-4 mt-4">
+            <button
+              className="text-headline bg-background-secondary text-accent flex w-full items-center justify-center gap-2 rounded-2xl py-3 font-medium"
+              type="button"
+              onClick={onNewCommentClick}
+            >
+              <Edit2Icon className="stroke-accent" />
+              New Comment
+            </button>
+          </div>
         </div>
       </div>
 
