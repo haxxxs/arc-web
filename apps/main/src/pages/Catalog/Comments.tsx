@@ -28,7 +28,7 @@ export const Comments: React.FC = () => {
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
-
+  
   const handleNewComment = useCallback(() => {
     if (!id) return;
     if (commentState.commentAlreadyLeaved) {
