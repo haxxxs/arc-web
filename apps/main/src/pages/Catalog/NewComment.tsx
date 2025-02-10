@@ -2,10 +2,11 @@ import type { NewCommentPageHandle } from "@arc/ui/features/catalog/new-comment-
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useTonWallet } from "@arc/sdk";
 import { NewCommentPageRef } from "@arc/ui/features/catalog/new-comment-page";
@@ -19,10 +20,12 @@ export const NewComment: React.FC = () => {
   const { id } = useParams();
   const { mutate: addComment } = useAddComment(id);
   const lp = useLaunchParams();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
 
   const showMenu = useSetAtom(showMenuAtom);
 
-  const { data, isLoading, isError } = useApp(id);
+  const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
 
   const [isNewCommentOpen, setIsNewCommentOpen] = useState(false);
 
@@ -31,20 +34,31 @@ export const NewComment: React.FC = () => {
   const newCommentRef = useRef<NewCommentPageHandle>(null);
 
   const handleAddComment = useCallback(
-    (title: string, text: string, tgName: string) => {
+    (title: string, text: string, tgName: string, tgId: number) => {
       if (!tgName) {
         toast.error("Could not get Telegram username");
         return;
       }
 
-      addComment({
-        title,
-        text,
-        tgName,
-      });
-      setIsNewCommentOpen(false);
+      addComment(
+        {
+          title,
+          text,
+          tgName,
+          tgId,
+        },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({
+              queryKey: ["catalog/app", id, lp.initData?.user?.id],
+            });
+            setIsNewCommentOpen(false);
+            navigate(`/catalog/${id}`, { replace: true });
+          },
+        }
+      );
     },
-    [addComment],
+    [addComment, id, navigate, queryClient, lp.initData?.user?.id]
   );
 
   const handleConfirmComment = useCallback(() => {
@@ -57,8 +71,13 @@ export const NewComment: React.FC = () => {
       toast.error("Please, create your wallet first");
       return;
     }
-    handleAddComment(commentData.title, commentData.comment, lp.initData?.user?.username || "");
-  }, [handleAddComment, lp.initData]);
+    handleAddComment(
+      commentData.title,
+      commentData.comment,
+      lp.initData?.user?.username || "",
+      lp.initData?.user?.id || 0
+    );
+  }, [handleAddComment, activeWallet, lp.initData?.user]);
 
   useEffect(() => {
     setIsNewCommentOpen(true);
