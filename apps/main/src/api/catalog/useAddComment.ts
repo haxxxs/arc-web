@@ -8,6 +8,7 @@ interface AddCommentRequest {
   title: string;
   text: string;
   tgName: string;
+  tgId: number;
 }
 
 interface CommentResponse extends AddCommentRequest {

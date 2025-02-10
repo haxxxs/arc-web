@@ -11,6 +11,7 @@ interface Comment {
   createdAt: string;
   modifiedAt: string;
   isVisible: boolean;
+  tgName: string;
 }
 
 interface CommentsResponse {

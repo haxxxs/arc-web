@@ -11,30 +11,22 @@ interface CommentsPageProps {
   onNewCommentClick: () => void;
   onLoadMore?: () => void;
   hasMore?: boolean;
+  formatRelativeTime?: (date: Date | undefined, lang?: string) => string;
 }
 
-const mockComments: Comment[] = [
-  {
-    title: "Отличное приложение!",
-    text: "Очень удобный интерфейс, все работает быстро и без проблем. Рекомендую всем попробовать!",
-    tgName: "User123456",
-    createdAt: "4 year ago",
-  },
-  {
-    title: "Нужно больше функций",
-    text: "В целом приложение хорошее, но хотелось бы видеть больше возможностей. Например, добавить темную тему и настройки уведомлений.",
-    tgName: "TechUser789",
-    createdAt: "2 year ago",
-  },
-];
-
 export const CommentsPage: React.FC<CommentsPageProps> = ({
-  comments = mockComments,
+  comments,
   isLoading,
   onNewCommentClick,
   onLoadMore,
   hasMore,
+  formatRelativeTime,
 }) => {
+  const formatCommentTime = (dateString: string) => {
+    if (!formatRelativeTime) return dateString;
+    return formatRelativeTime(new Date(dateString));
+  };
+
   if (isLoading) {
     // TODO:вынести в скелетон 
     return (
@@ -65,7 +57,7 @@ export const CommentsPage: React.FC<CommentsPageProps> = ({
           </button>
         </div>
 
-        {comments.map((comment) => (
+        {comments?.map((comment) => (
           <div key={comment.title} className="bg-background-secondary mb-4 rounded-2xl p-4">
             <div className="mb-2 flex items-center gap-2">
               <div className="bg-accent flex h-8 w-8 items-center justify-center rounded-full">
@@ -74,7 +66,7 @@ export const CommentsPage: React.FC<CommentsPageProps> = ({
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <span className="text-headline font-medium">{comment.tgName}</span>
-                  <span className="text-text-secondary">{comment.createdAt}</span>
+                  <span className="text-text-secondary">{formatCommentTime(comment.createdAt)}</span>
                 </div>
               </div>
             </div>

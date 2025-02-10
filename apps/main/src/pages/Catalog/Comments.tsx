@@ -7,13 +7,17 @@ import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { CatalogRoute } from "@/constants/routes";
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { showMenuAtom } from "@/atoms/ui";
-import { useSetAtom } from "jotai";
+import { useAtomValue, useSetAtom } from "jotai";
+import { catalogCommentStateAtom } from "@/atoms/catalog";
+import toast from "react-hot-toast";
+import { formatRelativeTime } from "@/utils/format";
 
 export const Comments: React.FC = () => {
   const { id } = useParams();
   const lp = useLaunchParams();
   const showMenu = useSetAtom(showMenuAtom);
   const navigate = useNavigate();
+  const commentState = useAtomValue(catalogCommentStateAtom);
   const [page, setPage] = useState(1);
   const { data, isLoading } = useAllComments({ 
     appId: id,
@@ -26,12 +30,16 @@ export const Comments: React.FC = () => {
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
-
+  
   const handleNewComment = useCallback(() => {
     if (!id) return;
+    if (commentState.commentAlreadyLeaved) {
+      toast.error("You have already left a comment"); // TODO: i18n
+      return;
+    }
     const newCommentPath = CatalogRoute.newComment.replace(':id', id);
     navigate(newCommentPath, { replace: true });
-  }, [id, navigate]);
+  }, [id, navigate, commentState.commentAlreadyLeaved]);
 
   useEffect(() => {
     setIsCommentOpen(true);
@@ -63,6 +71,7 @@ export const Comments: React.FC = () => {
         onNewCommentClick={handleNewComment}
         onLoadMore={handleLoadMore}
         hasMore={data ? data.page < data.pages : false}
+        formatRelativeTime={formatRelativeTime}
       />
     </>
   );

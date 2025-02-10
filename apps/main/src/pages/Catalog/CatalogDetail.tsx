@@ -1,9 +1,10 @@
 /* eslint-disable react/jsx-sort-props */
-import { useCallback, useEffect,  useState } from "react";
+
+import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { useUtils } from "@telegram-apps/sdk-react";
+import { useLaunchParams, useUtils } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -13,21 +14,33 @@ import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 import { useApp } from "@/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { useTakeParticipationMutation } from "@/api/tournaments/useTakeParticipationMutation";
+import { catalogCommentStateAtom } from "@/atoms/catalog";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 import { CatalogRoute } from "@/constants/routes";
+import { useAllComments } from "@/api/catalog/useAllComments";
+import { formatRelativeTime } from "@/utils/format";
 
 export const CatalogDetail: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const lp = useLaunchParams();
 
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const utils = useUtils();
   const showMenu = useSetAtom(showMenuAtom);
+  const setCommentState = useSetAtom(catalogCommentStateAtom);
 
-  const { data, isLoading, isError } = useApp(id);
+  const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
+  const { data: commentData, refetch: refetchComments } = useAllComments({ 
+    appId: id,
+    page: 1,
+    size: 20
+  });
+
+  const latestComment = commentData?.comments?.[0] ? [commentData.comments[0]] : undefined;
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -49,6 +62,15 @@ export const CatalogDetail: React.FC = () => {
       showMenu(true);
     };
   }, [showMenu, isVoteModalOpen]);
+
+  useEffect(() => {
+    if (data) {
+      setCommentState({
+        commentAlreadyLeaved: data?.commentAlreadyLeaved,
+      });
+      refetchComments();
+    }
+  }, [data, setCommentState, refetchComments]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -136,23 +158,26 @@ export const CatalogDetail: React.FC = () => {
     [activeWallet, send, promptPincode],
   );
 
-  
-
   const handleSeeAllCommentsClick = useCallback(() => {
     navigate(`/catalog/${id}/comments`);
   }, [id, navigate]);
 
   const handleNewCommentClick = useCallback(() => {
     if (!id) return;
-    const newCommentPath = CatalogRoute.newComment.replace(':id', id);
-    navigate(newCommentPath);
-  }, [id, navigate]);
+    if (data?.commentAlreadyLeaved) {
+      toast.error("You have already left a comment"); // TODO: i18n
+    } else {
+      const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+      navigate(newCommentPath);
+    }
+  }, [id, navigate, data]);
 
   return (
     <>
       <ScrollToTopOnMount />
 
       <DetailPage
+        comment={latestComment}
         data={data}
         isError={isError}
         isLoading={isLoading}
@@ -162,6 +187,7 @@ export const CatalogDetail: React.FC = () => {
         onTakeParticipationClick={onTakeParticipationClick}
         onSeeAllCommentsClick={handleSeeAllCommentsClick}
         onNewCommentClick={handleNewCommentClick}
+        formatRelativeTime={formatRelativeTime}
       />
 
       {data && (
