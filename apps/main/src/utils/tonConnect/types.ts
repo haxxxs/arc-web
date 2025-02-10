@@ -16,12 +16,14 @@ export enum TON_CONNECT_MSG_VARIANTS_ID {
 export interface TonConnectTransactionPayload {
   valid_until: number; // 1658253458;
   messages: TonConnectTransactionPayloadMessage[];
+  from?: string;
+  network?: string;
   messagesVariants?: Partial<Record<TON_CONNECT_MSG_VARIANTS_ID, TonConnectTransactionPayloadMessage[]>>;
 }
 
 export interface TonConnectTransactionPayloadMessage {
-  address: string; // address
-  amount: string | number;
+  address?: string; // address
+  amount?: string | number;
   payload?: string; // base64 cell
   stateInit?: string; // base64 cell
 }
