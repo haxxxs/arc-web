@@ -1,14 +1,10 @@
-import type { SwapQuoteParams } from "@/api/titan/useTitanQuoteAndMessage";
+import type { SwapQuoteParams } from "@/api/titan";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import toast from "react-hot-toast";
-
-import { useTranslation } from "@arc/i18n";
 
 import { useTitanQuote } from "@/api/titan/useTitanQuote";
 
-export const useSwapQoute = () => {
-  const { t } = useTranslation("swap");
+export const useSwapQuote = () => {
   const ref = useRef<NodeJS.Timeout | null>(null);
 
   const { data: quote, mutate: getQuote, isSuccess, isError: isQuoteQueryError } = useTitanQuote();
@@ -40,10 +36,6 @@ export const useSwapQoute = () => {
       setIsError(isQuoteQueryError);
     }
   }, [isSuccess, isQuoteQueryError]);
-
-  useEffect(() => {
-    if (isError) toast.error(t("ERRORS.QUOTE"), { id: "quote-error" });
-  }, [isError, t]);
 
   return {
     quote,

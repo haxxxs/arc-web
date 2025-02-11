@@ -7,7 +7,7 @@ import { authTokenAtom } from "@/atoms/user";
 export interface CoinMetaDTO {
   name: string;
   description?: string;
-  address?: string;
+  address: string;
   url?: string;
   image?: string;
   imageData?: string;
@@ -20,7 +20,7 @@ export interface CoinDTO {
   amount: number;
   usdPrice: number;
   changePrice?: number;
-  meta?: CoinMetaDTO;
+  meta: CoinMetaDTO;
 }
 
 interface TransactionHistoryDTO {

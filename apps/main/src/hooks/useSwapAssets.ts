@@ -1,12 +1,14 @@
 import { useMemo } from "react";
 
+import { Address } from "@ton/core";
+
 import { useTonWallet } from "@arc/sdk";
 
 import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { useAssets as useMarketSupportedAssets } from "@/api/market/useAssets";
 import { useCombinedMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { useTitanTokens } from "@/api/titan/useTitanTokens";
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
+import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { formatFromNano } from "@/utils/format";
 
 export const useSwapAssets = () => {
@@ -14,17 +16,26 @@ export const useSwapAssets = () => {
 
   const { data: titanTokens, isLoading: isTitanTokensLoading } = useTitanTokens();
   const { data: walletAssetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
-  const { data: marketSupportedAssets, isLoading: isMarkteSupportAssetsLoading } = useMarketSupportedAssets();
+  const { data: marketSupportedAssets, isLoading: isMarketSupportAssetsLoading } = useMarketSupportedAssets();
 
   const assetsList = useMemo(() => {
-    if (!titanTokens) return [];
+    if (isMarketSupportAssetsLoading || isTitanTokensLoading) return [];
 
     const marketAssets = marketSupportedAssets?.assets || [];
 
-    return titanTokens.filter((titanAsset) =>
-      marketAssets.find((marketAsset) => marketAsset.meta?.address === titanAsset),
-    );
-  }, [titanTokens, marketSupportedAssets]);
+    return marketAssets
+      .filter((asset) =>
+        titanTokens?.some((titanTokenAddr) => Address.parse(titanTokenAddr).equals(Address.parse(asset.meta.address))),
+      )
+      .map((asset) => asset.meta.address)
+      .sort((a, b) => {
+        if (a === NATIVE_TON_ADDRESS) return -1;
+        if (b === NATIVE_TON_ADDRESS) return 1;
+        if (a === TETHER_USDT_ADDRESS) return -1;
+        if (b === TETHER_USDT_ADDRESS) return 1;
+        return 0;
+      });
+  }, [titanTokens, isTitanTokensLoading, isMarketSupportAssetsLoading, marketSupportedAssets]);
 
   const { data: multiAsset, isLoading: isMultiAssetLoading } = useCombinedMultiAssetDetails(assetsList);
 
@@ -63,6 +74,6 @@ export const useSwapAssets = () => {
   return {
     walletAssetsList,
     assetsList: formattedAssetsList,
-    isLoading: isTitanTokensLoading || isAssetsLoading || isMarkteSupportAssetsLoading || isMultiAssetLoading,
+    isLoading: isAssetsLoading || isMarketSupportAssetsLoading || isMultiAssetLoading,
   };
 };

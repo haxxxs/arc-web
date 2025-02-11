@@ -11,6 +11,8 @@
   "PRICE_IMPACT": "Price impact",
   "MIN_RECEIVED": "Minimum received",
   "BLOCKCHAIN_FEE": "Blockchain fee",
+  "ARCHITECTON_FEE": "Architecton fee",
+  "SWAP_DISCLAIMER": "Exact amount may vary due to rounding and network conditions",
 
   "ERRORS": {
     "QUOTE": "Unexpected error"

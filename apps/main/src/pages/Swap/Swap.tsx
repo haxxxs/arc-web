@@ -1,9 +1,9 @@
 import type { TxParams } from "@/hooks/useTransaction";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
+import { Address } from "@ton/core";
 import { useSetAtom } from "jotai";
 import { useQueryState } from "nuqs";
 
@@ -15,51 +15,61 @@ import { Image } from "@arc/ui/image";
 import { Skeleton } from "@arc/ui/skeleton";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { COMMISSION_ADDRESS } from "@/api/titan";
 import { useTitanQuoteAndMessage } from "@/api/titan/useTitanQuoteAndMessage";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { SwapAssetsModal } from "@/components/Swap/SwapAssetsModal";
 import { AppRoute } from "@/constants/routes";
 import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useSwapAssets } from "@/hooks/useSwapAssets";
 import { useTransaction } from "@/hooks/useTransaction";
 import { formatToNano } from "@/utils/format";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+import { isValidAddress } from "@/utils/isValidAddress";
 
-import { useSwapQoute } from "./useSwapQoute";
+import { SwapAssetsModal } from "./SwapAssetsModal";
+import { useSwapQuote } from "./useSwapQuote";
 
 export const Swap = () => {
   const { t } = useTranslation("swap");
   const navigate = useNavigate();
-  const activeWallet = useTonWallet();
   const showMenu = useSetAtom(showMenuAtom);
   const { formatCurrency, formatFromNano, formatTokenValue } = useFormatter();
-  const { quote, isLoading: isQuoteDataLoading, isError, setSwapQuoteParams } = useSwapQoute();
+
+  const activeWallet = useTonWallet();
+  const { sendTransaction, PincodeModalComponent } = useTransaction();
+
+  // -------------------------------------------------------------------------------------------------------------------
+
+  const { assetsList, isLoading } = useSwapAssets();
+
+  const { quote, isLoading: isQuoteDataLoading, isError, setSwapQuoteParams } = useSwapQuote();
+
   const {
     data: quoteAndMessages,
     mutate: getQuoteAndMessages,
     isPending: isTransactionPending,
     isSuccess: isQuoteAndMessagesLoaded,
-    isError: isQueryError,
   } = useTitanQuoteAndMessage(activeWallet?.address);
 
-  const { sendTransaction, PincodeModalComponent } = useTransaction();
-
-  const { assetsList, isLoading } = useSwapAssets();
+  // -------------------------------------------------------------------------------------------------------------------
 
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [modalType, setModalType] = useState<"send" | "receive">();
+
   const [receiveAmount, setReceiveAmount] = useState<number>(0);
 
   const [sendAssetAddress, setSendAssetAddress] = useQueryState("send", {
     defaultValue: NATIVE_TON_ADDRESS,
     throttleMs: 320,
+    clearOnDefault: false,
+    parse: (value) => (isValidAddress(value) ? value : NATIVE_TON_ADDRESS),
   });
 
   const [receiveAssetAddress, setReceiveAssetAddress] = useQueryState("receive", {
     defaultValue: TETHER_USDT_ADDRESS,
     throttleMs: 320,
+    clearOnDefault: false,
+    parse: (value) => (isValidAddress(value) ? value : TETHER_USDT_ADDRESS),
   });
 
   const [sendAmount, setSendAmount] = useQueryState("sendAmount", {
@@ -70,12 +80,12 @@ export const Swap = () => {
   const quoteData = useMemo(() => (Number(sendAmount) > 0 ? quote : undefined), [sendAmount, quote]);
 
   const sendAsset = useMemo(
-    () => assetsList.find((_asset) => sendAssetAddress && _asset.address === sendAssetAddress),
+    () => assetsList.find((_asset) => Address.parse(_asset.address).equals(Address.parse(sendAssetAddress))),
     [assetsList, sendAssetAddress],
   );
 
   const receiveAsset = useMemo(
-    () => assetsList.find((_asset) => receiveAssetAddress && _asset.address === receiveAssetAddress),
+    () => assetsList.find((_asset) => Address.parse(_asset.address).equals(Address.parse(receiveAssetAddress))),
     [assetsList, receiveAssetAddress],
   );
 
@@ -89,18 +99,7 @@ export const Swap = () => {
     [receiveAmount, receiveAsset?.price, formatCurrency],
   );
 
-  const availableBalance = useMemo(() => (sendAsset?.balance && sendAsset.balance - 0.1) || 0, [sendAsset?.balance]);
-
-  const isEnoughBalance = useMemo(
-    () => sendAsset && availableBalance >= Number(sendAmount),
-    [sendAsset, sendAmount, availableBalance],
-  );
-
-  const exchangeRate = useMemo(
-    () =>
-      `1 ${sendAsset?.symbol} = ${(Number(sendAsset?.price) / Number(receiveAsset?.price)).toFixed(receiveAsset?.decimals)} ${receiveAsset?.symbol}`,
-    [sendAsset, receiveAsset],
-  );
+  const isEnoughBalance = useMemo(() => sendAsset && sendAsset?.balance >= Number(sendAmount), [sendAsset, sendAmount]);
 
   const handleOpenAssetModal = (mode: "send" | "receive") => {
     setModalType(mode);
@@ -143,8 +142,6 @@ export const Swap = () => {
         inputMint: sendAsset.address,
         outputMint: receiveAsset.address,
         amount: formatToNano(sendAmount || 0, sendAsset.decimals),
-        maxEdgeLength: 1,
-        maxSplitPaths: 1,
       });
     }
   }, [receiveAsset, sendAmount, sendAsset, setSwapQuoteParams]);
@@ -156,11 +153,6 @@ export const Swap = () => {
         outputMint: receiveAsset.address,
         amount: formatToNano(sendAmount || 0, sendAsset.decimals),
         senderAddress: activeWallet?.address,
-        referralAddress: COMMISSION_ADDRESS,
-        maxEdgeLength: 1,
-        maxSplitPaths: 1,
-        referralBps: 100,
-        dexs: "DeDust,StonFi_v2",
       });
     }
   }, [receiveAsset, sendAmount, sendAsset, isEnoughBalance, activeWallet, getQuoteAndMessages]);
@@ -183,10 +175,6 @@ export const Swap = () => {
   }, [quoteAndMessages, isQuoteAndMessagesLoaded]);
 
   useEffect(() => {
-    if (isQueryError) toast.error(t("ERRORS.QUOTE"), { id: "quote-error" });
-  }, [isQueryError, t]);
-
-  useEffect(() => {
     showMenu(false);
 
     return () => {
@@ -207,7 +195,7 @@ export const Swap = () => {
         blockchainFee={
           receiveAmount && quoteData?.estimatedGasCost && Number(formatFromNano(quoteData?.estimatedGasCost, 9))
         }
-        exchangeRate={exchangeRate}
+        exchangeRate=""
         isLoading={isQuoteDataLoading}
         minReceived={
           receiveAmount && quoteData?.minimumAmountOut
@@ -230,7 +218,7 @@ export const Swap = () => {
                 receiveAmount && "text-text",
               )}
             >
-              {receiveAmount}
+              {!Number.isNaN(receiveAmount) && receiveAmount}
             </div>
           )
         }
@@ -260,8 +248,7 @@ export const Swap = () => {
           setSendAmount("0");
         }}
         onMaxClick={() => {
-          if (!availableBalance) return;
-          setSendAmount(availableBalance.toFixed(sendAsset?.decimals));
+          setSendAmount(sendAsset?.balance?.toString() || "0");
         }}
         onReceiveAssetClick={() => handleOpenAssetModal("receive")}
         onReverce={handleReverse}

@@ -3,6 +3,7 @@ import { memo } from "react";
 import { useTranslation } from "@arc/i18n";
 
 import { ArrowCircleDown3Icon } from "@/assets/icons/arrow-circle-down-3";
+import { InfoCircleIcon } from "@/assets/icons/info-circle";
 import { LinearArrow3 } from "@/assets/icons/linear-arrow-3";
 import { Skeleton } from "@/primitives/skeleton";
 import { cn } from "@/utils/cn";
@@ -211,6 +212,29 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("BLOCKCHAIN_FEE")}</div>
                 <div>{`${blockchainFee} TON` || "-"}</div>
+              </div>
+              <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
+            </>
+          ))}
+
+        {showInfo && !!blockchainFee && (
+          <>
+            <div className="text-text-secondary flex items-center justify-between py-3 text-base">
+              <div>{t("ARCHITECTON_FEE")}</div>
+              <div>1%</div>
+            </div>
+            <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
+          </>
+        )}
+
+        {(isLoading && <SwapInfoSkeleton />) ||
+          (showInfo && !!blockchainFee && (
+            <>
+              <div className="flex flex-row items-center justify-between gap-2 py-3">
+                <div className="text-text-secondary text-base">{t("SWAP_DISCLAIMER")}</div>
+                <div>
+                  <InfoCircleIcon className="stroke-warning h-6 w-6" />
+                </div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             </>
