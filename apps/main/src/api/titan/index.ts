@@ -20,7 +20,7 @@ export interface TitanError {
 export interface SwapQuoteParams {
   inputMint: string;
   outputMint: string;
-  amount: bigint;
+  amount: bigint | string;
   maxSplitPaths?: number;
   maxEdgeLength?: number;
   slippageBps?: string;

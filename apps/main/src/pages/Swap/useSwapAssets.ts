@@ -27,14 +27,7 @@ export const useSwapAssets = () => {
       .filter((asset) =>
         titanTokens?.some((titanTokenAddr) => Address.parse(titanTokenAddr).equals(Address.parse(asset.meta.address))),
       )
-      .map((asset) => asset.meta.address)
-      .sort((a, b) => {
-        if (a === NATIVE_TON_ADDRESS) return -1;
-        if (b === NATIVE_TON_ADDRESS) return 1;
-        if (a === TETHER_USDT_ADDRESS) return -1;
-        if (b === TETHER_USDT_ADDRESS) return 1;
-        return 0;
-      });
+      .map((asset) => asset.meta.address);
   }, [titanTokens, isTitanTokensLoading, isMarketSupportAssetsLoading, marketSupportedAssets]);
 
   const { data: multiAsset, isLoading: isMultiAssetLoading } = useCombinedMultiAssetDetails(assetsList);
@@ -67,7 +60,17 @@ export const useSwapAssets = () => {
           }
           return null;
         })
-        .filter((asset) => asset !== null),
+        .filter((asset) => asset !== null)
+        .sort((a, b) => {
+          if (Address.parse(a.address).equals(Address.parse(NATIVE_TON_ADDRESS))) return -1;
+          if (Address.parse(b.address).equals(Address.parse(NATIVE_TON_ADDRESS))) return 1;
+          if (Address.parse(a.address).equals(Address.parse(TETHER_USDT_ADDRESS))) return -1;
+          if (Address.parse(b.address).equals(Address.parse(TETHER_USDT_ADDRESS))) return 1;
+          if (a.amountInDollars > b.amountInDollars) return -1;
+          if (a.amountInDollars < b.amountInDollars) return 1;
+
+          return 0;
+        }),
     [multiAsset, walletAssetsList],
   );
 

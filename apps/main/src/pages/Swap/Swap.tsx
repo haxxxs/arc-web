@@ -15,6 +15,7 @@ import { Image } from "@arc/ui/image";
 import { Skeleton } from "@arc/ui/skeleton";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
+import { useTitanQuoteQuery } from "@/api/titan/useTitanQuote";
 import { useTitanQuoteAndMessage } from "@/api/titan/useTitanQuoteAndMessage";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -23,11 +24,11 @@ import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useSwapAssets } from "@/pages/Swap/useSwapAssets";
 import { formatToNano } from "@/utils/format";
+import { useDebounce } from "@/utils/hooks/useDebounce";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 import { isValidAddress } from "@/utils/isValidAddress";
 
 import { SwapAssetsModal } from "./SwapAssetsModal";
-import { useSwapQuote } from "./useSwapQuote";
 
 export const Swap = () => {
   const { t } = useTranslation("swap");
@@ -42,8 +43,6 @@ export const Swap = () => {
 
   const { assetsList, isLoading } = useSwapAssets();
 
-  const { quote, isLoading: isQuoteDataLoading, isError, setSwapQuoteParams } = useSwapQuote();
-
   const {
     data: quoteAndMessages,
     mutate: getQuoteAndMessages,
@@ -56,6 +55,7 @@ export const Swap = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [modalType, setModalType] = useState<"send" | "receive">();
 
+  // TODO: уволить
   const [receiveAmount, setReceiveAmount] = useState<number>(0);
 
   const [sendAssetAddress, setSendAssetAddress] = useQueryState("send", {
@@ -77,7 +77,7 @@ export const Swap = () => {
     throttleMs: 320,
   });
 
-  const quoteData = useMemo(() => (Number(sendAmount) > 0 ? quote : undefined), [sendAmount, quote]);
+  const debouncedSendAmount = useDebounce(sendAmount, 680);
 
   const sendAsset = useMemo(
     () => assetsList.find((_asset) => Address.parse(_asset.address).equals(Address.parse(sendAssetAddress))),
@@ -89,6 +89,18 @@ export const Swap = () => {
     [assetsList, receiveAssetAddress],
   );
 
+  const {
+    data: quote,
+    isFetching: isQuoteDataLoading,
+    isError,
+  } = useTitanQuoteQuery({
+    inputMint: sendAssetAddress,
+    outputMint: receiveAssetAddress,
+    amount: formatToNano(debouncedSendAmount || 0, sendAsset?.decimals).toString(),
+  });
+
+  const quoteData = useMemo(() => (Number(sendAmount) > 0 ? quote : undefined), [sendAmount, quote]);
+
   const sendAssetAmountInUSD = useMemo(
     () => sendAmount && formatCurrency(Number(sendAmount) * Number(sendAsset?.price || 0)),
     [sendAmount, sendAsset?.price, formatCurrency],
@@ -99,7 +111,10 @@ export const Swap = () => {
     [receiveAmount, receiveAsset?.price, formatCurrency],
   );
 
-  const isEnoughBalance = useMemo(() => sendAsset && sendAsset?.balance >= Number(sendAmount), [sendAsset, sendAmount]);
+  const isEnoughBalance = useMemo(
+    () => sendAsset && sendAsset?.balance >= Number(debouncedSendAmount),
+    [sendAsset, debouncedSendAmount],
+  );
 
   const handleOpenAssetModal = (mode: "send" | "receive") => {
     setModalType(mode);
@@ -136,26 +151,16 @@ export const Swap = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isQuoteDataLoading, sendAmount, receiveAsset, quoteData, formatFromNano, isError, isEnoughBalance]);
 
-  useEffect(() => {
-    if (sendAsset && receiveAsset) {
-      setSwapQuoteParams({
-        inputMint: sendAsset.address,
-        outputMint: receiveAsset.address,
-        amount: formatToNano(sendAmount || 0, sendAsset.decimals),
-      });
-    }
-  }, [receiveAsset, sendAmount, sendAsset, setSwapQuoteParams]);
-
   const prepareSwapTransaction = useCallback(() => {
     if (sendAsset && receiveAsset && isEnoughBalance) {
       getQuoteAndMessages({
         inputMint: sendAsset.address,
         outputMint: receiveAsset.address,
-        amount: formatToNano(sendAmount || 0, sendAsset.decimals),
+        amount: formatToNano(debouncedSendAmount || 0, sendAsset.decimals),
         senderAddress: activeWallet?.address,
       });
     }
-  }, [receiveAsset, sendAmount, sendAsset, isEnoughBalance, activeWallet, getQuoteAndMessages]);
+  }, [receiveAsset, debouncedSendAmount, sendAsset, isEnoughBalance, activeWallet, getQuoteAndMessages]);
 
   useEffect(() => {
     if (isQuoteAndMessagesLoaded && quoteAndMessages?.quote && quoteAndMessages?.messages) {
@@ -183,11 +188,13 @@ export const Swap = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const showSkeleton = isQuoteDataLoading || debouncedSendAmount !== sendAmount;
+
   return (
     <ShowMainButton
-      disabled={!isEnoughBalance || receiveAmount === 0 || isLoading || isQuoteDataLoading}
+      disabled={!isEnoughBalance || receiveAmount === 0 || isLoading || showSkeleton}
       hidden={isModalOpen}
-      loading={isLoading || isQuoteDataLoading || isTransactionPending}
+      loading={isLoading || showSkeleton || isTransactionPending}
       title={t("SWAP")}
       onClick={prepareSwapTransaction}
     >
@@ -196,7 +203,7 @@ export const Swap = () => {
           receiveAmount && quoteData?.estimatedGasCost && Number(formatFromNano(quoteData?.estimatedGasCost, 9))
         }
         exchangeRate=""
-        isLoading={isQuoteDataLoading}
+        isLoading={showSkeleton}
         minReceived={
           receiveAmount && quoteData?.minimumAmountOut
             ? Number(formatFromNano(quoteData?.minimumAmountOut, receiveAsset?.decimals))
@@ -210,7 +217,7 @@ export const Swap = () => {
         receiveAssetIsLoading={!receiveAsset}
         receiveAssetSymbol={receiveAsset?.symbol}
         receiveInput={
-          (isQuoteDataLoading && <Skeleton className="" rounded="md" size="title-1" />) || (
+          (showSkeleton && <Skeleton className="" rounded="md" size="title-1" />) || (
             <div
               className={cn(
                 "text mt-2 flex-grow bg-transparent text-[30px] font-medium outline-none",
@@ -243,7 +250,7 @@ export const Swap = () => {
             onChange={setSendAmount}
           />
         }
-        showInfo={Number(sendAmount) > 0 && !isQuoteDataLoading}
+        showInfo={Number(sendAmount) > 0 && !showSkeleton}
         onClearClick={() => {
           setSendAmount("0");
         }}

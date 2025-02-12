@@ -1,6 +1,6 @@
 import toast from "react-hot-toast";
 
-import { useMutation } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { type AxiosError } from "axios";
 
 // prettier-ignore
@@ -10,27 +10,32 @@ import titanAxiosInstance from ".";
 
 const isValidQuoteParams = (params?: SwapQuoteParams) => {
   if (!params) return false;
-  return !!params.inputMint && !!params.outputMint && !Number.isNaN(params.amount) && params.amount > 0;
+  return !!params.inputMint && !!params.outputMint && !Number.isNaN(params.amount) && BigInt(params.amount) > 0;
 };
 
-export const useTitanQuote = () =>
-  useMutation({
-    mutationFn: async (params?: SwapQuoteParams) => {
-      if (!isValidQuoteParams(params)) {
+export const useTitanQuoteQuery = (params?: SwapQuoteParams) =>
+  useQuery({
+    queryKey: ["titan-quote", params],
+    enabled: !!isValidQuoteParams(params),
+    queryFn: async () => {
+      try {
+        const response = await titanAxiosInstance.get<SwapQuote>("/quote", {
+          params: {
+            ...params,
+
+            dexs: "StonFi_v2,DeDust",
+          },
+        });
+
+        return response.data;
+      } catch (error: unknown) {
+        (error as AxiosError<{ errors: TitanError[] }>).response?.data?.errors.forEach((err) => {
+          toast.error(err.message);
+        });
+
         return null;
       }
-      const response = await titanAxiosInstance.get<SwapQuote>("/quote", {
-        params: {
-          ...params,
-
-          dexs: "StonFi_v2,DeDust",
-        },
-      });
-      return response.data;
     },
-    onError: (error: AxiosError<{ errors: TitanError[] }>) => {
-      error.response?.data?.errors.forEach((err) => {
-        toast.error(err.message);
-      });
-    },
+    placeholderData: undefined,
+    staleTime: 1000 * 5,
   });

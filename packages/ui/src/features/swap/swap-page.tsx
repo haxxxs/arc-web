@@ -194,12 +194,12 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
           ))} */}
 
         {(isLoading && <SwapInfoSkeleton />) ||
-          (showInfo && !!minReceived && (
+          (showInfo && !!minReceived && !!receiveAssetSymbol && (
             <>
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("MIN_RECEIVED")}</div>
                 <div className={cn(minReceived && "flex items-center gap-1 before:content-['≈']")}>
-                  {`${minReceived} ${receiveAssetSymbol}` || "-"}
+                  {`${minReceived} ${receiveAssetSymbol}`}
                 </div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
