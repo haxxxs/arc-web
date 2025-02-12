@@ -18,6 +18,7 @@ export const Nfts = () => {
   const [searchValue, setSearchValue] = useState<string>("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState<string>("");
 
+  // TODO: refactor, delete this
   const delay = useDelay();
 
   const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(debouncedSearchValue);
