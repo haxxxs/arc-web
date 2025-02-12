@@ -17,7 +17,7 @@ import {
 
 export const defaultTtl = 300;
 
-export const BRIDGE_API_FQDN = "https://tonconnect.architecton.su/bridge";
+export const BRIDGE_API_FQDN = "https://tc.architecton.su/bridge";
 
 export const sendEventToBridge = async <T extends RpcMethod>({
   response,
