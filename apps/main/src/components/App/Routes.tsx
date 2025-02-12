@@ -29,7 +29,7 @@ const appRoutes = {
   [AppRoute.welcome]: React.lazy(() => import("@/pages/Welcome").then((module) => ({ default: module.Welcome }))),
   [AppRoute.import]: React.lazy(() => import("@/pages/Import").then((module) => ({ default: module.ImportRoutes }))),
   [AppRoute.wallet]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Wallet }))),
-  [AppRoute.swap]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Swap }))),
+  [AppRoute.swap]: React.lazy(() => import("@/pages/Swap").then((module) => ({ default: module.Swap }))),
   [AppRoute.send]: React.lazy(() => import("@/pages/Send").then((module) => ({ default: module.SendRoutes }))),
   [AppRoute.history]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.History }))),
   [AppRoute.assets]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.Assets }))),
