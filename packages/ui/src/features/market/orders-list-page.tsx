@@ -6,6 +6,7 @@ import { useTranslation } from "@arc/i18n";
 
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
+import { SearchNormalIcon } from "@/assets/icons/search-normal";
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { TokenAmountInput } from "@/primitives/token-input";
@@ -30,6 +31,9 @@ interface OrdersListPageProps {
   onFromAssetClick: () => void;
   onToAssetClick: () => void;
   onOrderInformationClick?: (addr?: string) => void;
+  searchValue: string;
+  onSearchChange: (value: string) => void;
+  onGetCollectionName: (order: MarketOrderDTO) => string;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -47,6 +51,9 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   onFromAssetClick,
   onToAssetClick,
   onOrderInformationClick,
+  searchValue,
+  onSearchChange,
+  onGetCollectionName,
 }) => {
   const { t } = useTranslation("market");
 
@@ -57,6 +64,20 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
     <div className="flex flex-col gap-4">
       <div className="text-title-1 font-medium">
         {mode === "buy" ? t("ORDERS_LIST.BUYING") : t("ORDERS_LIST.SELLING")}
+      </div>
+
+      <div
+        className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base"
+        role="presentation"
+      >
+        <SearchNormalIcon className="stroke-text-secondary h-6 w-6 shrink-0" />
+
+        <input
+          className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
+          placeholder={t("UI.SEARCH")}
+          value={searchValue}
+          onChange={(e) => onSearchChange(e.target.value)}
+        />
       </div>
 
       <div className="flex w-full items-stretch gap-2 overflow-auto">
@@ -145,6 +166,17 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     </div>
                     <div>{order?.userUsername}</div>
                   </div>
+
+                  {(order.fromAsset.type === "nft" || order.toAsset.type === "nft") && onGetCollectionName(order) && (
+                    <div className="flex items-center">
+                      <div className="text-text-secondary w-2/5">
+                        {t("ORDERS_LIST.COLLECTION")}
+                      </div>
+                      <div>
+                        {onGetCollectionName(order)}
+                      </div>
+                    </div>
+                  )}
 
                   <div className="flex items-center">
                     <div className="text-text-secondary w-2/5">

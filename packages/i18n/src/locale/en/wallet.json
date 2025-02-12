@@ -43,7 +43,7 @@
     "EMPTY": "No assets",
     "SEE_ALL": "More tokens & NFTs",
     "ABOUT_COLLECTION": "About collection",
-    "SEND_NFT": "Send NFT",
+    "SEND_NFT": "Transfer",
     "BROWSE_ASSET": "Browse Asset",
     "ATTRIBUTES": "Attributes",
     "DETAILS": "Details",
@@ -114,7 +114,13 @@
     "WALLET_ADDRESS_NOT_VALID": "Requested wallet address is not valid",
     "MANIFEST_NOT_VALID": "Manifest is not valid",
     "TRANSACTION_EXPIRED": "Transaction expired",
-    "CANT_CONNECT": "Can't connect"
+    "CANT_CONNECT": "Can't connect",
+    "MESSAGES_HAS_INVALID_DATA": "Some messages have invalid addresses or amounts",
+    "FROM_ADDRESS_NOT_VALID": "From address is not valid",
+    "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "From address is not equal to wallet address",
+    "NO_MESSAGES": "Empty transaction, nothing to send",
+    "INVALID_VALID_UNTIL": "Transaction valid_until value is broken",
+    "NOT_ENOUGH_BALANCE": "Sorry, balance is not enough. Can't execute this transaction"
   },
 
   "DEPOSIT": {

@@ -114,7 +114,13 @@
     "WALLET_ADDRESS_NOT_VALID": "अनुरोधित वॉलेट पता मान्य नहीं है",
     "MANIFEST_NOT_VALID": "मैनिफेस्ट मान्य नहीं है",
     "TRANSACTION_EXPIRED": "लेनदेन समय सीमा समाप्त",
-    "CANT_CONNECT": "कनेक्ट नहीं हो सका"
+    "CANT_CONNECT": "कनेक्ट नहीं हो सका",
+    "MESSAGES_HAS_INVALID_DATA": "कुछ संदेश अमान्य पते या राशियां हैं",
+    "FROM_ADDRESS_NOT_VALID": "प्रेषक का पता मान्य नहीं है",
+    "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "प्रेषक का पता वॉलेट पते के बराबर नहीं है",
+    "NO_MESSAGES": "खाली लेनदेन, भेजने के लिए कुछ नहीं",
+    "INVALID_VALID_UNTIL": "लेनदेन valid_until मान टूटा हुआ है",
+    "NOT_ENOUGH_BALANCE": "क्षमा करें, बैलेंस पर्याप्त नहीं है। इस लेनदेन को निष्पादित नहीं कर सकते"
   },
 
   "DEPOSIT": {

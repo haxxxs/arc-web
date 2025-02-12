@@ -10,7 +10,7 @@ import { AppRoute } from "@/constants/routes";
 import { useWalletAssets } from "@/hooks/useWalletAssets";
 import { serializeSendParams } from "@/utils/serialize";
 
-export const ChooseAsset = ({ toAddress }: { toAddress: string | null }) => {
+export const ChooseAsset = ({ toAddress, amount }: { toAddress?: string; amount?: string }) => {
   const { t } = useTranslation("wallet");
   const navigate = useNavigate();
   const activeWallet = useTonWallet();
@@ -35,7 +35,7 @@ export const ChooseAsset = ({ toAddress }: { toAddress: string | null }) => {
               leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
               withSeparator
               onClick={() => {
-                navigate(`${AppRoute.send}${serializeSendParams({ assetAddress: asset.address, toAddress })}`);
+                navigate(`${AppRoute.send}${serializeSendParams({ assetAddress: asset.address, toAddress, amount })}`);
               }}
             />
           ))

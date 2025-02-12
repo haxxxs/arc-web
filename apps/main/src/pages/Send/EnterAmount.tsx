@@ -16,7 +16,7 @@ import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 import { serializeSendParams } from "@/utils/serialize";
 
-export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress: string }) => {
+export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress?: string }) => {
   const { t } = useTranslation("wallet");
   const { data: asset } = useAssetDetails(assetAddress);
   const balanceInNano = useAssetBalance(assetAddress);

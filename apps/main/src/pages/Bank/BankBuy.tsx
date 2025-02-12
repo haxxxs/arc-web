@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from "react";
 
+import { openLink } from "@telegram-apps/sdk";
 import { useSetAtom } from "jotai";
 import { useQueryState } from "nuqs";
 
@@ -105,6 +106,15 @@ export const BankBuy: React.FC = () => {
     buy(formatToNano(Number(sendAmount), tonAsset?.asset.decimals));
   };
 
+  const handleDisclaimerClick = () => {
+    if (openLink.isAvailable()) {
+      openLink("https://telegram.org/tos/mini-apps");
+      return;
+    }
+
+    window.open("https://telegram.org/tos/mini-apps", "_blank");
+  };
+
   useEffect(() => {
     showMenu(false);
 
@@ -161,6 +171,7 @@ export const BankBuy: React.FC = () => {
         onClearClick={() => {
           handleChangeSendAmount("0");
         }}
+        onDisclaimerClick={handleDisclaimerClick}
         onHalfClick={() => {
           if (!tonBalance) return;
           handleChangeSendAmount((tonBalance / 2).toFixed(9));

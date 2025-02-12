@@ -43,7 +43,7 @@
     "EMPTY": "Нет активов",
     "SEE_ALL": "Больше токенов и NFT",
     "ABOUT_COLLECTION": "О коллекции",
-    "SEND_NFT": "Отправить NFT",
+    "SEND_NFT": "Передать",
     "BROWSE_ASSET": "Посмотреть актив",
     "ATTRIBUTES": "Атрибуты",
     "DETAILS": "Детали",
@@ -114,7 +114,13 @@
     "WALLET_ADDRESS_NOT_VALID": "Запрашиваемый адрес кошелька недействителен",
     "MANIFEST_NOT_VALID": "Манифест недействителен",
     "TRANSACTION_EXPIRED": "Транзакция просрочена",
-    "CANT_CONNECT": "Не удалось подключиться"
+    "CANT_CONNECT": "Не удалось подключиться",
+    "MESSAGES_HAS_INVALID_DATA": "Некоторые сообщения имеют недопустимые адреса или суммы",
+    "FROM_ADDRESS_NOT_VALID": "Адрес отправителя недействителен",
+    "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "Адрес отправителя не совпадает с адресом кошелька",
+    "NO_MESSAGES": "Пустая транзакция, нечего отправлять",
+    "INVALID_VALID_UNTIL": "Значение valid_until недействительно",
+    "NOT_ENOUGH_BALANCE": "Недостаточно средств. Не удалось выполнить транзакцию"
   },
 
   "DEPOSIT": {

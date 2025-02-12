@@ -27,7 +27,8 @@
     "STATS_VALUE": "{{total}} transacciones",
     "NO_ORDERS_FOUND": "No se encontraron órdenes",
     "NO_WALLET_CONNECTED": "Por favor, crea o importa una billetera para ver las órdenes",
-    "INFORMATION": "Información"
+    "INFORMATION": "Información",
+    "COLLECTION": "Colección"
   },
 
   "CREATE_AD": "Crear anuncio",

@@ -114,7 +114,13 @@
     "WALLET_ADDRESS_NOT_VALID": "La dirección de la billetera solicitada no es válida",
     "MANIFEST_NOT_VALID": "El manifiesto no es válido",
     "TRANSACTION_EXPIRED": "La transacción ha expirado",
-    "CANT_CONNECT": "No se pudo conectar"
+    "CANT_CONNECT": "No se pudo conectar",
+    "MESSAGES_HAS_INVALID_DATA": "Algunos mensajes tienen direcciones o cantidades inválidas",
+    "FROM_ADDRESS_NOT_VALID": "La dirección de origen no es válida",
+    "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "La dirección de origen no es igual a la dirección de la billetera",
+    "NO_MESSAGES": "Transacción vacía, nada que enviar",
+    "INVALID_VALID_UNTIL": "El valor valid_until de la transacción está roto",
+    "NOT_ENOUGH_BALANCE": "No hay suficiente saldo. No se puede ejecutar esta transacción"
   },
 
   "DEPOSIT": {

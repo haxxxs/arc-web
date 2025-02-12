@@ -114,7 +114,13 @@
     "WALLET_ADDRESS_NOT_VALID": "请求的钱包地址无效",
     "MANIFEST_NOT_VALID": "清单无效",
     "TRANSACTION_EXPIRED": "交易已过期",
-    "CANT_CONNECT": "无法连接"
+    "CANT_CONNECT": "无法连接",
+    "MESSAGES_HAS_INVALID_DATA": "某些消息具有无效的地址或金额",
+    "FROM_ADDRESS_NOT_VALID": "发件地址无效",
+    "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "发件地址与钱包地址不一致",
+    "NO_MESSAGES": "空交易，无需发送",
+    "INVALID_VALID_UNTIL": "交易的有效期值无效",
+    "NOT_ENOUGH_BALANCE": "余额不足，无法执行此交易"
   },
 
   "DEPOSIT": {

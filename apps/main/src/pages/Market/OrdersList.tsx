@@ -16,6 +16,8 @@ import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { AppRoute } from "@/constants/routes";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+import { useDebounce } from "@/utils/hooks/useDebounce";
+import { type NFTMetaDTO } from "@/api/architecton/useInfinityNFTs";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
@@ -43,12 +45,44 @@ export const OrdersList = () => {
     throttleMs: 340,
   });
 
+  const [searchValue, setSearchValue] = useQueryState("search", {
+    defaultValue: "",
+    throttleMs: 340,
+  });
+
+  const debouncedSearchValue = useDebounce(searchValue, 1000);
+
+  const isNFTMeta = (meta: unknown): meta is NFTMetaDTO => (
+    typeof meta === "object" &&
+    meta !== null &&
+    "collection" in meta &&
+    typeof (meta as NFTMetaDTO).collection?.name === "string"
+  );
+
+  const getCollectionName = (order: MarketOrderDTO): string => {
+    if (order.fromAsset.type === "nft" && isNFTMeta(order.fromAsset.meta) && order.fromAsset.meta.collection?.name) {
+      return order.fromAsset.meta.collection.name;
+    }
+    
+    if (order.toAsset.type === "nft" && isNFTMeta(order.toAsset.meta) && order.toAsset.meta.collection?.name) {
+      return order.toAsset.meta.collection.name;
+    }
+
+    return "";
+  };
+
   const {
     data: orders,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useInfinityOrders({ orderType: mode, fromAsset, toAsset, fromAmount });
+  } = useInfinityOrders({ 
+    orderType: mode, 
+    fromAsset, 
+    toAsset, 
+    fromAmount,
+    search: debouncedSearchValue
+  });
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
@@ -57,6 +91,13 @@ export const OrdersList = () => {
       setfromAmount(value);
     },
     [setfromAmount],
+  );
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchValue(value);
+    },
+    [setSearchValue],
   );
 
   const handleOrderClick = useCallback(
@@ -117,19 +158,21 @@ export const OrdersList = () => {
   return (
     <>
       <OrdersListPage
-        // TODO: избавиться от передачи проппом formatTokenValue, наверное вынесем utils в отеднльный слой packages с обязательным tree-shaking?
+      // TODO: избавиться от передачи промптом formatTokenValue, наверное вынесем utils в отдельный слой packages с обязательным tree-shaking?
         formatTokenValue={formatTokenValue}
         fromAmount={fromAmount}
         fromAsset={fromAssetData}
         loaderComponent={LoaderComponent}
         mode={mode}
         orders={orders}
+        searchValue={searchValue}
         toAsset={toAssetData}
-        //
         onChangeAmountFilter={handleChangeAmount}
         onFromAssetClick={handleFromAssetClick}
+        onGetCollectionName={getCollectionName}
         onOrderClick={handleOrderClick}
         onOrderInformationClick={handleOrderInformationClick}
+        onSearchChange={handleSearchChange}
         onToAssetClick={handleToAssetClick}
       />
 

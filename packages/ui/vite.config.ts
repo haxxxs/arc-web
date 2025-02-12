@@ -15,7 +15,7 @@ export default defineConfig({
     createExternal({
       nodeBuiltins: true,
       externalizeDeps: Object.keys(pkg.dependencies),
-    }) as unknown as PluginOption,
+    }) as PluginOption,
     dtsPlugin({
       compilerOptions: {
         tsBuildInfoFile: "tsconfig.build.tsbuildinfo",
@@ -42,10 +42,7 @@ export default defineConfig({
       },
       treeshake: true,
       onwarn(warning, defaultHandler) {
-        if (warning.code === "SOURCEMAP_ERROR") {
-          return;
-        }
-
+        if (warning.code === "SOURCEMAP_ERROR") return;
         defaultHandler(warning);
       },
     },
@@ -55,7 +52,6 @@ export default defineConfig({
         "./src/primitives/*/index.tsx",
         "./src/utils/cn.ts",
         "./src/assets/icons/*.tsx",
-        "./src/features/*/*.tsx",
         "./src/features/**/*.tsx",
       ]),
     },

@@ -11,7 +11,7 @@ import { type NFTAttribute, type NFTDTO } from "../market/types";
 
 export const NftDetailPage: React.FC<{
   nft?: NFTDTO;
-  parsedAddresses?: { ownerAddress: string; nftAddress: string };
+  parsedAddresses?: { ownerAddress: string; nftAddress: string; isOwner: boolean };
   onSendClick: () => void;
   onBrowseClick: () => void;
   onOwnerClick: () => void;
@@ -49,13 +49,15 @@ export const NftDetailPage: React.FC<{
           </div>
         </Box>
         <div className="flex flex-col gap-2 py-2">
-          <button
-            className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white opacity-50"
-            type="button"
-            onClick={onSendClick}
-          >
-            {t("ASSETS.SEND_NFT")}
-          </button>
+          {parsedAddresses?.isOwner && (
+            <button
+              className="bg-accent text-headline flex w-full flex-1 flex-col items-center justify-center rounded-2xl py-3.5 text-white"
+              type="button"
+              onClick={onSendClick}
+            >
+              {t("ASSETS.SEND_NFT")}
+            </button>
+          )}
           <button
             className="border-accent text-accent text-headline flex flex-row items-center justify-center gap-1 rounded-2xl border px-6 py-2.5"
             type="button"

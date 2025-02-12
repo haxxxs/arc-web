@@ -1,18 +1,22 @@
 import type { SendTransactionAppRequest } from "@/utils/tonConnect/hooks";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
+import { hapticFeedback } from "@telegram-apps/sdk";
 import { Address } from "@ton/core";
 
-import { Trans, useTranslation } from "@arc/i18n";
+import { useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
+import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
+import { isValidAddress } from "@/utils/isValidAddress";
 
 import { usePincodeModal } from "./Pincode/usePincodeModal";
 
@@ -28,24 +32,73 @@ export const TonConnectTransactionModal = ({
   const { t } = useTranslation("wallet");
   const { formatFromNano } = useFormatter();
 
+  const [errors, setErrors] = useState<string[]>([]);
+
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
 
   const { mutateAsync } = useSendTransaction();
 
   const activeWallet = useTonWallet();
 
+  const balance = useAssetBalance(NATIVE_TON_ADDRESS);
+
+  useEffect(() => {
+    if (!transaction) return;
+    setErrors([]);
+
+    if (!activeWallet) {
+      setErrors((errs) => [...errs, t("ERRORS.WALLET_NOT_CONNECTED")]);
+      return;
+    }
+
+    if (Number.isNaN(+transaction.payload.valid_until) || transaction.payload.valid_until === null) {
+      setErrors((errs) => [...errs, t("TONCONNECT.INVALID_VALID_UNTIL")]);
+      return;
+    }
+
+    if (transaction.payload.valid_until < Date.now() / 1000) {
+      setErrors((errs) => [...errs, t("TONCONNECT.TRANSACTION_EXPIRED")]);
+    }
+
+    if (!transaction.payload.messages.length) {
+      setErrors((errs) => [...errs, t("TONCONNECT.NO_MESSAGES")]);
+      return;
+    }
+
+    if (
+      transaction.payload.messages.some(
+        (message) => !message.address || !isValidAddress(message.address) || !message.amount,
+      )
+    ) {
+      setErrors((errs) => [...errs, t("TONCONNECT.MESSAGES_HAS_INVALID_DATA")]);
+    }
+
+    if (transaction.payload.network !== "-239") {
+      setErrors((errs) => [...errs, t("TONCONNECT.TESTNET_WARNING")]);
+    }
+
+    if (transaction.payload.from && !isValidAddress(transaction.payload.from)) {
+      setErrors((errs) => [...errs, t("TONCONNECT.FROM_ADDRESS_NOT_VALID")]);
+      return;
+    }
+
+    if (
+      transaction.payload.from &&
+      !Address.parse(transaction.payload.from).equals(Address.parse(activeWallet.address))
+    ) {
+      setErrors((errs) => [...errs, t("TONCONNECT.FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS")]);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeWallet, transaction]);
+
   const handleConfirmTx = useCallback(async () => {
     if (!transaction || !activeWallet) return;
+    if (hapticFeedback.isSupported()) hapticFeedback.impactOccurred("medium");
 
     try {
       const mnemonics = await promptPincode("decode");
-      if (!mnemonics) {
-        toast.error(t("ERRORS.OPERATION_CANCELLED"));
-        onClose();
-        return;
-      }
 
-      if (!transaction.payload.messages[0]?.address || !transaction.payload.messages[0]?.amount) {
+      if (!mnemonics) {
         toast.error(t("ERRORS.OPERATION_CANCELLED"));
         onClose();
         return;
@@ -55,9 +108,12 @@ export const TonConnectTransactionModal = ({
         mnemonics,
         publicKey: activeWallet.publicKey,
         walletVersion: activeWallet.walletVersion,
-        value: BigInt(transaction.payload.messages[0]?.amount),
-        to: Address.parse(transaction.payload.messages[0]?.address),
-        body: transaction.payload.messages[0]?.payload,
+        messages: transaction.payload.messages.map((message) => ({
+          // NOTE: we already check that amounts and addresses is not undefined in validation effect
+          value: BigInt(message.amount!),
+          to: Address.parse(message.address!),
+          body: message.payload,
+        })),
       });
 
       toast.promise(promise, {
@@ -69,17 +125,23 @@ export const TonConnectTransactionModal = ({
       onClose(transaction.payload.messages[0]?.payload);
     } catch (err) {
       console.error(err);
+      toast.error(t("TRANSACTION.ERROR"));
       onClose();
     }
   }, [transaction, promptPincode, onClose, activeWallet, mutateAsync, t]);
 
-  const amount = transaction?.payload.messages.reduce((acc, message) => acc + BigInt(message.amount), BigInt(0));
+  const amount = useMemo(
+    () =>
+      transaction?.payload.messages.reduce((acc, message) => acc + BigInt(message.amount || 0), BigInt(0)) || BigInt(0),
+    [transaction?.payload.messages],
+  );
 
-  const txMessagesLength = transaction?.payload.messages.length ?? 0;
+  const isEnoughBalance = useMemo(() => {
+    const maxInt = Number.MAX_SAFE_INTEGER;
+    return BigInt(balance || maxInt) >= amount;
+  }, [balance, amount]);
 
-  if (!activeWallet) {
-    return null;
-  }
+  const walletAddress = transaction?.payload.from || activeWallet?.address;
 
   return (
     <>
@@ -103,31 +165,37 @@ export const TonConnectTransactionModal = ({
           <div className="mt-12 w-full">
             <h3 className="text-caption-1 text-text-secondary mb-2 font-medium uppercase">{t("CHECKOUT.TITLE")}</h3>
             <List>
-              <ListItem leftTopText={t("CHECKOUT.WALLET")} rightTopText={activeWallet.walletName} />
-              <ListItem leftTopText={t("CHECKOUT.ADDRESS")} rightTopText={trimAddress(activeWallet.address)} />
+              <ListItem leftTopText={t("CHECKOUT.WALLET")} rightTopText={activeWallet?.walletName} />
+              {walletAddress && (
+                <ListItem
+                  leftTopText={t("CHECKOUT.ADDRESS")}
+                  rightTopText={trimAddress(Address.parse(walletAddress).toString())}
+                />
+              )}
               <ListItem leftTopText={t("CHECKOUT.SUMMARY")} rightTopText={`${formatFromNano(amount)} TON`} />
             </List>
           </div>
 
-          {/* TODO: support of multi-message transactions */}
-          {txMessagesLength > 1 && (
-            <div className="text-subhead text-text-secondary mt-4 w-4/5 text-center">
-              <span className="text-negative">
-                <Trans components={{ strong: <strong /> }} i18nKey="TONCONNECT.MULTI_MESSAGE_WARNING" ns="wallet" />
-              </span>
-            </div>
+          {errors.length > 0 && (
+            <ol className="text-negative text-headline mt-4 flex flex-col gap-1 whitespace-pre-wrap text-center">
+              {errors.map((error) => (
+                <li key={error}>{error}</li>
+              ))}
+            </ol>
           )}
 
-          {txMessagesLength <= 1 && (
-            <button
-              className={cn("bg-accent mt-auto w-full rounded-2xl p-3 text-white disabled:opacity-50")}
-              disabled={!transaction}
-              type="button"
-              onClick={handleConfirmTx}
-            >
-              {t("UI.CONFIRM")}
-            </button>
+          {!isEnoughBalance && (
+            <div className="text-negative text-headline mt-4 text-center">{t("TONCONNECT.NOT_ENOUGH_BALANCE")}</div>
           )}
+
+          <button
+            className={cn("bg-accent mt-auto w-full rounded-2xl p-3 text-white disabled:opacity-50")}
+            disabled={!transaction || errors.length > 0 || !isEnoughBalance}
+            type="button"
+            onClick={handleConfirmTx}
+          >
+            {t("UI.CONFIRM")}
+          </button>
         </div>
       </Drawer>
 

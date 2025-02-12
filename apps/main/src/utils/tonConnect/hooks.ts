@@ -160,17 +160,6 @@ export const useTonConnectConnectionsListener = () => {
           payload: JSON.parse(message.request.params[0]),
         };
 
-        // TODO: SUPPORT TONCONNECT TESTNET
-        if (value.payload.network !== "-239") {
-          toast.error(t("TONCONNECT.TESTNET_WARNING"));
-          return;
-        }
-
-        if (+value.payload.valid_until < Date.now() / 1000) {
-          toast.error(t("TONCONNECT.TRANSACTION_EXPIRED"));
-          return;
-        }
-
         const requestSessionId = message.connection.clientSessionId;
         const connectionsEntries = Object.entries(connections);
         const walletEntry = connectionsEntries.find(([_walletAddress, connectionsOfThisAddress]) =>
@@ -200,6 +189,11 @@ export const useTonConnectConnectionsListener = () => {
 
         if (requestedWallet.address !== activeWallet.address) {
           selectWallet(requestedWallet.id);
+        }
+
+        if (!value.payload.valid_until) {
+          // NOTE: valid_until is not set, setting to current time + 5 minutes
+          value.payload.valid_until = String(Math.floor(Date.now() / 1000 + 5 * 60));
         }
 
         setTonconnectTxQueue((prev) => [...prev, value]);

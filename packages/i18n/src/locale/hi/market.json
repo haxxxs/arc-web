@@ -27,7 +27,8 @@
     "STATS_VALUE": "{{total}} लेनदेन",
     "NO_ORDERS_FOUND": "कोई ऑर्डर नहीं मिला",
     "NO_WALLET_CONNECTED": "ऑर्डर देखने के लिए कृपया वॉलेट बनाएं या आयात करें",
-    "INFORMATION": "जानकारी"
+    "INFORMATION": "जानकारी",
+    "COLLECTION": "संग्रह"
   },
 
   "CREATE_AD": "विज्ञापन बनाएं",

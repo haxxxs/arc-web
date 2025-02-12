@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { hapticFeedback, openLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 
 import { useNFTDetails } from "@/api/architecton/useNFTDetails";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { PageLoader } from "@/components/Loader";
+import { AppRoute } from "@/constants/routes";
+import { serializeSendParams } from "@/utils/serialize";
 
 export const NftDetail = () => {
   const { t } = useTranslation("wallet");
+  const navigate = useNavigate();
 
   const setShowMenu = useSetAtom(showMenuAtom);
-
+  const wallet = useTonWallet();
   const { address = "" } = useParams<{ address: string }>();
   const { data: nft, isPending } = useNFTDetails(address);
 
@@ -34,8 +38,10 @@ export const NftDetail = () => {
 
   const onSendClick = useCallback(() => {
     hapticFeedback.impactOccurred("medium");
-    toast.error(t("ERRORS.COMING_SOON"));
-  }, [t]);
+    navigate(
+      `${AppRoute.send}${serializeSendParams({ assetAddress: address, toAddress: undefined, amount: "1", isNFT: true })}`,
+    );
+  }, [navigate, address]);
 
   const onBrowseClick = useCallback(() => {
     const nftAddress = nft?.meta?.details?.nftAddress;
@@ -88,9 +94,10 @@ export const NftDetail = () => {
       return {
         ownerAddress: Address.parse(nft.meta.details.ownerAddress).toString(),
         nftAddress: Address.parse(nft.meta.details.nftAddress).toString(),
+        isOwner: wallet ? Address.parse(nft.meta.details.ownerAddress).equals(Address.parse(wallet.address)) : false,
       };
     return undefined;
-  }, [nft]);
+  }, [nft, wallet]);
 
   if (isPending) {
     return <PageLoader />;
