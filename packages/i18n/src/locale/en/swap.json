@@ -1,0 +1,16 @@
+{
+  "SWAP": "Swap",
+  "BALANCE": "Balance",
+  "SEND": "Send",
+  "RECEIVE": "Receive",
+  "SELECT_TOKEN": "Select token",
+  "ROUTE": "Route",
+  "CLEAR": "Clear",
+  "MAX": "Max",
+  "PRICE_IMPACT": "Price impact",
+  "MIN_RECEIVED": "Minimum received",
+  "BLOCKCHAIN_FEE": "Blockchain fee",
+  "ARCHITECTON_FEE": "Architecton fee",
+  "SWAP_DISCLAIMER": "Exact amount may vary due to rounding and network conditions",
+  "AMOUNT_TOO_LOW": "Min amount is $1"
+}

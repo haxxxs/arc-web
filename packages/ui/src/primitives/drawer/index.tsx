@@ -9,9 +9,10 @@ interface DrawerProps {
   onClose: () => void;
   title?: string;
   height?: "full" | "xl" | "lg" | "md" | "sm";
+  isBorderHidden?: boolean;
 }
 
-export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: DrawerProps) => {
+export const Drawer = ({ children, isOpen, onClose, title, height = "md", isBorderHidden = false }: DrawerProps) => {
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -86,7 +87,8 @@ export const Drawer = ({ children, isOpen, onClose, title, height = "md" }: Draw
         <div className="flex flex-grow flex-col overflow-hidden rounded-t-2xl">
           <div
             className={cn("flex items-center justify-between pb-2 pl-4 pr-2 pt-2", {
-              "border-b border-black/5 pt-4 dark:border-white/5": !!title,
+              "pt-4": !!title,
+              "border-b border-black/5 dark:border-white/5": !isBorderHidden,
             })}
           >
             <h2 className="text-text text-title-1 font-normal">{title}</h2>

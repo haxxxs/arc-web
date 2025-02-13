@@ -1,0 +1,16 @@
+{
+  "SWAP": "兑换",
+  "BALANCE": "余额",
+  "SEND": "发送",
+  "RECEIVE": "接收",
+  "SELECT_TOKEN": "选择代币",
+  "ROUTE": "路径",
+  "CLEAR": "清除",
+  "MAX": "最大",
+  "PRICE_IMPACT": "价格影响",
+  "MIN_RECEIVED": "最少收到",
+  "BLOCKCHAIN_FEE": "区块链费用",
+  "ARCHITECTON_FEE": "Architecton 费用",
+  "SWAP_DISCLAIMER": "由于网络状况和取整，实际金额可能会有所变化",
+  "AMOUNT_TOO_LOW": "最小金额为 $1"
+}

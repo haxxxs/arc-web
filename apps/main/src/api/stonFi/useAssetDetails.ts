@@ -65,3 +65,16 @@ export const useMultiAssetDetails = (assetsAddresses: string[]) =>
       staleTime: Infinity,
     })),
   });
+
+export const useCombinedMultiAssetDetails = (assetsAddresses: string[]) =>
+  useQueries({
+    queries: assetsAddresses.map((address) => ({
+      queryKey: ["assetDetails", address],
+      queryFn: async () => fetchAssetDetails(address),
+      staleTime: Infinity,
+    })),
+    combine: (results) => ({
+      data: results.map((result) => result.data),
+      isLoading: results.some((result) => result.isLoading),
+    }),
+  });

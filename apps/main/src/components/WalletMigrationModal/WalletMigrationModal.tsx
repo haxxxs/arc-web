@@ -21,11 +21,7 @@ export const WalletMigrationModal = ({
   return (
     <ShowMainButton
       hidden={!isOpen}
-      title={
-        mode === MigrationResults.SUCCESS
-          ? t("WALLET_MIGRATION.TONCONNECT_WOOHOO")
-          : t("WALLET_MIGRATION.TONCONNECT_OKAY")
-      }
+      title={mode === MigrationResults.SUCCESS ? t("WALLET_MIGRATION.WOOHOO") : t("WALLET_MIGRATION.OKAY")}
       onClick={onClose}
     >
       <Drawer

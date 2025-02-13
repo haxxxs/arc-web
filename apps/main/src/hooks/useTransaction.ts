@@ -8,12 +8,20 @@ import { useSendTransaction, useTonWallet } from "@arc/sdk";
 
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 
-export interface TxParams {
-  to: string;
-  body: string;
+interface TransactionMessage {
   value: bigint;
-  mode: number;
-  bodyHash: string;
+  to: Address;
+  body?: string;
+  bounce?: boolean;
+}
+
+export interface TxParams {
+  to?: string;
+  body?: string;
+  value?: bigint;
+  mode?: number;
+  bodyHash?: string;
+  messages?: TransactionMessage[];
 }
 
 export const useTransaction = () => {
@@ -42,15 +50,21 @@ export const useTransaction = () => {
           return;
         }
 
+        const txObject = tx.messages
+          ? { messages: tx.messages }
+          : {
+              value: BigInt(tx.value!),
+              to: Address.parse(tx.to!),
+              body: tx.body,
+              mode: tx.mode,
+              bodyHash: tx.bodyHash,
+            };
+
         const promise = send.mutateAsync({
           publicKey: activeWallet.publicKey,
           mnemonics,
           walletVersion: activeWallet.walletVersion,
-
-          value: BigInt(tx.value),
-          to: Address.parse(tx.to),
-          body: tx.body,
-          mode: tx.mode,
+          ...txObject,
         });
 
         toast.promise(promise, {
