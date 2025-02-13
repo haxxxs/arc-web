@@ -25,7 +25,6 @@ deploy_dev:
   tags:
     - docker
   stage: deploy
-
   script: |
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
