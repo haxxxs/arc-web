@@ -11,5 +11,6 @@
   "MIN_RECEIVED": "最少收到",
   "BLOCKCHAIN_FEE": "区块链费用",
   "ARCHITECTON_FEE": "Architecton 费用",
-  "SWAP_DISCLAIMER": "由于网络状况和取整，实际金额可能会有所变化"
+  "SWAP_DISCLAIMER": "由于网络状况和取整，实际金额可能会有所变化",
+  "AMOUNT_TOO_LOW": "最小金额为 $1"
 }

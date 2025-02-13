@@ -190,12 +190,20 @@ export const Swap = () => {
 
   const showSkeleton = isQuoteDataLoading || debouncedSendAmount !== sendAmount;
 
+  const assetPriceIsTooLow = useMemo(() => {
+    if (!receiveAsset?.price || !receiveAmount) return false;
+
+    const receiveAmountInUSD = Number(receiveAmount) * Number(receiveAsset?.price);
+
+    return receiveAmountInUSD < 1;
+  }, [receiveAsset?.price, receiveAmount]);
+
   return (
     <ShowMainButton
-      disabled={!isEnoughBalance || receiveAmount === 0 || isLoading || showSkeleton}
+      disabled={!isEnoughBalance || receiveAmount === 0 || isLoading || showSkeleton || assetPriceIsTooLow}
       hidden={isModalOpen}
       loading={isLoading || showSkeleton || isTransactionPending}
-      title={t("SWAP")}
+      title={assetPriceIsTooLow ? t("AMOUNT_TOO_LOW") : t("SWAP")}
       onClick={prepareSwapTransaction}
     >
       <SwapPage

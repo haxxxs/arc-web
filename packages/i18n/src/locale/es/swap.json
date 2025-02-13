@@ -11,5 +11,6 @@
   "MIN_RECEIVED": "Mínimo a recibir",
   "BLOCKCHAIN_FEE": "Comisión de la red",
   "ARCHITECTON_FEE": "Comisión de Architecton",
-  "SWAP_DISCLAIMER": "El importe exacto puede variar debido al redondeo y a las condiciones de la red"
+  "SWAP_DISCLAIMER": "El importe exacto puede variar debido al redondeo y a las condiciones de la red",
+  "AMOUNT_TOO_LOW": "El mínimo es $1"
 }
