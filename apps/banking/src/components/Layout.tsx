@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Outlet } from "react-router-dom";
 
 import { type Platform } from "@telegram-apps/sdk";
-import { TonConnectButton, useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
+import { TonConnectButton, useTonAddress } from "@tonconnect/ui-react";
 
 import { cn } from "@arc/ui/cn";
 
@@ -18,7 +18,6 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = memo(() => {
   const address = useTonAddress();
-  const [tc] = useTonConnectUI();
 
   return !address ? (
     <div className="bg-background flex h-full w-full items-center justify-center">

@@ -17,7 +17,7 @@ export const BankReferrals: React.FC = () => {
 
   const { data: banksInfo } = useBanksInfo();
 
-  const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
+  const refLink = `https://t.me/architec_ton_bot/banking?startapp=ref=${activeWallet?.address}`;
 
   const handleCopyRefLink = () => {
     hapticFeedback.impactOccurred("light");

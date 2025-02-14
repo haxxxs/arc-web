@@ -1,4 +1,4 @@
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 
 import stonFiAxiosInstance from "@/api/stonFi";
 import { bnkTokenAssetData, isBnkToken } from "@/utils/mockedBnkToken";
@@ -54,27 +54,4 @@ export const useAssetDetails = (assetAddress: string) =>
     staleTime: 120000,
     gcTime: 300000,
     retry: 1,
-  });
-
-// try error, try suspensequeries
-export const useMultiAssetDetails = (assetsAddresses: string[]) =>
-  useQueries({
-    queries: assetsAddresses.map((address) => ({
-      queryKey: ["assetDetails", address],
-      queryFn: async () => fetchAssetDetails(address),
-      staleTime: Infinity,
-    })),
-  });
-
-export const useCombinedMultiAssetDetails = (assetsAddresses: string[]) =>
-  useQueries({
-    queries: assetsAddresses.map((address) => ({
-      queryKey: ["assetDetails", address],
-      queryFn: async () => fetchAssetDetails(address),
-      staleTime: Infinity,
-    })),
-    combine: (results) => ({
-      data: results.map((result) => result.data),
-      isLoading: results.some((result) => result.isLoading),
-    }),
   });

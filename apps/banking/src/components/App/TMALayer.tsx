@@ -10,13 +10,13 @@ export const TMALayer: React.FC<{ children: React.ReactNode }> = ({ children }) 
     if (swipeBehavior.isVerticalEnabled()) {
       swipeBehavior.disableVertical();
     }
-  }, [swipeBehavior]);
+  }, []);
 
   useEffect(() => {
     if (!viewport) return;
 
     viewport.expand();
-  }, [viewport]);
+  }, []);
 
   if (!viewport) return <PageLoader />;
 
