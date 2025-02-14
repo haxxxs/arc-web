@@ -1,3 +1,5 @@
+import type { UIWallet } from "@tonconnect/ui-react";
+
 import { BrowserRouter as Router } from "react-router-dom";
 
 import { keepPreviousData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -25,9 +27,28 @@ const queryClient = new QueryClient({
   },
 });
 
+const arcWallet = {
+  appName: "Architec.ton",
+  name: "Architec.ton",
+  imageUrl: "https://static.tildacdn.com/tild3333-3864-4236-a261-353164396136/IMG_9778.PNG",
+  aboutUrl: "https://architecton.tech/",
+  universalLink: "https://t.me/architec_ton_bot?attach=wallet",
+  bridgeUrl: "https://tc.architecton.su/bridge",
+  platforms: ["ios", "android", "macos", "windows", "linux"],
+};
+
+const arrayOfWallets = [arcWallet] as UIWallet[];
+
+const TC_CFG = {
+  includeWallets: arrayOfWallets,
+};
+
 export const App = () => (
   <ErrorBoundary fallback={ErrorBoundaryError}>
-    <TonConnectUIProvider manifestUrl="https://ton-connect.github.io/demo-dapp-with-wallet/tonconnect-manifest.json">
+    <TonConnectUIProvider
+      manifestUrl="https://ton-connect.github.io/demo-dapp-with-wallet/tonconnect-manifest.json"
+      walletsListConfiguration={TC_CFG}
+    >
       <QueryClientProvider client={queryClient}>
         <TMALayer>
           <I18NLayer>
