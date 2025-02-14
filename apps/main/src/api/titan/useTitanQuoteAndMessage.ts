@@ -17,7 +17,7 @@ export const useTitanQuoteAndMessage = (walletAddress?: string) =>
         params: {
           ...params,
 
-          referralBps: 100,
+          referralBps: 30,
           dexs: "StonFi_v2,DeDust",
           referralAddress: COMMISSION_ADDRESS,
         },
