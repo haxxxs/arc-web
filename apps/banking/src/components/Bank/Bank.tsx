@@ -127,9 +127,10 @@ export const Bank: React.FC = () => {
         onTasksClick={() => toast.error(t("ERRORS.COMING_SOON"), { icon: "🚧" })}
       />
 
-      <List>
+      <List className="-mt-1" withGap>
         {!isLoading && !!address && (
           <ListItem
+            className="mb-4"
             leftIcon={<LogoutIcon className="stroke-negative fill-none" />}
             leftTopText={t("LOGOUT")}
             onClick={() => {
@@ -140,6 +141,7 @@ export const Bank: React.FC = () => {
 
         {!isLoading && !address && (
           <ListItem
+            className="mb-4"
             leftTopText={t("CONNECT_WALLET")}
             rightIcon={<LogoutIcon className="stroke-accent rotate-180 fill-none" />}
             onClick={() => {
