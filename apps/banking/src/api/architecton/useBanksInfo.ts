@@ -1,9 +1,6 @@
-import toast from "react-hot-toast";
-
 import { useQuery } from "@tanstack/react-query";
+import { useTonAddress } from "@tonconnect/ui-react";
 import { useAtomValue } from "jotai";
-
-import { useTranslation } from "@arc/i18n";
 
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
@@ -38,20 +35,20 @@ export interface BanksInfoDTO {
 }
 
 export const useBanksInfo = () => {
-  const { t } = useTranslation();
+  const address = useTonAddress();
 
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<BanksInfoDTO>({
     queryKey: ["banks-info", authToken],
     queryFn: async () => {
+      if (!address) return {} as BanksInfoDTO;
       try {
         const response = await axiosInstance.get<BanksInfoDTO>("/bank/info");
 
         return response.data;
       } catch (error) {
         console.error(error);
-        toast.error(t("ERRORS.CANT_FETCH"));
 
         return {} as BanksInfoDTO;
       }

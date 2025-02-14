@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 import { openLink } from "@telegram-apps/sdk";
+import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
@@ -18,8 +19,12 @@ import { useFormatter } from "@/utils/hooks/useFormatter";
 export const BankBuy: React.FC = () => {
   const { t } = useTranslation("bank");
 
+  const address = useTonAddress();
+  const [tc] = useTonConnectUI();
+
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
   const { data: bnkAsset, isLoading: isBnkAssetLoading } = useAssetDetails(BNK_JETTON_ADDRESS);
+
   const tonBalanceInNano = useAssetBalance(NATIVE_TON_ADDRESS);
   const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
@@ -50,12 +55,19 @@ export const BankBuy: React.FC = () => {
     return formatCurrency(Number(sendAmount) * Number(assetPrice));
   }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
 
-  const isEnoughBalance = useMemo(() => tonBalance >= Number(sendAmount) + 0.1, [tonBalance, sendAmount]);
+  const isEnoughBalance = useMemo(() => {
+    // если нет адреса то нас любой баланс устроит
+    if (!address) return true;
 
-  const bnkAmountIsValid = useMemo(
-    () => Number(receiveAmount) <= 3000000 && Number(receiveAmount) > 0,
-    [receiveAmount],
-  );
+    return tonBalance >= Number(sendAmount) + 0.1;
+  }, [tonBalance, sendAmount, address]);
+
+  const bnkAmountIsValid = useMemo(() => {
+    // если нет адреса то нас любое значение устроит
+    if (!address) return true;
+
+    return Number(receiveAmount) <= 3000000 && Number(receiveAmount) > 0;
+  }, [receiveAmount, address]);
 
   const handleChangeReceiveAmount = (value: string) => {
     setReceiveAmount(value);
@@ -87,7 +99,7 @@ export const BankBuy: React.FC = () => {
     setReceiveAmount(formattedReceiveAmount);
   };
 
-  const handleSendAmountBlur = () => {
+  const handleSendAmountBlur = useCallback(() => {
     const numericValue = Number(receiveAmount);
     if (numericValue > 0) {
       const calulatedSendAmount = numericValue * 1.5;
@@ -96,12 +108,17 @@ export const BankBuy: React.FC = () => {
 
       setSendAmount(formattedSendAmount);
     }
-  };
+  }, [receiveAmount, setSendAmount]);
 
-  const handleBuy = () => {
+  const handleBuy = useCallback(() => {
+    if (!address) {
+      tc.openModal();
+      return;
+    }
+
     handleSendAmountBlur();
     buy(formatToNano(Number(sendAmount), tonAsset?.asset.decimals));
-  };
+  }, [address, tc, sendAmount, tonAsset?.asset.decimals, buy, handleSendAmountBlur, formatToNano]);
 
   const handleDisclaimerClick = () => {
     if (openLink.isAvailable()) {
@@ -116,7 +133,7 @@ export const BankBuy: React.FC = () => {
     <ShowMainButton
       disabled={!isEnoughBalance || !bnkAmountIsValid}
       loading={isTonAssetLoading || isBnkAssetLoading}
-      title={t("UI.BUY")}
+      title={address ? t("UI.BUY") : t("CONNECT_WALLET")}
       onClick={handleBuy}
     >
       <Buy

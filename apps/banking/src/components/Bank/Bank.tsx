@@ -15,6 +15,8 @@ import { ListItem } from "@arc/ui/list-item";
 import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useBankContracts } from "@/api/contracts";
 import { BankRoute } from "@/constants/routes";
+import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS } from "@/constants/tokens";
+import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 const BNK_DECIMALS = 0;
@@ -29,9 +31,12 @@ export const Bank: React.FC = () => {
 
   const { formatDate, formatTokenValue, formatFromNano } = useFormatter();
 
-  const { isLoading, stakedAmount, calculatedAmount } = useBankContracts(address);
+  const { isLoading: isContractsDataLoading, stakedAmount, calculatedAmount } = useBankContracts(address);
 
-  const { data: banksInfo, isPending } = useBanksInfo();
+  const bnkBalance = useAssetBalance(BNK_JETTON_ADDRESS);
+  const arcBalance = useAssetBalance(ARC_JETTON_ADDRESS);
+
+  const { data: banksInfo, isLoading: isBanksInfoLoading } = useBanksInfo();
 
   const formattedHistory = useMemo(() => {
     if (!banksInfo?.history) return [];
@@ -59,24 +64,26 @@ export const Bank: React.FC = () => {
 
     if (typeof inStakingAmount !== "number") return "0";
 
-    const jettonAmount = banksInfo?.arcAmount || 0;
+    const jettonAmount = formatFromNano(arcBalance, ARC_DECIMALS);
+    const numericJettonAmount = jettonAmount === "N/A" ? 0 : Number(jettonAmount);
 
-    const sum = inStakingAmount + jettonAmount;
+    const sum = inStakingAmount + numericJettonAmount;
 
     return formatTokenValue(sum);
-  }, [calculatedAmount, banksInfo?.arcAmount, formatFromNano, formatTokenValue]);
+  }, [calculatedAmount, formatFromNano, formatTokenValue, arcBalance]);
 
   const totalBanksAmount = useMemo(() => {
     const inStakingAmount = stakedAmount ? formatFromNano(stakedAmount, BNK_DECIMALS) : 0;
 
     if (typeof inStakingAmount !== "number") return "0";
 
-    const jettonAmount = banksInfo?.bnkAmount || 0;
+    const jettonAmount = formatFromNano(bnkBalance, BNK_DECIMALS);
+    const numericJettonAmount = jettonAmount === "N/A" ? 0 : Number(jettonAmount);
 
-    const sum = inStakingAmount + jettonAmount;
+    const sum = inStakingAmount + numericJettonAmount;
 
     return formatTokenValue(sum);
-  }, [banksInfo?.bnkAmount, formatFromNano, formatTokenValue, stakedAmount]);
+  }, [bnkBalance, formatFromNano, formatTokenValue, stakedAmount]);
 
   const banksPercent = useMemo(() => {
     if (!banksInfo) return 0;
@@ -85,6 +92,17 @@ export const Bank: React.FC = () => {
   }, [banksInfo]);
 
   const isUnstakeMode = stakedAmount ? stakedAmount > 0 : false;
+
+  const handleStakeClick = () => {
+    if (!address) {
+      tc.openModal();
+      return;
+    }
+
+    navigate(BankRoute.stake);
+  };
+
+  const isLoading = isContractsDataLoading || (!!address && isBanksInfoLoading);
 
   return (
     <>
@@ -97,7 +115,7 @@ export const Bank: React.FC = () => {
         history={formattedHistory}
         holdersAmount={formatTokenValue(banksInfo?.bankers)}
         isHideBuyButton={false}
-        isLoading={isPending || isLoading}
+        isLoading={isLoading}
         referralsAmount={formatTokenValue(banksInfo?.referrals)}
         stakingLabel={isUnstakeMode ? t("UNSTAKE") : t("STAKE")}
         walletAddress={trimAddress(address)}
@@ -105,21 +123,31 @@ export const Bank: React.FC = () => {
         onBuyClick={() => navigate(BankRoute.buy)}
         onCopyAddress={handleCopyAddress}
         onReferralsClick={() => navigate(BankRoute.referrals)}
-        onStakeClick={() => navigate(BankRoute.stake)}
+        onStakeClick={handleStakeClick}
         onTasksClick={() => toast.error(t("ERRORS.COMING_SOON"), { icon: "🚧" })}
       />
 
-      {!isPending && !isLoading && (
-        <List>
+      <List>
+        {!isLoading && !!address && (
           <ListItem
             leftIcon={<LogoutIcon className="stroke-negative fill-none" />}
-            leftTopText="Logout"
+            leftTopText={t("LOGOUT")}
             onClick={() => {
               tc.disconnect();
             }}
           />
-        </List>
-      )}
+        )}
+
+        {!isLoading && !address && (
+          <ListItem
+            leftTopText={t("CONNECT_WALLET")}
+            rightIcon={<LogoutIcon className="stroke-accent rotate-180 fill-none" />}
+            onClick={() => {
+              tc.openModal();
+            }}
+          />
+        )}
+      </List>
     </>
   );
 };

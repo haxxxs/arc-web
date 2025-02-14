@@ -124,26 +124,30 @@ export const BankMainPage = ({
         </TileBlock>
 
         <TileBlock title={t("MINTING")}>
-          <div className="mt-2.5 grid h-3/4 grid-cols-[0.6fr,1fr] gap-2 overflow-hidden">
-            <div className="border-accent flex h-full shrink-0 items-end overflow-hidden rounded-xl border-2">
-              <div
-                className="-px-1 -pb-1 bg-accent flex w-full items-center justify-center text-center text-white transition duration-500"
-                style={{ height: `${banksPercent + 2}%` }}
-              >
-                {banksPercent}%
+          {!banksPercent ? (
+            <div className="text-text-secondary text-headline py-3">{t("ERRORS.CANT_FETCH")}</div>
+          ) : (
+            <div className="mt-2.5 grid h-3/4 grid-cols-[0.6fr,1fr] gap-2 overflow-hidden">
+              <div className="border-accent flex h-full shrink-0 items-end overflow-hidden rounded-xl border-2">
+                <div
+                  className="-px-1 -pb-1 bg-accent flex w-full items-center justify-center text-center text-white transition duration-500"
+                  style={{ height: `${banksPercent + 2}%` }}
+                >
+                  {banksPercent}%
+                </div>
+              </div>
+              <div className="flex flex-col justify-between">
+                <div className="text-subhead flex flex-col p-1">
+                  <div className="font-medium">{t("BANKERS")}</div>
+                  <div className="text-text-secondary">{holdersAmount}</div>
+                </div>
+                <div className="text-subhead flex flex-col p-1">
+                  <div className="font-medium">{t("FREE_BANKS")}</div>
+                  <div className="text-accent">{availableBnkAnount}</div>
+                </div>
               </div>
             </div>
-            <div className="flex flex-col justify-between">
-              <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">{t("BANKERS")}</div>
-                <div className="text-text-secondary">{holdersAmount}</div>
-              </div>
-              <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">{t("FREE_BANKS")}</div>
-                <div className="text-accent">{availableBnkAnount}</div>
-              </div>
-            </div>
-          </div>
+          )}
         </TileBlock>
       </div>
 

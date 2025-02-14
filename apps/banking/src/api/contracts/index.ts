@@ -69,7 +69,15 @@ export const useBankContracts = (walletAddress?: string) => {
   }, [bankJettonMaster, walletAddress]);
 
   const getStakeInfo = useCallback(async () => {
-    if (!bankStakeStorage || !walletAddress) return;
+    if (!walletAddress) {
+      setStakedAmount(0n);
+      setCalculatedAmount(0n);
+      setStakedTime(0n);
+      setIsLoading(false);
+      return;
+    }
+
+    if (!bankStakeStorage) return;
 
     const unwrappedStakeStorage = await bankStakeStorage;
 

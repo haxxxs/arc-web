@@ -49,22 +49,24 @@ export const BankHeader: FC<BankHeaderProps> = ({
         />
       )}
 
-      <div
-        className="mt-6 flex w-min items-center"
-        role="button"
-        tabIndex={0}
-        onClick={onCopyAddress}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") {
-            onCopyAddress();
-          }
-        }}
-      >
-        <span className="text-text-secondary text-caption-3 whitespace-nowrap font-medium">
-          {t("WALLET_ADDRESS")}: {walletAddress}
-        </span>
-        <CopyIcon bold className="stroke-text-secondary ml-1 h-3 w-3 fill-none" />
-      </div>
+      {!!walletAddress && (
+        <div
+          className="mt-6 flex w-min items-center"
+          role="button"
+          tabIndex={0}
+          onClick={onCopyAddress}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              onCopyAddress();
+            }
+          }}
+        >
+          <span className="text-text-secondary text-caption-3 whitespace-nowrap font-medium">
+            {t("WALLET_ADDRESS")}: {walletAddress}
+          </span>
+          <CopyIcon bold className="stroke-text-secondary ml-1 h-3 w-3 fill-none" />
+        </div>
+      )}
     </div>
   );
 };
