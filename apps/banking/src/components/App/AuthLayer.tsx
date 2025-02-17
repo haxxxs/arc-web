@@ -16,14 +16,14 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
   const authMutation = useAuth();
 
   const initTon = useMemo(() => {
-    if (!activeWallet) return undefined;
+    if (!activeWallet?.account.address) return undefined;
 
     return {
       network: "mainnet",
       address: Address.parse(activeWallet.account.address).toString({ bounceable: false }),
       publicKey: activeWallet.account.publicKey,
     };
-  }, [activeWallet]);
+  }, [activeWallet?.account.address, activeWallet?.account.publicKey]);
 
   useEffect(() => {
     authMutation.mutate({

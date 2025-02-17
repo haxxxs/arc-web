@@ -96,7 +96,7 @@ export const BankMainPage = ({
         <TileBlock title={t("STAKING")}>
           <BankButton
             className="mt-3 px-6 py-2"
-            icon={<BuyCryptoIcon className="fill-none" />}
+            icon={<BuyCryptoIcon className="shrink-0 fill-none" />}
             label={stakingLabel}
             onClick={onStakeClick}
           />

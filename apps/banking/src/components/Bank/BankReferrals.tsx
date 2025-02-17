@@ -1,9 +1,9 @@
 import toast from "react-hot-toast";
 
 import { hapticFeedback } from "@telegram-apps/sdk-react";
+import { useTonAddress } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
-import { useTonWallet } from "@arc/sdk";
 import { Referrals } from "@arc/ui/features/bank/referrals";
 
 import { useBanksInfo } from "@/api/architecton/useBanksInfo";
@@ -13,11 +13,11 @@ export const BankReferrals: React.FC = () => {
   const { t } = useTranslation("bank");
 
   const { formatTokenValue } = useFormatter();
-  const activeWallet = useTonWallet();
+  const address = useTonAddress();
 
   const { data: banksInfo } = useBanksInfo();
 
-  const refLink = `https://t.me/architec_ton_bot/banking?startapp=ref=${activeWallet?.address}`;
+  const refLink = `https://t.me/architec_ton_bot/banking?startapp=ref=${address}`;
 
   const handleCopyRefLink = () => {
     hapticFeedback.impactOccurred("light");

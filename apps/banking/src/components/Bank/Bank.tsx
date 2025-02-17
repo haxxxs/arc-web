@@ -102,6 +102,15 @@ export const Bank: React.FC = () => {
     navigate(BankRoute.stake);
   };
 
+  const handleReferralsClick = () => {
+    if (!address) {
+      tc.openModal();
+      return;
+    }
+
+    navigate(BankRoute.referrals);
+  };
+
   const isLoading = isContractsDataLoading || (!!address && isBanksInfoLoading);
 
   return (
@@ -122,7 +131,7 @@ export const Bank: React.FC = () => {
         //
         onBuyClick={() => navigate(BankRoute.buy)}
         onCopyAddress={handleCopyAddress}
-        onReferralsClick={() => navigate(BankRoute.referrals)}
+        onReferralsClick={handleReferralsClick}
         onStakeClick={handleStakeClick}
         onTasksClick={() => toast.error(t("ERRORS.COMING_SOON"), { icon: "🚧" })}
       />

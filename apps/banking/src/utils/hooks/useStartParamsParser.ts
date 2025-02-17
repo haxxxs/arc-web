@@ -1,14 +1,18 @@
 import { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { type LaunchParams } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { referrerAtom } from "@/atoms/user";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
+import { BankRoute } from "@/constants/routes";
 
 import { isValidAddress } from "../isValidAddress";
 
 export const useStartParamsParser = (lp: LaunchParams) => {
+  const navigate = useNavigate();
+
   const [referrer, setReferrer] = useAtom(referrerAtom);
 
   // NOTE: Enable debug mode to see all the methods sent and events received.
@@ -22,6 +26,11 @@ export const useStartParamsParser = (lp: LaunchParams) => {
     if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
       import("eruda").then((lib) => lib.default.init());
       startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
+    }
+
+    if (startParamsString.startsWith(StartParamsCodes.BUY)) {
+      navigate(BankRoute.buy);
+      return;
     }
 
     if (isValidAddress(startParamsString)) {
@@ -46,6 +55,7 @@ export const useStartParamsParser = (lp: LaunchParams) => {
 
       setReferrer(referrerAddress);
     }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 };
