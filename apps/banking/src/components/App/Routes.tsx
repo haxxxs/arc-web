@@ -3,11 +3,12 @@ import { Navigate, Route, Routes } from "react-router-dom";
 
 import { useLaunchParams } from "@telegram-apps/sdk-react";
 
+import { PageLoader } from "@arc/ui/loader";
+
 import { BankRoute } from "@/constants/routes";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
-import { PageLoader } from "../Loader";
 
 // prettier-ignore
 const appRoutes = {

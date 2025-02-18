@@ -1,20 +1,15 @@
+import toast from "react-hot-toast";
+
 import { useQuery } from "@tanstack/react-query";
-import { useTonAddress } from "@tonconnect/ui-react";
 import { useAtomValue } from "jotai";
+
+import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
 
-export type HistoryItemDTO = Array<{
-  type: string;
-  utime: number;
-  addressFrom: string;
-  addressTo: string;
-  status: boolean;
-  value: number;
-  symbol: string;
-  comment: string;
-}>;
+import { type HistoryItemDTO } from "./useHistory";
 
 export interface BanksInfoDTO {
   bnkAmount: number;
@@ -35,20 +30,25 @@ export interface BanksInfoDTO {
 }
 
 export const useBanksInfo = () => {
-  const address = useTonAddress();
+  const { t } = useTranslation();
 
   const authToken = useAtomValue(authTokenAtom);
+  const wallet = useTonWallet();
+
+  if (!wallet) {
+    throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
+  }
 
   return useQuery<BanksInfoDTO>({
     queryKey: ["banks-info", authToken],
     queryFn: async () => {
-      if (!address) return {} as BanksInfoDTO;
       try {
         const response = await axiosInstance.get<BanksInfoDTO>("/bank/info");
 
         return response.data;
       } catch (error) {
         console.error(error);
+        toast.error(t("ERRORS.CANT_FETCH"));
 
         return {} as BanksInfoDTO;
       }

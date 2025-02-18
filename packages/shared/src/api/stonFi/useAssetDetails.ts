@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 
 import stonFiAxiosInstance from "@/api/stonFi";
-import { bnkTokenAssetData, isBnkToken } from "@/utils/mockedBnkToken";
+import { BNK_JETTON_ADDRESS, bnkTokenAssetData } from "@/constants/tokens";
+import { isSameAddress } from "@/utils/isSameAddress";
 
 export const AssetKinds = {
   Ton: "ton",
@@ -38,7 +39,7 @@ export interface GetStonFiAssetResponse {
 }
 
 const fetchAssetDetails = async (assetAddress: string) => {
-  if (isBnkToken(assetAddress)) {
+  if (isSameAddress(assetAddress, BNK_JETTON_ADDRESS)) {
     return bnkTokenAssetData;
   }
 
@@ -54,4 +55,27 @@ export const useAssetDetails = (assetAddress: string) =>
     staleTime: 120000,
     gcTime: 300000,
     retry: 1,
+  });
+
+// try error, try suspensequeries
+export const useMultiAssetDetails = (assetsAddresses: string[]) =>
+  useQueries({
+    queries: assetsAddresses.map((address) => ({
+      queryKey: ["assetDetails", address],
+      queryFn: async () => fetchAssetDetails(address),
+      staleTime: Infinity,
+    })),
+  });
+
+export const useCombinedMultiAssetDetails = (assetsAddresses: string[]) =>
+  useQueries({
+    queries: assetsAddresses.map((address) => ({
+      queryKey: ["assetDetails", address],
+      queryFn: async () => fetchAssetDetails(address),
+      staleTime: Infinity,
+    })),
+    combine: (results) => ({
+      data: results.map((result) => result.data),
+      isLoading: results.some((result) => result.isLoading),
+    }),
   });

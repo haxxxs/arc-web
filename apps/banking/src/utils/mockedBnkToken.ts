@@ -1,6 +1,7 @@
 import { Address } from "@ton/core";
 
-import { type GetStonFiAssetResponse } from "@/api/stonFi/useAssetDetails";
+import { type GetStonFiAssetResponse } from "@arc/shared/api/stonFi/useAssetDetails";
+
 import { BNK_JETTON_ADDRESS } from "@/constants/tokens";
 
 export const isBnkToken = (address: string) => {

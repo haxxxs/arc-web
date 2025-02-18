@@ -9,9 +9,8 @@ import { useAtomValue } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonClient } from "@arc/sdk";
-
-import { referrerAtom } from "@/atoms/user";
-import { isValidAddress } from "@/utils/isValidAddress";
+import { referrerAtom } from "@arc/shared/atoms/user";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 
 // prettier-ignore
 import type { Stake } from "./tact_BankJetton";

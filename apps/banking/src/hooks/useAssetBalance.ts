@@ -2,7 +2,8 @@ import { useMemo } from "react";
 
 import { useTonAddress } from "@tonconnect/ui-react";
 
-import { useAssetsList } from "@/api/deDust/useAssetsList";
+import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 
 export const useAssetBalance = (assetAddress: string | undefined) => {

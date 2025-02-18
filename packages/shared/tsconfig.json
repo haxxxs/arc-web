@@ -1,0 +1,10 @@
+{
+  "extends": "@arc/typescript-config/dom.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@arc/*": ["packages/*"]
+    }
+  }
+}

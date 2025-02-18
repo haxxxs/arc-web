@@ -6,7 +6,7 @@ import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useTonWallet } from "@tonconnect/ui-react";
 
-import { useAuth } from "@/api/architecton/useAuth";
+import { useAuth } from "@arc/shared/api/architecton/useAuth";
 
 export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const activeWallet = useTonWallet();

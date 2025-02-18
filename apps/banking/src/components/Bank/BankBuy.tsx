@@ -5,14 +5,14 @@ import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
+import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { useBankContracts } from "@/api/contracts";
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@/constants/tokens";
+import { useBankContracts } from "@/contracts";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 

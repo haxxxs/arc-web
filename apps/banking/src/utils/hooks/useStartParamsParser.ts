@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { type LaunchParams } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
-import { referrerAtom } from "@/atoms/user";
+import { referrerAtom } from "@arc/shared/atoms/user";
+
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { BankRoute } from "@/constants/routes";
 

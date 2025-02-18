@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 
 import { swipeBehavior, viewport } from "@telegram-apps/sdk-react";
 
-import { PageLoader } from "../Loader";
+import { PageLoader } from "@arc/ui/loader";
 
 export const TMALayer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   useEffect(() => {

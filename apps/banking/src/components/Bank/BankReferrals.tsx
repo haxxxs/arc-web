@@ -4,9 +4,9 @@ import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useTonAddress } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
 import { Referrals } from "@arc/ui/features/bank/referrals";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankReferrals: React.FC = () => {

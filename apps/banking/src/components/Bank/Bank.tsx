@@ -7,15 +7,15 @@ import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
 import { BankMainPage } from "@arc/ui/features/bank/main-page";
 import { LogoutIcon } from "@arc/ui/icons/logout";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
-import { useBankContracts } from "@/api/contracts";
 import { BankRoute } from "@/constants/routes";
 import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS } from "@/constants/tokens";
+import { useBankContracts } from "@/contracts";
 import { useAssetBalance } from "@/hooks/useAssetBalance";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 

@@ -3,11 +3,11 @@ import { memo, useEffect } from "react";
 import { init, mainButton, secondaryButton } from "@telegram-apps/sdk";
 import { useAtomValue } from "jotai";
 
+import { mainButtonAtom, secondaryButtonAtom } from "@arc/shared/atoms/ui";
 import { cn } from "@arc/ui/cn";
+import { Loader } from "@arc/ui/loader";
 
-import { isTmaEnvironmentAtom, mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
-
-import { Loader } from "../Loader";
+import { isTmaEnvironmentAtom } from "@/atoms/ui";
 
 interface ButtonProps {
   title?: string;

@@ -3,14 +3,14 @@ import { useMemo, useState } from "react";
 import { useTonAddress } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
 import { cn } from "@arc/ui/cn";
 import { Staking } from "@arc/ui/features/bank/staking";
+import { PageLoader } from "@arc/ui/loader";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
-import { useBankContracts } from "@/api/contracts";
-import { PageLoader } from "@/components/Loader";
 import { ShowMainButton } from "@/components/MainButton";
+import { useBankContracts } from "@/contracts";
 import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankStaking = () => {
