@@ -54,7 +54,7 @@ const TC_CFG = {
 export const App = () => (
   <ErrorBoundary fallback={ErrorBoundaryError}>
     <TonConnectUIProvider
-      manifestUrl="https://ton-connect.github.io/demo-dapp-with-wallet/tonconnect-manifest.json"
+      manifestUrl="https://manifest.architecton.site/tonconnect-manifest.json"
       walletsListConfiguration={TC_CFG}
     >
       <QueryClientProvider client={queryClient}>
