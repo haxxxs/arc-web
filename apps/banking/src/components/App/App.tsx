@@ -2,6 +2,7 @@ import type { UIWallet } from "@tonconnect/ui-react";
 
 import { BrowserRouter as Router } from "react-router-dom";
 
+import * as Sentry from "@sentry/browser";
 import { keepPreviousData, QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { init } from "@telegram-apps/sdk-react";
 import { TonConnectUIProvider } from "@tonconnect/ui-react";
@@ -13,6 +14,13 @@ import { AuthLayer } from "./AuthLayer";
 import { I18NLayer } from "./I18NLayer";
 import { MainRoutes } from "./Routes";
 import { TMALayer } from "./TMALayer";
+
+if (!import.meta.env.DEV) {
+  Sentry.init({
+    dsn: "https://1d6f6cc1a2d24649909fd66f80d0b542@glitchtip.architecton.site/5",
+    environment: "production",
+  });
+}
 
 init();
 
