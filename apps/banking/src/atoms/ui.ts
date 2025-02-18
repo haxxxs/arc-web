@@ -28,7 +28,7 @@ export const secondaryButtonAtom = atom<{
 }>({});
 
 export const selectedLanguageAtom = atomWithStorage<string | undefined>(
-  "@arc/main/selectedLanguage",
+  "@arc/banking/selectedLanguage",
   undefined,
   undefined,
   {
