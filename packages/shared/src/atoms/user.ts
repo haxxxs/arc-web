@@ -3,16 +3,16 @@ import { atom } from "jotai/vanilla";
 
 export const authTokenAtom = atom<string | null>(null);
 
-export const onboardingCompletedAtom = atomWithStorage<boolean>("@arc/main/onboardingCompleted", false, undefined, {
+export const onboardingCompletedAtom = atomWithStorage<boolean>("@arc/shared/onboardingCompleted", false, undefined, {
   getOnInit: true,
 });
 
-export const referrerAtom = atomWithStorage<string | null>("@arc/main/referrer", null, undefined, {
+export const referrerAtom = atomWithStorage<string | null>("@arc/shared/referrer", null, undefined, {
   getOnInit: true,
 });
 
 export const isWalletMigrationFinishedAtom = atomWithStorage<boolean>(
-  "@arc/main/isWalletMigrationFinished",
+  "@arc/shared/isWalletMigrationFinished",
   false,
   undefined,
   {

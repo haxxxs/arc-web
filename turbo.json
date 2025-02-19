@@ -5,17 +5,7 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!eslint.config.js",
-        "!playwright.config.ts",
-        "!e2e/**",
-        "!.env.example",
-        ".env.production",
-        ".env.local",
-        ".env.development",
-        ".env"
-      ],
+      "inputs": ["$TURBO_DEFAULT$", "!eslint.config.js"],
       "outputs": ["dist/**"]
     },
     "lint": {
@@ -34,15 +24,8 @@
       "dependsOn": ["^build"],
       "cache": false,
       "persistent": true,
-      "inputs": [
-        "$TURBO_DEFAULT$",
-        "!eslint.config.js",
-        "!.env.example",
-        ".env.production",
-        ".env.local",
-        ".env.development",
-        ".env"
-      ]
+      "inputs": ["$TURBO_DEFAULT$", "!eslint.config.js"],
+      "outputs": ["dist/**"]
     },
     "clean": { "cache": false }
   }

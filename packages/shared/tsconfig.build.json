@@ -1,3 +1,14 @@
 {
-  "extends": ["./tsconfig.json", "@arc/typescript-config/build.json"]
+  "extends": ["./tsconfig.json", "@arc/typescript-config/build.json"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "${configDir}/tsconfig.build.tsbuildinfo",
+    "outDir": "dist",
+    "rootDir": "src",
+    "noEmit": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@arc/*": ["packages/*"]
+    }
+  }
 }
