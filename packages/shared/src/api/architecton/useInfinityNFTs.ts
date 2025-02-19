@@ -3,8 +3,6 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { useTonWallet } from "@arc/sdk";
-
 import { authTokenAtom } from "@/atoms/user";
 import { NFTS_LIST_PAGE_SIZE } from "@/constants/market";
 
@@ -44,18 +42,17 @@ export interface NFTDTO {
   meta: NFTMetaDTO;
 }
 
-export const useInfinityNFTs = (search: string = "") => {
-  const wallet = useTonWallet();
+export const useInfinityNFTs = (search: string = "", walletAddress?: string) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useInfiniteQuery<{ nfts: NFTDTO[]; page: number } | undefined>({
-    queryKey: ["wallet-nfts", search, authToken],
+    queryKey: ["wallet-nfts", search, authToken, walletAddress],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
       }
       const params = search ? { filter_by_name: search } : {};
-      const response = await axiosInstance.get<{ nfts: NFTDTO[]; page: number }>(`/accounts/${wallet?.address}/nfts`, {
+      const response = await axiosInstance.get<{ nfts: NFTDTO[]; page: number }>(`/accounts/${walletAddress}/nfts`, {
         params: { ...params, limit: NFTS_LIST_PAGE_SIZE, page: pageParam },
       });
 
@@ -74,17 +71,16 @@ export const useInfinityNFTs = (search: string = "") => {
   });
 };
 
-export const useAllNFTs = () => {
-  const wallet = useTonWallet();
+export const useAllNFTs = (walletAddress?: string) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery({
-    queryKey: ["all-nfts", authToken],
+    queryKey: ["all-nfts", authToken, walletAddress],
     queryFn: async () => {
       const nftsAccumulator: NFTDTO[] = [];
 
       const fetchPage = async (page: number) => {
-        const response = await axiosInstance.get(`/accounts/${wallet?.address}/nfts`, {
+        const response = await axiosInstance.get(`/accounts/${walletAddress}/nfts`, {
           params: {
             limit: NFTS_LIST_PAGE_SIZE,
             page,

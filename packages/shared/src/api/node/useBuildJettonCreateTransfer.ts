@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
 import { useTranslation } from "@arc/i18n";
-import { useNetwork, useTonWallet } from "@arc/sdk";
+import { useNetwork } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
 
 interface Options {
+  walletAddress?: string;
   toAddress: string;
   fromAsset: string; // "kQDJ4yZlYHbwbUtFAtyk7YOMt7cWUY-Hk0TB9-pg2ZOxHMMf" -- ARC Testnet
   amount: string;
@@ -37,13 +38,13 @@ export interface SendJettonTransferResponse {
 }
 
 export const useBuildJettonCreateTransfer = ({
+  walletAddress,
   toAddress,
   fromAsset,
   amount,
   forwardTonAmount,
   enabled = true,
 }: Options) => {
-  const activeWallet = useTonWallet();
   const { network } = useNetwork();
   const { t } = useTranslation();
 
@@ -51,12 +52,12 @@ export const useBuildJettonCreateTransfer = ({
     queryKey: ["buildJettonCreateTransfer", toAddress, fromAsset, amount, forwardTonAmount],
     queryFn: async () => {
       try {
-        if (!activeWallet) {
+        if (!walletAddress) {
           throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
         }
 
         const body = {
-          user_wallet: activeWallet?.address.toString(),
+          user_wallet: walletAddress,
           destination_user_wallet: toAddress,
 
           from_asset: fromAsset,

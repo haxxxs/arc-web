@@ -1,9 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
-import { useTranslation } from "@arc/i18n";
-import { useTonWallet } from "@arc/sdk";
-
 import { authTokenAtom } from "@/atoms/user";
 
 import marketAxiosInstance from ".";
@@ -101,10 +98,8 @@ export interface MyOrder extends MarketOrderDTO {
 
 export type MyOrdersStatusType = "active" | "history";
 
-export const useMyOrders = (status: MyOrdersStatusType) => {
-  const { t } = useTranslation();
+export const useMyOrders = (status: MyOrdersStatusType, walletAddress?: string) => {
   const authToken = useAtomValue(authTokenAtom);
-  const wallet = useTonWallet();
 
   return useQuery<MarketOrdersDTO | undefined>({
     queryKey: ["my-orders-list", authToken, status],
@@ -113,8 +108,9 @@ export const useMyOrders = (status: MyOrdersStatusType) => {
         return;
       }
 
-      if (!wallet) {
-        throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
+      if (!walletAddress) {
+        console.debug("Wallet address is not provided to my-orders request");
+        return;
       }
 
       const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);

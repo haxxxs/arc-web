@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
 import { useTranslation } from "@arc/i18n";
-import { useNetwork, useTonWallet } from "@arc/sdk";
+import { useNetwork } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
 
@@ -30,7 +30,6 @@ export interface BuildMessageResponse {
 }
 
 export const useBuildMessage = ({ toAddress, amount, message, enabled = true }: Options) => {
-  const activeWallet = useTonWallet();
   const { network } = useNetwork();
   const { t } = useTranslation();
 
@@ -38,10 +37,6 @@ export const useBuildMessage = ({ toAddress, amount, message, enabled = true }: 
     queryKey: ["buildMessage", toAddress, amount, message],
     queryFn: async () => {
       try {
-        if (!activeWallet) {
-          throw new Error("No active wallet");
-        }
-
         const body = {
           address: toAddress,
           value: amount,

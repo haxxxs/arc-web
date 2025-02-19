@@ -4,11 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import { type AxiosResponse } from "axios";
 
 import { useTranslation } from "@arc/i18n";
-import { useNetwork, useTonWallet } from "@arc/sdk";
+import { useNetwork } from "@arc/sdk";
 
 import nodeAxiosInstance, { getArcNodeBaseUrl } from "@/api/node";
 
 interface Options {
+  walletAddress?: string;
   toAddress: string;
   fromAsset: string;
   enabled?: boolean;
@@ -34,8 +35,7 @@ export interface SendNftTransferResponse {
   body_hash: string;
 }
 
-export const useBuildNftCreateTransfer = ({ toAddress, fromAsset, enabled = true }: Options) => {
-  const activeWallet = useTonWallet();
+export const useBuildNftCreateTransfer = ({ walletAddress, toAddress, fromAsset, enabled = true }: Options) => {
   const { network } = useNetwork();
   const { t } = useTranslation();
 
@@ -43,12 +43,12 @@ export const useBuildNftCreateTransfer = ({ toAddress, fromAsset, enabled = true
     queryKey: ["build-nft-transfer", toAddress, fromAsset],
     queryFn: async () => {
       try {
-        if (!activeWallet) {
+        if (!walletAddress) {
           throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
         }
 
         const body = {
-          user_wallet: activeWallet?.address.toString(),
+          user_wallet: walletAddress,
 
           destination_user_wallet: toAddress,
           response_destination: toAddress,

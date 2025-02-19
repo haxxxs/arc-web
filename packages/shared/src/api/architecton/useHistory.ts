@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
-import { useTonWallet } from "@arc/sdk";
 
 import axiosInstance from "@/api/architecton";
 import { authTokenAtom } from "@/atoms/user";
@@ -22,12 +21,8 @@ export type HistoryItemDTO = Array<{
 
 export const useHistory = () => {
   const authToken = useAtomValue(authTokenAtom);
-  const wallet = useTonWallet();
-  const { t } = useTranslation();
 
-  if (!wallet) {
-    throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
-  }
+  const { t } = useTranslation();
 
   return useQuery<HistoryItemDTO>({
     queryKey: ["history", authToken],
