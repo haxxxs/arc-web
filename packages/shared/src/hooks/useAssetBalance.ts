@@ -7,7 +7,7 @@ export const useAssetBalance = ({
   walletAddress,
   assetAddress,
 }: {
-  walletAddress: string;
+  walletAddress: string | undefined;
   assetAddress: string | undefined;
 }) => {
   const { data: assetsData } = useAssetsList(walletAddress);

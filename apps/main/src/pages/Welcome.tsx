@@ -4,13 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { useSetAtom } from "jotai/react";
 import { Trans, useTranslation } from "node_modules/@arc/i18n/src";
 
+import { useApps } from "@arc/shared/api/catalog/useApps";
 import { CoinIcon } from "@arc/ui/icons/coin";
 import { GameboyIcon } from "@arc/ui/icons/gameboy";
 import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useApps } from "@/api/catalog/useApps";
 import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
 import { ShowMainButton } from "@/components/MainButton";

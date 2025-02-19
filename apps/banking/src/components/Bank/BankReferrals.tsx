@@ -5,9 +5,8 @@ import { useTonAddress } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
 import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { Referrals } from "@arc/ui/features/bank/referrals";
-
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankReferrals: React.FC = () => {
   const { t } = useTranslation("bank");

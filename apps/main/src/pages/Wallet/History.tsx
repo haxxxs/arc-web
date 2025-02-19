@@ -4,16 +4,16 @@ import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
+import { useHistory } from "@arc/shared/api/architecton/useHistory";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDown2Icon } from "@arc/ui/icons/arrow-circle-down-2";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
+import { PageLoader } from "@arc/ui/loader";
 
-import { useHistory } from "@/api/architecton/useHistory";
 import { showMenuAtom } from "@/atoms/ui";
-import { PageLoader } from "@/components/Loader";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const History = () => {
   const { t } = useTranslation("wallet");

@@ -9,24 +9,24 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useTitanQuoteQuery } from "@arc/shared/api/titan/useTitanQuote";
+import { useTitanQuoteAndMessage } from "@arc/shared/api/titan/useTitanQuoteAndMessage";
+import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@arc/shared/constants/tokens";
+import { useDebounce } from "@arc/shared/hooks/useDebounce";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { formatToNano } from "@arc/shared/utils/format";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 import { cn } from "@arc/ui/cn";
 import { SwapPage } from "@arc/ui/features/swap/swap-page";
 import { Image } from "@arc/ui/image";
 import { Skeleton } from "@arc/ui/skeleton";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { useTitanQuoteQuery } from "@/api/titan/useTitanQuote";
-import { useTitanQuoteAndMessage } from "@/api/titan/useTitanQuoteAndMessage";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute } from "@/constants/routes";
-import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useSwapAssets } from "@/pages/Swap/useSwapAssets";
-import { formatToNano } from "@/utils/format";
-import { useDebounce } from "@/utils/hooks/useDebounce";
-import { useFormatter } from "@/utils/hooks/useFormatter";
-import { isValidAddress } from "@/utils/isValidAddress";
 
 import { SwapAssetsModal } from "./SwapAssetsModal";
 

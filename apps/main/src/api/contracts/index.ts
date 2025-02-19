@@ -7,10 +7,10 @@ import { Address, beginCell, toNano } from "@ton/core";
 import { useAtomValue } from "jotai";
 
 import { useSendTransaction, useTonClient, useTonWallet } from "@arc/sdk";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 
 import { referrerAtom } from "@/atoms/user";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-import { isValidAddress } from "@/utils/isValidAddress";
 
 // prettier-ignore
 import { useTranslation } from "@arc/i18n";

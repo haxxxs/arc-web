@@ -4,16 +4,16 @@ import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { Staking } from "@arc/ui/features/bank/staking";
+import { PageLoader } from "@arc/ui/loader";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
-import { PageLoader } from "@/components/Loader";
 import { ShowMainButton } from "@/components/MainButton";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankStaking = () => {
   const { t } = useTranslation("bank");

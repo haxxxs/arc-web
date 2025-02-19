@@ -10,16 +10,16 @@ import queryString from "query-string";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useAssets as useMarketSupportedAssets } from "@arc/shared/api/market/useAssets";
+import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useWalletAssets } from "@arc/shared/hooks/useWalletAssets";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 import { CreateOrderPage } from "@arc/ui/features/market/create-order-page";
 
-import { useAssets as useMarketSupportedAssets } from "@/api/market/useAssets";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AssetTypes, useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
-import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@/constants/tokens";
-import { useWalletAssets } from "@/hooks/useWalletAssets";
-import { isValidAddress } from "@/utils/isValidAddress";
 
 import { useMarketAsset } from "./useMarketAsset";
 

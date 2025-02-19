@@ -2,18 +2,18 @@ import React, { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback  } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useTonWallet } from "@arc/sdk";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { BankMainPage } from "@arc/ui/features/bank/main-page";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
 import { BankRoute } from "@/constants/routes";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 const BNK_DECIMALS = 0;
 const ARC_DECIMALS = 9;

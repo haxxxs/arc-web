@@ -2,12 +2,12 @@ import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useWalletAssets } from "@arc/shared/hooks/useWalletAssets";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { SkeletonListItem } from "@/components/Skeleton/ListItem";
 import { AppRoute } from "@/constants/routes";
-import { useWalletAssets } from "@/hooks/useWalletAssets";
 import { serializeSendParams } from "@/utils/serialize";
 
 export const ChooseAsset = ({ toAddress, amount }: { toAddress?: string; amount?: string }) => {

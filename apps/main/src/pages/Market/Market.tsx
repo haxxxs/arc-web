@@ -1,4 +1,4 @@
-import type { MyOrder, MyOrdersStatusType } from "@/api/market/useMyOrders";
+import type { MyOrder, MyOrdersStatusType } from "@arc/shared/api/market/useMyOrders";
 
 import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
@@ -10,15 +10,15 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useCancelOrderMutation } from "@arc/shared/api/market/useCancelOrderMutation";
+import { useMyOrders } from "@arc/shared/api/market/useMyOrders";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { useCancelOrderMutation } from "@/api/market/useCancelOrderMutation";
-import { useMyOrders } from "@/api/market/useMyOrders";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
@@ -35,7 +35,7 @@ export const Market: React.FC = () => {
 
   const { sendTransaction, PincodeModalComponent } = useTransaction();
 
-  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType);
+  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType, activeWallet?.address);
   const { mutateAsync: sendOrderCancelRequest } = useCancelOrderMutation();
 
   const handleCopyAddress = useCallback(

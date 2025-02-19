@@ -8,16 +8,16 @@ import { useTonAddress, useTonConnectUI } from "@tonconnect/ui-react";
 import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
 import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { BankMainPage } from "@arc/ui/features/bank/main-page";
 import { LogoutIcon } from "@arc/ui/icons/logout";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { BankRoute } from "@/constants/routes";
-import { ARC_JETTON_ADDRESS, BNK_JETTON_ADDRESS } from "@/constants/tokens";
 import { useBankContracts } from "@/contracts";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 const BNK_DECIMALS = 0;
 const ARC_DECIMALS = 9;
@@ -33,8 +33,8 @@ export const Bank: React.FC = () => {
 
   const { isLoading: isContractsDataLoading, stakedAmount, calculatedAmount } = useBankContracts(address);
 
-  const bnkBalance = useAssetBalance(BNK_JETTON_ADDRESS);
-  const arcBalance = useAssetBalance(ARC_JETTON_ADDRESS);
+  const bnkBalance = useAssetBalance({ assetAddress: BNK_JETTON_ADDRESS, walletAddress: address });
+  const arcBalance = useAssetBalance({ assetAddress: ARC_JETTON_ADDRESS, walletAddress: address });
 
   const { data: banksInfo, isLoading: isBanksInfoLoading } = useBanksInfo();
 

@@ -1,23 +1,23 @@
-import type { CreateStarsOrderResponse } from "@/api/architecton/useCreateStarsOrder";
-import type { StarsPack } from "@/api/architecton/useStarsPacks";
+import type { CreateStarsOrderResponse } from "@arc/shared/api/architecton/useCreateStarsOrder";
+import type { StarsPack } from "@arc/shared/api/architecton/useStarsPacks";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { useLaunchParams, openTelegramLink } from "@telegram-apps/sdk-react";
+import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
+import { useCreateStarsOrder } from "@arc/shared/api/architecton/useCreateStarsOrder";
+import { useStarsCurrencyRate } from "@arc/shared/api/architecton/useStarsCurrencyRate";
+import { useStarsPacks } from "@arc/shared/api/architecton/useStarsPacks";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
-import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { TonIcon } from "@arc/ui/icons/shape";
+import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 
-import { useCreateStarsOrder } from "@/api/architecton/useCreateStarsOrder";
-import { useStarsCurrencyRate } from "@/api/architecton/useStarsCurrencyRate";
-import { useStarsPacks } from "@/api/architecton/useStarsPacks";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { RecipientInput } from "./RecipientInput";
 import { StarsAmountInput } from "./StarsAmountInput";

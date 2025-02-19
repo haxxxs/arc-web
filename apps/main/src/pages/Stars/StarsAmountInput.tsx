@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useTranslation } from "@arc/i18n";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { CloseIcon } from "@arc/ui/icons/close";
-import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { LoaderIcon } from "@arc/ui/icons/loader";
 import { TonIcon } from "@arc/ui/icons/shape";
-
-import { useFormatter } from "@/utils/hooks/useFormatter";
+import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 
 interface StarsAmountInputProps {
   value: string;

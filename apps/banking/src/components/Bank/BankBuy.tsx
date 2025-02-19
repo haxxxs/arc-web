@@ -6,15 +6,15 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { ShowMainButton } from "@/components/MainButton";
-import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useBankContracts } from "@/contracts";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankBuy: React.FC = () => {
   const { t } = useTranslation("bank");
@@ -25,7 +25,7 @@ export const BankBuy: React.FC = () => {
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
   const { data: bnkAsset, isLoading: isBnkAssetLoading } = useAssetDetails(BNK_JETTON_ADDRESS);
 
-  const tonBalanceInNano = useAssetBalance(NATIVE_TON_ADDRESS);
+  const tonBalanceInNano = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: address });
   const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
   const { buy } = useBankContracts();

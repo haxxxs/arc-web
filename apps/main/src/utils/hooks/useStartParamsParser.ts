@@ -4,12 +4,13 @@ import { useNavigate } from "react-router-dom";
 import { type LaunchParams } from "@telegram-apps/sdk-react";
 import { useAtom, useSetAtom } from "jotai";
 
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
+
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { referrerAtom } from "@/atoms/user";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 
-import { isValidAddress } from "../isValidAddress";
 import { decodeTonConnectStartAppParams } from "../tonConnect/decodeTonConnectStartAppParams";
 import { parseTonConnectUrl } from "../tonConnect/parseTonConnect";
 

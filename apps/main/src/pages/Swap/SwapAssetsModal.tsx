@@ -3,13 +3,12 @@ import type { FC } from "react";
 import { memo, useMemo, useState } from "react";
 
 import { useTranslation } from "@arc/i18n";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { sleep } from "@arc/shared/utils/sleep";
 import { Drawer } from "@arc/ui/drawer";
 import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 import { SearchBlock } from "@arc/ui/search-block";
-
-import { formatCurrency, formatTokenValue } from "@/utils/format";
-import { sleep } from "@/utils/sleep";
 
 interface SwapAsset {
   address: string;
@@ -33,6 +32,7 @@ interface SwapAssetsModalProps {
 
 export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
   ({ isModalOpen, assetsList, handleModalClose, setAssetAddress }) => {
+    const { formatCurrency, formatTokenValue } = useFormatter();
     const { t } = useTranslation("swap");
 
     const [searchValue, setSearchValue] = useState<string>("");

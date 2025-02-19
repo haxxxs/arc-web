@@ -9,8 +9,8 @@ import { atom, useAtom } from "jotai";
 import { useTranslation } from "@arc/i18n";
 import { useTonWallets } from "@arc/sdk";
 import { CopyIcon } from "@arc/ui/icons/copy";
+import { Loader } from "@arc/ui/loader";
 
-import { Loader } from "@/components/Loader";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { AppRoute } from "@/constants/routes";

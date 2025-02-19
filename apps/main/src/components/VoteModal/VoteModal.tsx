@@ -1,15 +1,15 @@
-import type { VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
+import type { VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 
 import { memo, useEffect, useMemo, useState } from "react";
 
 import { hapticFeedback } from "@telegram-apps/sdk-react";
 
+import { useTonWallet } from "@arc/sdk";
+import { useVoteTransactionMutation } from "@arc/shared/api/catalog/useVoteTransactionMutation";
+import { ARC_JETTON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { Drawer } from "@arc/ui/drawer";
-
-import { useVoteTransactionMutation } from "@/api/catalog/useVoteTransactionMutation";
-import { ARC_JETTON_ADDRESS } from "@/constants/tokens";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { ShowMainButton } from "../MainButton";
 import { ConfirmVote } from "./ConfirmVote";
@@ -24,12 +24,13 @@ interface VoteModalProps {
 }
 
 export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: VoteModalProps) => {
+  const activeWallet = useTonWallet();
   const { mutateAsync: generateVoteTransaction, isPending } = useVoteTransactionMutation();
   const { formatFromNano, formatTokenValue } = useFormatter();
 
   const [isConfirming, setIsConfirming] = useState(false);
   const [amount, setAmount] = useState("0");
-  const arcBalanceInNano = useAssetBalance(ARC_JETTON_ADDRESS);
+  const arcBalanceInNano = useAssetBalance({ assetAddress: ARC_JETTON_ADDRESS, walletAddress: activeWallet?.address });
 
   const arcBalance = useMemo(() => {
     const formattedBalance = Number(formatFromNano(arcBalanceInNano, 9));
@@ -39,17 +40,17 @@ export const VoteModal = memo(({ appId, appTitle, isOpen, onClose, onConfirm }: 
 
   const handleMinusClick = () => {
     if (Number(amount) <= 0) return;
-    hapticFeedback.impactOccurred('medium');
+    hapticFeedback.impactOccurred("medium");
     setAmount((prev) => String(Number(prev) - 1));
   };
 
   const handlePlusClick = () => {
-    hapticFeedback.impactOccurred('medium');
+    hapticFeedback.impactOccurred("medium");
     setAmount((prev) => String(Number(prev) + 1));
   };
 
   const openConfirmation = () => {
-    hapticFeedback.impactOccurred('medium');
+    hapticFeedback.impactOccurred("medium");
     setIsConfirming(true);
   };
 

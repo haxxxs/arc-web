@@ -101,16 +101,16 @@ export type MyOrdersStatusType = "active" | "history";
 export const useMyOrders = (status: MyOrdersStatusType, walletAddress?: string) => {
   const authToken = useAtomValue(authTokenAtom);
 
-  return useQuery<MarketOrdersDTO | undefined>({
+  return useQuery<MarketOrdersDTO | null>({
     queryKey: ["my-orders-list", authToken, status],
     queryFn: async () => {
       if (!authToken) {
-        return;
+        return null;
       }
 
       if (!walletAddress) {
         console.debug("Wallet address is not provided to my-orders request");
-        return;
+        return null;
       }
 
       const response = await marketAxiosInstance.get<MarketOrdersDTO>(`/orders?status=${status}`);

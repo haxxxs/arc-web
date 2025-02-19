@@ -1,3 +1,5 @@
+import { useTonWallet } from "@arc/sdk";
+
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { useFormatter } from "@/hooks/useFormatter";
 import { isSameAddress } from "@/utils/isSameAddress";
@@ -17,12 +19,14 @@ interface Options {
 export const useTransferBuilder = ({ toAddress, fromAsset, amount, isNFT = false }: Options) => {
   const { formatToNano } = useFormatter();
   const { data: asset } = useAssetDetails(isNFT ? "" : fromAsset);
+  const activeWallet = useTonWallet();
 
   const { data: jettonTransfer, isFetching: isJettonTransferFetching } = useBuildJettonCreateTransfer({
     toAddress,
     fromAsset,
     amount: formatToNano(amount, asset?.asset.decimals).toString(),
     enabled: !isSameAddress(fromAsset, NATIVE_TON_ADDRESS) && !isNFT,
+    walletAddress: activeWallet?.address,
   });
 
   const { data: tonTransfer, isFetching: isTonTransferFetching } = useBuildMessage({
@@ -35,6 +39,7 @@ export const useTransferBuilder = ({ toAddress, fromAsset, amount, isNFT = false
     toAddress,
     fromAsset,
     enabled: isNFT,
+    walletAddress: activeWallet?.address,
   });
 
   return {

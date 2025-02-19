@@ -4,7 +4,7 @@ import { memo, useEffect } from "react";
 
 import { useSetAtom } from "jotai";
 
-import { mainButtonAtom, secondaryButtonAtom } from "@arc/shared/atoms/ui";
+import { mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
 
 interface ButtonProps {
   onClick?: () => void;

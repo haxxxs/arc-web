@@ -1,4 +1,4 @@
-import type { MarketOrderDTO } from "@/api/market/useMyOrders";
+import type { MarketOrderDTO } from "@arc/shared/api/market/useMyOrders";
 
 import { useCallback } from "react";
 import toast from "react-hot-toast";
@@ -8,16 +8,16 @@ import { Address } from "@ton/core";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
+import { type NFTMetaDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
+import { useAssets } from "@arc/shared/api/market/useAssets";
+import { useInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
+import { useDebounce } from "@arc/shared/hooks/useDebounce";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
-import { useAssets } from "@/api/market/useAssets";
-import { useInfinityOrders } from "@/api/market/useInfinityOrders";
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
 import { AppRoute } from "@/constants/routes";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
-import { useFormatter } from "@/utils/hooks/useFormatter";
-import { useDebounce } from "@/utils/hooks/useDebounce";
-import { type NFTMetaDTO } from "@/api/architecton/useInfinityNFTs";
 
 export const OrdersList = () => {
   const navigate = useNavigate();
@@ -52,18 +52,17 @@ export const OrdersList = () => {
 
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
-  const isNFTMeta = (meta: unknown): meta is NFTMetaDTO => (
+  const isNFTMeta = (meta: unknown): meta is NFTMetaDTO =>
     typeof meta === "object" &&
     meta !== null &&
     "collection" in meta &&
-    typeof (meta as NFTMetaDTO).collection?.name === "string"
-  );
+    typeof (meta as NFTMetaDTO).collection?.name === "string";
 
   const getCollectionName = (order: MarketOrderDTO): string => {
     if (order.fromAsset.type === "nft" && isNFTMeta(order.fromAsset.meta) && order.fromAsset.meta.collection?.name) {
       return order.fromAsset.meta.collection.name;
     }
-    
+
     if (order.toAsset.type === "nft" && isNFTMeta(order.toAsset.meta) && order.toAsset.meta.collection?.name) {
       return order.toAsset.meta.collection.name;
     }
@@ -76,12 +75,12 @@ export const OrdersList = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useInfinityOrders({ 
-    orderType: mode, 
-    fromAsset, 
-    toAsset, 
+  } = useInfinityOrders({
+    orderType: mode,
+    fromAsset,
+    toAsset,
     fromAmount,
-    search: debouncedSearchValue
+    search: debouncedSearchValue,
   });
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
@@ -158,7 +157,7 @@ export const OrdersList = () => {
   return (
     <>
       <OrdersListPage
-      // TODO: избавиться от передачи промптом formatTokenValue, наверное вынесем utils в отдельный слой packages с обязательным tree-shaking?
+        // TODO: избавиться от передачи промптом formatTokenValue, наверное вынесем utils в отдельный слой packages с обязательным tree-shaking?
         formatTokenValue={formatTokenValue}
         fromAmount={fromAmount}
         fromAsset={fromAssetData}

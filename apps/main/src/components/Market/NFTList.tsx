@@ -1,9 +1,8 @@
+import { useAllNFTs } from "@arc/shared/api/architecton/useInfinityNFTs";
 import { Image } from "@arc/ui/image";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 import { Skeleton } from "@arc/ui/skeleton";
-
-import { useAllNFTs } from "@/api/architecton/useInfinityNFTs";
 
 const skeltonItems = Array.from({ length: 3 }, (_, index) => index);
 

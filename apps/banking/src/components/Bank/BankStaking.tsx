@@ -4,6 +4,7 @@ import { useTonAddress } from "@tonconnect/ui-react";
 
 import { useTranslation } from "@arc/i18n";
 import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { Staking } from "@arc/ui/features/bank/staking";
 import { PageLoader } from "@arc/ui/loader";
@@ -11,7 +12,6 @@ import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { ShowMainButton } from "@/components/MainButton";
 import { useBankContracts } from "@/contracts";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankStaking = () => {
   const { t } = useTranslation("bank");

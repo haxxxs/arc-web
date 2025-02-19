@@ -1,4 +1,4 @@
-import { isValidAddress } from "./isValidAddress";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 
 export const parseTonTransferQRCode = (scanResult: string): string | undefined => {
   if (isValidAddress(scanResult)) {

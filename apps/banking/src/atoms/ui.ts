@@ -1,6 +1,8 @@
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { atom } from "jotai";
 
+export const showMenuAtom = atom(true);
+
 export const isTmaEnvironmentAtom = atom(() => {
   try {
     retrieveLaunchParams();
@@ -9,3 +11,19 @@ export const isTmaEnvironmentAtom = atom(() => {
     return false;
   }
 });
+
+export const mainButtonAtom = atom<{
+  title?: string;
+  onClick?: () => void;
+  loading?: boolean;
+  disabled?: boolean;
+  hidden?: boolean;
+}>({});
+
+export const secondaryButtonAtom = atom<{
+  title?: string;
+  onClick?: () => void;
+  loading?: boolean;
+  disabled?: boolean;
+  hidden?: boolean;
+}>({});
