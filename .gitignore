@@ -57,3 +57,4 @@ apps/main/cert
 
 # IDE
 .vscode
+frontend/*
