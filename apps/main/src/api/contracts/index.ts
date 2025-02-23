@@ -84,7 +84,7 @@ const useStakeAddressQuery = (walletAddress?: string, bankJettonMaster?: OpenedC
     gcTime: Infinity,
   });
 
-export const useBankContracts = (walletAddress?: string) => {
+export const useBankContracts = (_walletAddress?: string) => {
   const { t } = useTranslation("bank");
   const navigate = useNavigate();
 
