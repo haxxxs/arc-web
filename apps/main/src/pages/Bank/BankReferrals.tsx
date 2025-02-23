@@ -20,7 +20,7 @@ export const BankReferrals: React.FC = () => {
 
   const showMenu = useSetAtom(showMenuAtom);
 
-  const { data: banksInfo } = useBanksInfo();
+  const { data: banksInfo } = useBanksInfo({ walletAddress: activeWallet?.address });
 
   const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
 

@@ -14,7 +14,7 @@ export const BankReferrals: React.FC = () => {
   const { formatTokenValue } = useFormatter();
   const address = useTonAddress();
 
-  const { data: banksInfo } = useBanksInfo();
+  const { data: banksInfo } = useBanksInfo({ walletAddress: address });
 
   const refLink = `https://t.me/architec_ton_bot/banking?startapp=ref=${address}`;
 

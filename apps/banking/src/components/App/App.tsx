@@ -54,6 +54,9 @@ const TC_CFG = {
 export const App = () => (
   <ErrorBoundary fallback={ErrorBoundaryError}>
     <TonConnectUIProvider
+      actionsConfiguration={{
+        skipRedirectToWallet: "never",
+      }}
       manifestUrl="https://manifest.architecton.site/tonconnect-manifest.json"
       walletsListConfiguration={TC_CFG}
     >

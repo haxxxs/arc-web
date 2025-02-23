@@ -20,7 +20,7 @@ export const BankStaking = () => {
   const address = useTonAddress();
 
   const { isLoading, stakedAmount, calculatedAmount, stakedTime, stake, unstake, claim } = useBankContracts(address);
-  const { data: banksInfo, isPending } = useBanksInfo();
+  const { data: banksInfo, isPending } = useBanksInfo({ walletAddress: address });
 
   const [inputValue, setInputValue] = useState<string>("");
 

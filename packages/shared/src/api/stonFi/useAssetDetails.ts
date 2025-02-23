@@ -1,8 +1,16 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
 
 import stonFiAxiosInstance from "@/api/stonFi";
-import { BNK_JETTON_ADDRESS, bnkTokenAssetData } from "@/constants/tokens";
-import { isSameAddress } from "@/utils/isSameAddress";
+import {
+  ARC_JETTON_ADDRESS,
+  arcAssetData,
+  BNK_JETTON_ADDRESS,
+  bnkTokenAssetData,
+  NATIVE_TON_ADDRESS,
+  TETHER_USDT_ADDRESS,
+  tonAssetData,
+  usdtAssetData,
+} from "@/constants/tokens";
 
 export const AssetKinds = {
   Ton: "ton",
@@ -39,22 +47,37 @@ export interface GetStonFiAssetResponse {
 }
 
 const fetchAssetDetails = async (assetAddress: string) => {
-  if (isSameAddress(assetAddress, BNK_JETTON_ADDRESS)) {
-    return bnkTokenAssetData;
-  }
-
   const response = await stonFiAxiosInstance.get<GetStonFiAssetResponse>(`/assets/${assetAddress}`);
   return response.data;
+};
+
+const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
+  [BNK_JETTON_ADDRESS]: bnkTokenAssetData,
+  [NATIVE_TON_ADDRESS]: tonAssetData,
+  [ARC_JETTON_ADDRESS]: arcAssetData,
+  [TETHER_USDT_ADDRESS]: usdtAssetData,
 };
 
 export const useAssetDetails = (assetAddress: string) =>
   useQuery({
     queryKey: ["assetDetails", assetAddress],
-    queryFn: async () => fetchAssetDetails(assetAddress),
+    queryFn: async () => {
+      try {
+        return await fetchAssetDetails(assetAddress);
+      } catch (error) {
+        // If we have mock data and there's an error, return mock data instead of throwing
+        if (ASSET_MOCKS[assetAddress]) {
+          return ASSET_MOCKS[assetAddress];
+        }
+        // If no mock data available, throw the original error
+        throw error;
+      }
+    },
     enabled: !!assetAddress,
     staleTime: 120000,
     gcTime: 300000,
     retry: 1,
+    placeholderData: ASSET_MOCKS[assetAddress],
   });
 
 // try error, try suspensequeries

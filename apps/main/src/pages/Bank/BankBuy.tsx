@@ -28,7 +28,7 @@ export const BankBuy: React.FC = () => {
   const tonBalanceInNano = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
   const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
-  const { buy, PincodeModalComponent } = useBankContracts();
+  const { buy, PincodeModalComponent } = useBankContracts(activeWallet?.address);
 
   const [sendAmount, setSendAmount] = useQueryState("sendAmount", {
     defaultValue: "0",

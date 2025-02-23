@@ -36,7 +36,7 @@ export const Bank: React.FC = () => {
   const bnkBalance = useAssetBalance({ assetAddress: BNK_JETTON_ADDRESS, walletAddress: address });
   const arcBalance = useAssetBalance({ assetAddress: ARC_JETTON_ADDRESS, walletAddress: address });
 
-  const { data: banksInfo, isLoading: isBanksInfoLoading } = useBanksInfo();
+  const { data: banksInfo, isLoading: isBanksInfoLoading } = useBanksInfo({ walletAddress: address, hideToast: true });
 
   const formattedHistory = useMemo(() => {
     if (!banksInfo?.history) return [];
@@ -60,6 +60,7 @@ export const Bank: React.FC = () => {
   };
 
   const totalArcAmount = useMemo(() => {
+    if (!address) return "0";
     const inStakingAmount = calculatedAmount ? formatFromNano(calculatedAmount, ARC_DECIMALS) : 0;
 
     if (typeof inStakingAmount !== "number") return "0";
@@ -70,9 +71,10 @@ export const Bank: React.FC = () => {
     const sum = inStakingAmount + numericJettonAmount;
 
     return formatTokenValue(sum);
-  }, [calculatedAmount, formatFromNano, formatTokenValue, arcBalance]);
+  }, [address, calculatedAmount, formatFromNano, formatTokenValue, arcBalance]);
 
   const totalBanksAmount = useMemo(() => {
+    if (!address) return "0";
     const inStakingAmount = stakedAmount ? formatFromNano(stakedAmount, BNK_DECIMALS) : 0;
 
     if (typeof inStakingAmount !== "number") return "0";
@@ -83,7 +85,7 @@ export const Bank: React.FC = () => {
     const sum = inStakingAmount + numericJettonAmount;
 
     return formatTokenValue(sum);
-  }, [bnkBalance, formatFromNano, formatTokenValue, stakedAmount]);
+  }, [address, bnkBalance, formatFromNano, formatTokenValue, stakedAmount]);
 
   const banksPercent = useMemo(() => {
     if (!banksInfo) return 0;

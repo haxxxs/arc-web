@@ -24,7 +24,7 @@ export const BankStaking = () => {
 
   const { isLoading, stakedAmount, calculatedAmount, stakedTime, stake, unstake, claim, PincodeModalComponent } =
     useBankContracts(activeWallet?.address);
-  const { data: banksInfo, isPending } = useBanksInfo();
+  const { data: banksInfo, isPending } = useBanksInfo({ walletAddress: activeWallet?.address });
 
   const [inputValue, setInputValue] = useState<string>("");
 

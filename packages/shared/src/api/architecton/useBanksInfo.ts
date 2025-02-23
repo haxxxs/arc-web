@@ -28,21 +28,26 @@ export interface BanksInfoDTO {
   };
 }
 
-export const useBanksInfo = () => {
+export const useBanksInfo = ({ walletAddress, hideToast = false }: { walletAddress?: string; hideToast?: boolean }) => {
   const { t } = useTranslation();
 
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<BanksInfoDTO>({
-    queryKey: ["banks-info", authToken],
+    queryKey: ["banks-info", authToken, walletAddress],
     queryFn: async () => {
+      if (!walletAddress) return {} as BanksInfoDTO;
+
       try {
         const response = await axiosInstance.get<BanksInfoDTO>("/bank/info");
 
         return response.data;
       } catch (error) {
+        if (!hideToast) {
+          toast.error(t("ERRORS.CANT_FETCH"), { id: "useBanksInfo" });
+        }
+
         console.error(error);
-        toast.error(t("ERRORS.CANT_FETCH"));
 
         return {} as BanksInfoDTO;
       }
@@ -51,5 +56,6 @@ export const useBanksInfo = () => {
 
     staleTime: 5000,
     gcTime: 5000,
+    refetchInterval: 10000,
   });
 };

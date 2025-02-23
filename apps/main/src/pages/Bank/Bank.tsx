@@ -28,7 +28,7 @@ export const Bank: React.FC = () => {
 
   const { isLoading, stakedAmount, calculatedAmount } = useBankContracts(activeWallet?.address);
 
-  const { data: banksInfo, isPending } = useBanksInfo();
+  const { data: banksInfo, isPending } = useBanksInfo({ walletAddress: activeWallet?.address });
 
   const formattedHistory = useMemo(() => {
     if (!banksInfo?.history) return [];
