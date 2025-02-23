@@ -25,6 +25,7 @@ export const useStartParamsParser = (lp: LaunchParams) => {
     let startParamsString = lp.initData.startParam;
 
     if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
+      console.info(` v${__APP_VERSION__} at ${__COMMIT_HASH__}`);
       import("eruda").then((lib) => lib.default.init());
       startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
     }
