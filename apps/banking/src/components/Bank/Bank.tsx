@@ -123,6 +123,8 @@ export const Bank: React.FC = () => {
         banksAmount={totalBanksAmount}
         banksPercent={banksPercent}
         headerBgPic={headerBgPic}
+        hideMint
+        hideQuests
         history={formattedHistory}
         holdersAmount={formatTokenValue(banksInfo?.bankers)}
         isHideBuyButton={false}
