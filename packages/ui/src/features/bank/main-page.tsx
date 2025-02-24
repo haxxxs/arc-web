@@ -101,7 +101,7 @@ export const BankMainPage = ({
 
       <div
         className={cn("grid w-full grid-cols-2 grid-rows-[7rem,12rem] gap-3", {
-          "grid-rows-[20rem]": !!hideMint && !!hideQuests,
+          "grid-rows-[12rem]": !!hideMint && !!hideQuests,
         })}
       >
         <TileBlock title={t("STAKING")}>
