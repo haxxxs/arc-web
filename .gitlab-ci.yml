@@ -85,9 +85,9 @@ build_front_banking_dev:
   services:
     - docker:dind
   script:
-    - cd /arc-web
+    - cd /app
     - pnpm build:banking
-    - mv /arc-web/app/apps/banking/dist /builds/mainapp/arc-web/app/apps/banking/dist
+    - mv /app/apps/banking/dist /builds/mainapp/arc-web/app/apps/banking/dist
   artifacts:
     paths:
       - /builds/mainapp/arc-web/app/apps/banking/dist
