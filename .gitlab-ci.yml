@@ -112,20 +112,20 @@ build_front_banking_dev:
 
 
 
-# deploy_dev:
-#   <<: *deploy_lifecycle
-#   needs: ["build_front_banking_dev"]
-#   tags:
-#     - docker
-#   stage: deploy
-#   script: |
-#     eval $(ssh-agent -s)
-#     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-#     mkdir -p ~/.ssh
-#     chmod 600 ~/.ssh"
-#     scp -r /builds/mainapp/arc-web/banking deployer@89.169.141.104:/var/www/banking
-#   only:
-#     - dev
+deploy_dev:
+  <<: *deploy_lifecycle
+  needs: ["build_front_banking_dev"]
+  tags:
+    - docker
+  stage: deploy
+  script: |
+    eval $(ssh-agent -s)
+    echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh"
+    scp -r /builds/mainapp/arc-web/banking deployer@89.169.141.104:/srv/arc-web/frontend/banking/
+  only:
+    - dev
 
 
 # build_front_main:
