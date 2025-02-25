@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 
+// TODO: refactor, delete this
 export const useDelay = () => {
   const timeout = useRef<NodeJS.Timeout | null>(null);
 

@@ -8,15 +8,14 @@ import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
-
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
-import { isValidAddress } from "@/utils/isValidAddress";
 
 import { usePincodeModal } from "./Pincode/usePincodeModal";
 
@@ -40,7 +39,7 @@ export const TonConnectTransactionModal = ({
 
   const activeWallet = useTonWallet();
 
-  const balance = useAssetBalance(NATIVE_TON_ADDRESS);
+  const balance = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
 
   useEffect(() => {
     if (!transaction) return;

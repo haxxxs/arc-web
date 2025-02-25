@@ -41,5 +41,7 @@
   "DEPOSIT": "Депозит",
   "CLAIM": "Получить ARC",
   "EARNING_PROGRAM": "Программа заработка",
-  "PERSONS": "рефералов"
+  "PERSONS": "рефералов",
+  "CONNECT_WALLET": "Подключить кошелек",
+  "LOGOUT": "Выйти"
 }

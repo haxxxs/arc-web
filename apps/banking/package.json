@@ -1,0 +1,49 @@
+{
+  "name": "@arc/banking",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json && vite build",
+    "dev": "vite",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@arc/i18n": "workspace:*",
+    "@arc/sdk": "workspace:*",
+    "@arc/shared": "workspace:*",
+    "@arc/ui": "workspace:*",
+    "@sentry/browser": "^8.41.0",
+    "@tanstack/react-query": "^5.55.4",
+    "@telegram-apps/sdk": "^2.0.0",
+    "@telegram-apps/sdk-react": "^2.0.25",
+    "@ton/core": "^0.58.1",
+    "@ton/crypto": "^3.3.0",
+    "@ton/ton": "^15.0.0",
+    "@tonconnect/ui-react": "^2.0.11",
+    "axios": "^1.7.7",
+    "eruda": "^3.4.1",
+    "jotai": "^2.9.3",
+    "nuqs": "^2.0.4",
+    "query-string": "^9.1.1",
+    "react": "~18.3.1",
+    "react-dom": "~18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@arc/eslint-config": "workspace:*",
+    "@arc/tailwind-config": "workspace:*",
+    "@arc/typescript-config": "workspace:*",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-basic-ssl": "^1.1.0",
+    "@vitejs/plugin-react-swc": "3.5.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.41",
+    "tailwindcss": "^3.4.10",
+    "vite": "5.4.4",
+    "vite-plugin-node-polyfills": "^0.22.0",
+    "vite-tsconfig-paths": "5.0.1"
+  }
+}

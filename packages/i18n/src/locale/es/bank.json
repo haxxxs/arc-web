@@ -4,7 +4,7 @@
     "NO_WALLET_ERROR": "<0>Crea</0> o <1>importa</1> una billetera existente para comprar $BNK"
   },
 
-  "STAKE": "Hacer staking",
+  "STAKE": "Stake",
   "UNSTAKE": "Retirar",
 
   "WALLET_ADDRESS": "Dirección de la billetera",

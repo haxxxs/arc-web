@@ -8,11 +8,11 @@ import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useNFTDetails } from "@arc/shared/api/architecton/useNFTDetails";
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
+import { PageLoader } from "@arc/ui/loader";
 
-import { useNFTDetails } from "@/api/architecton/useNFTDetails";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
-import { PageLoader } from "@/components/Loader";
 import { AppRoute } from "@/constants/routes";
 import { serializeSendParams } from "@/utils/serialize";
 

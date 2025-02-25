@@ -1,6 +1,5 @@
-FROM node:20 AS build
-WORKDIR /arc-web
+# Используем образ от Railway Nixpacks
+FROM node:20
+WORKDIR /app
 COPY . .
-# COPY package*.json .
 RUN npm install -g pnpm && pnpm i
-CMD ["pnpm run build"]

@@ -1,12 +1,12 @@
-import type { DeDustAsset } from "@/api/deDust/useAssetsList";
+import type { DeDustAsset } from "@arc/shared/api/deDust/useAssetsList";
 
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
+import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 import { List } from "@arc/ui/list";
 
-import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { AppRoute } from "@/constants/routes";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";

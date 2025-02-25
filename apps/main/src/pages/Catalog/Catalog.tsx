@@ -5,13 +5,13 @@ import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
+import { useApps } from "@arc/shared/api/catalog/useApps";
+import { useMarketings } from "@arc/shared/api/catalog/useMarketings";
+import { useTopApps } from "@arc/shared/api/catalog/useTopApps";
+import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { MainPage } from "@arc/ui/features/catalog/main-page";
 
-import { useApps } from "@/api/catalog/useApps";
-import { useMarketings } from "@/api/catalog/useMarketings";
-import { useTopApps } from "@/api/catalog/useTopApps";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { useDebounce } from "@/utils/hooks/useDebounce";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },

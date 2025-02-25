@@ -6,9 +6,9 @@ import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { sleep } from "@arc/shared/utils/sleep";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
-import { sleep } from "@/utils/sleep";
 import { useConnectionResponseMutation } from "@/utils/tonConnect/hooks";
 import { type ConnectItemReply, type DAppManifest } from "@/utils/tonConnect/types";
 

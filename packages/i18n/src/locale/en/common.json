@@ -7,7 +7,9 @@
     "CANT_GENERATE_TRANSACTION": "We couldn't generate the transaction. Please try again.",
     "CANT_SEND_TRANSACTION": "We couldn't send the transaction. Please try again.",
     "COMING_SOON": "This feature is coming soon. Stay tuned for updates!",
-    "CANT_READ_CLIPBOARD": "We couldn't access the clipboard. Please try pasting manually."
+    "CANT_READ_CLIPBOARD": "We couldn't access the clipboard. Please try pasting manually.",
+    "TX_RATE_LIMITED": "The previous transaction may take some time to confirm. Please don't worry, your funds are on their way.",
+    "INSUFFICIENT_TON_BALANCE": "Insufficient TON balance"
   },
 
   "TRANSACTION": {

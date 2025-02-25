@@ -3,13 +3,12 @@ import { useMemo } from "react";
 import { Address } from "@ton/core";
 
 import { useTonWallet } from "@arc/sdk";
-
-import { useAssetsList } from "@/api/deDust/useAssetsList";
-import { useAssets as useMarketSupportedAssets } from "@/api/market/useAssets";
-import { useCombinedMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
-import { useTitanTokens } from "@/api/titan/useTitanTokens";
-import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@/constants/tokens";
-import { formatFromNano } from "@/utils/format";
+import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+import { useAssets as useMarketSupportedAssets } from "@arc/shared/api/market/useAssets";
+import { useCombinedMultiAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { useTitanTokens } from "@arc/shared/api/titan/useTitanTokens";
+import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@arc/shared/constants/tokens";
+import { formatFromNano } from "@arc/shared/utils/format";
 
 export const useSwapAssets = () => {
   const activeWallet = useTonWallet();

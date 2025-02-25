@@ -10,6 +10,7 @@ import { BankReferralCounter } from "@/features/bank/components/bank-referal-cou
 import { TileBlock } from "@/features/bank/components/tile-block";
 import { List } from "@/primitives/list";
 import { ListItem } from "@/primitives/list-item";
+import { cn } from "@/utils/cn";
 
 import { BankMainSkeleton } from "./components/bank-main-skeleton";
 
@@ -44,6 +45,9 @@ interface BankPageProps {
   headerBgPic: string;
   isHideBuyButton: boolean;
 
+  hideMint?: boolean;
+  hideQuests?: boolean;
+
   onStakeClick: () => void;
   onReferralsClick: () => void;
   onTasksClick: () => void;
@@ -70,6 +74,9 @@ export const BankMainPage = ({
   headerBgPic,
   isHideBuyButton,
 
+  hideMint = false,
+  hideQuests = false,
+
   onStakeClick,
   onReferralsClick,
   onTasksClick,
@@ -92,24 +99,30 @@ export const BankMainPage = ({
         onCopyAddress={onCopyAddress}
       />
 
-      <div className="grid w-full grid-cols-2 grid-rows-[7rem,12rem] gap-3">
+      <div
+        className={cn("grid w-full grid-cols-2 grid-rows-[7rem,12rem] gap-3", {
+          "grid-rows-[12rem]": !!hideMint && !!hideQuests,
+        })}
+      >
         <TileBlock title={t("STAKING")}>
           <BankButton
             className="mt-3 px-6 py-2"
-            icon={<BuyCryptoIcon className="fill-none" />}
+            icon={<BuyCryptoIcon className="shrink-0 fill-none" />}
             label={stakingLabel}
             onClick={onStakeClick}
           />
         </TileBlock>
 
-        <TileBlock className="opacity-50" title={t("QUESTS")}>
-          <BankButton
-            className="mt-3 px-6 py-2"
-            icon={<TaskSquareIcon className="fill-none" />}
-            label={t("TASKS")}
-            onClick={onTasksClick}
-          />
-        </TileBlock>
+        {!hideQuests && (
+          <TileBlock className="opacity-50" title={t("QUESTS")}>
+            <BankButton
+              className="mt-3 px-6 py-2"
+              icon={<TaskSquareIcon className="fill-none" />}
+              label={t("TASKS")}
+              onClick={onTasksClick}
+            />
+          </TileBlock>
+        )}
 
         <TileBlock className="flex flex-col pb-3" title={t("REFERRALS")}>
           <BankReferralCounter count={referralsAmount} icon={<PeopleIcon className="fill-none" />} />
@@ -123,28 +136,34 @@ export const BankMainPage = ({
           </button>
         </TileBlock>
 
-        <TileBlock title={t("MINTING")}>
-          <div className="mt-2.5 grid h-3/4 grid-cols-[0.6fr,1fr] gap-2 overflow-hidden">
-            <div className="border-accent flex h-full shrink-0 items-end overflow-hidden rounded-xl border-2">
-              <div
-                className="-px-1 -pb-1 bg-accent flex w-full items-center justify-center text-center text-white transition duration-500"
-                style={{ height: `${banksPercent + 2}%` }}
-              >
-                {banksPercent}%
+        {!hideMint && (
+          <TileBlock title={t("MINTING")}>
+            {!banksPercent ? (
+              <div className="text-text-secondary text-headline py-3">{t("ERRORS.CANT_FETCH")}</div>
+            ) : (
+              <div className="mt-2.5 grid h-3/4 grid-cols-[0.6fr,1fr] gap-2 overflow-hidden">
+                <div className="border-accent flex h-full shrink-0 items-end overflow-hidden rounded-xl border-2">
+                  <div
+                    className="-px-1 -pb-1 bg-accent flex w-full items-center justify-center text-center text-white transition duration-500"
+                    style={{ height: `${banksPercent + 2}%` }}
+                  >
+                    {banksPercent}%
+                  </div>
+                </div>
+                <div className="flex flex-col justify-between">
+                  <div className="text-subhead flex flex-col p-1">
+                    <div className="font-medium">{t("BANKERS")}</div>
+                    <div className="text-text-secondary">{holdersAmount}</div>
+                  </div>
+                  <div className="text-subhead flex flex-col p-1">
+                    <div className="font-medium">{t("FREE_BANKS")}</div>
+                    <div className="text-accent">{availableBnkAnount}</div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div className="flex flex-col justify-between">
-              <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">{t("BANKERS")}</div>
-                <div className="text-text-secondary">{holdersAmount}</div>
-              </div>
-              <div className="text-subhead flex flex-col p-1">
-                <div className="font-medium">{t("FREE_BANKS")}</div>
-                <div className="text-accent">{availableBnkAnount}</div>
-              </div>
-            </div>
-          </div>
-        </TileBlock>
+            )}
+          </TileBlock>
+        )}
       </div>
 
       <div className="bg-background-secondary -px-0.5 mt-3 flex flex-col rounded-2xl pb-2 pt-4">

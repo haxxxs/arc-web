@@ -7,17 +7,18 @@ import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useNetwork, useSendTransaction, useTonWallet } from "@arc/sdk";
+import { useTransferBuilder } from "@arc/shared/api/node/useTransferBuilder";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { isSameAddress } from "@arc/shared/utils/isSameAddress";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useTransferBuilder } from "@/api/node/useTransferBuilder";
 import { addRecentAddress, recentAddressesAtom } from "@/atoms/recentAddresses";
 import { ShowMainButton } from "@/components/MainButton";
 import { AssetTypes } from "@/components/Market/useAssetsModal";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-import { useFormatter } from "@/utils/hooks/useFormatter";
-import { isNativeAddress } from "@/utils/isNativeAddress";
 
 import { useMarketAsset } from "../Market/useMarketAsset";
 
@@ -121,7 +122,7 @@ export const Confirm = ({
   const generationFailed = !activeWallet || (!transfer && !isFetching);
 
   const averageFee = useMemo(() => {
-    if (isNativeAddress(assetAddress)) {
+    if (isSameAddress(assetAddress, NATIVE_TON_ADDRESS)) {
       return 0.0055;
     } else if (isNFT) {
       return 0.06;

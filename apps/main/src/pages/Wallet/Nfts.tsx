@@ -1,13 +1,13 @@
-import type { NFTDTO } from "@/api/architecton/useInfinityNFTs";
+import type { NFTDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
+import { useInfinityNFTs } from "@arc/shared/api/architecton/useInfinityNFTs";
 import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
 
-import { useInfinityNFTs } from "@/api/architecton/useInfinityNFTs";
 import { showMenuAtom } from "@/atoms/ui";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { useDelay } from "@/utils/hooks/useDelay";
@@ -18,6 +18,7 @@ export const Nfts = () => {
   const [searchValue, setSearchValue] = useState<string>("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState<string>("");
 
+  // TODO: refactor, delete this
   const delay = useDelay();
 
   const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(debouncedSearchValue);

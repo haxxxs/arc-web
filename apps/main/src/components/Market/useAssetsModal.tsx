@@ -3,9 +3,8 @@ import { useCallback, useState } from "react";
 import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
+import { useMultiAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { AssetsModal } from "@arc/ui/features/market/assets-modal";
-
-import { useMultiAssetDetails } from "@/api/stonFi/useAssetDetails";
 
 import { NFTList } from "./NFTList";
 

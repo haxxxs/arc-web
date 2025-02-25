@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import { useApps } from "@arc/shared/api/catalog/useApps";
 import { CategoryPage } from "@arc/ui/features/catalog/category-page";
 
-import { useApps } from "@/api/catalog/useApps";
 import { useFilterModal } from "@/components/FilterModal/useFilterModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 

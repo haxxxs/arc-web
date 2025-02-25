@@ -1,37 +1,18 @@
 ---
 services:
-  wallet:
+  main:
     build:
       context: .
       dockerfile: Dockerfile
-      # args:
-      #   - VITE_BE_URL=${VITE_BE_URL}
-      #   - VITE_FE_URL=${VITE_FE_URL}
-      #   - VITE_MANIFEST_URL=${VITE_MANIFEST_URL}
-      #   - VITE_TA_URL=${VITE_TA_URL}
-      #   - VITE_APP_URL=${VITE_APP_URL}
-      #   - VITE_TONAPI_KEY=${VITE_TONAPI_KEY}
-      #   - VITE_BANK_JETTON_MASTER_ADDRESS=${VITE_BANK_JETTON_MASTER_ADDRESS}
-      #   - VITE_BANK_CROWDSALE_ADDRESS=${VITE_BANK_CROWDSALE_ADDRESS}
-      #   - VITE_BANK_GAS_AMOUNT=${VITE_BANK_GAS_AMOUNT}
-      #   - VITE_TON_CLIENT_NETWORK=${VITE_TON_CLIENT_NETWORK}
-      #   - VITE_TON_PINCODE_SALT=${VITE_TON_PINCODE_SALT}
-      #   - VITE_P2P_BE_URL=${VITE_P2P_BE_URL}
-
     command: pnpm run build
-    # environment:
-    #   - VITE_BE_URL=${VITE_BE_URL}
-    #   - VITE_FE_URL=${VITE_FE_URL}
-    #   - VITE_MANIFEST_URL=${VITE_MANIFEST_URL}
-    #   - VITE_TA_URL=${VITE_TA_URL}
-    #   - VITE_APP_URL=${VITE_APP_URL}
-    #   - VITE_TONAPI_KEY=${VITE_TONAPI_KEY}
-    #   - VITE_BANK_JETTON_MASTER_ADDRESS=${VITE_BANK_JETTON_MASTER_ADDRESS}
-    #   - VITE_BANK_CROWDSALE_ADDRESS=${VITE_BANK_CROWDSALE_ADDRESS}
-    #   - VITE_BANK_GAS_AMOUNT=${VITE_BANK_GAS_AMOUNT}
-    #   - VITE_TON_CLIENT_NETWORK=${VITE_TON_CLIENT_NETWORK}
-    #   - VITE_TON_PINCODE_SALT=${VITE_TON_PINCODE_SALT}
-    #   - VITE_P2P_BE_URL=${VITE_P2P_BE_URL}
     volumes:
-      - ./frontend:/arc-web/apps/main/dist/
-      # - ./.env:/architecton/.env
+      - ./frontend/main:/app/apps/main/dist/
+
+  banking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: pnpm build:banking
+    volumes:
+      - ./frontend/banking:/app/apps/banking/dist
+

@@ -5,6 +5,7 @@ import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai/react";
 
 import { useTonWallet } from "@arc/sdk";
+import { PageLoader } from "@arc/ui/loader";
 
 import { onboardingCompletedAtom } from "@/atoms/user";
 import {
@@ -19,7 +20,6 @@ import {
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";
-import { PageLoader } from "../Loader";
 import { InitTcConnectionsListener } from "./InitTcConnectionsListener";
 import { InitTcTransactionsRequestsListener } from "./InitTcTransactionsRequestsListener";
 import { InitWalletMigration } from "./InitWalletMigraton";

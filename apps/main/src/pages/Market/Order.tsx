@@ -6,15 +6,15 @@ import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useExecuteOrderMutation } from "@arc/shared/api/market/useExecuteOrderMutation";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
 
-import { useExecuteOrderMutation } from "@/api/market/useExecuteOrderMutation";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute, MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const Order: React.FC = () => {
   const { t } = useTranslation("market");

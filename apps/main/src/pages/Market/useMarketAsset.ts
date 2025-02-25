@@ -5,12 +5,12 @@ import { useMemo } from "react";
 import { Address } from "@ton/core";
 
 import { useTonWallet } from "@arc/sdk";
+import { useNFTDetails } from "@arc/shared/api/architecton/useNFTDetails";
+import { useAssets as useMarketSupportedAssets } from "@arc/shared/api/market/useAssets";
+import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { useWalletAssets } from "@arc/shared/hooks/useWalletAssets";
 
-import { useNFTDetails } from "@/api/architecton/useNFTDetails";
-import { useAssets as useMarketSupportedAssets } from "@/api/market/useAssets";
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { AssetTypes } from "@/components/Market/useAssetsModal";
-import { useWalletAssets } from "@/hooks/useWalletAssets";
 
 export interface MarketAsset {
   type: AssetType;

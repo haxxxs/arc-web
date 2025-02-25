@@ -7,7 +7,9 @@
     "CANT_GENERATE_TRANSACTION": "无法生成交易。请再试一次。",
     "CANT_SEND_TRANSACTION": "无法发送交易。请再试一次。",
     "COMING_SOON": "此功能即将推出。请继续关注！",
-    "CANT_READ_CLIPBOARD": "无法访问剪贴板。请手动粘贴。"
+    "CANT_READ_CLIPBOARD": "无法访问剪贴板。请手动粘贴。",
+    "TX_RATE_LIMITED": "前一个交易可能需要一些时间来确认。请不要担心，您的资金已经在路上了。",
+    "INSUFFICIENT_TON_BALANCE": "TON 余额不足"
   },
 
   "TRANSACTION": {

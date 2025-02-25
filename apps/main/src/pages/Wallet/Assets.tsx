@@ -1,5 +1,5 @@
-import type { NFTDTO } from "@/api/architecton/useInfinityNFTs";
-import type { DeDustAsset } from "@/api/deDust/useAssetsList";
+import type { NFTDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
+import type { DeDustAsset } from "@arc/shared/api/deDust/useAssetsList";
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -7,10 +7,10 @@ import { useNavigate } from "react-router-dom";
 import { useSetAtom } from "jotai";
 
 import { useTonWallet } from "@arc/sdk";
+import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
 import { List } from "@arc/ui/list";
 
-import { useAssetsList } from "@/api/deDust/useAssetsList";
 import { showMenuAtom } from "@/atoms/ui";
 import { AssetItem } from "@/components/Wallet/WalletAssetItem";
 
