@@ -27,28 +27,28 @@ cache:
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
 
-deploy_dev:
-  <<: *deploy_lifecycle
-  tags:
-    - docker
-  stage: deploy
-  script: |
-    eval $(ssh-agent -s)
-    echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    mkdir -p ~/.ssh
-    chmod 600 ~/.ssh
-    ssh -p22 deployer@89.169.141.104 << 'EOF'
-      cd /srv/arc-web
-      git pull origin dev
-      docker compose -f docker-compose.dev.yml pull
-      docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up
-      docker compose -f docker-compose.dev.yml down
+# deploy_dev:
+#   <<: *deploy_lifecycle
+#   tags:
+#     - docker
+#   stage: deploy
+#   script: |
+#     eval $(ssh-agent -s)
+#     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#     mkdir -p ~/.ssh
+#     chmod 600 ~/.ssh
+#     ssh -p22 deployer@89.169.141.104 << 'EOF'
+#       cd /srv/arc-web
+#       git pull origin dev
+#       docker compose -f docker-compose.dev.yml pull
+#       docker compose -f docker-compose.dev.yml down
+#       docker compose -f docker-compose.dev.yml up
+#       docker compose -f docker-compose.dev.yml down
 
-    EOF
-  only:
-    refs:
-      - dev
+#     EOF
+#   only:
+#     refs:
+#       - dev
 
 build_docker_image_main:
   stage: build
@@ -109,6 +109,24 @@ build_front_banking_dev:
       - /builds/mainapp/arc-web/banking
   only:
     - dev
+
+
+
+# deploy_dev:
+#   <<: *deploy_lifecycle
+#   needs: ["build_front_banking_dev"]
+#   tags:
+#     - docker
+#   stage: deploy
+#   script: |
+#     eval $(ssh-agent -s)
+#     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#     mkdir -p ~/.ssh
+#     chmod 600 ~/.ssh"
+#     scp -r /builds/mainapp/arc-web/banking deployer@89.169.141.104:/var/www/banking
+#   only:
+#     - dev
+
 
 # build_front_main:
 #   stage: build
