@@ -37,7 +37,7 @@ deploy_dev:
       docker compose -f docker-compose.dev.yml build --no-cache
       docker compose -f docker-compose.dev.yml down
       docker compose -f docker-compose.dev.yml up
-      docker logs arc-web-wallet-1 --follow
+
     EOF
   only:
     refs:
@@ -75,38 +75,38 @@ build_docker_image_dev:
   only:
     - dev
 
-build_front_dev:
-  stage: build
-  needs: ["build_docker_image_dev"]
-  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-  tags:
-    - docker
-  services:
-    - docker:dind
-  script:
-    - cd /arc-web
-    - npm run build
-    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
-  artifacts:
-    paths:
-      - /builds/mainapp/arc-web/apps/main/dist/
-  only:
-    - dev
+# build_front_dev:
+#   stage: build
+#   needs: ["build_docker_image_dev"]
+#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+#   tags:
+#     - docker
+#   services:
+#     - docker:dind
+#   script:
+#     - cd /arc-web
+#     - npm run build
+#     - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
+#   artifacts:
+#     paths:
+#       - /builds/mainapp/arc-web/apps/main/dist/
+#   only:
+#     - dev
 
-build_front_main:
-  stage: build
-  needs: ["build_docker_image_main"]
-  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-  tags:
-    - docker
-  services:
-    - docker:dind
-  script:
-    - cd /arc-web
-    - npm run build
-    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
-  artifacts:
-    paths:
-      - /builds/mainapp/arc-web/apps/main/dist/
-  only:
-    - main
+# build_front_main:
+#   stage: build
+#   needs: ["build_docker_image_main"]
+#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+#   tags:
+#     - docker
+#   services:
+#     - docker:dind
+#   script:
+#     - cd /arc-web
+#     - npm run build
+#     - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
+#   artifacts:
+#     paths:
+#       - /builds/mainapp/arc-web/apps/main/dist/
+#   only:
+#     - main
