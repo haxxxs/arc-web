@@ -87,10 +87,10 @@ build_front_banking_dev:
   script:
     - cd /app
     - pnpm build:banking
-    - mv /app/apps/banking/dist /builds/mainapp/arc-web/app/apps/banking/dist
+    - mv /app/apps/banking/dist /builds/mainapp/arc-web/
   artifacts:
     paths:
-      - /builds/mainapp/arc-web/app/apps/banking/dist
+      - /builds/mainapp/arc-web/
   only:
     - dev
 
