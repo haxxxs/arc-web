@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
+import { useTonWallet } from "@arc/sdk";
 import { useInfinityNFTs } from "@arc/shared/api/architecton/useInfinityNFTs";
 import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
 
@@ -18,10 +19,17 @@ export const Nfts = () => {
   const [searchValue, setSearchValue] = useState<string>("");
   const [debouncedSearchValue, setDebouncedSearchValue] = useState<string>("");
 
+  const activeWallet = useTonWallet();
+
   // TODO: refactor, delete this
   const delay = useDelay();
 
-  const { data: walletNFTs, fetchNextPage, hasNextPage, isFetchingNextPage } = useInfinityNFTs(debouncedSearchValue);
+  const {
+    data: walletNFTs,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfinityNFTs(debouncedSearchValue, activeWallet?.address);
 
   const { LoaderComponent } = useInfinityScroll({
     fetchNextPage,
