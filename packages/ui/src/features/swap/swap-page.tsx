@@ -221,7 +221,7 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
           <>
             <div className="text-text-secondary flex items-center justify-between py-3 text-base">
               <div>{t("ARCHITECTON_FEE")}</div>
-              <div>1%</div>
+              <div>0.3%</div>
             </div>
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
           </>
