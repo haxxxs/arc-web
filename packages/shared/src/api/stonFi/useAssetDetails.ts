@@ -1,4 +1,5 @@
 import { useQueries, useQuery } from "@tanstack/react-query";
+import { Address } from "@ton/core";
 
 import stonFiAxiosInstance from "@/api/stonFi";
 import {
@@ -11,6 +12,7 @@ import {
   tonAssetData,
   usdtAssetData,
 } from "@/constants/tokens";
+import { isValidAddress } from "@/utils/isValidAddress";
 
 export const AssetKinds = {
   Ton: "ton",
@@ -65,9 +67,17 @@ export const useAssetDetails = (assetAddress: string) =>
       try {
         return await fetchAssetDetails(assetAddress);
       } catch (error) {
+        if (!isValidAddress(assetAddress)) throw error;
+
+        const formattedAssetAddress = Address.parse(assetAddress).toString({
+          bounceable: true,
+          testOnly: false,
+          urlSafe: true,
+        });
+
         // If we have mock data and there's an error, return mock data instead of throwing
-        if (ASSET_MOCKS[assetAddress]) {
-          return ASSET_MOCKS[assetAddress];
+        if (ASSET_MOCKS[formattedAssetAddress]) {
+          return ASSET_MOCKS[formattedAssetAddress];
         }
         // If no mock data available, throw the original error
         throw error;

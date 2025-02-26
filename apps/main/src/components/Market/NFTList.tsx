@@ -6,8 +6,8 @@ import { Skeleton } from "@arc/ui/skeleton";
 
 const skeltonItems = Array.from({ length: 3 }, (_, index) => index);
 
-export const NFTList = ({ onClick }: { onClick: (address: string) => void }) => {
-  const { data: allNFTs, isLoading } = useAllNFTs();
+export const NFTList = ({ onClick, walletAddress }: { onClick: (address: string) => void; walletAddress?: string }) => {
+  const { data: allNFTs, isLoading } = useAllNFTs(walletAddress);
 
   if (isLoading)
     return (

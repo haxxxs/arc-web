@@ -3,6 +3,7 @@ import { useCallback, useState } from "react";
 import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 import { useMultiAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { AssetsModal } from "@arc/ui/features/market/assets-modal";
 
@@ -32,6 +33,8 @@ interface UseAssetsModalOptions {
 
 export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
   const { t } = useTranslation();
+
+  const activeWallet = useTonWallet();
 
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<ModalMode>();
@@ -125,7 +128,7 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
       isOpen={isOpen}
       jettonsList={formattedAssets}
       mode={mode}
-      nftsList={<NFTList onClick={handleSelectNFT} />}
+      nftsList={<NFTList walletAddress={activeWallet?.address} onClick={handleSelectNFT} />}
       showResetButton={showResetButton}
       title={title}
       onAssetSelect={handleSelectAsset}
