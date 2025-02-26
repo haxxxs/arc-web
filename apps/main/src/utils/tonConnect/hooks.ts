@@ -191,11 +191,6 @@ export const useTonConnectConnectionsListener = () => {
           selectWallet(requestedWallet.id);
         }
 
-        if (!value.payload.valid_until) {
-          // NOTE: valid_until is not set, setting to current time + 5 minutes
-          value.payload.valid_until = String(Math.floor(Date.now() / 1000 + 5 * 60));
-        }
-
         setTonconnectTxQueue((prev) => [...prev, value]);
 
         return;

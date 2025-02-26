@@ -115,7 +115,7 @@
     "MANIFEST_NOT_VALID": "Manifest is not valid",
     "TRANSACTION_EXPIRED": "Transaction expired",
     "CANT_CONNECT": "Can't connect",
-    "MESSAGES_HAS_INVALID_DATA": "Some messages have invalid addresses or amounts",
+    "MESSAGES_HAS_INVALID_DATA": "Some messages have unsupported format",
     "FROM_ADDRESS_NOT_VALID": "From address is not valid",
     "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "From address is not equal to wallet address",
     "NO_MESSAGES": "Empty transaction, nothing to send",

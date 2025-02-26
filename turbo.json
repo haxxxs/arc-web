@@ -28,5 +28,9 @@
       "outputs": ["dist/**"]
     },
     "clean": { "cache": false }
+  },
+  "remoteCache": {
+    "enabled": true,
+    "apiUrl": "https://turbo-rc.meyson.tech"
   }
 }
