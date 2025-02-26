@@ -3,8 +3,8 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-// export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-prod.architecton.site";
-export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-dev.architecton.site";
+export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-prod.architecton.site";
+// export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-dev.architecton.site";
 
 const marketAxiosInstance = axios.create({
   baseURL: `${ARCHITECTON_P2P_API_FQDN}/v1`,
