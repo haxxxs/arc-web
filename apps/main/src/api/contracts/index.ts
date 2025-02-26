@@ -1,24 +1,25 @@
 import type { OpenedContract } from "@ton/core";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
+import { useQuery } from "@tanstack/react-query";
 import { Address, beginCell, toNano } from "@ton/core";
 import { useAtomValue } from "jotai";
 
+import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonClient, useTonWallet } from "@arc/sdk";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 
 import { referrerAtom } from "@/atoms/user";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-import { isValidAddress } from "@/utils/isValidAddress";
+import { BankRoute } from "@/constants/routes";
 
 // prettier-ignore
-import { useTranslation } from "@arc/i18n";
-
-import type { Stake } from "./tact_BankJetton";
-
-import { BankJetton, storeStake } from "./tact_BankJetton";
-
+import { BankJetton, storeStake, type Stake } from "./tact_BankJetton";
 // prettier-ignore
 import { type ReferralAddress, storeReferralAddress } from "./tact_BanksCrowdSaleV3";
 
@@ -28,8 +29,64 @@ const BANK_JETTON_MASTER_ADDRESS = "EQAj1qW6WZTd7sd33Uk48O3TqxNPMjYrgwRHAcBM8RcQ
 const BANK_CROWDSALE_ADDRESS = "EQDe0iw9l9-pyNmoS5eKnCc0dOTvKeW99CHw1P2mPe119nsZ";
 const BANK_GAS_AMOUNT = 0.07;
 
-export const useBankContracts = (walletAddress?: string) => {
+const useJettonWalletAddressQuery = (walletAddress?: string, bankJettonMaster?: OpenedContract<BankJetton>) =>
+  useQuery({
+    queryKey: ["jetton-wallet-address", walletAddress, bankJettonMaster?.address],
+    queryFn: async () => {
+      if (!bankJettonMaster || !walletAddress) return;
+
+      const res = await bankJettonMaster.getGetWalletAddress(Address.parse(walletAddress));
+
+      return res.toString();
+    },
+    enabled: !!bankJettonMaster && !!walletAddress,
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
+
+const useStakeInfoQuery = (walletAddress?: string, unwrappedStakeStorage?: OpenedContract<StakeStorage>) =>
+  useQuery({
+    queryKey: ["stake-info", walletAddress, unwrappedStakeStorage?.address],
+    queryFn: async () => {
+      if (!unwrappedStakeStorage || !walletAddress) return {};
+
+      try {
+        const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
+
+        return {
+          stakedAmount: res?.stakedAmount,
+          calculatedAmount: res?.calculatedAmount,
+          stakedTime: res?.time,
+        };
+      } catch (e) {
+        console.debug({ e });
+        return {};
+      }
+    },
+    enabled: !!unwrappedStakeStorage || !!walletAddress,
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 5,
+    refetchInterval: 15000,
+  });
+
+const useStakeAddressQuery = (walletAddress?: string, bankJettonMaster?: OpenedContract<BankJetton>) =>
+  useQuery({
+    queryKey: ["stake-address", walletAddress, bankJettonMaster?.address],
+    queryFn: async () => {
+      if (!bankJettonMaster || !walletAddress) return;
+
+      const calculatedAddress = await bankJettonMaster.getCalculateStakeAddress(Address.parse(walletAddress));
+
+      return calculatedAddress.toString();
+    },
+    enabled: !!bankJettonMaster && !!walletAddress,
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
+
+export const useBankContracts = (_walletAddress?: string) => {
   const { t } = useTranslation("bank");
+  const navigate = useNavigate();
 
   const { data: tonClient } = useTonClient();
   const sendTransaction = useSendTransaction();
@@ -37,8 +94,7 @@ export const useBankContracts = (walletAddress?: string) => {
   const activeWallet = useTonWallet();
   const referrerAddress = useAtomValue(referrerAtom);
 
-  const [jettonWalletAddress, setJettonWalletAddress] = useState<string | undefined>(undefined);
-  const [stakeAddress, setStakeAddress] = useState<string | undefined>(undefined);
+  const tonBalance = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
 
   const bankJettonMaster = useMemo(() => {
     if (!tonClient) {
@@ -48,60 +104,22 @@ export const useBankContracts = (walletAddress?: string) => {
     return tonClient.open(contract) as OpenedContract<BankJetton>;
   }, [tonClient]);
 
+  const { data: jettonWalletAddress } = useJettonWalletAddressQuery(activeWallet?.address, bankJettonMaster);
+  const { data: stakeAddress } = useStakeAddressQuery(activeWallet?.address, bankJettonMaster);
+
   const bankStakeStorage = useMemo(() => {
-    if (!tonClient || !bankJettonMaster || !stakeAddress) {
+    if (!tonClient || !bankJettonMaster?.address || !stakeAddress) {
       return;
     }
 
     const contract = StakeStorage.fromAddress(Address.parse(stakeAddress));
     return tonClient.open(contract) as OpenedContract<StakeStorage>;
-  }, [tonClient, bankJettonMaster, stakeAddress]);
+  }, [tonClient, bankJettonMaster?.address, stakeAddress]);
 
-  const [stakedAmount, setStakedAmount] = useState<bigint | undefined>(undefined);
-  const [calculatedAmount, setCalculatedAmount] = useState<bigint | undefined>(undefined);
-  const [stakedTime, setStakedTime] = useState<bigint | undefined>(undefined);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (!bankJettonMaster || !walletAddress) return;
-
-    bankJettonMaster.getGetWalletAddress(Address.parse(walletAddress)).then((res) => {
-      setJettonWalletAddress(res.toString());
-    });
-  }, [bankJettonMaster, walletAddress]);
-
-  const getStakeInfo = useCallback(async () => {
-    if (!bankStakeStorage || !walletAddress) return;
-
-    const unwrappedStakeStorage = await bankStakeStorage;
-
-    try {
-      const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
-      setStakedAmount(res?.stakedAmount);
-      setCalculatedAmount(res?.calculatedAmount);
-      setStakedTime(res?.time);
-    } catch (e) {
-      console.debug({ e });
-    } finally {
-      setIsLoading(false);
-    }
-  }, [bankStakeStorage, walletAddress]);
-
-  const getStakeAddress = useCallback(async () => {
-    if (!bankJettonMaster || !walletAddress) return;
-
-    const calculatedAddress = await bankJettonMaster.getCalculateStakeAddress(Address.parse(walletAddress));
-
-    setStakeAddress(calculatedAddress.toString());
-  }, [bankJettonMaster, walletAddress]);
-
-  useEffect(() => {
-    getStakeInfo();
-  }, [getStakeInfo]);
-
-  useEffect(() => {
-    getStakeAddress();
-  }, [getStakeAddress]);
+  const { data: stakeInfo, isLoading: isFetchingStakeInfo } = useStakeInfoQuery(
+    activeWallet?.address,
+    bankStakeStorage,
+  );
 
   const stake = async (amount: bigint) => {
     if (!jettonWalletAddress) {
@@ -111,6 +129,11 @@ export const useBankContracts = (walletAddress?: string) => {
 
     if (!activeWallet) {
       toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
+      return;
+    }
+
+    if (BigInt(tonBalance || 0) < toNano(5 * BANK_GAS_AMOUNT)) {
+      toast.error(t("ERRORS.INSUFFICIENT_TON_BALANCE"));
       return;
     }
 
@@ -148,6 +171,8 @@ export const useBankContracts = (walletAddress?: string) => {
       success: t("TRANSACTION.SUCCESS"),
       error: t("TRANSACTION.ERROR"),
     });
+
+    navigate(BankRoute.index);
   };
 
   const unstake = async () => {
@@ -158,6 +183,11 @@ export const useBankContracts = (walletAddress?: string) => {
 
     if (!activeWallet) {
       toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
+      return;
+    }
+
+    if (BigInt(tonBalance || 0) < toNano(BANK_GAS_AMOUNT)) {
+      toast.error(t("ERRORS.INSUFFICIENT_TON_BALANCE"));
       return;
     }
 
@@ -183,11 +213,18 @@ export const useBankContracts = (walletAddress?: string) => {
       success: t("TRANSACTION.SUCCESS"),
       error: t("TRANSACTION.ERROR"),
     });
+
+    navigate(BankRoute.index);
   };
 
   const claim = async () => {
     if (!activeWallet) {
       toast.error(t("ERRORS.WALLET_NOT_CONNECTED"));
+      return;
+    }
+
+    if (BigInt(tonBalance || 0) < toNano(BANK_GAS_AMOUNT)) {
+      toast.error(t("ERRORS.INSUFFICIENT_TON_BALANCE"));
       return;
     }
 
@@ -213,6 +250,8 @@ export const useBankContracts = (walletAddress?: string) => {
       success: t("TRANSACTION.SUCCESS"),
       error: t("TRANSACTION.ERROR"),
     });
+
+    navigate(BankRoute.index);
   };
 
   const buy = async (amount: bigint) => {
@@ -258,7 +297,19 @@ export const useBankContracts = (walletAddress?: string) => {
       success: t("TRANSACTION.SUCCESS"),
       error: t("TRANSACTION.ERROR"),
     });
+
+    navigate(BankRoute.index);
   };
 
-  return { isLoading, stakedAmount, calculatedAmount, stakedTime, buy, stake, unstake, claim, PincodeModalComponent };
+  return {
+    isLoading: isFetchingStakeInfo,
+    stakedAmount: stakeInfo?.stakedAmount,
+    calculatedAmount: stakeInfo?.calculatedAmount,
+    stakedTime: stakeInfo?.stakedAmount,
+    buy,
+    stake,
+    unstake,
+    claim,
+    PincodeModalComponent,
+  };
 };

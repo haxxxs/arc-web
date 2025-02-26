@@ -7,10 +7,10 @@ import { useAtom, useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet, useTonWallets } from "@arc/sdk";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 
 import { allConnectionsAtom, connectionsAtom, lastEventIdAtom, transactionsQueueAtom } from "@/atoms/tonConnect";
 
-import { isValidAddress } from "../isValidAddress";
 import {
   connectRejectResponse,
   connectWalletResponse,
@@ -189,11 +189,6 @@ export const useTonConnectConnectionsListener = () => {
 
         if (requestedWallet.address !== activeWallet.address) {
           selectWallet(requestedWallet.id);
-        }
-
-        if (!value.payload.valid_until) {
-          // NOTE: valid_until is not set, setting to current time + 5 minutes
-          value.payload.valid_until = String(Math.floor(Date.now() / 1000 + 5 * 60));
         }
 
         setTonconnectTxQueue((prev) => [...prev, value]);

@@ -2,12 +2,12 @@ import { useAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { recentAddressesAtom } from "@/atoms/recentAddresses";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 interface RecentAddressesProps {
   onAddressClick: (address: string) => void;

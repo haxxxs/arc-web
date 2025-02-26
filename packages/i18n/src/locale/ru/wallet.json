@@ -115,7 +115,7 @@
     "MANIFEST_NOT_VALID": "Манифест недействителен",
     "TRANSACTION_EXPIRED": "Транзакция просрочена",
     "CANT_CONNECT": "Не удалось подключиться",
-    "MESSAGES_HAS_INVALID_DATA": "Некоторые сообщения имеют недопустимые адреса или суммы",
+    "MESSAGES_HAS_INVALID_DATA": "Некоторые сообщения имеют недопустимые данные",
     "FROM_ADDRESS_NOT_VALID": "Адрес отправителя недействителен",
     "FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS": "Адрес отправителя не совпадает с адресом кошелька",
     "NO_MESSAGES": "Пустая транзакция, нечего отправлять",

@@ -8,10 +8,10 @@ import { useAtomValue, useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
+import { useApp } from "@arc/shared/api/catalog/useApp";
+import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
-import { useApp } from "@/api/catalog/useApp";
-import { type VoteTransactionResponse } from "@/api/catalog/useVoteTransactionMutation";
 import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
@@ -116,7 +116,7 @@ export const CatalogDetail: React.FC = () => {
     if (!data) return;
 
     const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
-    
+
     const promise = navigator.clipboard.writeText(telegramLink);
     toast.promise(promise, {
       loading: t("UI.COPYING"),

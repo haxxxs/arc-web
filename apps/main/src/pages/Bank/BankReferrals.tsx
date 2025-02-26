@@ -6,11 +6,11 @@ import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useBanksInfo } from "@arc/shared/api/architecton/useBanksInfo";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { Referrals } from "@arc/ui/features/bank/referrals";
 
-import { useBanksInfo } from "@/api/architecton/useBanksInfo";
 import { showMenuAtom } from "@/atoms/ui";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 export const BankReferrals: React.FC = () => {
   const { t } = useTranslation("bank");
@@ -20,7 +20,7 @@ export const BankReferrals: React.FC = () => {
 
   const showMenu = useSetAtom(showMenuAtom);
 
-  const { data: banksInfo } = useBanksInfo();
+  const { data: banksInfo } = useBanksInfo({ walletAddress: activeWallet?.address });
 
   const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
 

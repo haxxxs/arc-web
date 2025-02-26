@@ -8,6 +8,8 @@ import queryString from "query-string";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress } from "@arc/sdk";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { useWalletTotalBalance } from "@arc/shared/hooks/useWalletTotalBalance";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleDownIcon } from "@arc/ui/icons/arrow-circle-down";
 import { CopyIcon } from "@arc/ui/icons/copy";
@@ -16,8 +18,6 @@ import { ScannerIcon } from "@arc/ui/icons/scanner";
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
-import { useWalletTotalBalance } from "@/hooks/useWalletTotalBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";

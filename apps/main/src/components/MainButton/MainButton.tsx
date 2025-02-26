@@ -4,10 +4,9 @@ import { init, mainButton, secondaryButton } from "@telegram-apps/sdk";
 import { useAtomValue } from "jotai";
 
 import { cn } from "@arc/ui/cn";
+import { Loader } from "@arc/ui/loader";
 
 import { isTmaEnvironmentAtom, mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
-
-import { Loader } from "../Loader";
 
 interface ButtonProps {
   title?: string;

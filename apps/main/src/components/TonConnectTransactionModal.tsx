@@ -8,15 +8,15 @@ import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
+import { isValidBoc } from "@arc/shared/utils/isValidBoc";
 import { cn } from "@arc/ui/cn";
 import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
-
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
-import { isValidAddress } from "@/utils/isValidAddress";
 
 import { usePincodeModal } from "./Pincode/usePincodeModal";
 
@@ -40,7 +40,7 @@ export const TonConnectTransactionModal = ({
 
   const activeWallet = useTonWallet();
 
-  const balance = useAssetBalance(NATIVE_TON_ADDRESS);
+  const balance = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
 
   useEffect(() => {
     if (!transaction) return;
@@ -51,12 +51,15 @@ export const TonConnectTransactionModal = ({
       return;
     }
 
-    if (Number.isNaN(+transaction.payload.valid_until) || transaction.payload.valid_until === null) {
+    if (
+      Number.isNaN(transaction.payload.valid_until) ||
+      !["number", "undefined"].includes(typeof transaction.payload.valid_until)
+    ) {
       setErrors((errs) => [...errs, t("TONCONNECT.INVALID_VALID_UNTIL")]);
       return;
     }
 
-    if (transaction.payload.valid_until < Date.now() / 1000) {
+    if (typeof transaction.payload.valid_until === "number" && transaction.payload.valid_until < Date.now() / 1000) {
       setErrors((errs) => [...errs, t("TONCONNECT.TRANSACTION_EXPIRED")]);
     }
 
@@ -67,7 +70,14 @@ export const TonConnectTransactionModal = ({
 
     if (
       transaction.payload.messages.some(
-        (message) => !message.address || !isValidAddress(message.address) || !message.amount,
+        (message) =>
+          !message.address ||
+          !isValidAddress(message.address) ||
+          Address.isRaw(message.address) ||
+          !message.amount ||
+          typeof message.amount !== "string" ||
+          (message.payload && !isValidBoc(message.payload)) ||
+          (message.stateInit && !isValidBoc(message.stateInit)),
       )
     ) {
       setErrors((errs) => [...errs, t("TONCONNECT.MESSAGES_HAS_INVALID_DATA")]);
@@ -108,24 +118,27 @@ export const TonConnectTransactionModal = ({
         mnemonics,
         publicKey: activeWallet.publicKey,
         walletVersion: activeWallet.walletVersion,
+        validUntil: transaction.payload.valid_until,
         messages: transaction.payload.messages.map((message) => ({
           // NOTE: we already check that amounts and addresses is not undefined in validation effect
           value: BigInt(message.amount!),
           to: Address.parse(message.address!),
           body: message.payload,
+          stateInit: message.stateInit,
+          bounce: Address.parseFriendly(message.address!).isBounceable,
         })),
       });
 
-      toast.promise(promise, {
+      await toast.promise(promise, {
         loading: t("TRANSACTION.LOADING"),
         success: t("TRANSACTION.SUCCESS"),
-        error: t("TRANSACTION.ERROR"),
+        error: (err) => err.message || t("TRANSACTION.ERROR"),
       });
 
       onClose(transaction.payload.messages[0]?.payload);
     } catch (err) {
       console.error(err);
-      toast.error(t("TRANSACTION.ERROR"));
+
       onClose();
     }
   }, [transaction, promptPincode, onClose, activeWallet, mutateAsync, t]);
@@ -166,7 +179,7 @@ export const TonConnectTransactionModal = ({
             <h3 className="text-caption-1 text-text-secondary mb-2 font-medium uppercase">{t("CHECKOUT.TITLE")}</h3>
             <List>
               <ListItem leftTopText={t("CHECKOUT.WALLET")} rightTopText={activeWallet?.walletName} />
-              {walletAddress && (
+              {walletAddress && isValidAddress(walletAddress) && (
                 <ListItem
                   leftTopText={t("CHECKOUT.ADDRESS")}
                   rightTopText={trimAddress(Address.parse(walletAddress).toString())}

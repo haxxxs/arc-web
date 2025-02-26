@@ -2,8 +2,9 @@ import { useCallback } from "react";
 
 import { useAtom } from "jotai";
 
+import { sleep } from "@arc/shared/utils/sleep";
+
 import { transactionsQueueAtom } from "@/atoms/tonConnect";
-import { sleep } from "@/utils/sleep";
 import { useSendResponseMutation, useTonConnectConnectionsListener } from "@/utils/tonConnect/hooks";
 
 import { TonConnectTransactionModal } from "../TonConnectTransactionModal";

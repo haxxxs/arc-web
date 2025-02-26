@@ -1,6 +1,4 @@
-/* eslint-disable no-lonely-if */
-
-import { memo, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 import { hapticFeedback } from "@telegram-apps/sdk-react";
@@ -97,17 +95,38 @@ export const PincodeModal = memo(
       }
     }, [isOpen, setTopLevelError]);
 
-    const handleNumberClick = (number: number) => {
-      hapticFeedback.impactOccurred("medium");
-      if (pin.length < 4) {
-        setPin((prevPin) => prevPin + number);
-      }
-    };
+    const handleNumberClick = useCallback(
+      (number: number) => {
+        hapticFeedback.impactOccurred("medium");
+        if (pin.length < 4) {
+          setPin((prevPin) => prevPin + number);
+        }
+      },
+      [pin.length],
+    );
 
-    const handleDelete = () => {
+    const handleDelete = useCallback(() => {
       hapticFeedback.impactOccurred("medium");
       setPin((prevPin) => prevPin.slice(0, -1));
-    };
+    }, []);
+
+    // Add keyboard event handler
+    useEffect(() => {
+      if (!isOpen) return;
+
+      const handleKeyPress = (event: KeyboardEvent) => {
+        if (event.key >= "0" && event.key <= "9") {
+          handleNumberClick(parseInt(event.key, 10));
+        } else if (event.key === "Backspace") {
+          handleDelete();
+        }
+      };
+
+      window.addEventListener("keydown", handleKeyPress);
+      return () => {
+        window.removeEventListener("keydown", handleKeyPress);
+      };
+    }, [isOpen, handleNumberClick, handleDelete]);
 
     const handleFingerprint = () => {
       // TODO: Implement fingerprint logic here

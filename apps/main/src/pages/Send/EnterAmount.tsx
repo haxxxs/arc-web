@@ -2,24 +2,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
-import { trimAddress } from "@arc/sdk";
+import { trimAddress, useTonWallet } from "@arc/sdk";
+import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { ArrowCircleUp2Icon } from "@arc/ui/icons/arrow-circle-up-2";
 import { Image } from "@arc/ui/image";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute } from "@/constants/routes";
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
-import { useAssetBalance } from "@/hooks/useAssetBalance";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 import { serializeSendParams } from "@/utils/serialize";
 
 export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string; toAddress?: string }) => {
   const { t } = useTranslation("wallet");
+  const activeWallet = useTonWallet();
   const { data: asset } = useAssetDetails(assetAddress);
-  const balanceInNano = useAssetBalance(assetAddress);
+  const balanceInNano = useAssetBalance({ assetAddress, walletAddress: activeWallet?.address });
 
   const navigate = useNavigate();
   const { formatCurrency, formatFromNano } = useFormatter();

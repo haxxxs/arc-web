@@ -9,6 +9,13 @@ variables:
 services:
   - ubuntu:22.04
 
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - ~/.cache/
+    - /var/lib/apt/lists/
+    - /root/.docker/
+
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
   before_script:
@@ -31,10 +38,11 @@ deploy_dev:
     ssh -p22 deployer@89.169.141.104 << 'EOF'
       cd /srv/arc-web
       git pull origin dev
-      docker compose -f docker-compose.dev.yml build --no-cache
+      docker compose -f docker-compose.dev.yml pull
       docker compose -f docker-compose.dev.yml down
       docker compose -f docker-compose.dev.yml up
-      docker logs arc-web-wallet-1 --follow
+      docker compose -f docker-compose.dev.yml down
+
     EOF
   only:
     refs:
@@ -45,6 +53,11 @@ build_docker_image_main:
   image: docker:latest
   services:
     - docker:dind
+  cache:
+    key: docker-cache
+    paths:
+      - /root/.docker/
+      - /var/lib/docker/
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for main branch..."
@@ -61,6 +74,11 @@ build_docker_image_dev:
   image: docker:latest
   services:
     - docker:dind
+  cache:
+    key: docker-cache
+    paths:
+      - /root/.docker/
+      - /var/lib/docker/
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
@@ -72,7 +90,7 @@ build_docker_image_dev:
   only:
     - dev
 
-build_front_dev:
+build_front_banking_dev:
   stage: build
   needs: ["build_docker_image_dev"]
   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
@@ -81,29 +99,47 @@ build_front_dev:
   services:
     - docker:dind
   script:
-    - cd /arc-web
-    - npm run build
-    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
+    - cd /app
+    - pnpm build:banking
+    - mv /app/apps/banking/dist /builds/mainapp/arc-web/banking
   artifacts:
     paths:
-      - /builds/mainapp/arc-web/apps/main/dist/
+      - /builds/mainapp/arc-web/banking
   only:
     - dev
 
-build_front_main:
-  stage: build
-  needs: ["build_docker_image_main"]
-  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-  tags:
-    - docker
-  services:
-    - docker:dind
-  script:
-    - cd /arc-web
-    - npm run build
-    - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
-  artifacts:
-    paths:
-      - /builds/mainapp/arc-web/apps/main/dist/
-  only:
-    - main
+
+
+# deploy_dev:
+#   <<: *deploy_lifecycle
+#   needs: ["build_front_banking_dev"]
+#   tags:
+#     - docker
+#   stage: deploy
+#   script: |
+#     eval $(ssh-agent -s)
+#     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+#     mkdir -p ~/.ssh
+#     chmod 600 ~/.ssh"
+#     scp -r /builds/mainapp/arc-web/banking deployer@89.169.141.104:/srv/arc-web/frontend/banking/
+#   only:
+#     - dev
+
+
+# build_front_main:
+#   stage: build
+#   needs: ["build_docker_image_main"]
+#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+#   tags:
+#     - docker
+#   services:
+#     - docker:dind
+#   script:
+#     - cd /arc-web
+#     - npm run build
+#     - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
+#   artifacts:
+#     paths:
+#       - /builds/mainapp/arc-web/apps/main/dist/
+#   only:
+#     - main

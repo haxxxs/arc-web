@@ -41,5 +41,7 @@
   "DEPOSIT": "Deposit",
   "CLAIM": "Claim",
   "EARNING_PROGRAM": "Earning Program",
-  "PERSONS": "referrals"
+  "PERSONS": "referrals",
+  "CONNECT_WALLET": "Connect wallet",
+  "LOGOUT": "Logout"
 }

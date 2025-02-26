@@ -1,14 +1,14 @@
 import { memo, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { formatFromNano } from "@arc/shared/utils/format";
 import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 
-import { useAssetDetails } from "@/api/stonFi/useAssetDetails";
 import { AppRoute } from "@/constants/routes";
-import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
-import { formatFromNano } from "@/utils/format";
-import { useFormatter } from "@/utils/hooks/useFormatter";
 
 import { SkeletonListItem } from "../Skeleton/ListItem";
 

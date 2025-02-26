@@ -1,6 +1,6 @@
 import { useLayoutEffect } from "react";
 
-import { SCROLL_CONTAINER_ID } from "@/constants/ui";
+import { SCROLL_CONTAINER_ID } from "@arc/shared/constants/ui";
 
 export const ScrollToTopOnMount = () => {
   useLayoutEffect(() => {

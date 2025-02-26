@@ -1,0 +1,60 @@
+{
+  "name": "@arc/shared",
+  "type": "module",
+  "exports": {
+    "./api/*": {
+      "types": "./dist/api/*.d.ts",
+      "default": "./dist/api/*.js"
+    },
+    "./atoms/*": {
+      "types": "./dist/atoms/*.d.ts",
+      "default": "./dist/atoms/*.js"
+    },
+    "./constants/*": {
+      "types": "./dist/constants/*.d.ts",
+      "default": "./dist/components/*.js"
+    },
+    "./constants/tokens": {
+      "types": "./dist/constants/tokens.d.ts",
+      "default": "./dist/constants/tokens.js"
+    },
+    "./constants/ui": {
+      "types": "./dist/constants/ui.d.ts",
+      "default": "./dist/constants/ui.js"
+    },
+    "./hooks/*": {
+      "types": "./dist/hooks/*.d.ts",
+      "default": "./dist/hooks/*.js"
+    },
+    "./utils/*": {
+      "types": "./dist/utils/*.d.ts",
+      "default": "./dist/utils/*.js"
+    },
+    "./types/*": {
+      "types": "./dist/types/*.d.ts",
+      "default": "./dist/types/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
+    "dev": "tsc && (concurrently \"tsc -p tsconfig.build.json -w\" \"tsc-alias -p tsconfig.build.json -w\")"
+  },
+  "dependencies": {
+    "@arc/i18n": "workspace:*",
+    "@arc/sdk": "workspace:*",
+    "@arc/ui": "workspace:*",
+    "@tanstack/react-query": "^5.55.4",
+    "@ton/core": "^0.58.1",
+    "axios": "^1.7.7",
+    "jotai": "^2.9.3",
+    "react": "~18.3.1",
+    "react-hot-toast": "^2.4.1"
+  },
+  "devDependencies": {
+    "@arc/eslint-config": "workspace:*",
+    "@arc/typescript-config": "workspace:*",
+    "@types/react": "^18.3.5",
+    "concurrently": "^9.1.2",
+    "tsc-alias": "^1.8.10"
+  }
+}

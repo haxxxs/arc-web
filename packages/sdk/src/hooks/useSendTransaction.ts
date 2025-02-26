@@ -1,7 +1,7 @@
 import type { Address } from "@ton/core";
 
 import { useMutation } from "@tanstack/react-query";
-import { Cell, internal, SendMode } from "@ton/core";
+import { Cell, internal, loadStateInit, SendMode } from "@ton/core";
 import { mnemonicToPrivateKey } from "@ton/crypto";
 
 import { getWalletContract } from "../utils/getWalletContract";
@@ -11,6 +11,7 @@ import { useTonClient } from "./useTonClient";
 interface TransactionMessage {
   value: bigint;
   to: Address;
+  stateInit?: string;
   body?: string;
   bounce?: boolean;
 }
@@ -28,6 +29,7 @@ interface MutateOptions {
   body?: string;
   lastSeqno?: number;
   mode?: SendMode;
+  validUntil?: number;
   // новые параметры для мультимесседж транзакций
   messages?: TransactionMessage[];
 }
@@ -67,7 +69,18 @@ export const useSendTransaction = ({ network }: Options = {}) => {
         if (options.walletVersion === "V5R1" && options.messages.length > 255) {
           throw new Error("Wallet version V5R1 supports a maximum of 255 messages per transaction.");
         }
+        if (seqnoCurrent === 0 && options.messages.some((msg) => msg.stateInit)) {
+          throw new Error("Sorry, for send this transaction you need to initialize wallet first.");
+        }
       }
+
+      let timeout = options.validUntil ?? Math.floor(Date.now() / 1000) + 60 * 5;
+
+      const timeoutIsValid = timeout - Math.floor(Date.now() / 1000) <= 300;
+
+      timeout = timeoutIsValid ? timeout : Math.floor(Date.now() / 1000) + 60 * 5;
+
+      // TODO: maybe messagesAccum, where we add message with wallet init if sqno 0, after that add messages from payload, after that check wallet VEr compatible messaes amount
 
       // Если задан массив сообщений, используем его для формирования multi-message транзакции.
       // Иначе, создаём одно сообщение на основе legacy-параметров.
@@ -79,7 +92,7 @@ export const useSendTransaction = ({ network }: Options = {}) => {
               body: msg.body ? Cell.fromBase64(msg.body) : undefined,
               bounce: msg.bounce ?? false,
               // Если это первое сообщение и кошелек не инициализирован, добавляем инициализацию.
-              init: index === 0 && seqnoCurrent === 0 ? contract.init : undefined,
+              init: index === 0 && seqnoCurrent === 0 ? contract.init : toStateInit(msg.stateInit),
             }),
           )
         : [
@@ -99,6 +112,7 @@ export const useSendTransaction = ({ network }: Options = {}) => {
         secretKey: keyPair.secretKey,
         sendMode: options.mode === undefined ? SendMode.PAY_GAS_SEPARATELY : options.mode,
         messages,
+        timeout,
       });
 
       await contract.send(transfer);
@@ -106,4 +120,19 @@ export const useSendTransaction = ({ network }: Options = {}) => {
       return transfer;
     },
   });
+};
+
+type Maybe<T> = T | null | undefined;
+
+export const toStateInit = (stateInit?: string): { code: Maybe<Cell>; data: Maybe<Cell> } | undefined => {
+  if (!stateInit) {
+    return undefined;
+  }
+
+  const { code, data } = loadStateInit(Cell.fromBase64(stateInit).asSlice());
+
+  return {
+    code,
+    data,
+  };
 };

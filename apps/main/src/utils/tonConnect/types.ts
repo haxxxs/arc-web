@@ -14,7 +14,7 @@ export enum TON_CONNECT_MSG_VARIANTS_ID {
 }
 
 export interface TonConnectTransactionPayload {
-  valid_until: number; // 1658253458;
+  valid_until?: number; // 1658253458;
   messages: TonConnectTransactionPayloadMessage[];
   from?: string;
   network?: string;

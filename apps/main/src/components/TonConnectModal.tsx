@@ -4,12 +4,12 @@ import { Drawer } from "@arc/ui/drawer";
 import { ArrowDropdownIcon } from "@arc/ui/icons/arrow-dropdown";
 import { LogoFillIcon } from "@arc/ui/icons/logo-fill";
 import { ListItem } from "@arc/ui/list-item";
+import { Loader } from "@arc/ui/loader";
 import { Skeleton } from "@arc/ui/skeleton";
 
 import { useConnectTonConnectAppMutation, useManifest } from "@/utils/tonConnect/hooks";
 import { type ConnectItemReply, type ConnectRequest, type DAppManifest } from "@/utils/tonConnect/types";
 
-import { Loader } from "./Loader";
 import { usePincodeModal } from "./Pincode/usePincodeModal";
 
 export const TonConnectModal = ({

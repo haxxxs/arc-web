@@ -4,8 +4,7 @@ import { init, mainButton as mb, secondaryButton as sb, useLaunchParams } from "
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
-
-import { selectedLanguageAtom } from "@/atoms/ui";
+import { selectedLanguageAtom } from "@arc/shared/atoms/ui";
 
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
