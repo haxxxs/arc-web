@@ -10,7 +10,7 @@
   "PRICE_IMPACT": "Price impact",
   "MIN_RECEIVED": "Minimum received",
   "BLOCKCHAIN_FEE": "Blockchain fee",
-  "ARCHITECTON_FEE": "Architecton fee",
+  "ARCHITECTON_FEE": "Architec.ton fee",
   "SWAP_DISCLAIMER": "Exact amount may vary due to rounding and network conditions",
   "AMOUNT_TOO_LOW": "Min amount is $1"
 }
