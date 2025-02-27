@@ -19,7 +19,12 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { BankRoute } from "@/constants/routes";
 
 // prettier-ignore
-import { BankJetton, storeStake, type Stake } from "./tact_BankJetton";
+import { sleep } from "@arc/shared/utils/sleep";
+
+import type { Stake } from "./tact_BankJetton";
+
+import { BankJetton, storeStake } from "./tact_BankJetton";
+
 // prettier-ignore
 import { type ReferralAddress, storeReferralAddress } from "./tact_BanksCrowdSaleV3";
 
@@ -48,20 +53,17 @@ const useStakeInfoQuery = (walletAddress?: string, unwrappedStakeStorage?: Opene
   useQuery({
     queryKey: ["stake-info", walletAddress, unwrappedStakeStorage?.address],
     queryFn: async () => {
-      if (!unwrappedStakeStorage || !walletAddress) return {};
+      if (!unwrappedStakeStorage?.address || !walletAddress) return {};
 
-      try {
-        const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
+      // NOTE: avoid node provider rate limit
+      await sleep(1001);
+      const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
 
-        return {
-          stakedAmount: res?.stakedAmount,
-          calculatedAmount: res?.calculatedAmount,
-          stakedTime: res?.time,
-        };
-      } catch (e) {
-        console.debug({ e });
-        return {};
-      }
+      return {
+        stakedAmount: res?.stakedAmount,
+        calculatedAmount: res?.calculatedAmount,
+        stakedTime: res?.time,
+      };
     },
     enabled: !!unwrappedStakeStorage || !!walletAddress,
     staleTime: 1000 * 60 * 5,
