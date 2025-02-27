@@ -5,6 +5,7 @@ import { Cell, internal, loadStateInit, SendMode } from "@ton/core";
 import { mnemonicToPrivateKey } from "@ton/crypto";
 
 import { getWalletContract } from "../utils/getWalletContract";
+import { sleep } from "../utils/sleep";
 import { useTonClient } from "./useTonClient";
 
 // Интерфейс для описания отдельного сообщения в транзакции
@@ -57,6 +58,9 @@ export const useSendTransaction = ({ network }: Options = {}) => {
       });
 
       const contract = tonClient.open(wallet);
+
+      // NOTE: avoid node provider rate limit
+      await sleep(1001);
 
       // TODO: add check for seqno, need storing in global state (seqnoCurrent needs to be larger than lastSeqno)
       const seqnoCurrent: number = await contract.getSeqno();
@@ -114,6 +118,9 @@ export const useSendTransaction = ({ network }: Options = {}) => {
         messages,
         timeout,
       });
+
+      // NOTE: avoid node provider rate limit
+      await sleep(1001);
 
       await contract.send(transfer);
 

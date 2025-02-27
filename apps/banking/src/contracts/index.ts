@@ -15,6 +15,7 @@ import { referrerAtom } from "@arc/shared/atoms/user";
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useRateLimit } from "@arc/shared/hooks/useRateLimit";
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
+import { sleep } from "@arc/shared/utils/sleep";
 
 import { BankRoute } from "@/constants/routes";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
@@ -53,18 +54,15 @@ const useStakeInfoQuery = (walletAddress?: string, unwrappedStakeStorage?: Opene
     queryFn: async () => {
       if (!unwrappedStakeStorage || !walletAddress) return {};
 
-      try {
-        const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
+      // NOTE: avoid node provider rate limit
+      await sleep(1001);
+      const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
 
-        return {
-          stakedAmount: res?.stakedAmount,
-          calculatedAmount: res?.calculatedAmount,
-          stakedTime: res?.time,
-        };
-      } catch (e) {
-        console.debug({ e });
-        return {};
-      }
+      return {
+        stakedAmount: res?.stakedAmount,
+        calculatedAmount: res?.calculatedAmount,
+        stakedTime: res?.time,
+      };
     },
     enabled: !!unwrappedStakeStorage || !!walletAddress,
     staleTime: 1000 * 60 * 5,
