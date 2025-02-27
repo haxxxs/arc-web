@@ -4,8 +4,7 @@ import { TonClient } from "@ton/ton";
 
 import { useNetwork } from "./useNetwork";
 
-const MAINNET_NODE_1 = "https://tonb.architecton.site/jsonRPC/";
-const MAINNET_NODE_2 = "https://toncenter.com/api/v2/jsonRPC";
+const MAINNET_NODE_1 = "https://toncenter.com/api/v2/jsonRPC";
 
 const TESTNET_NODE_1 = "https://dev.architecton.site/api/v2/node/rpc/jsonRPC";
 const TESTNET_NODE_2 = "https://testnet.toncenter.com/api/v2/jsonRPC";
@@ -21,15 +20,27 @@ export const useTonClient = (options: Options = {}) => {
     queryKey: ["tonClient", options.network || sdkNetwork],
     queryFn: async () => {
       const network = options.network || sdkNetwork;
-      const endpoint = await getHttpEndpoint({
-        network: options.network || sdkNetwork,
-      });
 
-      const endpoints =
-        network === "testnet" ? [endpoint, TESTNET_NODE_1, TESTNET_NODE_2] : [endpoint, MAINNET_NODE_1, MAINNET_NODE_2];
+      let endpoint = "";
+
+      try {
+        endpoint = await getHttpEndpoint({
+          network: options.network || sdkNetwork,
+        });
+      } catch (e) {
+        console.log("====================");
+        console.log({ e });
+        console.log("====================");
+      }
+
+      const endpoints = network === "testnet" ? [endpoint, TESTNET_NODE_1, TESTNET_NODE_2] : [endpoint, MAINNET_NODE_1];
 
       for (const endpoint of endpoints) {
         try {
+          if (!endpoint) {
+            throw new Error("Endpoint is not defined");
+          }
+
           const client = new TonClient({ endpoint });
 
           // Проверяем подключение
