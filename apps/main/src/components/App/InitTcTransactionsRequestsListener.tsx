@@ -19,11 +19,14 @@ export const InitTcTransactionsRequestsListener = () => {
   useTonConnectConnectionsListener();
 
   const handleClose = useCallback(
-    async (boc?: string) => {
+    async (boc?: string, hasRequestErrors?: boolean) => {
       if (!currentTransaction) return;
 
       try {
-        await mutateAsync({ request: currentTransaction, boc });
+        // NOTE: месседж с ошибкой уже отправлен в таком случае из TonConnectTransactionModal
+        if (!hasRequestErrors) {
+          await mutateAsync({ request: currentTransaction, boc });
+        }
       } finally {
         const newTransactionsQueue = transactionsQueue.slice(1);
         setTransactionsQueue([]);

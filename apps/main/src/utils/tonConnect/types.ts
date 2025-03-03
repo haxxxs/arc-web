@@ -171,7 +171,7 @@ export type SendTransactionFeatureDeprecated = "SendTransaction";
 export interface SendTransactionRpcRequest {
   method: "sendTransaction";
   params: [string];
-  id: string;
+  id: string | number;
 }
 
 export type SendTransactionRpcResponse = SendTransactionRpcResponseSuccess | SendTransactionRpcResponseError;
@@ -182,7 +182,7 @@ export interface SendTransactionRpcResponseError extends WalletResponseTemplateE
     message: string;
     data?: unknown;
   };
-  id: string;
+  id: string | number;
 }
 
 export type SendTransactionRpcResponseSuccess = WalletResponseTemplateSuccess;
@@ -281,12 +281,12 @@ export interface WalletResponseTemplateError {
     message: string;
     data?: unknown;
   };
-  id: string;
+  id: number | string;
 }
 
 export interface WalletResponseTemplateSuccess {
   result: string;
-  id: string;
+  id: number | string;
 }
 
 export interface TonConnectAppRequest {

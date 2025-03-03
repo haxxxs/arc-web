@@ -1,6 +1,6 @@
 {
   "name": "@arc/main",
-  "version": "4.2.1",
+  "version": "4.2.2",
   "type": "module",
   "scripts": {
     "build": "tsc --project tsconfig.build.json && vite build",

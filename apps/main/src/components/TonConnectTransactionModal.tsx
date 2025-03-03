@@ -18,6 +18,9 @@ import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { sendBadRequestResponse } from "@/utils/tonConnect/createResponse";
+import { sendEventToBridge } from "@/utils/tonConnect/requests";
+
 import { usePincodeModal } from "./Pincode/usePincodeModal";
 
 export const TonConnectTransactionModal = ({
@@ -27,7 +30,7 @@ export const TonConnectTransactionModal = ({
 }: {
   isOpen: boolean;
   transaction: SendTransactionAppRequest | null;
-  onClose: (boc?: string) => void;
+  onClose: (boc?: string, hasRequestErrors?: boolean) => void;
 }) => {
   const { t } = useTranslation("wallet");
   const { formatFromNano } = useFormatter();
@@ -46,8 +49,10 @@ export const TonConnectTransactionModal = ({
     if (!transaction) return;
     setErrors([]);
 
+    const errorsAcc: string[] = [];
+
     if (!activeWallet) {
-      setErrors((errs) => [...errs, t("ERRORS.WALLET_NOT_CONNECTED")]);
+      errorsAcc.push(t("ERRORS.WALLET_NOT_CONNECTED"));
       return;
     }
 
@@ -55,17 +60,15 @@ export const TonConnectTransactionModal = ({
       Number.isNaN(transaction.payload.valid_until) ||
       !["number", "undefined"].includes(typeof transaction.payload.valid_until)
     ) {
-      setErrors((errs) => [...errs, t("TONCONNECT.INVALID_VALID_UNTIL")]);
-      return;
+      errorsAcc.push(t("TONCONNECT.INVALID_VALID_UNTIL"));
     }
 
     if (typeof transaction.payload.valid_until === "number" && transaction.payload.valid_until < Date.now() / 1000) {
-      setErrors((errs) => [...errs, t("TONCONNECT.TRANSACTION_EXPIRED")]);
+      errorsAcc.push(t("TONCONNECT.TRANSACTION_EXPIRED"));
     }
 
     if (!transaction.payload.messages.length) {
-      setErrors((errs) => [...errs, t("TONCONNECT.NO_MESSAGES")]);
-      return;
+      errorsAcc.push(t("TONCONNECT.NO_MESSAGES"));
     }
 
     if (
@@ -80,15 +83,24 @@ export const TonConnectTransactionModal = ({
           (message.stateInit && !isValidBoc(message.stateInit)),
       )
     ) {
-      setErrors((errs) => [...errs, t("TONCONNECT.MESSAGES_HAS_INVALID_DATA")]);
+      errorsAcc.push(t("TONCONNECT.MESSAGES_HAS_INVALID_DATA"));
     }
 
     if (transaction.payload.network !== "-239") {
-      setErrors((errs) => [...errs, t("TONCONNECT.TESTNET_WARNING")]);
+      errorsAcc.push(t("TONCONNECT.TESTNET_WARNING"));
     }
 
+    // TODO: refactor duplicate code
     if (transaction.payload.from && !isValidAddress(transaction.payload.from)) {
-      setErrors((errs) => [...errs, t("TONCONNECT.FROM_ADDRESS_NOT_VALID")]);
+      errorsAcc.push(t("TONCONNECT.FROM_ADDRESS_NOT_VALID"));
+      setErrors(errorsAcc);
+
+      sendEventToBridge({
+        response: sendBadRequestResponse(+transaction.id, errorsAcc.join(", ")),
+        sessionKeyPair: transaction.connection.sessionKeyPair,
+        clientSessionId: transaction.connection.clientSessionId,
+      });
+
       return;
     }
 
@@ -96,8 +108,19 @@ export const TonConnectTransactionModal = ({
       transaction.payload.from &&
       !Address.parse(transaction.payload.from).equals(Address.parse(activeWallet.address))
     ) {
-      setErrors((errs) => [...errs, t("TONCONNECT.FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS")]);
+      errorsAcc.push(t("TONCONNECT.FROM_ADDRESS_NOT_EQUALS_WALLET_ADDRESS"));
     }
+
+    if (errorsAcc.length) {
+      setErrors(errorsAcc);
+
+      sendEventToBridge({
+        response: sendBadRequestResponse(+transaction.id, errorsAcc.join("\n")),
+        sessionKeyPair: transaction.connection.sessionKeyPair,
+        clientSessionId: transaction.connection.clientSessionId,
+      });
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeWallet, transaction]);
 
@@ -158,7 +181,7 @@ export const TonConnectTransactionModal = ({
 
   return (
     <>
-      <Drawer height="full" isOpen={isOpen} onClose={() => onClose()}>
+      <Drawer height="full" isOpen={isOpen} onClose={() => onClose(undefined, !!errors.length)}>
         <div className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4">
           <div className="mt-16 flex w-full flex-col items-center justify-center">
             <div className="border-accent bg-tonconnect-app-logo-light dark:bg-tonconnect-app-logo-dark shadow-tonconnect-app-logo-light dark:shadow-tonconnect-app-logo-dark rounded-3xl border-4">

@@ -50,17 +50,17 @@ export const connectRejectResponse = (): ConnectEvent => ({
   event: "connect_error",
   payload: {
     code: CONNECT_EVENT_ERROR_CODES.USER_REJECTS_ERROR,
-    message: "Reject Request",
+    message: "User declined the connection",
   },
 });
 
-export const disconnectResponse = (id: string): DisconnectEvent => ({
+export const disconnectResponse = (id: number | string): DisconnectEvent => ({
   event: "disconnect",
   id,
   payload: {},
 });
 
-export const sendTransactionErrorResponse = (id: string): SendTransactionRpcResponseError => ({
+export const sendTransactionErrorResponse = (id: number | string): SendTransactionRpcResponseError => ({
   id,
   error: {
     code: SEND_TRANSACTION_ERROR_CODES.USER_REJECTS_ERROR,
@@ -68,15 +68,18 @@ export const sendTransactionErrorResponse = (id: string): SendTransactionRpcResp
   },
 });
 
-export const sendTransactionSuccessResponse = (id: string, boc: string): SendTransactionRpcResponseSuccess => ({
+export const sendTransactionSuccessResponse = (
+  id: number | string,
+  boc: string,
+): SendTransactionRpcResponseSuccess => ({
   id,
   result: boc,
 });
 
-export const sendBadRequestResponse = (id: string, name: string): SendTransactionRpcResponseError => ({
+export const sendBadRequestResponse = (id: number | string, message?: string): SendTransactionRpcResponseError => ({
   error: {
     code: SEND_TRANSACTION_ERROR_CODES.BAD_REQUEST_ERROR,
-    message: `Method "${name}" does not supported by the wallet app`,
+    message: message ?? "Bad Request",
   },
   id,
 });

@@ -13,7 +13,7 @@ export const BuyStars = memo(() => {
 
   return (
     <ListItem
-      className="mb-8 mt-4"
+      className="mb-6 mt-4"
       leftBottomText={t("STARS.DESCRIPTION")}
       leftIcon={
         <div className="bg-accent rounded-full p-2">
