@@ -94,7 +94,7 @@ export const useConnectionResponseMutation = () => {
 };
 
 export interface SendTransactionAppRequest {
-  id: string;
+  id: string | number;
   connection: AccountConnection;
   payload: TonConnectTransactionPayload;
 }
@@ -107,7 +107,8 @@ export interface ResponseSendProps {
 export const useSendResponseMutation = () =>
   useMutation<undefined, Error, ResponseSendProps>({
     mutationFn: async ({ request: { connection, id }, boc }) => {
-      const response = boc ? sendTransactionSuccessResponse(id, boc) : sendTransactionErrorResponse(id);
+      const numericId = Number.isNaN(Number(id)) ? id : Number(id);
+      const response = boc ? sendTransactionSuccessResponse(numericId, boc) : sendTransactionErrorResponse(numericId);
 
       await sendEventToBridge({
         response,
@@ -135,6 +136,8 @@ export const useTonConnectConnectionsListener = () => {
 
       if (!allConnections.length) return;
 
+      const numericId = Number.isNaN(Number(message.request.id)) ? message.request.id : Number(message.request.id);
+
       if (message.request.method === "disconnect") {
         setConnections((prevConnections) => ({
           ...prevConnections,
@@ -145,7 +148,7 @@ export const useTonConnectConnectionsListener = () => {
         }));
 
         await sendEventToBridge({
-          response: disconnectResponse(message.request.id),
+          response: disconnectResponse(numericId),
           sessionKeyPair: message.connection.sessionKeyPair,
           clientSessionId: message.connection.clientSessionId,
         });
@@ -197,7 +200,10 @@ export const useTonConnectConnectionsListener = () => {
       }
 
       sendEventToBridge({
-        response: sendBadRequestResponse(message.request.id, message.request.method),
+        response: sendBadRequestResponse(
+          numericId,
+          `Method "${message.request.method}" does not supported by the wallet app`,
+        ),
         sessionKeyPair: message.connection.sessionKeyPair,
         clientSessionId: message.connection.clientSessionId,
       });
