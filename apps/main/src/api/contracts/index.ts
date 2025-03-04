@@ -19,7 +19,6 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { BankRoute } from "@/constants/routes";
 
 // prettier-ignore
-import { sleep } from "@arc/shared/utils/sleep";
 
 import type { Stake } from "./tact_BankJetton";
 
@@ -55,8 +54,6 @@ const useStakeInfoQuery = (walletAddress?: string, unwrappedStakeStorage?: Opene
     queryFn: async () => {
       if (!unwrappedStakeStorage?.address || !walletAddress) return {};
 
-      // NOTE: avoid node provider rate limit
-      await sleep(1001);
       const res = await unwrappedStakeStorage?.getAmountTime(Address.parse(walletAddress));
 
       return {
