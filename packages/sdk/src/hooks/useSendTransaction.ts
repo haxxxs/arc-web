@@ -5,7 +5,6 @@ import { Cell, internal, loadStateInit, SendMode } from "@ton/core";
 import { mnemonicToPrivateKey } from "@ton/crypto";
 
 import { getWalletContract } from "../utils/getWalletContract";
-import { sleep } from "../utils/sleep";
 import { useTonClient } from "./useTonClient";
 
 // Интерфейс для описания отдельного сообщения в транзакции
