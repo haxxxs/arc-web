@@ -68,9 +68,6 @@ export const useSendTransaction = ({ network }: Options = {}) => {
         if (options.walletVersion === "V5R1" && options.messages.length > 255) {
           throw new Error("Wallet version V5R1 supports a maximum of 255 messages per transaction.");
         }
-        if (seqnoCurrent === 0 && options.messages.some((msg) => msg.stateInit)) {
-          throw new Error("Sorry, for send this transaction you need to initialize wallet first.");
-        }
       }
 
       let timeout = options.validUntil ?? Math.floor(Date.now() / 1000) + 60 * 5;
@@ -79,19 +76,17 @@ export const useSendTransaction = ({ network }: Options = {}) => {
 
       timeout = timeoutIsValid ? timeout : Math.floor(Date.now() / 1000) + 60 * 5;
 
-      // TODO: maybe messagesAccum, where we add message with wallet init if sqno 0, after that add messages from payload, after that check wallet VEr compatible messaes amount
-
       // Если задан массив сообщений, используем его для формирования multi-message транзакции.
       // Иначе, создаём одно сообщение на основе legacy-параметров.
       const messages = options.messages
-        ? options.messages.map((msg, index) =>
+        ? options.messages.map((msg) =>
             internal({
               value: msg.value,
               to: msg.to,
               body: msg.body ? Cell.fromBase64(msg.body) : undefined,
               bounce: msg.bounce ?? false,
               // Если это первое сообщение и кошелек не инициализирован, добавляем инициализацию.
-              init: index === 0 && seqnoCurrent === 0 ? contract.init : toStateInit(msg.stateInit),
+              init: toStateInit(msg.stateInit),
             }),
           )
         : [
@@ -101,7 +96,6 @@ export const useSendTransaction = ({ network }: Options = {}) => {
               to: options.to!,
               body: options.body ? Cell.fromBase64(options.body) : undefined,
               bounce: false,
-              init: seqnoCurrent === 0 ? contract.init : undefined,
             }),
           ];
 
