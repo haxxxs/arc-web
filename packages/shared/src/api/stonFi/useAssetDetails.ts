@@ -60,29 +60,31 @@ const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
   [TETHER_USDT_ADDRESS]: usdtAssetData,
 };
 
+const getAssetDetailsWithFallback = async (assetAddress: string) => {
+  try {
+    return await fetchAssetDetails(assetAddress);
+  } catch (error) {
+    if (!isValidAddress(assetAddress)) throw error;
+
+    const formattedAssetAddress = Address.parse(assetAddress).toString({
+      bounceable: true,
+      testOnly: false,
+      urlSafe: true,
+    });
+
+    // If we have mock data and there's an error, return mock data instead of throwing
+    if (ASSET_MOCKS[formattedAssetAddress]) {
+      return ASSET_MOCKS[formattedAssetAddress];
+    }
+    // If no mock data available, throw the original error
+    throw error;
+  }
+};
+
 export const useAssetDetails = (assetAddress: string) =>
   useQuery({
     queryKey: ["assetDetails", assetAddress],
-    queryFn: async () => {
-      try {
-        return await fetchAssetDetails(assetAddress);
-      } catch (error) {
-        if (!isValidAddress(assetAddress)) throw error;
-
-        const formattedAssetAddress = Address.parse(assetAddress).toString({
-          bounceable: true,
-          testOnly: false,
-          urlSafe: true,
-        });
-
-        // If we have mock data and there's an error, return mock data instead of throwing
-        if (ASSET_MOCKS[formattedAssetAddress]) {
-          return ASSET_MOCKS[formattedAssetAddress];
-        }
-        // If no mock data available, throw the original error
-        throw error;
-      }
-    },
+    queryFn: () => getAssetDetailsWithFallback(assetAddress),
     enabled: !!assetAddress,
     staleTime: 120000,
     gcTime: 300000,
@@ -95,8 +97,9 @@ export const useMultiAssetDetails = (assetsAddresses: string[]) =>
   useQueries({
     queries: assetsAddresses.map((address) => ({
       queryKey: ["assetDetails", address],
-      queryFn: async () => fetchAssetDetails(address),
+      queryFn: () => getAssetDetailsWithFallback(address),
       staleTime: Infinity,
+      placeholderData: ASSET_MOCKS[address],
     })),
   });
 
@@ -104,8 +107,9 @@ export const useCombinedMultiAssetDetails = (assetsAddresses: string[]) =>
   useQueries({
     queries: assetsAddresses.map((address) => ({
       queryKey: ["assetDetails", address],
-      queryFn: async () => fetchAssetDetails(address),
+      queryFn: () => getAssetDetailsWithFallback(address),
       staleTime: Infinity,
+      placeholderData: ASSET_MOCKS[address],
     })),
     combine: (results) => ({
       data: results.map((result) => result.data),

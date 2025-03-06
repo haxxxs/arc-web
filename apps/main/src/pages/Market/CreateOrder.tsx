@@ -81,17 +81,17 @@ export const CreateOrder: React.FC = () => {
     (assetIndex?: "first" | "second") => {
       const allSupportedAssetAddresses = marketSupportedAssets?.assets.map((asset) => asset.meta?.address || "") || [];
 
-      const userAssetsAddresses = assets.map((asset) => Address.parse(asset.address).toString());
+      const userAssetsAddresses = assets.map((asset) => Address.parse(asset.address));
 
       if (orderMode === MarketMode.BUY && assetIndex === "second") {
         return allSupportedAssetAddresses.filter((asset) =>
-          userAssetsAddresses.includes(Address.parse(asset).toString()),
+          userAssetsAddresses.some((userAssetAddress) => userAssetAddress.equals(Address.parse(asset))),
         );
       }
 
       if (orderMode === MarketMode.SELL && assetIndex === "first") {
         return allSupportedAssetAddresses.filter((asset) =>
-          userAssetsAddresses.includes(Address.parse(asset).toString()),
+          userAssetsAddresses.some((userAssetAddress) => userAssetAddress.equals(Address.parse(asset))),
         );
       }
 

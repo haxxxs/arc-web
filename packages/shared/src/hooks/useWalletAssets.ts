@@ -15,7 +15,9 @@ export const useWalletAssets = (walletAddress: string | undefined) => {
     () =>
       queryResults
         .map((assetQuery, index) => {
-          if (assetQuery.isSuccess && assetQuery.data) {
+          const isAssetCanBeShown = assetQuery.isPlaceholderData || assetQuery.isSuccess;
+
+          if (isAssetCanBeShown && assetQuery.data) {
             const assetPrice =
               assetQuery.data.asset.dex_price_usd || assetQuery.data.asset.third_party_price_usd || "0";
             const assetBalanceInNano = assetsData?.[index]?.balance;
