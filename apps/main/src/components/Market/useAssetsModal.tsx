@@ -109,7 +109,8 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
 
   const formattedAssets = queryResults
     .map((assetQuery) => {
-      if (assetQuery.isSuccess && assetQuery.data) {
+      const isAssetCanBeShown = assetQuery.isPlaceholderData || assetQuery.isSuccess;
+      if (isAssetCanBeShown && assetQuery.data) {
         return {
           type: AssetTypes.JETTON,
           address: assetQuery.data.asset.contract_address,
