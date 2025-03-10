@@ -136,6 +136,7 @@ export const BankBuy: React.FC = () => {
       <Buy
         formatCurrency={formatCurrency}
         receiveAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={bnkAsset?.asset.image_url} />}
+        receiveAssetIsLoading={isBnkAssetLoading}
         receiveInput={
           <TokenAmountInput
             className={cn(
@@ -150,8 +151,6 @@ export const BankBuy: React.FC = () => {
             onChange={handleChangeReceiveAmount}
           />
         }
-        //
-        receiveAssetIsLoading={isBnkAssetLoading}
         sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
