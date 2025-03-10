@@ -134,8 +134,8 @@ export const BankBuy: React.FC = () => {
       onClick={handleBuy}
     >
       <Buy
+        formatCurrency={formatCurrency}
         receiveAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={bnkAsset?.asset.image_url} />}
-        receiveAssetIsLoading={isBnkAssetLoading}
         receiveInput={
           <TokenAmountInput
             className={cn(
@@ -151,6 +151,8 @@ export const BankBuy: React.FC = () => {
           />
         }
         //
+        receiveAssetIsLoading={isBnkAssetLoading}
+        sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
         sendAssetIsLoading={isTonAssetLoading}
@@ -180,7 +182,7 @@ export const BankBuy: React.FC = () => {
         }}
         onMaxClick={() => {
           if (!tonBalance) return;
-          handleChangeSendAmount((tonBalance - 0.1).toFixed(9));
+          handleChangeSendAmount((tonBalance - 0.07 - 0.04).toFixed(9));
         }}
       />
       {PincodeModalComponent}

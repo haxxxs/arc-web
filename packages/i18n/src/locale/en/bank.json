@@ -43,5 +43,9 @@
   "EARNING_PROGRAM": "Earning Program",
   "PERSONS": "referrals",
   "CONNECT_WALLET": "Connect wallet",
-  "LOGOUT": "Logout"
+  "LOGOUT": "Logout",
+
+  "CONTRACT_FEE": "Contract fee",
+  "BLOCKCHAIN_FEE": "Blockchain fee",
+  "YOU_SEND": "You send (incl. fee)"
 }
