@@ -18,6 +18,8 @@ interface BankBuyProps {
 
   formattedTotalAmount?: string;
 
+  formatCurrency: (value: number) => string;
+
   receiveAssetIcon: React.ReactNode;
   receiveInput: React.ReactNode;
   receiveAssetIsLoading: boolean;
@@ -40,6 +42,8 @@ export const Buy: React.FC<BankBuyProps> = memo(
     blockchainFee,
 
     formattedTotalAmount,
+
+    formatCurrency,
 
     receiveAssetIcon,
     receiveInput,
