@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback } from "react";
 
 import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { LogoFillIcon } from "@/assets/icons/logo-fill";
@@ -69,3 +69,82 @@ export const AppItem: React.FC<AppItemProps> = ({
     onClick={onClick}
   />
 );
+
+/**
+ * Используется только в каталоге, где необходимо предотвращать случайные открытия приложений при скролле
+ */
+export const SafeAppItem: React.FC<AppItemProps> = ({ onClick, icon, index, indent, isPartner, subtitle, title }) => {
+  const [touchStartY, setTouchStartY] = React.useState<number | null>(null);
+  const [touchStartX, setTouchStartX] = React.useState<number | null>(null);
+  const [isTouchMove, setIsTouchMove] = React.useState(false);
+  
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (e.touches && e.touches.length > 0) {
+      const touch = e.touches[0]!;
+      setTouchStartY(touch.clientY);
+      setTouchStartX(touch.clientX);
+    }
+    setIsTouchMove(false);
+  };
+  
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!touchStartY || !touchStartX) return;
+    
+    if (e.touches && e.touches.length > 0) {
+      const touch = e.touches[0]!;
+      const touchY = touch.clientY;
+      const touchX = touch.clientX;
+      const yDiff = Math.abs(touchY - touchStartY);
+      const xDiff = Math.abs(touchX - touchStartX);
+      
+      if (yDiff > 5 || xDiff > 5) {
+        setIsTouchMove(true);
+      }
+    }
+  };
+  
+  const handleTouchEnd = useCallback((e: React.TouchEvent) => {
+    if (isTouchMove) {
+      e.preventDefault();
+      e.stopPropagation();
+    } else if (onClick) {
+      onClick();
+    }
+  }, [isTouchMove, onClick]);
+  
+  const handleClick = useCallback(() => {
+    if (onClick) {
+      onClick();
+    }
+  }, [onClick]);
+  
+  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (onClick) {
+        onClick();
+      }
+    }
+  }, [onClick]);
+  
+  return (
+    <button 
+      className="w-full text-left"
+      type="button"
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      onTouchEnd={handleTouchEnd}
+      onTouchMove={handleTouchMove}
+      onTouchStart={handleTouchStart}
+    >
+      <AppItem 
+        icon={icon}
+        indent={indent}
+        index={index}
+        isPartner={isPartner}
+        subtitle={subtitle}
+        title={title}
+      />
+    </button>
+  );
+};
