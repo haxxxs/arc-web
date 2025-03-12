@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "El código QR escaneado no es una dirección TON válida",
     "NOT_ENOUGH_BALANCE": "Saldo insuficiente",
     "FROM_BALANCE": "Disponible:",
-    "CLEAR": "Limpiar"
+    "CLEAR": "Limpiar",
+    "NOT_ENOUGH_TON_BALANCE": "TON insuficiente, no se puede pagar la tarifa de la red, las transacciones de alto riesgo pueden fallar"
   },
 
   "ACTIONS": {

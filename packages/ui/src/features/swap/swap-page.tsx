@@ -111,7 +111,7 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
                     type="button"
                     onClick={onMaxClick}
                   >
-                    {t("MAX")}
+                    {t("UI.MAX")}
                   </button>
                 </div>
               </div>

@@ -1,13 +1,13 @@
 import type { MouseEventHandler } from "react";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { qrScanner, readTextFromClipboard, useLaunchParams } from "@telegram-apps/sdk-react";
-import { Address } from "@ton/core";
 
 import { useTranslation } from "@arc/i18n";
+import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 import { cn } from "@arc/ui/cn";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
@@ -31,15 +31,6 @@ export const EnterAddress = ({
   const lp = useLaunchParams();
   const navigate = useNavigate();
   const [address, setAddress] = useState("");
-
-  const isValidAddress = useCallback(() => {
-    try {
-      Address.parse(address);
-      return true;
-    } catch {
-      return false;
-    }
-  }, [address]);
 
   const showScanner = platformSupportsQRScan(lp.platform);
 
@@ -65,13 +56,13 @@ export const EnterAddress = ({
   };
 
   const handleContinue = () => {
-    if (isValidAddress()) {
+    if (isValidAddress(address)) {
       navigateToNextStep(address);
     }
   };
 
   return (
-    <ShowMainButton hidden={!isValidAddress()} title={t("UI.CONTINUE")} onClick={handleContinue}>
+    <ShowMainButton hidden={!isValidAddress(address)} title={t("UI.CONTINUE")} onClick={handleContinue}>
       <AddressInput onAddressChange={setAddress} onScan={showScanner ? handleQRScan : undefined} />
       <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
 
@@ -91,6 +82,7 @@ interface AddressInputProps {
 
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const { t } = useTranslation();
+  const lp = useLaunchParams();
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -104,10 +96,18 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const handlePaste: MouseEventHandler<HTMLButtonElement> = async (e) => {
     try {
       e.stopPropagation();
-      navigator.clipboard.readText().then((text) => {
-        setAddress(text);
-        onAddressChange(text);
-      });
+      if (lp.platform === "web") {
+        navigator.clipboard.readText().then((text) => {
+          setAddress(text);
+          onAddressChange(text);
+        });
+      } else {
+        const clipboardText = await readTextFromClipboard();
+        if (clipboardText !== null) {
+          setAddress(clipboardText);
+          onAddressChange(clipboardText);
+        }
+      }
     } catch (err) {
       const clipboardText = await readTextFromClipboard();
       if (clipboardText !== null) {
@@ -129,11 +129,14 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
     inputRef.current?.focus();
   }, []);
 
+  const isInvalidAddress = address.length && !isValidAddress(address);
+
   return (
     <div
       className={cn(
         "bg-background-secondary flex items-center rounded-2xl border-2 border-transparent px-4 py-2.5 transition-all duration-200 ease-in-out focus:outline-none",
         isFocused && "border-accent",
+        isInvalidAddress && "border-negative",
       )}
       role="presentation"
       onClick={() => inputRef.current?.focus()}
@@ -151,7 +154,10 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
 
       <div className="ml-4 flex flex-shrink-0 items-center space-x-2">
         <button
-          className="text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out"
+          className={cn(
+            "text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out",
+            isInvalidAddress && "text-negative",
+          )}
           type="button"
           onClick={handlePaste}
         >
@@ -165,7 +171,7 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
           type="button"
           onClick={handleScan}
         >
-          <ScannerIcon className="stroke-accent h-6 w-6 fill-none" />
+          <ScannerIcon className={cn("stroke-accent h-6 w-6 fill-none", isInvalidAddress && "stroke-negative")} />
         </button>
       </div>
     </div>

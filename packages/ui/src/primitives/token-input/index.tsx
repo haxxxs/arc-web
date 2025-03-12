@@ -10,6 +10,9 @@ interface TokenAmountInputProps {
   placeholder?: string;
   onChange?: (value: string) => void;
   onBlur?: () => void;
+
+  // eslint-disable-next-line react/no-unused-prop-types
+  ref?: React.Ref<HTMLInputElement> | string;
 }
 
 export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(

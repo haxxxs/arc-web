@@ -85,7 +85,7 @@ export const Buy: React.FC<BankBuyProps> = memo(
                     type="button"
                     onClick={onMaxClick}
                   >
-                    {t("MAX")}
+                    {t("UI.MAX")}
                   </button>
                 </div>
               </div>

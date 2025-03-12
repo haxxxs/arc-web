@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "扫描的QR码不是有效的TON地址",
     "NOT_ENOUGH_BALANCE": "余额不足",
     "FROM_BALANCE": "可用：",
-    "CLEAR": "清除"
+    "CLEAR": "清除",
+    "NOT_ENOUGH_TON_BALANCE": "TON余额不足，无法支付网络费用，高风险交易可能失败"
   },
 
   "ACTIONS": {

@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useTonWallet } from "@arc/sdk";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
-import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
@@ -43,11 +42,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
     [balanceInNano, asset?.asset.decimals, formatFromNano],
   );
 
-  const isEnoughBalance = useMemo(() => {
-    if (assetAddress !== NATIVE_TON_ADDRESS) return balance >= Number(amount);
-
-    return balance >= Number(amount) + 0.01;
-  }, [balance, amount, assetAddress]);
+  const isEnoughBalance = useMemo(() => balance >= Number(amount), [balance, amount]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -72,8 +67,13 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
 
         <div className="bg-separator -mx-4 my-4 h-0.5 w-[calc(100%+2rem)]" />
 
-        <div className="flex h-16 max-w-full gap-3 pb-2 pt-3">
+        <div
+          className="flex h-16 max-w-full gap-3 pb-2 pt-3"
+          role="presentation"
+          onClick={() => inputRef.current?.focus()}
+        >
           <TokenAmountInput
+            ref={inputRef}
             className={cn("text-text bg-background w-0 text-[40px] font-medium outline-none", {
               "text-negative placeholder:text-negative": !isEnoughBalance,
             })}
@@ -89,6 +89,7 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
             {asset?.asset.symbol}
           </div>
         </div>
+
         {amountInUsd && isEnoughBalance && (
           <div className="text-text-secondary text-headline overflow-hidden text-ellipsis whitespace-nowrap">
             ≈ $ {amountInUsd}
@@ -111,6 +112,16 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
             <div className="text-subhead text-text">
               {balance} {asset?.asset.symbol}
             </div>
+          </div>
+
+          <div className="flex items-center justify-center">
+            <button
+              className="text-accent text-headline rounded-2xl bg-[#07ACFF1F] px-4 py-1.5 font-medium"
+              type="button"
+              onClick={() => setAmount(String(balance))}
+            >
+              {t("UI.MAX")}
+            </button>
           </div>
         </div>
       </div>
