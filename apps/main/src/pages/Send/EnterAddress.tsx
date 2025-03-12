@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
+import { qrScanner, readTextFromClipboard, useLaunchParams } from "@telegram-apps/sdk-react";
 
 import { useTranslation } from "@arc/i18n";
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
@@ -82,6 +82,7 @@ interface AddressInputProps {
 
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const { t } = useTranslation();
+  const lp = useLaunchParams();
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -90,6 +91,33 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const handleAddressChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setAddress(e.target.value);
     onAddressChange(e.target.value);
+  };
+
+  const handlePaste: MouseEventHandler<HTMLButtonElement> = async (e) => {
+    try {
+      e.stopPropagation();
+      if (lp.platform === "web") {
+        navigator.clipboard.readText().then((text) => {
+          setAddress(text);
+          onAddressChange(text);
+        });
+      } else {
+        const clipboardText = await readTextFromClipboard();
+        if (clipboardText !== null) {
+          setAddress(clipboardText);
+          onAddressChange(clipboardText);
+        }
+      }
+    } catch (err) {
+      const clipboardText = await readTextFromClipboard();
+      if (clipboardText !== null) {
+        setAddress(clipboardText);
+        onAddressChange(clipboardText);
+        return;
+      }
+
+      toast.error(err instanceof Error ? err.message : t("ERRORS.CANT_READ_CLIPBOARD"), { id: "paste-error" });
+    }
   };
 
   const handleScan: MouseEventHandler<HTMLButtonElement> = (e) => {
@@ -125,6 +153,17 @@ const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
       />
 
       <div className="ml-4 flex flex-shrink-0 items-center space-x-2">
+        <button
+          className={cn(
+            "text-accent rounded px-2 py-1 transition-colors duration-200 ease-in-out",
+            isInvalidAddress && "text-negative",
+          )}
+          type="button"
+          onClick={handlePaste}
+        >
+          {t("UI.PASTE")}
+        </button>
+
         <button
           aria-label="Refresh"
           className="rounded p-1 transition-colors duration-200 ease-in-out focus:outline-none disabled:opacity-40"
