@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtom, useAtomValue } from "jotai";
