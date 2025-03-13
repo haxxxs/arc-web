@@ -82,7 +82,6 @@ interface AddressInputProps {
 
 const AddressInput = ({ onAddressChange, onScan }: AddressInputProps) => {
   const { t } = useTranslation();
-  const lp = useLaunchParams();
   const [address, setAddress] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
