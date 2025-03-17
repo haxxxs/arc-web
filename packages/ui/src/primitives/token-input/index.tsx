@@ -22,6 +22,12 @@ export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTML
 
       newValue = newValue.replace(",", ".");
 
+      newValue = newValue.replace(/^0+(?=\d)/, "");
+
+      if (newValue === "") {
+        newValue = "0";
+      }
+
       const regex = new RegExp(`^(\\d*\\.?\\d{0,${decimals}})$`);
 
       if (regex.test(newValue) || newValue === "") {
