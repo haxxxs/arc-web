@@ -8,6 +8,8 @@ import {
   BNK_JETTON_ADDRESS,
   bnkTokenAssetData,
   NATIVE_TON_ADDRESS,
+  SHKIP_JETTON_ADDRESS,
+  shkipAssetData,
   TETHER_USDT_ADDRESS,
   tonAssetData,
   usdtAssetData,
@@ -58,6 +60,7 @@ const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
   [NATIVE_TON_ADDRESS]: tonAssetData,
   [ARC_JETTON_ADDRESS]: arcAssetData,
   [TETHER_USDT_ADDRESS]: usdtAssetData,
+  [SHKIP_JETTON_ADDRESS]: shkipAssetData,
 };
 
 const getAssetDetailsWithFallback = async (assetAddress: string) => {
