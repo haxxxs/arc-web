@@ -164,7 +164,7 @@
     "NOTIFICATIONS": "Уведомления",
     "ON": "Включено",
     "OFF": "Выключено",
-    "OPEN_PREVIOUS_WALLET_VERSION": "Открыть кошелек V1",
+    "OPEN_BANKING_APP": "Открыть приложение <0>$BNK</0>",
     "TESTNET_WARNING": "В данный момент активы и отправка транзакций недоступны в тестовой сети",
     "PIN_CHANGED": "PIN-код изменен",
     "CHANGE_PIN_CODE": "Изменить PIN-код",

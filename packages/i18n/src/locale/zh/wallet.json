@@ -164,7 +164,7 @@
     "NOTIFICATIONS": "通知",
     "ON": "开启",
     "OFF": "关闭",
-    "OPEN_PREVIOUS_WALLET_VERSION": "打开钱包V1",
+    "OPEN_BANKING_APP": "打开 <0>$BNK</0> 应用",
     "TESTNET_WARNING": "目前在测试网络中无法使用资产和发送交易",
     "PIN_CHANGED": "PIN码已更改",
     "CHANGE_PIN_CODE": "更改PIN码",

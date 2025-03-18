@@ -164,7 +164,7 @@
     "NOTIFICATIONS": "सूचनाएं",
     "ON": "चालू",
     "OFF": "बंद",
-    "OPEN_PREVIOUS_WALLET_VERSION": "वॉलेट V1 खोलें",
+    "OPEN_BANKING_APP": "<0>$BNK</0> ऐप खोलें",
     "TESTNET_WARNING": "वर्तमान में टेस्टनेट पर एसेट्स और लेनदेन भेजना उपलब्ध नहीं है",
     "PIN_CHANGED": "PIN कोड बदल गया",
     "CHANGE_PIN_CODE": "PIN कोड बदलें",

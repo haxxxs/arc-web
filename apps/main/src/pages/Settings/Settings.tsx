@@ -5,8 +5,9 @@ import { useNavigate } from "react-router-dom";
 import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
-import { LANGUAGES_LIST, useTranslation } from "@arc/i18n";
+import { LANGUAGES_LIST, Trans, useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
+import { BankIcon } from "@arc/ui/assets/icons/bank";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
 import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
 import { CoinIcon } from "@arc/ui/icons/coin";
@@ -119,9 +120,16 @@ export const Settings: React.FC = () => {
 
         <ListItem
           className="py-3.5"
-          leftIcon={<LogoFillIcon className="fill-accent h-5 w-5" />}
-          leftTopText={<div className="text-text text-base">{t("SETTINGS.OPEN_PREVIOUS_WALLET_VERSION")}</div>}
-          onClick={() => openTelegramLink("https://t.me/architec_ton_bot/wallet_v1")}
+          leftBottomText="(Buy, Staking, TonConnect)"
+          leftIcon={<BankIcon className="stroke-accent h-5 w-5 fill-none" />}
+          leftTopText={
+            <Trans
+              components={[<span key="first" className="text-accent" />]}
+              i18nKey="SETTINGS.OPEN_BANKING_APP"
+              ns="wallet"
+            />
+          }
+          onClick={() => openTelegramLink("https://t.me/architec_ton_bot/banking")}
         />
       </List>
 

@@ -164,7 +164,7 @@
     "NOTIFICATIONS": "Notifications",
     "ON": "On",
     "OFF": "Off",
-    "OPEN_PREVIOUS_WALLET_VERSION": "Open Previous Wallet Version",
+    "OPEN_BANKING_APP": "Open <0>$BNK</0> App",
     "TESTNET_WARNING": "At this moment, assets and sending transactions are not available on testnet",
     "PIN_CHANGED": "PIN code is changed",
     "CHANGE_PIN_CODE": "Change PIN code",
