@@ -165,6 +165,7 @@ export const BankBuy: React.FC = () => {
             onChange={handleChangeReceiveAmount}
           />
         }
+        //
         sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
