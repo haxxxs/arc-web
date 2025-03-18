@@ -6,6 +6,9 @@ import { InfoCircleIcon } from "@/assets/icons/info-circle";
 
 import { BankBuySectionSkeleton } from "./components/bank-buy-section-skeleton";
 
+export const CONTRACT_FEE = 0.07;
+export const BLOCKCHAIN_FEE = 0.04;
+
 interface BankBuyProps {
   sendAmount: string;
   sendAssetBalance: string;
@@ -14,7 +17,7 @@ interface BankBuyProps {
   sendInput: React.ReactNode;
   sendAssetIsLoading: boolean;
 
-  formatCurrency: (value: number) => string;
+  formattedTotalAmount?: string;
 
   receiveAssetIcon: React.ReactNode;
   receiveInput: React.ReactNode;
@@ -35,7 +38,7 @@ export const Buy: React.FC<BankBuyProps> = memo(
     sendAmount,
     sendAssetIsLoading,
 
-    formatCurrency,
+    formattedTotalAmount,
 
     receiveAssetIcon,
     receiveInput,
@@ -130,17 +133,17 @@ export const Buy: React.FC<BankBuyProps> = memo(
           <>
             <div className="text-text-secondary mb-4 flex flex-row items-center justify-between pt-3 text-base">
               <div>{t("CONTRACT_FEE")}</div>
-              <div className="font-medium">0.07 TON</div>
+              <div className="font-medium">{CONTRACT_FEE} TON</div>
             </div>
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             <div className="text-text-secondary mb-4 flex flex-row items-center justify-between pt-3 text-base">
               <div>{t("BLOCKCHAIN_FEE")}</div>
-              <div className="font-medium">0.04 TON</div>
+              <div className="font-medium">{BLOCKCHAIN_FEE} TON</div>
             </div>
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             <div className="text-text-secondary mb-4 flex flex-row items-center justify-between pt-3 text-base">
               <div>{t("YOU_SEND")}</div>
-              <div className="font-medium">{formatCurrency(Number(sendAmount) + 0.07 + 0.04)} TON</div>
+              <div className="font-medium">{formattedTotalAmount} TON</div>
             </div>
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
           </>

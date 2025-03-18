@@ -11,7 +11,7 @@ import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/to
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
-import { Buy } from "@arc/ui/features/bank/buy";
+import { Buy, CONTRACT_FEE, BLOCKCHAIN_FEE } from "@arc/ui/features/bank/buy";
 import { TokenAmountInput } from "@arc/ui/token-input";
 
 import { useBankContracts } from "@/api/contracts";
@@ -55,7 +55,12 @@ export const BankBuy: React.FC = () => {
     return formatCurrency(Number(sendAmount) * Number(assetPrice));
   }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
 
-  const isEnoughBalance = useMemo(() => tonBalance >= Number(sendAmount) + 0.1, [tonBalance, sendAmount]);
+  const formattedTotalAmount = useMemo(() => {
+    if (Number.isNaN(Number(sendAmount))) return "0";
+    return formatCurrency(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
+  }, [sendAmount, formatCurrency]);
+
+  const isEnoughBalance = useMemo(() => tonBalance >= Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE, [tonBalance, sendAmount]);
 
   const bnkAmountIsValid = useMemo(
     () => Number(receiveAmount) <= 3000000 && Number(receiveAmount) > 0,
@@ -134,7 +139,7 @@ export const BankBuy: React.FC = () => {
       onClick={handleBuy}
     >
       <Buy
-        formatCurrency={formatCurrency}
+        formattedTotalAmount={formattedTotalAmount}
         receiveAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={bnkAsset?.asset.image_url} />}
         receiveAssetIsLoading={isBnkAssetLoading}
         receiveInput={
@@ -151,6 +156,7 @@ export const BankBuy: React.FC = () => {
             onChange={handleChangeReceiveAmount}
           />
         }
+        //
         sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
@@ -181,7 +187,7 @@ export const BankBuy: React.FC = () => {
         }}
         onMaxClick={() => {
           if (!tonBalance) return;
-          handleChangeSendAmount((tonBalance - 0.07 - 0.04).toFixed(9));
+          handleChangeSendAmount((tonBalance - CONTRACT_FEE - BLOCKCHAIN_FEE).toFixed(9));
         }}
       />
       {PincodeModalComponent}
