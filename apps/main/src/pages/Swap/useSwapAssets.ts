@@ -1,56 +1,60 @@
+import type { TitanToken } from "@arc/shared/api/titan/useTitanTokens";
+
 import { useMemo } from "react";
 
 import { Address } from "@ton/core";
 
 import { useTonWallet } from "@arc/sdk";
 import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
-import { useAssets as useMarketSupportedAssets } from "@arc/shared/api/market/useAssets";
-import { useCombinedMultiAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { useTitanTokens } from "@arc/shared/api/titan/useTitanTokens";
 import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@arc/shared/constants/tokens";
 import { formatFromNano } from "@arc/shared/utils/format";
 
+interface TitanTokenWithAddress extends TitanToken {
+  address: string;
+}
+
 export const useSwapAssets = () => {
   const activeWallet = useTonWallet();
 
-  const { data: titanTokens, isLoading: isTitanTokensLoading } = useTitanTokens();
+  const { data: titanTokensMetadata, isLoading: isTitanTokensLoading } = useTitanTokens();
   const { data: walletAssetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
-  const { data: marketSupportedAssets, isLoading: isMarketSupportAssetsLoading } = useMarketSupportedAssets();
 
   const assetsList = useMemo(() => {
-    if (isMarketSupportAssetsLoading || isTitanTokensLoading) return [];
+    if (isTitanTokensLoading || !titanTokensMetadata) return [];
 
-    const marketAssets = marketSupportedAssets?.assets || [];
+    const titanTokensAddresses = Object.keys(titanTokensMetadata);
 
-    return marketAssets
-      .filter((asset) =>
-        titanTokens?.some((titanTokenAddr) => Address.parse(titanTokenAddr).equals(Address.parse(asset.meta.address))),
-      )
-      .map((asset) => asset.meta.address);
-  }, [titanTokens, isTitanTokensLoading, isMarketSupportAssetsLoading, marketSupportedAssets]);
+    const titanTokensArray = titanTokensAddresses.reduce<TitanTokenWithAddress[]>((acc, curr) => {
+      const tokenWithAddress = { address: curr, ...titanTokensMetadata[curr] };
 
-  const { data: multiAsset, isLoading: isMultiAssetLoading } = useCombinedMultiAssetDetails(assetsList);
+      return [...acc, tokenWithAddress] as TitanTokenWithAddress[];
+    }, []);
+
+    return titanTokensArray;
+  }, [titanTokensMetadata, isTitanTokensLoading]);
 
   const formattedAssetsList = useMemo(
     () =>
-      multiAsset
-        ?.map((assetQuery) => {
-          if (assetQuery) {
+      assetsList
+        ?.map((titanAsset) => {
+          if (titanAsset) {
             const matchingAsset = walletAssetsList?.find(
-              (assetItem) =>
-                (assetItem.asset.type === "native" && assetQuery.asset.contract_address === NATIVE_TON_ADDRESS) ||
-                assetItem.asset.address === assetQuery.asset.contract_address,
+              (walletAsset) =>
+                (walletAsset.asset.type === "native" && titanAsset.address === NATIVE_TON_ADDRESS) ||
+                walletAsset.asset.address === titanAsset.address,
             );
-            const balanceInUnits =
-              (matchingAsset && formatFromNano(matchingAsset.balance, assetQuery.asset.decimals)) || 0;
-            const assetPrice = assetQuery.asset.dex_price_usd || assetQuery.asset.third_party_price_usd || "0";
+
+            const balanceInUnits = (matchingAsset && formatFromNano(matchingAsset.balance, titanAsset.decimals)) || 0;
+
+            const assetPrice = titanAsset.priceUsd || titanAsset.priceUsd || "0";
 
             return {
-              address: assetQuery.asset.contract_address,
-              decimals: assetQuery.asset.decimals,
-              name: assetQuery.asset.display_name,
-              symbol: assetQuery.asset.symbol,
-              image: assetQuery.asset.image_url,
+              address: titanAsset.address,
+              decimals: titanAsset.decimals,
+              name: titanAsset.symbol,
+              symbol: titanAsset.symbol,
+              image: titanAsset.image,
               price: assetPrice,
               balance: balanceInUnits as number,
               type: matchingAsset?.asset.type || "jetton",
@@ -70,12 +74,12 @@ export const useSwapAssets = () => {
 
           return 0;
         }),
-    [multiAsset, walletAssetsList],
+    [assetsList, walletAssetsList],
   );
 
   return {
     walletAssetsList,
     assetsList: formattedAssetsList,
-    isLoading: isAssetsLoading || isMarketSupportAssetsLoading || isMultiAssetLoading,
+    isLoading: isAssetsLoading,
   };
 };

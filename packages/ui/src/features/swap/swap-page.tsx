@@ -30,7 +30,8 @@ interface SwapPageProps {
   exchangeRate: string;
   priceImpact?: number;
   minReceived?: number;
-  blockchainFee?: number;
+  blockchainFee?: React.ReactNode;
+  projectFee?: React.ReactNode;
   showInfo: boolean;
 
   onClearClick: () => void;
@@ -61,6 +62,7 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
     // priceImpact,
     minReceived,
     blockchainFee,
+    projectFee,
     showInfo,
 
     onClearClick,
@@ -211,7 +213,7 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
             <>
               <div className="text-text-secondary flex items-center justify-between py-3 text-base">
                 <div>{t("BLOCKCHAIN_FEE")}</div>
-                <div>{`${blockchainFee} TON` || "-"}</div>
+                <div>{blockchainFee}</div>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
             </>
@@ -221,7 +223,7 @@ export const SwapPage: React.FC<SwapPageProps> = memo(
           <>
             <div className="text-text-secondary flex items-center justify-between py-3 text-base">
               <div>{t("ARCHITECTON_FEE")}</div>
-              <div>0.3%</div>
+              <div>{projectFee}</div>
             </div>
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
           </>

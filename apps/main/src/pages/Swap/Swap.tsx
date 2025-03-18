@@ -1,5 +1,3 @@
-import type { TxParams } from "@/hooks/useTransaction";
-
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -9,6 +7,7 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { useTitanQuoteQuery } from "@arc/shared/api/titan/useTitanQuote";
 import { useTitanQuoteAndMessage } from "@arc/shared/api/titan/useTitanQuoteAndMessage";
 import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@arc/shared/constants/tokens";
@@ -38,6 +37,8 @@ export const Swap = () => {
 
   const activeWallet = useTonWallet();
   const { sendTransaction, PincodeModalComponent } = useTransaction();
+
+  const { data: tonInfo, isError: isErrorTonInfo } = useAssetDetails(NATIVE_TON_ADDRESS);
 
   // -------------------------------------------------------------------------------------------------------------------
 
@@ -162,19 +163,24 @@ export const Swap = () => {
     }
   }, [receiveAsset, debouncedSendAmount, sendAsset, isEnoughBalance, activeWallet, getQuoteAndMessages]);
 
+  // NOTE: сделано плохо но пригодится для экрана Confirm
   useEffect(() => {
     if (isQuoteAndMessagesLoaded && quoteAndMessages?.quote && quoteAndMessages?.messages) {
-      const [message] = quoteAndMessages.messages;
-      if (message) {
-        sendTransaction({
-          body: message.payload,
-          mode: message.sendMode,
-          to: message.address,
-          value: BigInt(message.amount),
-        } as TxParams).then(() => {
+      const messages = quoteAndMessages.messages.map((message) => ({
+        body: message.payload,
+        to: Address.parse(message.address),
+        value: BigInt(message.amount),
+      }));
+
+      sendTransaction({
+        messages,
+      })
+        .then(() => {
           navigate(AppRoute.wallet);
+        })
+        .catch((error) => {
+          console.error(error);
         });
-      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quoteAndMessages, isQuoteAndMessagesLoaded]);
@@ -188,7 +194,7 @@ export const Swap = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const showSkeleton = isQuoteDataLoading || debouncedSendAmount !== sendAmount;
+  const showSkeleton = isLoading || isQuoteDataLoading || debouncedSendAmount !== sendAmount;
 
   const exchangeRate = useMemo(() => {
     if (showSkeleton) {
@@ -200,7 +206,7 @@ export const Swap = () => {
     }
 
     const rate = receiveAmount / Number(sendAmount);
-    return `1 ${sendAsset.symbol} ~ ${formatTokenValue(rate)} ${receiveAsset.symbol}`;
+    return `1 ${sendAsset.symbol} ≈ ${formatTokenValue(rate)} ${receiveAsset.symbol}`;
   }, [showSkeleton, sendAsset?.symbol, receiveAsset?.symbol, receiveAmount, sendAmount, formatTokenValue]);
 
   const assetPriceIsTooLow = useMemo(() => {
@@ -211,18 +217,48 @@ export const Swap = () => {
     return receiveAmountInUSD < 1;
   }, [receiveAsset?.price, receiveAmount]);
 
+  const blockchainFee = useMemo(() => {
+    if (!receiveAmount || !quoteData?.estimatedGasCost) return "-";
+
+    const feeInTON = formatFromNano(quoteData?.estimatedGasCost, 9);
+
+    const feeInUsdIsNotAvailable =
+      isErrorTonInfo || !tonInfo?.asset || !tonInfo.asset.dex_price_usd || typeof feeInTON !== "number";
+
+    if (feeInUsdIsNotAvailable) return `${feeInTON} TON`;
+
+    const numericTonPrice = Number(tonInfo.asset.dex_price_usd);
+
+    const feeInUSD = formatCurrency(Number(feeInTON) * numericTonPrice);
+
+    return `${feeInTON} TON ($ ${feeInUSD})`;
+  }, [receiveAmount, quoteData?.estimatedGasCost, formatFromNano, isErrorTonInfo, tonInfo?.asset, formatCurrency]);
+
+  const projectFee = useMemo(() => {
+    if (!receiveAmount || !receiveAsset) return `0.3%`;
+
+    const feeInAsset = receiveAmount * 0.003;
+
+    return `${formatTokenValue(feeInAsset)} ${receiveAsset.symbol} (0.3%)`;
+  }, [receiveAmount, receiveAsset, formatTokenValue]);
+
   return (
     <ShowMainButton
-      disabled={!isEnoughBalance || receiveAmount === 0 || isLoading || showSkeleton || assetPriceIsTooLow}
+      disabled={
+        !isEnoughBalance ||
+        Number.isNaN(receiveAmount) ||
+        receiveAmount === 0 ||
+        isLoading ||
+        showSkeleton ||
+        assetPriceIsTooLow
+      }
       hidden={isModalOpen}
       loading={isLoading || showSkeleton || isTransactionPending}
       title={assetPriceIsTooLow ? t("AMOUNT_TOO_LOW") : t("SWAP")}
       onClick={prepareSwapTransaction}
     >
       <SwapPage
-        blockchainFee={
-          receiveAmount && quoteData?.estimatedGasCost && Number(formatFromNano(quoteData?.estimatedGasCost, 9))
-        }
+        blockchainFee={blockchainFee}
         exchangeRate={exchangeRate}
         isLoading={showSkeleton}
         minReceived={
@@ -231,6 +267,7 @@ export const Swap = () => {
             : 0
         }
         priceImpact={receiveAmount && quoteData?.weightedPriceImpact}
+        projectFee={projectFee}
         receiveAssetAmountInUSD={receiveAssetAmountInUSD}
         receiveAssetIcon={
           receiveAsset && <Image alt={receiveAsset.symbol} className="h-6 w-6 rounded-full" src={receiveAsset.image} />
@@ -246,7 +283,7 @@ export const Swap = () => {
                 receiveAmount && "text-text",
               )}
             >
-              {!Number.isNaN(receiveAmount) && receiveAmount}
+              {Number.isNaN(receiveAmount) ? 0 : receiveAmount}
             </div>
           )
         }
