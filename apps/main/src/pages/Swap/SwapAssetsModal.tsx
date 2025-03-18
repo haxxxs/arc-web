@@ -6,8 +6,6 @@ import { Virtuoso } from "react-virtuoso";
 
 import { useTranslation } from "@arc/i18n";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
-import { isSameAddress } from "@arc/shared/utils/isSameAddress";
-import { isValidAddress } from "@arc/shared/utils/isValidAddress";
 import { sleep } from "@arc/shared/utils/sleep";
 import { Drawer } from "@arc/ui/drawer";
 import { Image } from "@arc/ui/image";
@@ -63,10 +61,6 @@ export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
           align: "start",
           behavior: "auto",
         });
-      }
-
-      if (isValidAddress(searchValue)) {
-        return assetsList?.filter((asset) => isSameAddress(asset.address, searchValue));
       }
 
       return assetsList?.filter(

@@ -209,19 +209,6 @@ export const Swap = () => {
     return `1 ${sendAsset.symbol} ≈ ${formatTokenValue(rate)} ${receiveAsset.symbol}`;
   }, [showSkeleton, sendAsset?.symbol, receiveAsset?.symbol, receiveAmount, sendAmount, formatTokenValue]);
 
-  const exchangeRate = useMemo(() => {
-    if (showSkeleton) {
-      return "";
-    }
-
-    if (!sendAsset?.symbol || !receiveAsset?.symbol || !receiveAmount || !sendAmount || Number(sendAmount) === 0) {
-      return "";
-    }
-
-    const rate = receiveAmount / Number(sendAmount);
-    return `1 ${sendAsset.symbol} ~ ${formatTokenValue(rate)} ${receiveAsset.symbol}`;
-  }, [showSkeleton, sendAsset?.symbol, receiveAsset?.symbol, receiveAmount, sendAmount, formatTokenValue]);
-
   const assetPriceIsTooLow = useMemo(() => {
     if (!receiveAsset?.price || !receiveAmount) return false;
 
@@ -271,9 +258,7 @@ export const Swap = () => {
       onClick={prepareSwapTransaction}
     >
       <SwapPage
-        blockchainFee={
-          receiveAmount && quoteData?.estimatedGasCost && Number(formatFromNano(quoteData?.estimatedGasCost, 9))
-        }
+        blockchainFee={blockchainFee}
         exchangeRate={exchangeRate}
         isLoading={showSkeleton}
         minReceived={
