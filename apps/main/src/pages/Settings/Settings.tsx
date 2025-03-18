@@ -7,8 +7,8 @@ import { useAtomValue } from "jotai";
 
 import { LANGUAGES_LIST, Trans, useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
-import { BankIcon } from "@arc/ui/assets/icons/bank";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
+import { BankIcon } from "@arc/ui/icons/bank";
 import { CloudConnectionIcon } from "@arc/ui/icons/cloud-connection";
 import { CoinIcon } from "@arc/ui/icons/coin";
 import { Lock1Icon } from "@arc/ui/icons/lock-1";
