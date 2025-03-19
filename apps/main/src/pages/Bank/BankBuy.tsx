@@ -9,12 +9,12 @@ import { useTonWallet } from "@arc/sdk";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { BLOCKCHAIN_FEE, CONTRACT_FEE } from "@arc/shared/constants/bank";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
-import { CONTRACT_FEE, BLOCKCHAIN_FEE } from "@arc/shared/constants/bank";import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
 import { TokenAmountInput } from "@arc/ui/token-input";
- 
+
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -58,9 +58,6 @@ export const BankBuy: React.FC = () => {
 
   const formattedContractFee = useMemo(() => formatTokenValue(CONTRACT_FEE), [formatTokenValue]);
   const formattedBlockchainFee = useMemo(() => formatTokenValue(BLOCKCHAIN_FEE), [formatTokenValue]);
-
-  const formattedContractFee = useMemo(() => formatCurrency(CONTRACT_FEE), [formatCurrency]);
-  const formattedBlockchainFee = useMemo(() => formatCurrency(BLOCKCHAIN_FEE), [formatCurrency]);
 
   const formattedTotalAmount = useMemo(() => {
     if (Number.isNaN(Number(sendAmount))) return "0";

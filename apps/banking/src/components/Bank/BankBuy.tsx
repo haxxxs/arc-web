@@ -64,14 +64,6 @@ export const BankBuy: React.FC = () => {
     return formatTokenValue(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
   }, [sendAmount, formatTokenValue]);
 
-  const formattedContractFee = useMemo(() => formatCurrency(CONTRACT_FEE), [formatCurrency]);
-  const formattedBlockchainFee = useMemo(() => formatCurrency(BLOCKCHAIN_FEE), [formatCurrency]);
-
-  const formattedTotalAmount = useMemo(() => {
-    if (Number.isNaN(Number(sendAmount))) return "0";
-    return formatCurrency(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
-  }, [sendAmount, formatCurrency]);
-
   const isEnoughBalance = useMemo(() => {
     // если нет адреса то нас любой баланс устроит
     if (!address) return true;
