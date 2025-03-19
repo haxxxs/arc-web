@@ -7,13 +7,14 @@ import { useQueryState } from "nuqs";
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { BLOCKCHAIN_FEE, CONTRACT_FEE } from "@arc/shared/constants/bank";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
-import { CONTRACT_FEE, BLOCKCHAIN_FEE } from "@arc/shared/constants/bank";import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
+import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { cn } from "@arc/ui/cn";
 import { Buy } from "@arc/ui/features/bank/buy";
 import { TokenAmountInput } from "@arc/ui/token-input";
- 
+
 import { useBankContracts } from "@/api/contracts";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
@@ -26,7 +27,7 @@ export const BankBuy: React.FC = () => {
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
   const { data: bnkAsset, isLoading: isBnkAssetLoading } = useAssetDetails(BNK_JETTON_ADDRESS);
   const tonBalanceInNano = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
-  const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
+  const { formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
   const { buy, PincodeModalComponent } = useBankContracts(activeWallet?.address);
 
@@ -52,18 +53,21 @@ export const BankBuy: React.FC = () => {
     if (Number.isNaN(Number(sendAmount))) return null;
     if (Number.isNaN(Number(assetPrice))) return null;
 
-    return formatCurrency(Number(sendAmount) * Number(assetPrice));
-  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
+    return formatTokenValue(Number(sendAmount) * Number(assetPrice));
+  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatTokenValue]);
 
-  const formattedContractFee = useMemo(() => formatCurrency(CONTRACT_FEE), [formatCurrency]);
-  const formattedBlockchainFee = useMemo(() => formatCurrency(BLOCKCHAIN_FEE), [formatCurrency]);
+  const formattedContractFee = useMemo(() => formatTokenValue(CONTRACT_FEE), [formatTokenValue]);
+  const formattedBlockchainFee = useMemo(() => formatTokenValue(BLOCKCHAIN_FEE), [formatTokenValue]);
 
   const formattedTotalAmount = useMemo(() => {
     if (Number.isNaN(Number(sendAmount))) return "0";
-    return formatCurrency(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
-  }, [sendAmount, formatCurrency]);
+    return formatTokenValue(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
+  }, [sendAmount, formatTokenValue]);
 
-  const isEnoughBalance = useMemo(() => tonBalance >= Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE, [tonBalance, sendAmount]);
+  const isEnoughBalance = useMemo(
+    () => tonBalance >= Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE,
+    [tonBalance, sendAmount],
+  );
 
   const bnkAmountIsValid = useMemo(
     () => Number(receiveAmount) <= 3000000 && Number(receiveAmount) > 0,

@@ -6,7 +6,7 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
-import { CONTRACT_FEE, BLOCKCHAIN_FEE } from "@arc/shared/constants/bank";
+import { BLOCKCHAIN_FEE, CONTRACT_FEE } from "@arc/shared/constants/bank";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
@@ -27,7 +27,7 @@ export const BankBuy: React.FC = () => {
   const { data: bnkAsset, isLoading: isBnkAssetLoading } = useAssetDetails(BNK_JETTON_ADDRESS);
 
   const tonBalanceInNano = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: address });
-  const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
+  const { formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
   const { buy } = useBankContracts(address);
 
@@ -53,16 +53,16 @@ export const BankBuy: React.FC = () => {
     if (Number.isNaN(Number(sendAmount))) return null;
     if (Number.isNaN(Number(assetPrice))) return null;
 
-    return formatCurrency(Number(sendAmount) * Number(assetPrice));
-  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
+    return formatTokenValue(Number(sendAmount) * Number(assetPrice));
+  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatTokenValue]);
 
-  const formattedContractFee = useMemo(() => formatCurrency(CONTRACT_FEE), [formatCurrency]);
-  const formattedBlockchainFee = useMemo(() => formatCurrency(BLOCKCHAIN_FEE), [formatCurrency]);
+  const formattedContractFee = useMemo(() => formatTokenValue(CONTRACT_FEE), [formatTokenValue]);
+  const formattedBlockchainFee = useMemo(() => formatTokenValue(BLOCKCHAIN_FEE), [formatTokenValue]);
 
   const formattedTotalAmount = useMemo(() => {
     if (Number.isNaN(Number(sendAmount))) return "0";
-    return formatCurrency(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
-  }, [sendAmount, formatCurrency]);
+    return formatTokenValue(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
+  }, [sendAmount, formatTokenValue]);
 
   const isEnoughBalance = useMemo(() => {
     // если нет адреса то нас любой баланс устроит
