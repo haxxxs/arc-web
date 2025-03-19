@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { openTelegramLink } from "@telegram-apps/sdk-react";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
 import { useApps } from "@arc/shared/api/catalog/useApps";
@@ -12,7 +12,8 @@ import { SCROLL_CONTAINER_ID } from "@arc/shared/constants/ui";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { MainPage } from "@arc/ui/features/catalog/main-page";
 
-import { isTmaEnvironmentAtom } from "../../atoms/ui";
+import { catalogScrollPositionAtom, isTmaEnvironmentAtom } from "@/atoms/ui";
+import { CatalogRoute } from "@/constants/routes";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -23,7 +24,10 @@ export const Catalog: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const [scrollPosition, setScrollPosition] = useAtom(catalogScrollPositionAtom);
   const catalogRef = useRef<HTMLDivElement>(null);
+
+  const isMainCatalogPage = location.pathname === CatalogRoute.index;
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
@@ -54,22 +58,28 @@ export const Catalog: React.FC = () => {
 
   const handleAppClick = useCallback(
     (gameId: string) => {
-      const scrollPosition = getCurrentScrollPosition();
+      const currentScrollPosition = getCurrentScrollPosition();
 
-      if (scrollPosition > 0) {
-        sessionStorage.setItem("catalogScrollPosition", scrollPosition.toString());
+      if (currentScrollPosition > 0) {
+        setScrollPosition(currentScrollPosition);
       }
 
-      navigate(`/catalog/${gameId}`);
+      navigate(`${CatalogRoute.index}/${gameId}`);
     },
-    [navigate, getCurrentScrollPosition],
+    [navigate, getCurrentScrollPosition, setScrollPosition],
   );
 
   const handleCategoryClick = useCallback(
     (categoryId: string) => {
-      navigate(`/catalog/category/${categoryId}`);
+      const currentScrollPosition = getCurrentScrollPosition();
+
+      if (currentScrollPosition > 0) {
+        setScrollPosition(currentScrollPosition);
+      }
+
+      navigate(`${CatalogRoute.index}/category/${categoryId}`);
     },
-    [navigate],
+    [navigate, getCurrentScrollPosition, setScrollPosition],
   );
 
   const handleAdClick = useCallback(
@@ -102,27 +112,22 @@ export const Catalog: React.FC = () => {
   );
 
   useEffect(() => {
-    if (location.pathname === "/catalog") {
+    if (isMainCatalogPage) {
       const timer = setTimeout(() => {
-        const savedPosition = sessionStorage.getItem("catalogScrollPosition");
-        if (savedPosition) {
-          const position = parseInt(savedPosition, 10);
-
-          if (!Number.isNaN(position) && position > 0) {
-            const scrollContainer = getScrollContainer();
-            if (scrollContainer) {
-              scrollContainer.scrollTo({
-                top: position,
-                behavior: "instant",
-              });
-            }
+        if (scrollPosition > 0) {
+          const scrollContainer = getScrollContainer();
+          if (scrollContainer) {
+            scrollContainer.scrollTo({
+              top: scrollPosition,
+              behavior: "instant",
+            });
           }
         }
       }, 100);
 
       return () => clearTimeout(timer);
     }
-  }, [location.pathname, getScrollContainer]);
+  }, [isMainCatalogPage, scrollPosition, getScrollContainer]);
 
   return (
     <div ref={catalogRef}>
