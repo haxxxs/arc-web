@@ -6,6 +6,7 @@ import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { CONTRACT_FEE, BLOCKCHAIN_FEE } from "@arc/shared/constants/bank";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
@@ -54,6 +55,14 @@ export const BankBuy: React.FC = () => {
 
     return formatCurrency(Number(sendAmount) * Number(assetPrice));
   }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
+
+  const formattedContractFee = useMemo(() => formatCurrency(CONTRACT_FEE), [formatCurrency]);
+  const formattedBlockchainFee = useMemo(() => formatCurrency(BLOCKCHAIN_FEE), [formatCurrency]);
+
+  const formattedTotalAmount = useMemo(() => {
+    if (Number.isNaN(Number(sendAmount))) return "0";
+    return formatCurrency(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
+  }, [sendAmount, formatCurrency]);
 
   const isEnoughBalance = useMemo(() => {
     // если нет адреса то нас любой баланс устроит
@@ -137,7 +146,9 @@ export const BankBuy: React.FC = () => {
       onClick={handleBuy}
     >
       <Buy
-        formatCurrency={formatCurrency}
+        blockchainFee={formattedBlockchainFee}
+        contactFee={formattedContractFee}
+        formattedTotalAmount={formattedTotalAmount}
         receiveAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={bnkAsset?.asset.image_url} />}
         receiveAssetIsLoading={isBnkAssetLoading}
         receiveInput={
@@ -154,6 +165,7 @@ export const BankBuy: React.FC = () => {
             onChange={handleChangeReceiveAmount}
           />
         }
+        //
         sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
