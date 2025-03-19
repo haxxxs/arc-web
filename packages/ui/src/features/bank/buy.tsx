@@ -41,8 +41,6 @@ export const Buy: React.FC<BankBuyProps> = memo(
 
     formattedTotalAmount,
 
-    formattedTotalAmount,
-
     receiveAssetIcon,
     receiveInput,
     receiveAssetIsLoading,

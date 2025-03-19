@@ -18,6 +18,10 @@
       "types": "./dist/constants/bank.d.ts",
       "default": "./dist/constants/bank.js"
     },
+    "./constants/bank": {
+      "types": "./dist/constants/bank.d.ts",
+      "default": "./dist/constants/bank.js"
+    },
     "./constants/tokens": {
       "types": "./dist/constants/tokens.d.ts",
       "default": "./dist/constants/tokens.js"
