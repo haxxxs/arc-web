@@ -62,7 +62,11 @@
     "EMPTY": "El historial de transacciones está vacío",
     "RECEIVED": "Recibido",
     "SENT": "Enviado",
-    "SEE_ALL": "Mostrar todo"
+    "SEE_ALL": "Mostrar todo",
+    "RECIVER_ADDRESS": "Dirección de recepción",
+    "SENDER_ADDRESS": "Dirección de envío",
+    "TRANSACTION": "Transacción",
+    "COMMENT": "Comentario"
   },
 
   "CONTROLS": {

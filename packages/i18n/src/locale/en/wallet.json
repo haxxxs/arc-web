@@ -62,7 +62,11 @@
     "EMPTY": "Empty transaction history",
     "RECEIVED": "Received",
     "SENT": "Sent",
-    "SEE_ALL": "See All"
+    "SEE_ALL": "See All",
+    "RECIVER_ADDRESS": "Reciver adress",
+    "SENDER_ADDRESS": "Sender adress",
+    "TRANSACTION": "Transaction",
+    "COMMENT": "Comment"
   },
 
   "CONTROLS": {

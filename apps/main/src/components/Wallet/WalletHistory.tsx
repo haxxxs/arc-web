@@ -67,6 +67,9 @@ export const WalletHistory = () => {
               >{`${tx.type === "in" ? "+" : "-"}${formatTokenValue(tx.value)} ${tx.symbol}`}</p>
             }
             withSeparator
+            onClick={() => {
+              navigate(AppRoute.history);
+            }}
           />
         ))}
       </List>

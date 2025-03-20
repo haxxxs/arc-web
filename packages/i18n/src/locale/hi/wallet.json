@@ -62,7 +62,11 @@
     "EMPTY": "लेनदेन इतिहास खाली है",
     "RECEIVED": "प्राप्त हुआ",
     "SENT": "भेजा गया",
-    "SEE_ALL": "सभी देखें"
+    "SEE_ALL": "सभी देखें",
+    "RECIVER_ADDRESS": "प्राप्तकर्ता पता",
+    "SENDER_ADDRESS": "भेजनेवाला पता",
+    "TRANSACTION": "लेनदेन",
+    "COMMENT": "टिप्पणी"
   },
 
   "CONTROLS": {

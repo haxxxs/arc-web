@@ -62,7 +62,11 @@
     "EMPTY": "交易历史为空",
     "RECEIVED": "已接收",
     "SENT": "已发送",
-    "SEE_ALL": "显示全部"
+    "SEE_ALL": "显示全部",
+    "RECIVER_ADDRESS": "接收地址",
+    "SENDER_ADDRESS": "发送地址",
+    "TRANSACTION": "交易",
+    "COMMENT": "评论"
   },
 
   "CONTROLS": {
