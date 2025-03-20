@@ -12,7 +12,7 @@
     },
     "./constants/*": {
       "types": "./dist/constants/*.d.ts",
-      "default": "./dist/components/*.js"
+      "default": "./dist/constants/*.js"
     },
     "./constants/tokens": {
       "types": "./dist/constants/tokens.d.ts",
