@@ -1,6 +1,8 @@
 import type { FC } from "react";
+import type { VirtuosoHandle } from "react-virtuoso";
 
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
+import { Virtuoso } from "react-virtuoso";
 
 import { useTranslation } from "@arc/i18n";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
@@ -35,6 +37,8 @@ export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
     const { formatCurrency, formatTokenValue } = useFormatter();
     const { t } = useTranslation("swap");
 
+    const virtuoso = useRef<VirtuosoHandle>(null);
+
     const [searchValue, setSearchValue] = useState<string>("");
 
     const onClose = async () => {
@@ -51,6 +55,14 @@ export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
     const filteredModalAssets = useMemo(() => {
       if (!searchValue) return assetsList;
 
+      if (virtuoso.current) {
+        virtuoso.current.scrollToIndex({
+          index: 0,
+          align: "start",
+          behavior: "auto",
+        });
+      }
+
       return assetsList?.filter(
         (asset) =>
           asset.name.toLowerCase().includes(searchValue.toLowerCase()) ||
@@ -63,20 +75,28 @@ export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
         <div className="flex h-full flex-col p-4">
           <SearchBlock value={searchValue} onChange={setSearchValue} />
           <div className="-mx-4 my-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
-          <div className="overflow-hidden overflow-y-auto">
-            {filteredModalAssets?.map((asset: SwapAsset) => (
-              <div key={asset.address} className="bg-background-secondary my-2 mb-4 rounded-2xl">
-                <ListItem
-                  leftBottomText={`$ ${formatCurrency(Number(asset.price))}`}
-                  leftIcon={<Image alt={asset.name || ""} className="h-11 w-11 rounded-full" src={asset.image || ""} />}
-                  leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
-                  rightBottomText={`$ ${formatCurrency(Number(asset.amountInDollars))}`}
-                  rightTopText={<p className="font-medium">{formatTokenValue(Number(asset.balance))}</p>}
-                  withSeparator
-                  onClick={() => onAssetClick(asset.address)}
-                />
-              </div>
-            ))}
+          <div className="h-full overflow-hidden overflow-y-auto">
+            <Virtuoso
+              ref={virtuoso}
+              data={filteredModalAssets}
+              // eslint-disable-next-line react/no-unstable-nested-components
+              itemContent={(_index, asset: SwapAsset) => (
+                <div key={asset.address} className="bg-background-secondary my-2 mb-4 rounded-2xl">
+                  <ListItem
+                    leftBottomText={`$ ${formatCurrency(Number(asset.price))}`}
+                    leftIcon={
+                      <Image alt={asset.name || ""} className="h-11 w-11 rounded-full" src={asset.image || ""} />
+                    }
+                    leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
+                    rightBottomText={`$ ${formatCurrency(Number(asset.amountInDollars))}`}
+                    rightTopText={<p className="font-medium">{formatTokenValue(Number(asset.balance))}</p>}
+                    withSeparator
+                    onClick={() => onAssetClick(asset.address)}
+                  />
+                </div>
+              )}
+              style={{ height: "100%" }}
+            />
           </div>
         </div>
       </Drawer>

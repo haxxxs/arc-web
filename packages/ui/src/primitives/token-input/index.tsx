@@ -10,6 +10,9 @@ interface TokenAmountInputProps {
   placeholder?: string;
   onChange?: (value: string) => void;
   onBlur?: () => void;
+
+  // eslint-disable-next-line react/no-unused-prop-types
+  ref?: React.Ref<HTMLInputElement> | string;
 }
 
 export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTMLInputElement, TokenAmountInputProps>(
@@ -18,6 +21,12 @@ export const TokenAmountInput: React.FC<TokenAmountInputProps> = forwardRef<HTML
       let newValue = event.target.value;
 
       newValue = newValue.replace(",", ".");
+
+      newValue = newValue.replace(/^0+(?=\d)/, "");
+
+      if (newValue === "") {
+        newValue = "0";
+      }
 
       const regex = new RegExp(`^(\\d*\\.?\\d{0,${decimals}})$`);
 

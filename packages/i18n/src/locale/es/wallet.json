@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "El código QR escaneado no es una dirección TON válida",
     "NOT_ENOUGH_BALANCE": "Saldo insuficiente",
     "FROM_BALANCE": "Disponible:",
-    "CLEAR": "Limpiar"
+    "CLEAR": "Limpiar",
+    "NOT_ENOUGH_TON_BALANCE": "TON insuficiente, no se puede pagar la tarifa de la red, las transacciones de alto riesgo pueden fallar"
   },
 
   "ACTIONS": {
@@ -163,7 +164,7 @@
     "NOTIFICATIONS": "Notificaciones",
     "ON": "Activado",
     "OFF": "Desactivado",
-    "OPEN_PREVIOUS_WALLET_VERSION": "Abrir billetera V1",
+    "OPEN_BANKING_APP": "Abrir <0>$BNK</0> App",
     "TESTNET_WARNING": "Actualmente, los activos y el envío de transacciones no están disponibles en la red de prueba",
     "PIN_CHANGED": "Código PIN cambiado",
     "CHANGE_PIN_CODE": "Cambiar código PIN",

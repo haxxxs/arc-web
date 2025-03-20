@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "स्कैन किया गया QR कोड मान्य TON पता नहीं है",
     "NOT_ENOUGH_BALANCE": "पर्याप्त शेष नहीं है",
     "FROM_BALANCE": "उपलब्ध:",
-    "CLEAR": "साफ करें"
+    "CLEAR": "साफ करें",
+    "NOT_ENOUGH_TON_BALANCE": "TON शेष नहीं है, नेटवर्क शुल्क का भुगतान करने में विफल, उच्च जोखिम वाली लेनदेन विफल हो सकती है"
   },
 
   "ACTIONS": {
@@ -163,7 +164,7 @@
     "NOTIFICATIONS": "सूचनाएं",
     "ON": "चालू",
     "OFF": "बंद",
-    "OPEN_PREVIOUS_WALLET_VERSION": "वॉलेट V1 खोलें",
+    "OPEN_BANKING_APP": "<0>$BNK</0> ऐप खोलें",
     "TESTNET_WARNING": "वर्तमान में टेस्टनेट पर एसेट्स और लेनदेन भेजना उपलब्ध नहीं है",
     "PIN_CHANGED": "PIN कोड बदल गया",
     "CHANGE_PIN_CODE": "PIN कोड बदलें",

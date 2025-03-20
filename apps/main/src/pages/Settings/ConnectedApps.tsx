@@ -10,13 +10,16 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { connectionsAtom } from "@/atoms/tonConnect";
+import { disconnectResponse } from "@/utils/tonConnect/createResponse";
+import { sendEventToBridge } from "@/utils/tonConnect/requests";
+import { type KeyPair } from "@/utils/tonConnect/types";
 
 export const ConnectedApps: React.FC = () => {
   const { t } = useTranslation("wallet");
   const [connectedApps, setConnectedApps] = useAtom(connectionsAtom);
   const activeWallet = useTonWallet();
 
-  const handleDisconnectApp = (clientSessionId: string) => {
+  const handleDisconnectApp = (clientSessionId: string, sessionKeyPair: KeyPair) => {
     popup
       .open({
         title: t("SETTINGS.DELETE_CONNECTION"),
@@ -26,9 +29,15 @@ export const ConnectedApps: React.FC = () => {
           { id: "cancel", type: "default", text: t("UI.CANCEL") },
         ],
       })
-      .then((buttonId) => {
+      .then(async (buttonId) => {
         if (buttonId === "disconnect") {
           if (!activeWallet) throw new Error(t("ERRORS.WALLET_NOT_CONNECTED"));
+          await sendEventToBridge({
+            response: disconnectResponse(Date.now()),
+            sessionKeyPair,
+            clientSessionId,
+          });
+
           setConnectedApps((prevConnections) => ({
             ...prevConnections,
             [activeWallet.address]:
@@ -54,7 +63,7 @@ export const ConnectedApps: React.FC = () => {
             rightIcon={
               <LogoutIcon
                 className="stroke-negative fill-none"
-                onClick={() => handleDisconnectApp(app.clientSessionId)}
+                onClick={() => handleDisconnectApp(app.clientSessionId, app.sessionKeyPair)}
               />
             }
           />
