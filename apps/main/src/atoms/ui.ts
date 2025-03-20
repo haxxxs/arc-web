@@ -27,3 +27,5 @@ export const secondaryButtonAtom = atom<{
   disabled?: boolean;
   hidden?: boolean;
 }>({});
+
+export const catalogScrollPositionAtom = atom<number>(0);
