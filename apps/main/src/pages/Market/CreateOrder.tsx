@@ -20,6 +20,7 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AssetTypes, useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
+import { useTelegramKeyboardFix } from "@/hooks/useTelegramKeyboardFix";
 
 import { useMarketAsset } from "./useMarketAsset";
 
@@ -36,6 +37,8 @@ export const CreateOrder: React.FC = () => {
   const navigate = useNavigate();
 
   const showMenu = useSetAtom(showMenuAtom);
+
+  useTelegramKeyboardFix();
 
   const { data: marketSupportedAssets } = useMarketSupportedAssets();
 
@@ -275,7 +278,7 @@ export const CreateOrder: React.FC = () => {
   }, [orderMode]);
 
   return (
-    <ShowMainButton hidden={!isOrderValid} title={t("CREATE_AD")} onClick={onAdCreate}>
+    <ShowMainButton disabled={!isOrderValid} title={t("CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
         firstAsset={firstAsset}
         firstAssetAmount={firstAssetValue}
