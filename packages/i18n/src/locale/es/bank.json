@@ -41,5 +41,11 @@
   "DEPOSIT": "Depósito",
   "CLAIM": "Obtener ARC",
   "EARNING_PROGRAM": "Programa de ganancias",
-  "PERSONS": "referidos"
+  "PERSONS": "referidos",
+  "CONNECT_WALLET": "Conectar billetera",
+  "LOGOUT": "Cerrar sesión",
+
+  "CONTRACT_FEE": "Comisión de contrato",
+  "BLOCKCHAIN_FEE": "Comisión de blockchain",
+  "YOU_SEND": "Envías (incl. comisión)"
 }

@@ -36,5 +36,11 @@
   "DEPOSIT": "存款",
   "CLAIM": "领取ARC",
   "EARNING_PROGRAM": "赚钱计划",
-  "PERSONS": "推荐人"
+  "PERSONS": "推荐人",
+  "CONNECT_WALLET": "连接钱包",
+  "LOGOUT": "登出",
+
+  "CONTRACT_FEE": "合约费用",
+  "BLOCKCHAIN_FEE": "区块链费用",
+  "YOU_SEND": "您发送（包括费用）"
 }
