@@ -40,5 +40,11 @@
   "DEPOSIT": "जमा",
   "CLAIM": "ARC प्राप्त करें",
   "EARNING_PROGRAM": "आय प्रोग्राम",
-  "PERSONS": "रेफरल"
+  "PERSONS": "रेफरल",
+  "CONNECT_WALLET": "वॉलेट कनेक्ट करें",
+  "LOGOUT": "लॉग आउट",
+
+  "CONTRACT_FEE": "कार्यान्वयन शुल्क",
+  "BLOCKCHAIN_FEE": "ब्लॉकचेन शुल्क",
+  "YOU_SEND": "आप भेजते हैं (शुल्क सहित)"
 }

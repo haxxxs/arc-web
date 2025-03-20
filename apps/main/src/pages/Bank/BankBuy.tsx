@@ -7,6 +7,7 @@ import { useQueryState } from "nuqs";
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
+import { BLOCKCHAIN_FEE, CONTRACT_FEE } from "@arc/shared/constants/bank";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useAssetBalance } from "@arc/shared/hooks/useAssetBalance";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
@@ -26,7 +27,7 @@ export const BankBuy: React.FC = () => {
   const { data: tonAsset, isLoading: isTonAssetLoading } = useAssetDetails(NATIVE_TON_ADDRESS);
   const { data: bnkAsset, isLoading: isBnkAssetLoading } = useAssetDetails(BNK_JETTON_ADDRESS);
   const tonBalanceInNano = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
-  const { formatCurrency, formatFromNano, formatTokenValue, formatToNano } = useFormatter();
+  const { formatFromNano, formatTokenValue, formatToNano } = useFormatter();
 
   const { buy, PincodeModalComponent } = useBankContracts(activeWallet?.address);
 
@@ -52,10 +53,21 @@ export const BankBuy: React.FC = () => {
     if (Number.isNaN(Number(sendAmount))) return null;
     if (Number.isNaN(Number(assetPrice))) return null;
 
-    return formatCurrency(Number(sendAmount) * Number(assetPrice));
-  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatCurrency]);
+    return formatTokenValue(Number(sendAmount) * Number(assetPrice));
+  }, [sendAmount, tonAsset?.asset.dex_price_usd, tonAsset?.asset.third_party_price_usd, formatTokenValue]);
 
-  const isEnoughBalance = useMemo(() => tonBalance >= Number(sendAmount) + 0.1, [tonBalance, sendAmount]);
+  const formattedContractFee = useMemo(() => formatTokenValue(CONTRACT_FEE), [formatTokenValue]);
+  const formattedBlockchainFee = useMemo(() => formatTokenValue(BLOCKCHAIN_FEE), [formatTokenValue]);
+
+  const formattedTotalAmount = useMemo(() => {
+    if (Number.isNaN(Number(sendAmount))) return "0";
+    return formatTokenValue(Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE);
+  }, [sendAmount, formatTokenValue]);
+
+  const isEnoughBalance = useMemo(
+    () => tonBalance >= Number(sendAmount) + CONTRACT_FEE + BLOCKCHAIN_FEE,
+    [tonBalance, sendAmount],
+  );
 
   const bnkAmountIsValid = useMemo(
     () => Number(receiveAmount) <= 3000000 && Number(receiveAmount) > 0,
@@ -134,6 +146,9 @@ export const BankBuy: React.FC = () => {
       onClick={handleBuy}
     >
       <Buy
+        blockchainFee={formattedBlockchainFee}
+        contactFee={formattedContractFee}
+        formattedTotalAmount={formattedTotalAmount}
         receiveAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={bnkAsset?.asset.image_url} />}
         receiveAssetIsLoading={isBnkAssetLoading}
         receiveInput={
@@ -151,6 +166,7 @@ export const BankBuy: React.FC = () => {
           />
         }
         //
+        sendAmount={sendAmount}
         sendAssetBalance={formatTokenValue(tonBalance)}
         sendAssetIcon={<img alt="TON" className="h-6 w-6 rounded-full" src={tonAsset?.asset.image_url} />}
         sendAssetIsLoading={isTonAssetLoading}
@@ -180,7 +196,7 @@ export const BankBuy: React.FC = () => {
         }}
         onMaxClick={() => {
           if (!tonBalance) return;
-          handleChangeSendAmount((tonBalance - 0.1).toFixed(9));
+          handleChangeSendAmount((tonBalance - CONTRACT_FEE - BLOCKCHAIN_FEE).toFixed(9));
         }}
       />
       {PincodeModalComponent}
