@@ -132,6 +132,8 @@ export const Buy: React.FC<BankBuyProps> = memo(
         )}
         {Number(sendAmount) > 0 && (
           <>
+            <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
+
             <div className="text-text-secondary mb-4 flex flex-row items-center justify-between pt-3 text-base">
               <div>{t("CONTRACT_FEE")}</div>
               <div className="font-medium">{contactFee} TON</div>
@@ -146,6 +148,7 @@ export const Buy: React.FC<BankBuyProps> = memo(
               <div>{t("YOU_SEND")}</div>
               <div className="font-medium">{formattedTotalAmount} TON</div>
             </div>
+
             <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
           </>
         )}
@@ -162,10 +165,12 @@ export const Buy: React.FC<BankBuyProps> = memo(
               ns="bank"
             />
           </div>
+
           <div>
             <InfoCircleIcon className="stroke-accent h-6 w-6" />
           </div>
         </div>
+        <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
       </>
     );
   },
