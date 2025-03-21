@@ -57,11 +57,6 @@ export const useStartParamsParser = (lp: LaunchParams) => {
       return;
     }
 
-    if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
-      import("eruda").then((lib) => lib.default.init());
-      startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
-    }
-
     if (startParamsString.startsWith(StartParamsCodes.OPEN_APP)) {
       const appId = startParamsString.slice(StartParamsCodes.OPEN_APP.length + 1); // app=
       navigate(`${AppRoute.catalog}/${appId}`);
