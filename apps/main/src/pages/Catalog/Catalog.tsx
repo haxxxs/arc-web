@@ -125,8 +125,12 @@ export const Catalog: React.FC = () => {
         }
       }, 100);
 
-      return () => clearTimeout(timer);
+      return () => {
+        clearTimeout(timer);
+      };
     }
+
+    return undefined;
   }, [isMainCatalogPage, scrollPosition, getScrollContainer]);
 
   return (
