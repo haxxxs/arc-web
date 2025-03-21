@@ -42,6 +42,11 @@ export const useStartParamsParser = (lp: LaunchParams) => {
       return;
     }
 
+    if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
+      import("eruda").then((lib) => lib.default.init());
+      startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
+    }
+
     if (startParamsString === StartParamsCodes.BUY_STARS_SUCCESS) {
       navigate(AppRoute.congratulations);
       return;
@@ -50,11 +55,6 @@ export const useStartParamsParser = (lp: LaunchParams) => {
     if (startParamsString === StartParamsCodes.OPEN_DONATION) {
       navigate(AppRoute.buyStars);
       return;
-    }
-
-    if (startParamsString.startsWith(StartParamsCodes.DEBUG)) {
-      import("eruda").then((lib) => lib.default.init());
-      startParamsString = startParamsString.slice(StartParamsCodes.DEBUG.length);
     }
 
     if (startParamsString.startsWith(StartParamsCodes.OPEN_APP)) {
