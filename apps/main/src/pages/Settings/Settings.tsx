@@ -106,7 +106,7 @@ export const Settings: React.FC = () => {
           className="opacity-50"
           leftIcon={<NotificationIcon className="stroke-accent h-6 w-6 fill-none" />}
           leftTopText={<div className="text-text text-base">{t("SETTINGS.NOTIFICATIONS")}</div>}
-          rightTopText={<div className="text-accent text-base">{t("SETTINGS.ON")}</div>}
+          rightTopText={<div className="text-accent text-base">{t("SETTINGS.OFF")}</div>}
           onClick={handleComingFeatureClick}
         />
 
