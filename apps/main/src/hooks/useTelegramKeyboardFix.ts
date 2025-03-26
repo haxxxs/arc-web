@@ -19,7 +19,7 @@ export function useTelegramKeyboardFix() {
           isKeyboardOpen.current = false;
           
           setTimeout(() => {
-            window.scrollTo(0, 0);
+            document.body.scrollTo(0, 0);
           }, 50);
         }
       }
@@ -37,26 +37,26 @@ export function useTelegramKeyboardFix() {
       setTimeout(() => {
         isKeyboardOpen.current = false;
         
-        window.scrollTo(0, 0);
+        document.body.scrollTo(0, 0);
       }, 100);
     };
 
     const handleScroll = () => {
-      if (!isKeyboardOpen.current && window.scrollY > 0) {
-        window.scrollTo(0, 0);
+      if (!isKeyboardOpen.current && document.body.scrollHeight > 0) {
+        document.body.scrollTo(0, 0);
       }
     };
 
-    window.addEventListener("resize", handleViewportResize);
+    document.addEventListener("resize", handleViewportResize);
     document.addEventListener("focus", handleFocus, true);
     document.addEventListener("blur", handleBlur, true);
-    window.addEventListener("scroll", handleScroll);
+    document.addEventListener("scroll", handleScroll);
 
     return () => {
-      window.removeEventListener("resize", handleViewportResize);
+      document.removeEventListener("resize", handleViewportResize);
       document.removeEventListener("focus", handleFocus, true);
       document.removeEventListener("blur", handleBlur, true);
-      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("scroll", handleScroll);
     };
   }, []);
 }
