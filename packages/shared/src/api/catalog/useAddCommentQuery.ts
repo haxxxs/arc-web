@@ -18,7 +18,7 @@ interface CommentResponse extends AddCommentRequest {
   modifiedAt: string;
 }
 
-export const useAddComment = (appId?: string) => {
+export const useAddCommentQuery = (appId?: string) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useMutation<CommentResponse, { error: string }, AddCommentRequest>({

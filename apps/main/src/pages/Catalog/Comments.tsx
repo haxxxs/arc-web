@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CommentsPage } from "@arc/ui/features/catalog/comments-page";
-import { useAllComments } from "@/api/catalog/useAllComments";
+import { useAllCommentsQuery } from "@arc/shared/api/catalog/useAllCommentsQuery";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { CatalogRoute } from "@/constants/routes";
 import { useLaunchParams } from "@telegram-apps/sdk-react";
@@ -10,16 +10,17 @@ import { showMenuAtom } from "@/atoms/ui";
 import { useAtomValue, useSetAtom } from "jotai";
 import { catalogCommentStateAtom } from "@/atoms/catalog";
 import toast from "react-hot-toast";
-import { formatRelativeTime } from "@/utils/format";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 
 export const Comments: React.FC = () => {
   const { id } = useParams();
   const lp = useLaunchParams();
   const showMenu = useSetAtom(showMenuAtom);
   const navigate = useNavigate();
+  const { formatRelativeTime } = useFormatter();
   const commentState = useAtomValue(catalogCommentStateAtom);
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useAllComments({
+  const { data, isLoading } = useAllCommentsQuery({
     appId: id,
     page,
     size: 20
@@ -28,7 +29,7 @@ export const Comments: React.FC = () => {
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
-  
+
   const handleNewComment = useCallback(() => {
     if (!id) return;
     if (commentState.commentAlreadyLeaved) {
@@ -64,6 +65,6 @@ export const Comments: React.FC = () => {
         hasMore={data ? data.page < data.pages : false}
         formatRelativeTime={formatRelativeTime}
       />
-    </> 
+    </>
   );
 };
