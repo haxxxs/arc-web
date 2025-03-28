@@ -152,9 +152,6 @@ export const CatalogDetail: React.FC = () => {
       error: t("UI.FAILED_TO_COPY"),
     });
   }, [data]);
-  const handleNewComment = useCallback(() => {
-    setIsNewCommentOpen(true);
-  }, []);
 
   const handleSeeAllCommentsClick = useCallback(() => {
     navigate(`/catalog/${id}/comments`);
@@ -181,12 +178,11 @@ export const CatalogDetail: React.FC = () => {
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
-        onNewCommentClick={handleNewComment}
+        onNewCommentClick={handleNewCommentClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
         onTakeParticipationClick={onTakeParticipationClick}
         onSeeAllCommentsClick={handleSeeAllCommentsClick}
-        onNewCommentClick={handleNewCommentClick}
         formatRelativeTime={formatRelativeTime}
       />
 
