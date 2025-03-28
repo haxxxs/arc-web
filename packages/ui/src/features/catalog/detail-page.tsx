@@ -281,8 +281,6 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                     })()}
                   </div>
                 </div>
-                <h3 className="text-text font-medium mb-2">{item.title}</h3>
-                <p className="text-text">{item.text}</p>
               </div>
               <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
               <h3 className={`font-medium pt-2 mb-2 ${!comment.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{comment.title}</h3>

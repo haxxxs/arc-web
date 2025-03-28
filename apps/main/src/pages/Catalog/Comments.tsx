@@ -64,6 +64,6 @@ export const Comments: React.FC = () => {
         hasMore={data ? data.page < data.pages : false}
         formatRelativeTime={formatRelativeTime}
       />
-    </>
+    </> 
   );
 };
