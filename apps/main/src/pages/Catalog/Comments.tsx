@@ -25,8 +25,6 @@ export const Comments: React.FC = () => {
     size: 20
   });
 
-  const [isCommentOpen, setIsCommentOpen] = useState(false);
-
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
@@ -42,20 +40,12 @@ export const Comments: React.FC = () => {
   }, [id, navigate, commentState.commentAlreadyLeaved]);
 
   useEffect(() => {
-    setIsCommentOpen(true);
-  }, []);
-
-  useEffect(() => {
-    if (isCommentOpen) {
-      showMenu(false);
-    } else {
-      showMenu(true);
-    }
+    showMenu(false);
 
     return () => {
       showMenu(true);
     };
-  }, [showMenu, isCommentOpen]);
+  }, [showMenu]);
 
   return (
     <>
@@ -65,7 +55,8 @@ export const Comments: React.FC = () => {
           title: comment.title,
           text: comment.text,
           tgName: lp.initData?.user?.username || "",
-          createdAt: comment.createdAt
+          createdAt: comment.createdAt,
+          isVisible: comment.isVisible
         }))}
         isLoading={isLoading}
         onNewCommentClick={handleNewComment}
@@ -73,6 +64,6 @@ export const Comments: React.FC = () => {
         hasMore={data ? data.page < data.pages : false}
         formatRelativeTime={formatRelativeTime}
       />
-    </>
+    </> 
   );
 };
