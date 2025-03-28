@@ -28,7 +28,7 @@ interface UseAllCommentsOptions {
   size?: number;
 }
 
-export const useAllComments = ({ appId, page, size }: UseAllCommentsOptions = {}) => {
+export const useAllCommentsQuery = ({ appId, page, size }: UseAllCommentsOptions = {}) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<CommentsResponse>({

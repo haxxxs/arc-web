@@ -68,7 +68,6 @@ interface DetailPageProps {
   onDisabledRatingCategoryClick: () => void;
   onVoteClick: () => void;
   onCopyLink?: (url: string) => void;
-  onTakeParticipationClick: () => void;
   onNewCommentClick: () => void;
   onSeeAllCommentsClick: () => void;
   formatRelativeTime?: (date: Date | undefined, lang?: string) => string;
@@ -89,7 +88,6 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onDisabledRatingCategoryClick,
   onVoteClick,
   onCopyLink,
-  onTakeParticipationClick,
   onNewCommentClick,
   onSeeAllCommentsClick,
   formatRelativeTime,
