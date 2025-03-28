@@ -25,6 +25,7 @@ import { Edit2Icon } from "@/assets/icons/edit-2";
 
 import AppIcon from "./components/app-icon";
 import { DetailSkeleton } from "./components/detail-skeleton";
+import { LoaderIcon } from "@/assets/icons/loader";
 
 interface Resource {
   type: "telegram" | "jetton" | "website";
@@ -231,7 +232,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
       <div className="mt-6">
         <div className="flex items-center justify-between">
           <h2 className="text-title-1 text-text font-medium">Comments</h2>
-          {comment && comment.length > 0 && (
+          {comment &&
             <button
               className="bg-transparent text-accent font-medium"
               type="button"
@@ -239,7 +240,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             >
               See All
             </button>
-          )}
+          }
         </div>
         <div className="mt-4">
           {!comment ? (
@@ -248,20 +249,27 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             </div>
           ) : (
             comment?.map((item) => (
-              <div key={item.title} className="bg-background-secondary rounded-2xl p-4 mb-4 last:mb-0">
+              <div key={item.title} className={`${!item.isVisible ? 'bg-[#E2F3FC] dark:bg-[#173746]' : 'bg-background-secondary'} rounded-2xl p-4 mb-4 last:mb-0`}>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
                     <span className="text-white text-sm">{item.tgName.charAt(0)}</span>
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-headline font-medium">{item.tgName}</span>
-                      <span className="text-text-secondary">{formatCommentTime(item.createdAt)}</span>
+                      <span className={`text-headline font-medium ${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.tgName}</span>
+                      {item.isVisible ? <span className="text-text-secondary">{formatCommentTime(item.createdAt)}</span> : 
+                      <div className="flex items-center gap-2">
+                        <div className="w-20 h-6 gap-1 rounded-[8px] bg-[#818C99]/10 flex items-center text-text-secondary text-subhead justify-center">
+                          Review
+                          <LoaderIcon className="stroke-accent animate-spin" /> 
+                        </div>
+                      </div>}
                     </div>
                   </div>
                 </div>
-                <h3 className="text-text font-medium mb-2">{item.title}</h3>
-                <p className="text-text">{item.text}</p>
+                <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
+                <h3 className={`font-medium pt-2 mb-2 ${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.title}</h3>
+                <p className={`${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.text}</p>
               </div>
             ))
           )}
