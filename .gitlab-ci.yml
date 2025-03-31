@@ -92,23 +92,23 @@ build_docker_image_dev:
   only:
     - dev
 
-build_front_banking_dev:
-  stage: build
-  needs: ["build_docker_image_dev"]
-  image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-  tags:
-    - docker
-  services:
-    - docker:dind
-  script:
-    - cd /app
-    - pnpm build:banking
-    - mv /app/apps/banking/dist /builds/mainapp/arc-web/banking
-  artifacts:
-    paths:
-      - /builds/mainapp/arc-web/banking
-  only:
-    - dev
+# build_front_banking_dev:
+#   stage: build
+#   needs: ["build_docker_image_dev"]
+#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+#   tags:
+#     - docker
+#   services:
+#     - docker:dind
+#   script:
+#     - cd /app
+#     - pnpm build:banking
+#     - mv /app/apps/banking/dist /builds/mainapp/arc-web/banking
+#   artifacts:
+#     paths:
+#       - /builds/mainapp/arc-web/banking
+#   only:
+#     - dev
 
 
 
