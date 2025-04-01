@@ -8,6 +8,8 @@ export const NATIVE_TON_ADDRESS = "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
 
 export const TETHER_USDT_ADDRESS = "EQCxE6mUtQJKFnGfaROTKOt1lZbDiiX1kCixRv7Nw2Id_sDs";
 
+export const SHKIP_JETTON_ADDRESS = "EQAHTR-wH0wb4oPrrVxmQS5R_qivJcnqvb3uFJ0v1Dw9qrpy";
+
 export const bnkTokenAssetData: GetStonFiAssetResponse = {
   asset: {
     blacklisted: false,
@@ -91,5 +93,23 @@ export const arcAssetData: GetStonFiAssetResponse = {
     default_symbol: false,
     taxable: false,
     tags: ["no_liquidity", "asset:liquidity:no"],
+  },
+};
+
+export const shkipAssetData: GetStonFiAssetResponse = {
+  asset: {
+    contract_address: SHKIP_JETTON_ADDRESS,
+    symbol: "SHKIP",
+    priority: 0,
+    display_name: "Shkipper coin",
+    image_url: "https://shkippercoin.github.io/offchain-data/SHKIP.png",
+    decimals: 9,
+    kind: "Jetton",
+    deprecated: false,
+    community: true,
+    blacklisted: false,
+    default_symbol: false,
+    taxable: false,
+    tags: [],
   },
 };

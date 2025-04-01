@@ -70,6 +70,20 @@ export const BankStaking = () => {
     return parameter;
   }, [inputValue]);
 
+  const availableToClaim = useMemo(() => {
+    const parsedAmount = formatFromNano(calculatedAmount, 9);
+
+    if (typeof parsedAmount === "string") {
+      return parsedAmount.toString();
+    }
+
+    if (calculatedAmount && calculatedAmount < 1) {
+      return formatTokenValue(parsedAmount);
+    }
+
+    return parsedAmount.toString();
+  }, [formatFromNano, formatTokenValue, calculatedAmount]);
+
   const isUnstakeMode = stakedAmount ? stakedAmount > 0 : false;
 
   if (isPending || isLoading) return <PageLoader />;
@@ -82,7 +96,7 @@ export const BankStaking = () => {
     >
       <Staking
         availableBalance={formatTokenValue(banksInfo?.bnkAmount)}
-        availableToClaim={formatFromNano(calculatedAmount, 9).toString()}
+        availableToClaim={availableToClaim}
         depositAmount={formatFromNano(stakedAmount, 0).toString()}
         lastActionDate={formatDate(new Date(Number(stakedTime) * 1000))}
         rewards={rewards.toString()}

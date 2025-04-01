@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "Scanned QR code is not a valid TON address",
     "NOT_ENOUGH_BALANCE": "Not enough balance",
     "FROM_BALANCE": "From Balance",
-    "CLEAR": "Clear"
+    "CLEAR": "Clear",
+    "NOT_ENOUGH_TON_BALANCE": "TON balance is not enough, network fee can't be paid, high risk transaction can fail"
   },
 
   "ACTIONS": {
@@ -61,7 +62,11 @@
     "EMPTY": "Empty transaction history",
     "RECEIVED": "Received",
     "SENT": "Sent",
-    "SEE_ALL": "See All"
+    "SEE_ALL": "See All",
+    "RECIVER_ADDRESS": "Reciver adress",
+    "SENDER_ADDRESS": "Sender adress",
+    "TRANSACTION": "Transaction",
+    "COMMENT": "Comment"
   },
 
   "CONTROLS": {
@@ -163,7 +168,7 @@
     "NOTIFICATIONS": "Notifications",
     "ON": "On",
     "OFF": "Off",
-    "OPEN_PREVIOUS_WALLET_VERSION": "Open Previous Wallet Version",
+    "OPEN_BANKING_APP": "Open <0>$BNK</0> App",
     "TESTNET_WARNING": "At this moment, assets and sending transactions are not available on testnet",
     "PIN_CHANGED": "PIN code is changed",
     "CHANGE_PIN_CODE": "Change PIN code",

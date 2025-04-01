@@ -5,7 +5,7 @@ type RateLimitRecord = {
   [key: string]: number;
 };
 
-export const rateLimitAtom = atomWithStorage<RateLimitRecord>("rate_limits", {});
+export const rateLimitAtom = atomWithStorage<RateLimitRecord>("@arc/shared/rate_limits", {});
 
 export const createRateLimiter = (key: string, cooldownMs: number) => ({
   canExecute: (get: (atom: typeof rateLimitAtom) => RateLimitRecord): boolean => {
