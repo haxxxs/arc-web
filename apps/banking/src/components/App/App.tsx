@@ -1,5 +1,3 @@
-import type { UIWallet } from "@tonconnect/ui-react";
-
 import { BrowserRouter as Router } from "react-router-dom";
 
 import * as Sentry from "@sentry/browser";
@@ -35,22 +33,6 @@ const queryClient = new QueryClient({
   },
 });
 
-const arcWallet = {
-  appName: "Architec.ton",
-  name: "Architec.ton",
-  imageUrl: "https://static.tildacdn.com/tild3333-3864-4236-a261-353164396136/IMG_9778.PNG",
-  aboutUrl: "https://architecton.tech/",
-  universalLink: "https://t.me/architec_ton_bot?attach=wallet",
-  bridgeUrl: "https://tc.architecton.su/bridge",
-  platforms: ["ios", "android", "macos", "windows", "linux"],
-};
-
-const arrayOfWallets = [arcWallet] as UIWallet[];
-
-const TC_CFG = {
-  includeWallets: arrayOfWallets,
-};
-
 export const App = () => (
   <ErrorBoundary fallback={ErrorBoundaryError}>
     <TonConnectUIProvider
@@ -58,7 +40,6 @@ export const App = () => (
         skipRedirectToWallet: "never",
       }}
       manifestUrl="https://manifest.architecton.site/tonconnect-manifest.json"
-      walletsListConfiguration={TC_CFG}
     >
       <QueryClientProvider client={queryClient}>
         <TMALayer>

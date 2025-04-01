@@ -38,4 +38,5 @@ export const useTitanQuoteQuery = (params?: SwapQuoteParams) =>
     },
     placeholderData: undefined,
     staleTime: 1000 * 5,
+    refetchInterval: 1000 * 10,
   });

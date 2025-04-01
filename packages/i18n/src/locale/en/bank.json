@@ -14,7 +14,6 @@
   "RECEIVE": "Receive",
   "BALANCE": "Balance",
   "CLEAR": "Clear",
-  "MAX": "Max",
 
   "BUY_DISCLAIMER": "One-way transaction with automatic rounding. Working <span>conditions</span> of banks.",
 
@@ -43,5 +42,9 @@
   "EARNING_PROGRAM": "Earning Program",
   "PERSONS": "referrals",
   "CONNECT_WALLET": "Connect wallet",
-  "LOGOUT": "Logout"
+  "LOGOUT": "Logout",
+
+  "CONTRACT_FEE": "Contract fee",
+  "BLOCKCHAIN_FEE": "Blockchain fee",
+  "YOU_SEND": "You send (incl. fee)"
 }

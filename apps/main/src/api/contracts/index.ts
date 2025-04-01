@@ -304,7 +304,7 @@ export const useBankContracts = (_walletAddress?: string) => {
     isLoading: isFetchingStakeInfo,
     stakedAmount: stakeInfo?.stakedAmount,
     calculatedAmount: stakeInfo?.calculatedAmount,
-    stakedTime: stakeInfo?.stakedAmount,
+    stakedTime: stakeInfo?.stakedTime,
     buy,
     stake,
     unstake,

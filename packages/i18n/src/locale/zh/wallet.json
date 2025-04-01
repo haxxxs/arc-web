@@ -18,7 +18,8 @@
     "SCAN_ADDRESS_ERROR": "扫描的QR码不是有效的TON地址",
     "NOT_ENOUGH_BALANCE": "余额不足",
     "FROM_BALANCE": "可用：",
-    "CLEAR": "清除"
+    "CLEAR": "清除",
+    "NOT_ENOUGH_TON_BALANCE": "TON余额不足，无法支付网络费用，高风险交易可能失败"
   },
 
   "ACTIONS": {
@@ -61,7 +62,11 @@
     "EMPTY": "交易历史为空",
     "RECEIVED": "已接收",
     "SENT": "已发送",
-    "SEE_ALL": "显示全部"
+    "SEE_ALL": "显示全部",
+    "RECIVER_ADDRESS": "接收地址",
+    "SENDER_ADDRESS": "发送地址",
+    "TRANSACTION": "交易",
+    "COMMENT": "评论"
   },
 
   "CONTROLS": {
@@ -163,7 +168,7 @@
     "NOTIFICATIONS": "通知",
     "ON": "开启",
     "OFF": "关闭",
-    "OPEN_PREVIOUS_WALLET_VERSION": "打开钱包V1",
+    "OPEN_BANKING_APP": "打开 <0>$BNK</0> 应用",
     "TESTNET_WARNING": "目前在测试网络中无法使用资产和发送交易",
     "PIN_CHANGED": "PIN码已更改",
     "CHANGE_PIN_CODE": "更改PIN码",

@@ -66,6 +66,12 @@ export const StarsAmountInput = ({
     }
   }, [isLoading, shouldRefresh]);
 
+  useEffect(() => {
+    if (isFocused && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isFocused]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
     if (/^\d*$/.test(newValue)) {
@@ -95,18 +101,12 @@ export const StarsAmountInput = ({
         onClick={() => {
           setIsFocused(true);
           onFocusChange?.(true);
-          setTimeout(() => {
-            inputRef.current?.focus();
-          }, 0);
         }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             setIsFocused(true);
             onFocusChange?.(true);
-            setTimeout(() => {
-              inputRef.current?.focus();
-            }, 0);
           }
         }}
       >

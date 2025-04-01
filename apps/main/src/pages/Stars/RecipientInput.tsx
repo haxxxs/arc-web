@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useEffect } from "react";
 
 import { useTranslation } from "@arc/i18n";
 import { CloseIcon } from "@arc/ui/icons/close";
@@ -22,9 +22,6 @@ export const RecipientInput = ({ value, onChange, userPhotoUrl, username, onBuyF
     onChange("");
     setIsInputFocused(true);
     setIsMyself(false);
-    setTimeout(() => {
-      inputRef.current?.focus();
-    }, 0);
   }, [onChange]);
 
   const handleBuyForMyself = useCallback(() => {
@@ -40,6 +37,12 @@ export const RecipientInput = ({ value, onChange, userPhotoUrl, username, onBuyF
     },
     [onChange],
   );
+
+  useEffect(() => {
+    if (isInputFocused && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isInputFocused]);
 
   return (
     <div>
@@ -69,9 +72,6 @@ export const RecipientInput = ({ value, onChange, userPhotoUrl, username, onBuyF
             tabIndex={0}
             onClick={() => {
               setIsInputFocused(true);
-              setTimeout(() => {
-                inputRef.current?.focus();
-              }, 0);
             }}
           >
             <div className="relative flex flex-col gap-1">

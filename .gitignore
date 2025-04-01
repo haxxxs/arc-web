@@ -52,7 +52,7 @@ playwright/.cache/
 **/.rollup.cache/
 
 # SSL
-apps/main/cert
+apps/*/cert
 .trunk/*
 
 # IDE
