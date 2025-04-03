@@ -2,7 +2,8 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
+import { hapticFeedback, qrScanner } from "@telegram-apps/sdk-react";
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 

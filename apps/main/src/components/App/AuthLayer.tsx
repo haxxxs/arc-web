@@ -2,7 +2,8 @@ import type React from "react";
 
 import { useEffect, useMemo } from "react";
 
-import { useLaunchParams } from "@telegram-apps/sdk-react";
+// import { useLaunchParams } from "@telegram-apps/sdk-react";
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { Address } from "@ton/core";
 
 import { useNetwork, useTonWallet } from "@arc/sdk";
@@ -27,8 +28,8 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
 
   useEffect(() => {
     authMutation.mutate({
-      authType: "telegram",
-      initDataRaw: import.meta.env.PROD ? initDataRaw : undefined,
+      authType: "web",
+      initDataRaw,
       initTon,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
