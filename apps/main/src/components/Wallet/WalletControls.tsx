@@ -2,7 +2,6 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -100,7 +99,6 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
 
   const handleCopyAddress = () => {
     if (!walletAddress) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = walletAddress;

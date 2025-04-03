@@ -1,7 +1,7 @@
 import * as child from "child_process";
 import path from "path";
 
-import basicSsl from "@vitejs/plugin-basic-ssl";
+// import basicSsl from "@vitejs/plugin-basic-ssl";
 import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
@@ -15,21 +15,23 @@ let commitHash: string = "unknown";
 try {
   commitHash = child.execSync("git rev-parse --short HEAD").toString();
 } catch (error) {
-  console.error("Failed to get commit hash. Running in this mode will not be supported.");
+  console.error(
+    "Failed to get commit hash. Running in this mode will not be supported."
+  );
 }
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
-    basicSsl({
-      /** name of certification */
-      name: "test",
-      /** custom trust domains */
-      domains: ["*.local"],
-      /** custom certification directory */
-      certDir: "./cert",
-    }),
+    // basicSsl({
+    //   /** name of certification */
+    //   name: "test",
+    //   /** custom trust domains */
+    //   domains: ["*.local"],
+    //   /** custom certification directory */
+    //   certDir: "./cert",
+    // }),
     nodePolyfills(),
     tsconfigPaths(),
   ],
