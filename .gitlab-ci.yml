@@ -42,7 +42,7 @@ deploy_dev:
       git pull origin dev
       docker compose -f docker-compose.dev.yml pull
       docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up
+      docker compose -f docker-compose.dev.yml up -d
     EOF
   only:
     refs:
