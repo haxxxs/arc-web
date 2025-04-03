@@ -2,8 +2,6 @@ import type React from "react";
 
 import { useEffect, useMemo } from "react";
 
-// import { useLaunchParams } from "@telegram-apps/sdk-react";
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { Address } from "@ton/core";
 
 import { useNetwork, useTonWallet } from "@arc/sdk";

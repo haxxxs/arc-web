@@ -8,7 +8,6 @@ import { openTelegramLink } from "@telegram-apps/sdk-react";
 
 import { useAtomValue, useSetAtom } from "jotai";
 
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
 import { useCreateStarsOrder } from "@arc/shared/api/architecton/useCreateStarsOrder";
