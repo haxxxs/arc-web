@@ -71,7 +71,7 @@ build_docker_image_main:
   only:
     - main
 
-build_docker_image_dev:
+build_docker_image_dev_main:
   stage: build
   image: docker:latest
   services:
@@ -84,13 +84,35 @@ build_docker_image_dev:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
-    - docker build -t $DOCKER_IMAGE:develop .
-    - docker tag $DOCKER_IMAGE:develop $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+    - docker build -t ${DOCKER_IMAGE}-main:develop -f Docker-main .
+    - docker tag $DOCKER_IMAGE:develop ${DOCKER_IMAGE}-main:$CI_COMMIT_SHORT_SHA
     - echo "Pushing Docker image for dev branch..."
-    - docker push $DOCKER_IMAGE:develop || exit 1
-    - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}-main:develop || exit 1
+    - docker push ${DOCKER_IMAGE}-main:$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - dev
+
+build_docker_image_dev_main:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  cache:
+    key: docker-cache
+    paths:
+      - /root/.docker/
+      - /var/lib/docker/
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for dev branch..."
+    - docker build -t ${DOCKER_IMAGE}-banking:develop -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}-banking:develop ${DOCKER_IMAGE}-banking:$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for dev branch..."
+    - docker push ${DOCKER_IMAGE}-banking:develop || exit 1
+    - docker push ${DOCKER_IMAGE}-banking:$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - dev
+
 
 # build_front_banking_dev:
 #   stage: build
