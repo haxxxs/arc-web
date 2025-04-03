@@ -3,7 +3,6 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { hapticFeedback, qrScanner } from "@telegram-apps/sdk-react";
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { usePlatformFeature } from "@/hooks/platform";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";

@@ -129,7 +129,6 @@ const BackButtonCapacitor = () => {
   return null;
 };
 
-
 const BackButton = () => {
   const platform = usePlatformFeature();
 
