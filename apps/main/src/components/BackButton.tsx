@@ -1,12 +1,13 @@
 /* eslint-disable dot-notation */
+
 import { useCallback, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { backButton as bb, init } from "@telegram-apps/sdk-react";
 
 import { AppRoute } from "@/constants/routes";
-import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 import { usePlatformFeature } from "@/hooks/platform";
+import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 
 export const backButtonExclude: string[] = [
   AppRoute.wallet,
@@ -98,9 +99,18 @@ const BackButtonCapacitor = () => {
     return null;
   }
 
+  const safeAreaTop =
+    platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios"
+      ? {
+        paddingTop: "calc(env(safe-area-inset-top)",
+        height: "calc(env(safe-area-inset-top) + 3rem)",
+        alignItems: "flex-end",
+      }
+      : {};
+
   if (platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios") {
     return (
-      <div className="bg-background fixed left-0 top-5 z-50 flex h-12 w-full items-center">
+      <div className="bg-background fixed left-0 top-0 z-50 flex w-full items-end" style={safeAreaTop}>
         <button
           aria-label="Back"
           className="flex h-12 items-center px-4"

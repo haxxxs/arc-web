@@ -2,6 +2,8 @@ import { atom } from "jotai";
 
 export const showMenuAtom = atom(true);
 
+export const showCameraAtom = atom(false);
+
 export const isTmaEnvironmentAtom = atom(() => false);
 
 export const mainButtonAtom = atom<{

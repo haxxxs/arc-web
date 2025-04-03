@@ -2,9 +2,6 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
-import { usePlatformFeature } from "@/hooks/platform";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -18,8 +15,11 @@ import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
+import { showCameraAtom } from "@/atoms/ui";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
@@ -27,7 +27,6 @@ import { decodeTonConnectStartAppParams } from "@/utils/tonConnect/decodeTonConn
 import { parseTonConnectUrl } from "@/utils/tonConnect/parseTonConnect";
 
 import { WalletsListModal } from "./WalletsListModal";
-
 
 interface WalletControlsProps {
   walletName?: string;
@@ -38,16 +37,18 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const { t } = useTranslation("wallet");
   const lp = usePlatformFeature();
   const { formatCurrency } = useFormatter();
-
+  const setShowCamera = useSetAtom(showCameraAtom);
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
-  const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
+  const { totalBalance, isLoading } = useWalletTotalBalance();
 
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   const handleQRScan = async () => {
+    setShowCamera(true);
     const scanResult = await lp.scanQrCode({ text: t("CONTROLS.SCAN_QR") });
+    setShowCamera(false);
 
     if (!scanResult) {
       toast.error(t("CONTROLS.SCAN_QR_CANCEL"));
@@ -98,7 +99,6 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
 
   const handleCopyAddress = () => {
     if (!walletAddress) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = walletAddress;
