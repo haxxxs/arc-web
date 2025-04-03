@@ -1,15 +1,20 @@
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { atom } from "jotai";
 
+import { detectPlatform } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+
 export const showMenuAtom = atom(true);
 
 export const isTmaEnvironmentAtom = atom(() => {
-  try {
-    retrieveLaunchParams();
-    return true;
-  } catch {
-    return false;
+  if (detectPlatform() !== "web" && detectPlatform() !== "android" && detectPlatform() !== "ios") {
+    try {
+      retrieveLaunchParams();
+      return true;
+    } catch {
+      return false;
+    }
   }
+  return false;
 });
 
 export const mainButtonAtom = atom<{

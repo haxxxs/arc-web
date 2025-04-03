@@ -2,9 +2,10 @@ import React from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { LANGUAGES_LIST, Trans, useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
