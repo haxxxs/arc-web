@@ -1,7 +1,6 @@
 import React, { Suspense, useMemo } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai/react";
 
 import { useTonWallet } from "@arc/sdk";
@@ -17,6 +16,8 @@ import {
   MarketRoute,
   SettingsRoute,
 } from "@/constants/routes";
+// import { useLaunchParams } from "@telegram-apps/sdk-react";
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 
 import { Layout } from "../Layout";

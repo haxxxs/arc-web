@@ -21,7 +21,7 @@ import { Menu } from "@arc/ui/menu";
 import { showMenuAtom } from "@/atoms/ui";
 import { AppRoute, BankRoute } from "@/constants/routes";
 
-import BackButton from "./BackButton";
+import BackButton, { backButtonExclude } from "./BackButton";
 import { MainButton } from "./MainButton";
 import { StyledToaster } from "./Toaster";
 import { NoWalletErrorToast } from "./Toasts/NoWalletErrorToast";
@@ -110,6 +110,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
+            "mt-8": (platform === "android" || platform === "ios") && !backButtonExclude.includes(location.pathname),
           })}
         >
           <Outlet />
