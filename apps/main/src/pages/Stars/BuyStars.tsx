@@ -4,9 +4,11 @@ import type { StarsPack } from "@arc/shared/api/architecton/useStarsPacks";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
+
 import { useAtomValue, useSetAtom } from "jotai";
 
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { useTranslation } from "@arc/i18n";
 import { useCreateStarsOrder } from "@arc/shared/api/architecton/useCreateStarsOrder";
 import { useStarsCurrencyRate } from "@arc/shared/api/architecton/useStarsCurrencyRate";

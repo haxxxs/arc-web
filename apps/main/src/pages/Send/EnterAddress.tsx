@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
+import { qrScanner } from "@telegram-apps/sdk-react";
+import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 
 import { useTranslation } from "@arc/i18n";
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
