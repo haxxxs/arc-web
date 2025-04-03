@@ -118,3 +118,4 @@ export const useStartParamsParser = (lp: TelegramData) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 };
+
