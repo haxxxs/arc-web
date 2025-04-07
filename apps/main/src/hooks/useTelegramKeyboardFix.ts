@@ -1,116 +1,120 @@
 import { useEffect } from "react";
 
-declare global {
-  interface Window {
-    Telegram?: {
-      WebApp?: {
-        isExpanded?: boolean;
-        expand: () => void;
-      };
-    };
-  }
-}
-
 export function useTelegramKeyboardFix() {
   useEffect(() => {
-    document.body.style.overflow = "hidden";
-    document.body.style.height = "100%";
-    document.documentElement.style.overflow = "hidden";
-    document.documentElement.style.height = "100%";
+    let originalHeight = window.innerHeight;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    let isInputFocused = false;
+    let focusedElement: HTMLElement | null = null;
 
-    const handleFocus = (e: Event) => {
+    function adjustHeight() {
+      if (originalHeight === 0 || originalHeight < window.innerHeight) {
+        originalHeight = window.innerHeight;
+      }
+
+      document.body.style.height = `${window.innerHeight}px`;
+
+      if (isIOS) {
+        if (!isInputFocused) {
+          document.body.style.position = "fixed";
+          document.body.style.width = "100%";
+          document.documentElement.style.position = "fixed";
+          document.documentElement.style.width = "100%";
+        }
+      }
+
+      document.documentElement.style.setProperty(
+        "--vh",
+        `${window.innerHeight * 0.01}px`
+      );
+
+      if (isInputFocused && focusedElement) {
+        const rect = focusedElement.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight * 0.7) {
+          window.scrollTo({
+            top: rect.top - 100,
+            behavior: "smooth",
+          });
+        }
+      }
+    }
+
+    function handleFocus(e: Event) {
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement
       ) {
-        const targetElement = e.target as HTMLElement;
-        const rect = targetElement.getBoundingClientRect();
+        isInputFocused = true;
+        focusedElement = e.target as HTMLElement;
 
-        const scrollTop =
-          document.documentElement.scrollTop || document.body.scrollTop;
-        const targetScrollPosition = scrollTop + rect.top - 100; // 100px отступ сверху
-
-        document.documentElement.scrollTo({
-          top: Math.max(0, targetScrollPosition),
-          behavior: "smooth",
-        });
+        if (isIOS) {
+          document.body.style.position = "";
+          document.body.style.width = "";
+          document.documentElement.style.position = "";
+          document.documentElement.style.width = "";
+          document.body.style.overflow = "auto";
+        }
 
         setTimeout(() => {
-          const updatedRect = targetElement.getBoundingClientRect();
-          const updatedScrollTop =
-            document.documentElement.scrollTop || document.body.scrollTop;
-          const adjustedPosition = updatedScrollTop + updatedRect.top - 100;
+          const rect = focusedElement?.getBoundingClientRect();
+          const viewportHeight = window.innerHeight;
 
-          document.documentElement.scrollTo({
-            top: Math.max(0, adjustedPosition),
-            behavior: "smooth",
-          });
+          if (rect && rect.bottom > viewportHeight * 0.7) {
+            window.scrollTo({
+              top: rect.top - 100,
+              behavior: "smooth",
+            });
+          }
         }, 300);
       }
-    };
+    }
 
-    const preventScroll = () => {
-      const scrollTop =
-        document.documentElement.scrollTop || document.body.scrollTop;
-      if (scrollTop > 100) {
-        document.documentElement.scrollTo(0, 100);
+    function handleBlur() {
+      isInputFocused = false;
+      focusedElement = null;
+
+      if (isIOS) {
+        setTimeout(() => {
+          if (!isInputFocused) {
+            document.body.style.position = "fixed";
+            document.body.style.width = "100%";
+            document.documentElement.style.position = "fixed";
+            document.documentElement.style.width = "100%";
+            document.body.style.overflow = "hidden";
+            adjustHeight();
+          }
+        }, 100);
       }
-    };
+    }
 
     const style = document.createElement("style");
     style.textContent = `
-      html, body {
-        overflow: hidden !important;
-        height: 100% !important;
-        position: fixed !important;
-        width: 100% !important;
-        touch-action: none !important;
-      }
-      
-      input, textarea {
-        z-index: 10;
-        position: relative;
-        -webkit-transform: translateZ(0);
-        transform: translateZ(0);
-      }
-      
-      input:focus, textarea:focus {
-        caret-color: currentColor !important;
-      }
-      
-      /* Класс для обработки фокуса */
-      .input-focused {
-        position: relative;
-        z-index: 100;
+      body {
+        min-height: 100vh;
+        min-height: calc(var(--vh, 1vh) * 100);
+        overflow-x: hidden;
       }
     `;
     document.head.appendChild(style);
 
+    window.addEventListener("resize", adjustHeight);
     document.addEventListener("focus", handleFocus, true);
-    document.addEventListener("touchmove", preventScroll, { passive: false });
-    document.addEventListener("scroll", preventScroll, { passive: false });
-    document.addEventListener("resize", preventScroll as EventListener, {
-      passive: false,
-    });
+    document.addEventListener("blur", handleBlur, true);
 
-    document.documentElement.scrollTo(0, 0);
-
-    if (window.Telegram?.WebApp && !window.Telegram.WebApp.isExpanded) {
-      window.Telegram.WebApp.expand();
-    }
+    adjustHeight();
 
     return () => {
-      document.body.style.overflow = "";
-      document.body.style.height = "";
-      document.documentElement.style.overflow = "";
-      document.documentElement.style.height = "";
-
+      window.removeEventListener("resize", adjustHeight);
       document.removeEventListener("focus", handleFocus, true);
-      document.removeEventListener("touchmove", preventScroll);
-      document.removeEventListener("scroll", preventScroll);
-      document.removeEventListener("resize", preventScroll as EventListener);
-
+      document.removeEventListener("blur", handleBlur, true);
       document.head.removeChild(style);
+
+      document.body.style.height = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.position = "";
+      document.documentElement.style.width = "";
     };
   }, []);
 }
