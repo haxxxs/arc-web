@@ -1,62 +1,116 @@
-import { useEffect, useRef } from "react";
-import { viewport } from "@telegram-apps/sdk-react";
+import { useEffect } from "react";
+
+declare global {
+  interface Window {
+    Telegram?: {
+      WebApp?: {
+        isExpanded?: boolean;
+        expand: () => void;
+      };
+    };
+  }
+}
 
 export function useTelegramKeyboardFix() {
-  const previousHeight = useRef<number | null>(null);
-  const isKeyboardOpen = useRef(false);
-
   useEffect(() => {
-    if (!viewport) return;
+    document.body.style.overflow = "hidden";
+    document.body.style.height = "100%";
+    document.documentElement.style.overflow = "hidden";
+    document.documentElement.style.height = "100%";
 
-    const handleViewportResize = () => {
-      const currentHeight = Number(viewport.height);
+    const handleFocus = (e: Event) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        const targetElement = e.target as HTMLElement;
+        const rect = targetElement.getBoundingClientRect();
 
-      if (previousHeight.current && Math.abs(previousHeight.current - currentHeight) > 100) {
-        if (currentHeight < previousHeight.current) {
-          isKeyboardOpen.current = true;
-        } 
-        else if (currentHeight > previousHeight.current) {
-          isKeyboardOpen.current = false;
-          
-          setTimeout(() => {
-            document.body.scrollTo(0, 0);
-          }, 50);
-        }
-      }
+        const scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop;
+        const targetScrollPosition = scrollTop + rect.top - 100; // 100px отступ сверху
 
-      previousHeight.current = currentHeight;
-    };
+        document.documentElement.scrollTo({
+          top: Math.max(0, targetScrollPosition),
+          behavior: "smooth",
+        });
 
-    const handleFocus = (e: FocusEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        isKeyboardOpen.current = true;
-      }
-    };
+        setTimeout(() => {
+          const updatedRect = targetElement.getBoundingClientRect();
+          const updatedScrollTop =
+            document.documentElement.scrollTop || document.body.scrollTop;
+          const adjustedPosition = updatedScrollTop + updatedRect.top - 100;
 
-    const handleBlur = () => {
-      setTimeout(() => {
-        isKeyboardOpen.current = false;
-        
-        document.body.scrollTo(0, 0);
-      }, 100);
-    };
-
-    const handleScroll = () => {
-      if (!isKeyboardOpen.current && document.body.scrollHeight > 0) {
-        document.body.scrollTo(0, 0);
+          document.documentElement.scrollTo({
+            top: Math.max(0, adjustedPosition),
+            behavior: "smooth",
+          });
+        }, 300);
       }
     };
 
-    document.addEventListener("resize", handleViewportResize);
+    const preventScroll = () => {
+      const scrollTop =
+        document.documentElement.scrollTop || document.body.scrollTop;
+      if (scrollTop > 100) {
+        document.documentElement.scrollTo(0, 100);
+      }
+    };
+
+    const style = document.createElement("style");
+    style.textContent = `
+      html, body {
+        overflow: hidden !important;
+        height: 100% !important;
+        position: fixed !important;
+        width: 100% !important;
+        touch-action: none !important;
+      }
+      
+      input, textarea {
+        z-index: 10;
+        position: relative;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+      }
+      
+      input:focus, textarea:focus {
+        caret-color: currentColor !important;
+      }
+      
+      /* Класс для обработки фокуса */
+      .input-focused {
+        position: relative;
+        z-index: 100;
+      }
+    `;
+    document.head.appendChild(style);
+
     document.addEventListener("focus", handleFocus, true);
-    document.addEventListener("blur", handleBlur, true);
-    document.addEventListener("scroll", handleScroll);
+    document.addEventListener("touchmove", preventScroll, { passive: false });
+    document.addEventListener("scroll", preventScroll, { passive: false });
+    document.addEventListener("resize", preventScroll as EventListener, {
+      passive: false,
+    });
+
+    document.documentElement.scrollTo(0, 0);
+
+    if (window.Telegram?.WebApp && !window.Telegram.WebApp.isExpanded) {
+      window.Telegram.WebApp.expand();
+    }
 
     return () => {
-      document.removeEventListener("resize", handleViewportResize);
+      document.body.style.overflow = "";
+      document.body.style.height = "";
+      document.documentElement.style.overflow = "";
+      document.documentElement.style.height = "";
+
       document.removeEventListener("focus", handleFocus, true);
-      document.removeEventListener("blur", handleBlur, true);
-      document.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("touchmove", preventScroll);
+      document.removeEventListener("scroll", preventScroll);
+      document.removeEventListener("resize", preventScroll as EventListener);
+
+      document.head.removeChild(style);
     };
   }, []);
 }
