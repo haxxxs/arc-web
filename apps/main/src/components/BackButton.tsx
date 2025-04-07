@@ -20,17 +20,15 @@ const backButtonExclude: string[] = [
 const BackButtonTMA = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { scrollPosition, isInCatalogRelatedPage, setScrollToPosition } = useCatalogScrollPosition();
+  const { prepareForBackNavigation } = useCatalogScrollPosition();
+
   init();
   bb.mount();
 
   const handleBackClick = useCallback(() => {
-    if (isInCatalogRelatedPage() && scrollPosition > 0) {
-      setScrollToPosition(scrollPosition);
-    }
+    prepareForBackNavigation();
     navigate(-1);
-  }, [scrollPosition, isInCatalogRelatedPage, navigate, setScrollToPosition]);
-
+  }, [navigate, prepareForBackNavigation]);
 
   useEffect(() => {
     bb.hide();
@@ -48,7 +46,7 @@ const BackButtonTMA = () => {
     return () => {
       bb.offClick(handleBackClick);
     };
-  }, [handleBackClick, bb, location.pathname]);
+  }, [handleBackClick, location.pathname]);
 
   return null;
 };
