@@ -1,4 +1,4 @@
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { openTelegramLink } from "@telegram-apps/sdk-react";
@@ -14,6 +14,7 @@ import { MainPage } from "@arc/ui/features/catalog/main-page";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { CatalogRoute } from "@/constants/routes";
 import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
+import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -23,7 +24,8 @@ const categories = [
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const catalogRef = useRef<HTMLDivElement>(null);
+
+  const { saveScrollPosition, shouldPreventScrollToTop } = useCatalogScrollPosition();
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
@@ -45,8 +47,6 @@ export const Catalog: React.FC = () => {
 
   const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
-  const { saveScrollPosition } = useCatalogScrollPosition();
-
   const handleAppClick = useCallback(
     (gameId: string) => {
       saveScrollPosition();
@@ -62,7 +62,6 @@ export const Catalog: React.FC = () => {
     },
     [navigate, saveScrollPosition],
   );
-
 
   const handleAdClick = useCallback(
     (url: string) => {
@@ -94,7 +93,9 @@ export const Catalog: React.FC = () => {
   );
 
   return (
-    <div ref={catalogRef}>
+    <>
+      <ScrollToTopOnMount skip={shouldPreventScrollToTop()} />
+
       <MainPage
         activeTab={activeCategory}
         categories={data?.categories ?? []}
@@ -112,6 +113,6 @@ export const Catalog: React.FC = () => {
         onSearchChange={handleSearchChange}
         onSelectTab={handleSelectTab}
       />
-    </div>
+    </>
   );
 };
