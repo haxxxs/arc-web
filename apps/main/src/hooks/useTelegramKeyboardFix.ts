@@ -1,62 +1,120 @@
-import { useEffect, useRef } from "react";
-import { viewport } from "@telegram-apps/sdk-react";
+import { useEffect } from "react";
 
 export function useTelegramKeyboardFix() {
-  const previousHeight = useRef<number | null>(null);
-  const isKeyboardOpen = useRef(false);
-
   useEffect(() => {
-    if (!viewport) return;
+    let originalHeight = window.innerHeight;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    let isInputFocused = false;
+    let focusedElement: HTMLElement | null = null;
 
-    const handleViewportResize = () => {
-      const currentHeight = Number(viewport.height);
+    function adjustHeight() {
+      if (originalHeight === 0 || originalHeight < window.innerHeight) {
+        originalHeight = window.innerHeight;
+      }
 
-      if (previousHeight.current && Math.abs(previousHeight.current - currentHeight) > 100) {
-        if (currentHeight < previousHeight.current) {
-          isKeyboardOpen.current = true;
-        } 
-        else if (currentHeight > previousHeight.current) {
-          isKeyboardOpen.current = false;
-          
-          setTimeout(() => {
-            document.body.scrollTo(0, 0);
-          }, 50);
+      document.body.style.height = `${window.innerHeight}px`;
+
+      if (isIOS) {
+        if (!isInputFocused) {
+          document.body.style.position = "fixed";
+          document.body.style.width = "100%";
+          document.documentElement.style.position = "fixed";
+          document.documentElement.style.width = "100%";
         }
       }
 
-      previousHeight.current = currentHeight;
-    };
+      document.documentElement.style.setProperty(
+        "--vh",
+        `${window.innerHeight * 0.01}px`
+      );
 
-    const handleFocus = (e: FocusEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        isKeyboardOpen.current = true;
+      if (isInputFocused && focusedElement) {
+        const rect = focusedElement.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight * 0.7) {
+          window.scrollTo({
+            top: rect.top - 100,
+            behavior: "smooth",
+          });
+        }
       }
-    };
+    }
 
-    const handleBlur = () => {
-      setTimeout(() => {
-        isKeyboardOpen.current = false;
-        
-        document.body.scrollTo(0, 0);
-      }, 100);
-    };
+    function handleFocus(e: Event) {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        isInputFocused = true;
+        focusedElement = e.target as HTMLElement;
 
-    const handleScroll = () => {
-      if (!isKeyboardOpen.current && document.body.scrollHeight > 0) {
-        document.body.scrollTo(0, 0);
+        if (isIOS) {
+          document.body.style.position = "";
+          document.body.style.width = "";
+          document.documentElement.style.position = "";
+          document.documentElement.style.width = "";
+          document.body.style.overflow = "auto";
+        }
+
+        setTimeout(() => {
+          const rect = focusedElement?.getBoundingClientRect();
+          const viewportHeight = window.innerHeight;
+
+          if (rect && rect.bottom > viewportHeight * 0.7) {
+            window.scrollTo({
+              top: rect.top - 100,
+              behavior: "smooth",
+            });
+          }
+        }, 300);
       }
-    };
+    }
 
-    document.addEventListener("resize", handleViewportResize);
+    function handleBlur() {
+      isInputFocused = false;
+      focusedElement = null;
+
+      if (isIOS) {
+        setTimeout(() => {
+          if (!isInputFocused) {
+            document.body.style.position = "fixed";
+            document.body.style.width = "100%";
+            document.documentElement.style.position = "fixed";
+            document.documentElement.style.width = "100%";
+            document.body.style.overflow = "hidden";
+            adjustHeight();
+          }
+        }, 100);
+      }
+    }
+
+    const style = document.createElement("style");
+    style.textContent = `
+      body {
+        min-height: 100vh;
+        min-height: calc(var(--vh, 1vh) * 100);
+        overflow-x: hidden;
+      }
+    `;
+    document.head.appendChild(style);
+
+    window.addEventListener("resize", adjustHeight);
     document.addEventListener("focus", handleFocus, true);
     document.addEventListener("blur", handleBlur, true);
-    document.addEventListener("scroll", handleScroll);
+
+    adjustHeight();
 
     return () => {
-      document.removeEventListener("resize", handleViewportResize);
+      window.removeEventListener("resize", adjustHeight);
       document.removeEventListener("focus", handleFocus, true);
       document.removeEventListener("blur", handleBlur, true);
-      document.removeEventListener("scroll", handleScroll);
+      document.head.removeChild(style);
+
+      document.body.style.height = "";
+      document.body.style.position = "";
+      document.body.style.width = "";
+      document.body.style.overflow = "";
+      document.documentElement.style.position = "";
+      document.documentElement.style.width = "";
     };
   }, []);
 }
