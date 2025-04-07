@@ -13,8 +13,6 @@ import { MainPage } from "@arc/ui/features/catalog/main-page";
 
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { CatalogRoute } from "@/constants/routes";
-import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
-import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -24,8 +22,6 @@ const categories = [
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-
-  const { saveScrollPosition, shouldPreventScrollToTop } = useCatalogScrollPosition();
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
@@ -49,18 +45,16 @@ export const Catalog: React.FC = () => {
 
   const handleAppClick = useCallback(
     (gameId: string) => {
-      saveScrollPosition();
       navigate(`${CatalogRoute.index}/${gameId}`);
     },
-    [navigate, saveScrollPosition],
+    [navigate],
   );
 
   const handleCategoryClick = useCallback(
     (categoryId: string) => {
-      saveScrollPosition();
       navigate(`${CatalogRoute.index}/category/${categoryId}`);
     },
-    [navigate, saveScrollPosition],
+    [navigate],
   );
 
   const handleAdClick = useCallback(
@@ -93,26 +87,22 @@ export const Catalog: React.FC = () => {
   );
 
   return (
-    <>
-      <ScrollToTopOnMount skip={shouldPreventScrollToTop()} />
-
-      <MainPage
-        activeTab={activeCategory}
-        categories={data?.categories ?? []}
-        displayCategoryLink={!searchValue}
-        isCategoriesLoading={isCategoriesLoading}
-        isMarketingsLoading={isMarketingsLoading}
-        isTopAppsLoading={isTopAppsLoading}
-        marketings={marketings ?? []}
-        searchValue={searchValue}
-        tabs={categories}
-        topApps={topApps?.items ?? []}
-        onAdClick={handleAdClick}
-        onAppClick={handleAppClick}
-        onCategoryClick={handleCategoryClick}
-        onSearchChange={handleSearchChange}
-        onSelectTab={handleSelectTab}
-      />
-    </>
+    <MainPage
+      activeTab={activeCategory}
+      categories={data?.categories ?? []}
+      displayCategoryLink={!searchValue}
+      isCategoriesLoading={isCategoriesLoading}
+      isMarketingsLoading={isMarketingsLoading}
+      isTopAppsLoading={isTopAppsLoading}
+      marketings={marketings ?? []}
+      searchValue={searchValue}
+      tabs={categories}
+      topApps={topApps?.items ?? []}
+      onAdClick={handleAdClick}
+      onAppClick={handleAppClick}
+      onCategoryClick={handleCategoryClick}
+      onSearchChange={handleSearchChange}
+      onSelectTab={handleSelectTab}
+    />
   );
 };
