@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -28,16 +28,15 @@ export const NewComment: React.FC = () => {
   const queryClient = useQueryClient();
   const { mutate: addComment } = useAddCommentQuery(id);
   const { mutateAsync: checkTgLink } = useCheckTgLinkQuery(id);
-  const { mutateAsync: createPaymentOrder } = useCreatePaymentOrder();
+  const { mutateAsync: createPaymentOrder, data: paymentOrderData } = useCreatePaymentOrder();
   const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
 
-  const [paymentOrderId, setPaymentOrderId] = useState<string | null>(null);
-  const [isPaymentProcessing, setIsPaymentProcessing] = useState(false);
-
   const { data: paymentStatus, refetch: refetchPaymentStatus } = useCheckPaymentOrder({
-    enabled: !!paymentOrderId,
-    orderId: paymentOrderId || undefined,
+    enabled: !!paymentOrderData?.uuid,
+    orderId: paymentOrderData?.uuid,
   });
+
+  const isPaymentProcessing = paymentStatus?.status === "created";
 
   const [
     { title, comment, isCommentFocused, textareaHeight },
@@ -51,8 +50,8 @@ export const NewComment: React.FC = () => {
     },
   ] = useCommentHandlers();
 
-  const handleAddComment = useCallback(
-    async (commentTitle: string, text: string, tgName: string, tgId: number) => {
+  const validateCommentInput = useCallback(
+    (tgName: string) => {
       if (!tgName) {
         toast.error("Could not get Telegram username");
         return;
@@ -65,67 +64,75 @@ export const NewComment: React.FC = () => {
         toast.error("Please, create your wallet first");
         return;
       }
+      return true;
+    },
+    [title, comment, activeWallet]
+  );
+
+  const handlePaymentFlow = useCallback(
+    async (tgId: number) => {
+      await createPaymentOrder({
+        tg_id: tgId,
+        price: 0.1,
+        currency: "TON",
+      });
+
+      if (paymentOrderData?.paymentUrl) {
+        // window.open(paymentOrderData.paymentUrl, "_blank");
+        openTelegramLink(paymentOrderData.paymentUrl);
+        await refetchPaymentStatus();
+      } else {
+        toast.error("Failed to create payment order");
+      }
+    },
+    [createPaymentOrder, refetchPaymentStatus, paymentOrderData]
+  );
+
+  const submitComment = useCallback(
+    (commentTitle: string, text: string, tgName: string, tgId: number) => {
+      addComment({
+        title: commentTitle,
+        text,
+        tgName,
+        tgId,
+      });
+
+      queryClient.invalidateQueries({
+        queryKey: ["catalog/app", id, lp.initData?.user?.id],
+      });
+
+      navigate(`/catalog/${id}`, { replace: true });
+    },
+    [addComment, queryClient, navigate, id, lp.initData?.user?.id]
+  );
+
+  const handleAddComment = useCallback(
+    async (commentTitle: string, text: string, tgName: string, tgId: number) => {
+      if (!validateCommentInput(tgName)) {
+        return;
+      }
 
       try {
         const checkResult = await checkTgLink({ link: text });
 
         if (checkResult.needToPay) {
           toast.success("External link requires payment");
-
-          const paymentResult = await createPaymentOrder({
-            tg_id: tgId,
-            price: 0.1,
-            currency: "TON",
-          });
-
-          setPaymentOrderId(paymentResult.uuid);
-          setIsPaymentProcessing(true);
-
-          openTelegramLink(paymentResult.paymentUrl);
-          // window.open(paymentResult.paymentUrl, "_blank");
-
-          await refetchPaymentStatus();
-
+          await handlePaymentFlow(tgId);
           return;
         }
 
-        addComment({
-          title: commentTitle,
-          text,
-          tgName,
-          tgId,
-        });
-
-        queryClient.invalidateQueries({
-          queryKey: ["catalog/app", id, lp.initData?.user?.id],
-        });
-
-        navigate(`/catalog/${id}`, { replace: true });
+        submitComment(commentTitle, text, tgName, tgId);
       } catch (error) {
         console.error(error);
         toast.error("Failed to process your comment");
       }
     },
-    [
-      addComment,
-      id,
-      navigate,
-      queryClient,
-      lp.initData?.user?.id,
-      activeWallet,
-      title,
-      comment,
-      checkTgLink,
-      createPaymentOrder,
-      refetchPaymentStatus,
-    ],
+    [validateCommentInput, checkTgLink, handlePaymentFlow, submitComment]
   );
 
   useEffect(() => {
-    if (paymentStatus && paymentOrderId && isPaymentProcessing) {
+    if (paymentStatus) {
       if (paymentStatus.status === "received" || paymentStatus.status === "captured") {
-        setIsPaymentProcessing(false);
-        setPaymentOrderId(null);
         toast.success("Payment completed successfully");
 
         addComment({
@@ -146,15 +153,11 @@ export const NewComment: React.FC = () => {
 
         setTimeout(checkAgain, 2000);
       } else if (paymentStatus.status === "failed" || paymentStatus.status === "canceled") {
-        setIsPaymentProcessing(false);
-        setPaymentOrderId(null);
-        toast.error(`Payment ${paymentStatus.status}`);
+        toast.error(`Failed while processing payment`);
       }
     }
   }, [
     paymentStatus,
-    paymentOrderId,
-    isPaymentProcessing,
     refetchPaymentStatus,
     addComment,
     title,
@@ -174,7 +177,7 @@ export const NewComment: React.FC = () => {
 
   return (
     <ShowMainButton
-      secondary={{ title: "Remove External Links", onClick: handleClearComment }}
+      secondary={hasExternalLink() ? { title: "Remove External Links", onClick: handleClearComment } : undefined}
       title="Submit"
       onClick={() => handleAddComment(title, comment, lp.initData?.user?.username || "", lp.initData?.user?.id || 0)}
     >

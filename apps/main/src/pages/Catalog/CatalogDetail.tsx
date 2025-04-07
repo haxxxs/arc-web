@@ -35,7 +35,7 @@ export const CatalogDetail: React.FC = () => {
   const setCommentState = useSetAtom(catalogCommentStateAtom);
 
   const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
-  const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({ 
+  const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
     appId: id,
     page: 1,
     size: 20
