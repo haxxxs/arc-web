@@ -278,7 +278,7 @@ export const CreateOrder: React.FC = () => {
   }, [orderMode]);
 
   return (
-    <ShowMainButton disabled={!isOrderValid} title={t("CREATE_AD")} onClick={onAdCreate}>
+    <ShowMainButton hidden={!isOrderValid} title={t("CREATE_AD")} onClick={onAdCreate}>
       <CreateOrderPage
         firstAsset={firstAsset}
         firstAssetAmount={firstAssetValue}
