@@ -57,7 +57,8 @@ export const Comments: React.FC = () => {
           text: comment.text,
           tgName: lp.initData?.user?.username || "",
           createdAt: comment.createdAt,
-          isVisible: comment.isVisible
+          isVisible: comment.isVisible,
+          details: comment.details,
         }))}
         isLoading={isLoading}
         onNewCommentClick={handleNewComment}

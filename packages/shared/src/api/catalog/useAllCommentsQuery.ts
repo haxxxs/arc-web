@@ -12,6 +12,7 @@ interface Comment {
   modifiedAt: string;
   isVisible: boolean;
   tgName: string;
+  details?: string;
 }
 
 interface CommentsResponse {
@@ -28,7 +29,7 @@ interface UseAllCommentsOptions {
   size?: number;
 }
 
-export const useAllComments = ({
+export const useAllCommentsQuery = ({
   appId,
   page,
   size,
@@ -39,9 +40,9 @@ export const useAllComments = ({
     queryKey: ["catalog/comments", appId, page, size],
     queryFn: async () => {
       const response = await catalogAxiosInstance.get<CommentsResponse>(
-        `/app/${appId}/comment/all`,
+        `app/comment/all`,
         {
-          params: { page, size },
+          params: { app_id: appId, page, size },
         }
       );
       return response.data;

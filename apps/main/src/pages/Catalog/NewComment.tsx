@@ -20,6 +20,7 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { useTranslation } from "@arc/i18n";
 import { useCommentHandlers } from "@/utils/hooks/useCommentHandlers";
+import { useTranslation } from "@arc/i18n";
 
 export const NewComment: React.FC = () => {
   const { id } = useParams();
