@@ -41,7 +41,7 @@ export const CatalogDetail: React.FC = () => {
     size: 20
   });
 
-  const latestComment = commentData?.comments?.[0] ? [commentData.comments[0]] : undefined;
+  const myComment = commentData?.comments?.find((comment) => comment.tgName === lp.initData?.user?.username);
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -67,9 +67,21 @@ export const CatalogDetail: React.FC = () => {
       setCommentState({
         commentAlreadyLeaved: data?.commentAlreadyLeaved,
       });
-      refetchComments();
     }
+    refetchComments();
   }, [data, setCommentState, refetchComments]);
+
+  useEffect(() => {
+    refetchComments();
+
+    const intervalId = setInterval(() => {
+      if (myComment && !myComment.isVisible) {
+        refetchComments();
+      }
+    }, 10000);
+
+    return () => clearInterval(intervalId);
+  }, [refetchComments, myComment]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -157,26 +169,42 @@ export const CatalogDetail: React.FC = () => {
 
   const handleNewCommentClick = useCallback(() => {
     if (!id) return;
-    if (data?.commentAlreadyLeaved) {
+    if (data?.commentAlreadyLeaved && !myComment?.details) {
       toast.error("You have already left a comment"); // TODO: i18n
     } else {
       const newCommentPath = CatalogRoute.newComment.replace(":id", id);
       navigate(newCommentPath);
     }
-  }, [id, navigate, data]);
+  }, [id, navigate, data, myComment]);
+
+  const handleEditCommentClick = useCallback(() => {
+    if (!id || !myComment) return;
+
+    setCommentState(prev => ({
+      ...prev,
+      editComment: {
+        title: myComment.title,
+        text: myComment.text
+      }
+    }));
+
+    const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+    navigate(newCommentPath);
+  }, [id, navigate, myComment, setCommentState]);
 
   return (
     <>
       <ScrollToTopOnMount />
 
       <DetailPage
-        comment={latestComment}
+        comment={myComment}
         data={data}
         isError={isError}
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
         onNewCommentClick={handleNewCommentClick}
+        onEditCommentClick={handleEditCommentClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
         onSeeAllCommentsClick={handleSeeAllCommentsClick}

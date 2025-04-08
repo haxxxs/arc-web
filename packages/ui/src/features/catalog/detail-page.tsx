@@ -42,6 +42,7 @@ interface Comment {
   isVisible: boolean;
   createdAt: string;
   modifiedAt: string;
+  details?: string;
 }
 
 interface App {
@@ -60,7 +61,7 @@ interface App {
 }
 
 interface DetailPageProps {
-  comment: Comment[] | undefined;
+  comment: Comment | undefined;
   data: App | undefined;
   isError: boolean;
   isLoading: boolean;
@@ -69,6 +70,7 @@ interface DetailPageProps {
   onVoteClick: () => void;
   onCopyLink?: (url: string) => void;
   onNewCommentClick: () => void;
+  onEditCommentClick: () => void;
   onSeeAllCommentsClick: () => void;
   formatRelativeTime?: (date: Date | undefined, lang?: string) => string;
 }
@@ -89,6 +91,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   onVoteClick,
   onCopyLink,
   onNewCommentClick,
+  onEditCommentClick,
   onSeeAllCommentsClick,
   formatRelativeTime,
 }) => {
@@ -166,7 +169,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           <button
             className="border-accent flex items-center justify-center rounded-2xl border-2 px-2 py-2 opacity-50"
             type="button"
-            // onClick={onVoteClick}
+          // onClick={onVoteClick}
           >
             <HeartIcon className="stroke-accent h-5 w-5" />
           </button>
@@ -243,42 +246,56 @@ export const DetailPage: React.FC<DetailPageProps> = ({
         <div className="mt-4">
           {!comment ? (
             <div className="bg-background-secondary rounded-2xl p-4 mb-4">
-              No comments yet 
+              No comments yet
             </div>
           ) : (
-            comment?.map((item) => (
-              <div key={item.title} className={`${!item.isVisible ? 'bg-[#E2F3FC] dark:bg-[#173746]' : 'bg-background-secondary'} rounded-2xl p-4 mb-4 last:mb-0`}>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
-                    <span className="text-white text-sm">{item.tgName.charAt(0)}</span>
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex items-center justify-between">
-                      <span className={`text-headline font-medium ${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.tgName}</span>
-                      {item.isVisible ? <span className="text-text-secondary">{formatCommentTime(item.createdAt)}</span> : 
-                      <div className="flex items-center gap-2">
-                        <div className="w-20 h-6 gap-1 rounded-[8px] bg-[#818C99]/10 flex items-center text-text-secondary text-subhead justify-center">
-                          Review
-                          <LoaderIcon className="stroke-accent animate-spin" /> 
-                        </div>
-                      </div>}
-                    </div>
+            <div key={comment.title} className={`${!comment.isVisible ? 'bg-[#E2F3FC] dark:bg-[#173746]' : 'bg-background-secondary'} rounded-2xl p-4 mb-4 last:mb-0`}>
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+                  <span className="text-white text-sm">{comment.tgName.charAt(0)}</span>
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between">
+                    <span className={`text-headline font-medium ${!comment.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{comment.tgName}</span>
+                    {(() => {
+                      if (comment.isVisible) {
+                        return <span className="text-text-secondary">{formatCommentTime(comment.createdAt)}</span>;
+                      } else if (comment.details) {
+                        return (
+                          <div className="flex items-center gap-2">
+                            <div className="h-6 px-2 gap-1 rounded-[8px] bg-[#FE3939]/5 flex items-center text-negative text-subhead justify-center">
+                              Rejected
+                            </div>
+                          </div>
+                        );
+                      } else {
+                        return (
+                          <div className="flex items-center gap-2">
+                            <div className="w-20 h-6 gap-1 rounded-[8px] bg-[#818C99]/10 flex items-center text-text-secondary text-subhead justify-center">
+                              Review
+                              <LoaderIcon className="stroke-accent animate-spin" />
+                            </div>
+                          </div>
+                        );
+                      }
+                    })()}
                   </div>
                 </div>
-                <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
-                <h3 className={`font-medium pt-2 mb-2 ${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.title}</h3>
-                <p className={`${!item.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{item.text}</p>
               </div>
-            ))
+              <div className="-mx-4 h-[1px] shrink-0 bg-black/5 dark:bg-white/5" />
+              <h3 className={`font-medium pt-2 mb-2 ${!comment.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{comment.title}</h3>
+              <p className={`${!comment.isVisible ? 'text-black dark:text-white' : 'text-text'}`}>{comment.text}</p>
+            </div>
           )}
           <div className="flex flex-col gap-4 mt-4">
             <button
+              key={comment?.title}
               className="text-headline bg-background-secondary text-accent flex w-full items-center justify-center gap-2 rounded-2xl py-3 font-medium"
               type="button"
-              onClick={onNewCommentClick}
+              onClick={comment?.details ? onEditCommentClick : onNewCommentClick}
             >
               <Edit2Icon className="stroke-accent" />
-              New Comment
+              {comment?.details ? "Edit" : "New Comment"}
             </button>
           </div>
         </div>

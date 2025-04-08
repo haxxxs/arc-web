@@ -5,31 +5,34 @@ import catalogAxiosInstance from "@/api/catalog";
 import { authTokenAtom } from "@/atoms/user";
 
 interface CheckTgLinkRequest {
-  link: string;
+  title: string;
+  text: string;
 }
 
 interface CheckTgLinkResponse {
   needToPay: boolean;
 }
 
-export const useCheckTgLinkQuery = (appId?: string) => {
+export const useCheckTgLinkQuery = () => {
   const authToken = useAtomValue(authTokenAtom);
 
-  return useMutation<CheckTgLinkResponse, { error: string }, CheckTgLinkRequest>({
-    mutationKey: ["check-tg-link", appId, authToken],
+  return useMutation<
+    CheckTgLinkResponse,
+    { error: string },
+    CheckTgLinkRequest
+  >({
+    mutationKey: ["check-tg-link", authToken],
     mutationFn: async (data) => {
-      if (!authToken || !appId) {
+      if (!authToken) {
         throw new Error("Unauthorized or missing appId");
       }
-
+      const payload = {
+        title: data.title,
+        text: data.text,
+      };
       const response = await catalogAxiosInstance.post<CheckTgLinkResponse>(
-        `/app/${appId}/comment/check_tg_link`,
-        null,
-        {
-          params: {
-            link: data.link
-          }
-        }
+        "/app/comment/check_tg_link",
+        payload
       );
 
       return response.data;

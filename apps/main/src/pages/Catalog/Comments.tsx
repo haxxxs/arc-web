@@ -20,7 +20,7 @@ export const Comments: React.FC = () => {
   const { formatRelativeTime } = useFormatter();
   const commentState = useAtomValue(catalogCommentStateAtom);
   const [page, setPage] = useState(1);
-  const { data, isLoading } = useAllCommentsQuery({ 
+  const { data, isLoading } = useAllCommentsQuery({
     appId: id,
     page,
     size: 20
@@ -29,7 +29,7 @@ export const Comments: React.FC = () => {
   const handleLoadMore = useCallback(() => {
     setPage(prev => prev + 1);
   }, []);
-  
+
   const handleNewComment = useCallback(() => {
     if (!id) return;
     if (commentState.commentAlreadyLeaved) {
@@ -57,7 +57,8 @@ export const Comments: React.FC = () => {
           text: comment.text,
           tgName: lp.initData?.user?.username || "",
           createdAt: comment.createdAt,
-          isVisible: comment.isVisible
+          isVisible: comment.isVisible,
+          details: comment.details,
         }))}
         isLoading={isLoading}
         onNewCommentClick={handleNewComment}
@@ -65,6 +66,6 @@ export const Comments: React.FC = () => {
         hasMore={data ? data.page < data.pages : false}
         formatRelativeTime={formatRelativeTime}
       />
-    </> 
+    </>
   );
 };

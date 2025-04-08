@@ -10,12 +10,14 @@ import { getImageUrl } from "@/utils/get-image-url";
 
 import AppIcon from "./components/app-icon";
 import { NewCommentSkeleton } from "./components/new-comment-skeleton";
+import { useTranslation } from "@arc/i18n";
 
 export interface NewCommentPageProps {
   appTitle?: string;
   appSubtitle?: string;
   appIcon?: string | null;
   appPartner?: boolean;
+  pageTitle?: string;
   isLoading: boolean;
   isError: boolean;
   comment: string;
@@ -36,6 +38,7 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
   appPartner,
   appSubtitle,
   appIcon,
+  pageTitle,
   comment,
   hasExternalLink,
   isCommentFocused,
@@ -49,7 +52,8 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
   onTitleChange,
 }) => {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  
+  const { t } = useTranslation("catalog");
+
   const commentWithLinks = useMemo(() => {
     if (isCommentFocused || !hasExternalLink) return null;
 
@@ -98,7 +102,7 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
   return (
     <div className="bg-background fixed inset-0 z-50 flex flex-col px-4 py-4">
       <div className="flex flex-1 flex-col gap-4 pb-20">
-        <div className="text-title-1 text-text font-medium">New Comment</div>
+        <div className="text-title-1 text-text font-medium">{pageTitle}</div>
 
         <ListItem
           className="bg-background px-0"
@@ -125,14 +129,14 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
           <div className="relative flex flex-col">
             {title.length > 0 && (
               <div className="flex items-start justify-between">
-                <div className="text-text-secondary text-caption-2">Header</div>
+                <div className="text-text-secondary text-caption-2">{t("COMMENTS.HEADER")}</div>
                 <div className="text-text-secondary text-caption-2">{title.length}/40</div>
               </div>
             )}
             <textarea
               className="text-text placeholder:text-text-secondary w-full bg-transparent outline-none resize-none"
               maxLength={40}
-              placeholder={title.length === 0 ? "Header" : undefined}
+              placeholder={title.length === 0 ? t("COMMENTS.HEADER") : undefined}
               rows={1}
               style={{ resize: "none" }}
               value={title}
@@ -149,7 +153,7 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
           <div className="relative flex flex-col">
             {comment.length > 0 && (
               <div className="flex items-start justify-between">
-                <div className="text-text-secondary text-caption-2">Comment</div>
+                <div className="text-text-secondary text-caption-2">{t("COMMENTS.COMMENT")}</div>
                 <div className="text-text-secondary text-caption-2">{comment.length}/120</div>
               </div>
             )}
@@ -158,9 +162,9 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
                 ref={textareaRef}
                 className="text-text placeholder:text-text-secondary w-full bg-transparent outline-none resize-none break-words"
                 maxLength={120}
-                placeholder={comment.length === 0 ? "Comment" : undefined}
+                placeholder={comment.length === 0 ? t("COMMENTS.COMMENT") : undefined}
                 rows={1}
-                style={{ 
+                style={{
                   resize: "none",
                   height: textareaHeight,
                   wordBreak: "break-word",
@@ -181,14 +185,14 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
                   onCommentChange(e.target.value);
                 }}
                 onFocus={(e) => {
-                  const length = e.target.value.length;
+                  const { length } = e.target.value;
                   e.target.setSelectionRange(length, length);
                 }}
               />
             ) : (
-              <div 
+              <div
                 className="text-text w-full cursor-text whitespace-pre-wrap min-h-[24px] break-words"
-                style={{ 
+                style={{
                   ...(textareaHeight ? { minHeight: textareaHeight } : {}),
                   wordBreak: "break-word",
                   overflowWrap: "break-word"
@@ -198,7 +202,7 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
                   setTimeout(() => {
                     if (textareaRef.current) {
                       textareaRef.current.focus();
-                      const {length} = comment;
+                      const { length } = comment;
                       textareaRef.current.setSelectionRange(length, length);
                     }
                   }, 0);
@@ -206,7 +210,7 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
               >
                 {commentWithLinks || (
                   <span className="text-text-secondary">
-                    {comment.length === 0 ? "Comment" : comment}
+                    {comment.length === 0 ? t("COMMENTS.COMMENT") : comment}
                   </span>
                 )}
               </div>
@@ -220,18 +224,18 @@ export const NewCommentPage: React.FC<NewCommentPageProps> = ({
               <Warning2Icon className="fill-none stroke-accent" />
             </div>
             <div className="flex flex-col gap-1">
-              <div className="text-text text-body-1">External link added to the comment</div>
+              <div className="text-text text-body-1">{t("COMMENTS.EXTERNAL_LINK_ADDED_TO_COMMENT")}</div>
               <div className="text-text-secondary text-caption-1">
-                You need to pay 10 $ARC to publish your comment because it contains external link
+                {t("COMMENTS.YOU_NEED_TO_PAY_10_ARC_TO_PUBLISH_YOUR_COMMENT")}
               </div>
             </div>
           </div>
         )}
 
         <div className="text-text-secondary mt-auto text-sm">
-          The platform reserves the right to delete comments that violate{" "}
+          {t("COMMENTS.PLATFORM_RESERVES_THE_RIGHT_TO_DELETE_COMMENTS_THAT_VIOLATE")}{" "}
           <a className="text-accent" href="https://telegram.org/tos" rel="noopener noreferrer" target="_blank">
-            Telegram&apos;s Terms of Service
+            {t("COMMENTS.TELEGRAM_TERMS_OF_SERVICE")}
           </a>
         </div>
       </div>

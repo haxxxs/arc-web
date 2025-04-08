@@ -17,13 +17,19 @@ export interface CommentHandlers {
   hasExternalLink: () => boolean;
 }
 
-const URL_REGEX = /(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+(?:\/[^\s]*)?/g;
+const URL_REGEX =
+  /(?:https?:\/\/)?(?:www\.)?[a-zA-Z0-9-]+(?:\.[a-zA-Z]{2,})+(?:\/[^\s]*)?/g;
 
-export const useCommentHandlers = (): [CommentState, CommentHandlers] => {
-  const [title, setTitle] = useState("");
-  const [comment, setComment] = useState("");
+export const useCommentHandlers = (initialData?: {
+  title?: string;
+  comment?: string;
+}): [CommentState, CommentHandlers] => {
+  const [title, setTitle] = useState(initialData?.title || "");
+  const [comment, setComment] = useState(initialData?.comment || "");
   const [isCommentFocused, setIsCommentFocused] = useState(false);
-  const [textareaHeight, setTextareaHeight] = useState<string | undefined>(undefined);
+  const [textareaHeight, setTextareaHeight] = useState<string | undefined>(
+    undefined
+  );
 
   const handleClearComment = useCallback(() => {
     setComment("");
@@ -42,9 +48,12 @@ export const useCommentHandlers = (): [CommentState, CommentHandlers] => {
     setIsCommentFocused(focused);
   }, []);
 
-  const handleTextareaHeightChange = useCallback((height: string | undefined) => {
-    setTextareaHeight(height);
-  }, []);
+  const handleTextareaHeightChange = useCallback(
+    (height: string | undefined) => {
+      setTextareaHeight(height);
+    },
+    []
+  );
 
   const hasExternalLink = useCallback(() => {
     const matches = comment.match(URL_REGEX);
@@ -53,13 +62,13 @@ export const useCommentHandlers = (): [CommentState, CommentHandlers] => {
 
   return [
     { title, comment, isCommentFocused, textareaHeight },
-    { 
-      handleClearComment, 
-      handleTitleChange, 
-      handleCommentChange, 
-      handleCommentFocus, 
+    {
+      handleClearComment,
+      handleTitleChange,
+      handleCommentChange,
+      handleCommentFocus,
       handleTextareaHeightChange,
-      hasExternalLink 
-    }
+      hasExternalLink,
+    },
   ];
 };
