@@ -46,6 +46,27 @@ deploy_dev:
     refs:
       - dev
 
+deploy_stage:
+  <<: *deploy_lifecycle
+  tags:
+    - docker
+  stage: deploy
+  script: |
+    eval $(ssh-agent -s)
+    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh
+    ssh -p22 deployer@84.201.173.142 << 'EOF'
+      cd /srv/arc-web
+      git pull origin stage
+      docker compose -f docker-compose.dev.yml pull
+      docker compose -f docker-compose.dev.yml down
+      docker compose -f docker-compose.dev.yml up -d
+    EOF
+  only:
+    refs:
+      - stage
+
 build_docker_image_main:
   stage: build
   image: docker:latest
@@ -109,3 +130,46 @@ build_docker_image_dev_banking:
     - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - dev
+
+build_docker_image_stage_main:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  cache:
+    key: docker-cache
+    paths:
+      - /root/.docker/
+      - /var/lib/docker/
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for stage branch..."
+    - docker build -t ${DOCKER_IMAGE}:main-stage -f Docker-main .
+    - docker tag ${DOCKER_IMAGE}:main-stage ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for stage branch..."
+    - docker push ${DOCKER_IMAGE}:main-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - stage
+
+build_docker_image_stage_banking:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  cache:
+    key: docker-cache
+    paths:
+      - /root/.docker/
+      - /var/lib/docker/
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for stage branch..."
+    - docker build -t ${DOCKER_IMAGE}:banking-stage -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
+    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for stage branch..."
+    - docker push ${DOCKER_IMAGE}:banking-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - stage
