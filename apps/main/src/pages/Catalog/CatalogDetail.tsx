@@ -198,6 +198,11 @@ export const CatalogDetail: React.FC = () => {
 
       <DetailPage
         comment={myComment}
+        commentImage={<img
+          alt={lp.initData?.user?.username}
+          className="h-8 w-8 rounded-full"
+          src={lp.initData?.user?.photoUrl}
+        />}
         data={data}
         isError={isError}
         isLoading={isLoading}

@@ -62,6 +62,7 @@ interface App {
 
 interface DetailPageProps {
   comment: Comment | undefined;
+  commentImage: React.ReactNode;
   data: App | undefined;
   isError: boolean;
   isLoading: boolean;
@@ -83,6 +84,7 @@ const resourceTypesMap = {
 
 export const DetailPage: React.FC<DetailPageProps> = ({
   comment,
+  commentImage,
   data,
   isError,
   isLoading,
@@ -252,7 +254,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
             <div key={comment.title} className={`${!comment.isVisible ? 'bg-[#E2F3FC] dark:bg-[#173746]' : 'bg-background-secondary'} rounded-2xl p-4 mb-4 last:mb-0`}>
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
-                  <span className="text-white text-sm">{comment.tgName.charAt(0)}</span>
+                  <span className="text-white text-sm">{commentImage}</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">

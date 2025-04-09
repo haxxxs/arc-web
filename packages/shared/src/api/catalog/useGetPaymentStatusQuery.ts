@@ -45,6 +45,7 @@ export const useGetPaymentStatusQuery = (
     },
     enabled: !!authToken && !!uuid && enabled,
     refetchInterval: uuid ? 3000 : false,
+    refetchIntervalInBackground: true,
     retry: 3,
   });
 };

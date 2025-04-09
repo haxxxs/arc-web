@@ -45,7 +45,7 @@ export const NewComment: React.FC = () => {
     tgId: lp.initData?.user?.id,
   });
 
-  const { mutateAsync: checkTgLink } = useCheckTgLinkQuery(id);
+  const { mutateAsync: checkTgLink } = useCheckTgLinkQuery();
   const { mutateAsync: createPaymentOrder, data: paymentOrderData } = useCreatePaymentOrderQuery();
   const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
 
@@ -216,8 +216,9 @@ export const NewComment: React.FC = () => {
 
   return (
     <ShowMainButton
+      disabled={isPaymentProcessing}
       loading={isPaymentProcessing}
-      secondary={hasExternalLink() ? { title: t("COMMENTS.REMOVE_EXTERNAL_LINKS"), onClick: handleClearComment } : undefined}
+      secondary={hasExternalLink() ? { title: t("COMMENTS.REMOVE_EXTERNAL_LINKS"), onClick: handleClearComment, disabled: isPaymentProcessing } : undefined}
       title={isEditMode ? t("COMMENTS.UPDATE_COMMENT") : t("COMMENTS.SUBMIT")}
       onClick={() => handleAddOrUpdateComment(title, comment, lp.initData?.user?.username || "", lp.initData?.user?.id || 0)}
     >
