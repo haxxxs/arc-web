@@ -18,7 +18,6 @@ import { NewCommentPage } from "@arc/ui/features/catalog/new-comment-page";
 import { catalogCommentStateAtom } from "@/atoms/catalog";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
-import { useTranslation } from "@arc/i18n";
 import { useCommentHandlers } from "@/utils/hooks/useCommentHandlers";
 import { useTranslation } from "@arc/i18n";
 
