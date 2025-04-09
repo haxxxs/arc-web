@@ -14,7 +14,7 @@ export const AppRoute = {
   assets: "/assets",
   buyStars: "/buy-stars",
   nfts: "/nfts",
-  congratulations: '/congratulations',
+  congratulations: "/congratulations",
 } as const;
 
 export const DepositRoute = {
@@ -27,6 +27,8 @@ export const CatalogRoute = {
   detail: `${AppRoute.catalog}/:id`,
   leaders: `${AppRoute.catalog}/:id/leaders`,
   category: `${AppRoute.catalog}/category/:id`,
+  newComment: `${AppRoute.catalog}/:id/new-comment`,
+  comments: `${AppRoute.catalog}/:id/comments`,
 } as const;
 
 export const BankRoute = {
