@@ -1,19 +1,20 @@
-import { useCallback, useEffect, useRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { openTelegramLink } from "@telegram-apps/sdk-react";
-import { useAtom, useAtomValue } from "jotai";
+import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
 import { useApps } from "@arc/shared/api/catalog/useApps";
 import { useMarketings } from "@arc/shared/api/catalog/useMarketings";
 import { useTopApps } from "@arc/shared/api/catalog/useTopApps";
-import { SCROLL_CONTAINER_ID } from "@arc/shared/constants/ui";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { MainPage } from "@arc/ui/features/catalog/main-page";
 
-import { catalogScrollPositionAtom, isTmaEnvironmentAtom } from "@/atoms/ui";
+import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { CatalogRoute } from "@/constants/routes";
+import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
+import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -22,12 +23,9 @@ const categories = [
 
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
-  const location = useLocation();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  const [scrollPosition, setScrollPosition] = useAtom(catalogScrollPositionAtom);
-  const catalogRef = useRef<HTMLDivElement>(null);
 
-  const isMainCatalogPage = location.pathname === CatalogRoute.index;
+  const { saveScrollPosition, shouldPreventScrollToTop } = useCatalogScrollPosition();
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
     defaultValue: "Categories",
@@ -49,37 +47,20 @@ export const Catalog: React.FC = () => {
 
   const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
-  const getScrollContainer = useCallback(() => document.getElementById(SCROLL_CONTAINER_ID), []);
-
-  const getCurrentScrollPosition = useCallback(() => {
-    const scrollContainer = getScrollContainer();
-    return scrollContainer ? scrollContainer.scrollTop : 0;
-  }, [getScrollContainer]);
-
   const handleAppClick = useCallback(
     (gameId: string) => {
-      const currentScrollPosition = getCurrentScrollPosition();
-
-      if (currentScrollPosition > 0) {
-        setScrollPosition(currentScrollPosition);
-      }
-
+      saveScrollPosition();
       navigate(`${CatalogRoute.index}/${gameId}`);
     },
-    [navigate, getCurrentScrollPosition, setScrollPosition],
+    [navigate, saveScrollPosition],
   );
 
   const handleCategoryClick = useCallback(
     (categoryId: string) => {
-      const currentScrollPosition = getCurrentScrollPosition();
-
-      if (currentScrollPosition > 0) {
-        setScrollPosition(currentScrollPosition);
-      }
-
+      saveScrollPosition();
       navigate(`${CatalogRoute.index}/category/${categoryId}`);
     },
-    [navigate, getCurrentScrollPosition, setScrollPosition],
+    [navigate, saveScrollPosition],
   );
 
   const handleAdClick = useCallback(
@@ -111,30 +92,10 @@ export const Catalog: React.FC = () => {
     [setActiveCategory, setSearchValue],
   );
 
-  useEffect(() => {
-    if (isMainCatalogPage) {
-      const timer = setTimeout(() => {
-        if (scrollPosition > 0) {
-          const scrollContainer = getScrollContainer();
-          if (scrollContainer) {
-            scrollContainer.scrollTo({
-              top: scrollPosition,
-              behavior: "instant",
-            });
-          }
-        }
-      }, 100);
-
-      return () => {
-        clearTimeout(timer);
-      };
-    }
-
-    return undefined;
-  }, [isMainCatalogPage, scrollPosition, getScrollContainer]);
-
   return (
-    <div ref={catalogRef}>
+    <>
+      <ScrollToTopOnMount skip={shouldPreventScrollToTop()} />
+
       <MainPage
         activeTab={activeCategory}
         categories={data?.categories ?? []}
@@ -152,6 +113,6 @@ export const Catalog: React.FC = () => {
         onSearchChange={handleSearchChange}
         onSelectTab={handleSelectTab}
       />
-    </div>
+    </>
   );
 };

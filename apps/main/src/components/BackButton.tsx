@@ -6,6 +6,7 @@ import { useAtomValue } from "jotai";
 
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
+import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 
 const backButtonExclude: string[] = [
   AppRoute.wallet,
@@ -19,12 +20,15 @@ const backButtonExclude: string[] = [
 const BackButtonTMA = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { prepareForBackNavigation } = useCatalogScrollPosition();
+
   init();
   bb.mount();
 
   const handleBackClick = useCallback(() => {
+    prepareForBackNavigation();
     navigate(-1);
-  }, [navigate]);
+  }, [navigate, prepareForBackNavigation]);
 
   useEffect(() => {
     bb.hide();
@@ -42,7 +46,7 @@ const BackButtonTMA = () => {
     return () => {
       bb.offClick(handleBackClick);
     };
-  }, [handleBackClick, bb, location.pathname]);
+  }, [handleBackClick, location.pathname]);
 
   return null;
 };

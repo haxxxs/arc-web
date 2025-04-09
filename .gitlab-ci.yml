@@ -1,63 +1,89 @@
 ---
-image: ubuntu:22.04
+image: ubuntu:24.04
+
 stages:
   - build
   - deploy
+
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
 services:
-  - ubuntu:22.04
-
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - ~/.cache/
-    - /var/lib/apt/lists/
-    - /root/.docker/
+  - ubuntu:24.04
 
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
   before_script:
-    - apt update
-    - apt install openssh-client -y
+    - apk add openssh-client
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
 
 deploy_dev:
   <<: *deploy_lifecycle
   tags:
     - docker
   stage: deploy
+  image: bash:latest
+  environment:
+    name: arc-web-dev
   script: |
+    echo "Deploying to dev server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
+    scp .env deployer@89.169.141.104:/srv/arc-web/.env
     ssh -p22 deployer@89.169.141.104 << 'EOF'
       cd /srv/arc-web
       git pull origin dev
       docker compose -f docker-compose.dev.yml pull
       docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up main
-      docker compose -f docker-compose.dev.yml up banking
-      docker compose -f docker-compose.dev.yml down
+      docker compose -f docker-compose.dev.yml up -d
     EOF
   only:
     refs:
       - dev
+
+deploy_stage:
+  <<: *deploy_lifecycle
+  tags:
+    - docker
+  stage: deploy
+  environment:
+    name: arc-web-stage
+  script: |
+    echo "Deploying to dev server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
+    eval $(ssh-agent -s)
+    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh
+    scp .env deployer@84.201.173.142:/srv/arc-web/.env
+    ssh -p22 deployer@84.201.173.142 << 'EOF'
+      cd /srv/arc-web
+      git pull origin stage
+      docker compose -f docker-compose.dev.yml pull
+      docker compose -f docker-compose.dev.yml down
+      docker compose -f docker-compose.dev.yml up -d
+    EOF
+  only:
+    refs:
+      - stage
 
 build_docker_image_main:
   stage: build
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
+  environment:
+    name: arc-web-prod
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for main branch..."
@@ -69,77 +95,77 @@ build_docker_image_main:
   only:
     - main
 
-build_docker_image_dev:
+build_docker_image_dev_main:
   stage: build
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
+  environment:
+    name: arc-web-prod
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
-    - docker build -t $DOCKER_IMAGE:develop .
-    - docker tag $DOCKER_IMAGE:develop $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
+    - docker build -t ${DOCKER_IMAGE}:main-develop -f Docker-main .
+    - docker tag ${DOCKER_IMAGE}:main-develop ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
     - echo "Pushing Docker image for dev branch..."
-    - docker push $DOCKER_IMAGE:develop || exit 1
-    - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:main-develop || exit 1
+    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - dev
 
-# build_front_banking_dev:
-#   stage: build
-#   needs: ["build_docker_image_dev"]
-#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-#   tags:
-#     - docker
-#   services:
-#     - docker:dind
-#   script:
-#     - cd /app
-#     - pnpm build:banking
-#     - mv /app/apps/banking/dist /builds/mainapp/arc-web/banking
-#   artifacts:
-#     paths:
-#       - /builds/mainapp/arc-web/banking
-#   only:
-#     - dev
+build_docker_image_dev_banking:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  environment:
+    name: arc-web-dev
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for dev branch..."
+    - docker build -t ${DOCKER_IMAGE}:banking-develop -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
+    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for dev branch..."
+    - docker push ${DOCKER_IMAGE}:banking-develop || exit 1
+    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - dev
 
+build_docker_image_stage_main:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
 
+  environment:
+    name: arc-web-stage
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for stage branch..."
+    - docker build -t ${DOCKER_IMAGE}:main-stage -f Docker-main .
+    - docker tag ${DOCKER_IMAGE}:main-stage ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for stage branch..."
+    - docker push ${DOCKER_IMAGE}:main-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - stage
 
-# deploy_dev:
-#   <<: *deploy_lifecycle
-#   needs: ["build_front_banking_dev"]
-#   tags:
-#     - docker
-#   stage: deploy
-#   script: |
-#     eval $(ssh-agent -s)
-#     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-#     mkdir -p ~/.ssh
-#     chmod 600 ~/.ssh"
-#     scp -r /builds/mainapp/arc-web/banking deployer@89.169.141.104:/srv/arc-web/frontend/banking/
-#   only:
-#     - dev
-
-
-# build_front_main:
-#   stage: build
-#   needs: ["build_docker_image_main"]
-#   image: $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-#   tags:
-#     - docker
-#   services:
-#     - docker:dind
-#   script:
-#     - cd /arc-web
-#     - npm run build
-#     - mv /arc-web/apps/main/dist/ /builds/mainapp/arc-web/apps/main/dist/
-#   artifacts:
-#     paths:
-#       - /builds/mainapp/arc-web/apps/main/dist/
-#   only:
-#     - main
+build_docker_image_stage_banking:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  environment:
+    name: arc-web-stage
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for stage branch..."
+    - docker build -t ${DOCKER_IMAGE}:banking-stage -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
+    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for stage branch..."
+    - docker push ${DOCKER_IMAGE}:banking-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - stage

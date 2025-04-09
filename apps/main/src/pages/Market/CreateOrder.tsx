@@ -20,6 +20,7 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AssetTypes, useAssetsModal } from "@/components/Market/useAssetsModal";
 import { MarketRoute } from "@/constants/routes";
+import { useTelegramKeyboardFix } from "@/hooks/useTelegramKeyboardFix";
 
 import { useMarketAsset } from "./useMarketAsset";
 
@@ -36,6 +37,8 @@ export const CreateOrder: React.FC = () => {
   const navigate = useNavigate();
 
   const showMenu = useSetAtom(showMenuAtom);
+
+  useTelegramKeyboardFix();
 
   const { data: marketSupportedAssets } = useMarketSupportedAssets();
 

@@ -25,7 +25,7 @@ marketAxiosInstance.interceptors.request.use(
 
     return newConfig;
   },
-  (error) => Promise.reject(error),
+  (error) => Promise.reject(error)
 );
 
 export default marketAxiosInstance;
