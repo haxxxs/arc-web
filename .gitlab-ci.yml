@@ -89,11 +89,6 @@ build_docker_image_main:
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
   environment:
     name: arc-web-prod
   script:
@@ -112,11 +107,6 @@ build_docker_image_dev_main:
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
   environment:
     name: arc-web-prod
   script:
@@ -135,11 +125,6 @@ build_docker_image_dev_banking:
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
   environment:
     name: arc-web-dev
   script:
@@ -159,11 +144,7 @@ build_docker_image_stage_main:
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
+
   environment:
     name: arc-web-stage
   script:
@@ -182,11 +163,6 @@ build_docker_image_stage_banking:
   image: docker:latest
   services:
     - docker:dind
-  cache:
-    key: docker-cache
-    paths:
-      - /root/.docker/
-      - /var/lib/docker/
   environment:
     name: arc-web-stage
   script:
