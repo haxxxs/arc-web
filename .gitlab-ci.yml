@@ -11,13 +11,6 @@ variables:
 services:
   - ubuntu:24.04
 
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - ~/.cache/
-    - /var/lib/apt/lists/
-    - /root/.docker/
-
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
   before_script:
