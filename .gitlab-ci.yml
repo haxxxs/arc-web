@@ -1,13 +1,15 @@
 ---
-image: ubuntu:22.04
+image: ubuntu:24.04
+
 stages:
   - build
   - deploy
+
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
 services:
-  - ubuntu:22.04
+  - ubuntu:24.04
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
@@ -19,22 +21,30 @@ cache:
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
   before_script:
-    - apt update
-    - apt install openssh-client -y
+    - apk add openssh-client
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
 
 deploy_dev:
   <<: *deploy_lifecycle
   tags:
     - docker
   stage: deploy
+  image: bash:latest
+  environment:
+    name: arc-web-dev
   script: |
+    echo "Deploying to dev server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
+    scp .env deployer@89.169.141.104:/srv/arc-web/.env
     ssh -p22 deployer@89.169.141.104 << 'EOF'
       cd /srv/arc-web
       git pull origin dev
@@ -51,11 +61,18 @@ deploy_stage:
   tags:
     - docker
   stage: deploy
+  environment:
+    name: arc-web-stage
   script: |
+    echo "Deploying to dev server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
     eval $(ssh-agent -s)
     echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
+    scp .env deployer@84.201.173.142:/srv/arc-web/.env
     ssh -p22 deployer@84.201.173.142 << 'EOF'
       cd /srv/arc-web
       git pull origin stage
@@ -77,6 +94,8 @@ build_docker_image_main:
     paths:
       - /root/.docker/
       - /var/lib/docker/
+  environment:
+    name: arc-web-prod
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for main branch..."
@@ -98,6 +117,8 @@ build_docker_image_dev_main:
     paths:
       - /root/.docker/
       - /var/lib/docker/
+  environment:
+    name: arc-web-prod
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
@@ -119,6 +140,8 @@ build_docker_image_dev_banking:
     paths:
       - /root/.docker/
       - /var/lib/docker/
+  environment:
+    name: arc-web-dev
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for dev branch..."
@@ -141,6 +164,8 @@ build_docker_image_stage_main:
     paths:
       - /root/.docker/
       - /var/lib/docker/
+  environment:
+    name: arc-web-stage
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
@@ -162,6 +187,8 @@ build_docker_image_stage_banking:
     paths:
       - /root/.docker/
       - /var/lib/docker/
+  environment:
+    name: arc-web-stage
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
