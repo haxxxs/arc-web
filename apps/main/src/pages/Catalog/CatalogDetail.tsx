@@ -42,6 +42,8 @@ export const CatalogDetail: React.FC = () => {
   });
 
   const myComment = commentData?.comments?.find((comment) => comment.tgName === lp.initData?.user?.username);
+  const mostRecentComment = commentData?.comments?.[0];
+  const displayComment = myComment || mostRecentComment;
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -197,11 +199,11 @@ export const CatalogDetail: React.FC = () => {
       <ScrollToTopOnMount />
 
       <DetailPage
-        comment={myComment}
+        comment={displayComment}
         commentImage={<img
-          alt={lp.initData?.user?.username}
+          alt={displayComment?.tgName || lp.initData?.user?.username}
           className="h-8 w-8 rounded-full"
-          src={lp.initData?.user?.photoUrl}
+          src={displayComment?.tgName === lp.initData?.user?.username ? lp.initData?.user?.photoUrl : undefined}
         />}
         data={data}
         isError={isError}

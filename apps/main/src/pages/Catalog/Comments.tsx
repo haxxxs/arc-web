@@ -55,7 +55,7 @@ export const Comments: React.FC = () => {
         comments={data?.comments.map(comment => ({
           title: comment.title,
           text: comment.text,
-          tgName: lp.initData?.user?.username || "",
+          tgName: comment.tgName || lp.initData?.user?.username || "",
           createdAt: comment.createdAt,
           isVisible: comment.isVisible,
           details: comment.details,
