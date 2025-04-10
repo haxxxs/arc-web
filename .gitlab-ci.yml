@@ -19,7 +19,6 @@ services:
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
 
-
 deploy_dev:
   <<: *deploy_lifecycle
   tags:
@@ -54,6 +53,7 @@ deploy_stage:
   tags:
     - docker
   stage: deploy
+  image: bash:latest
   environment:
     name: arc-web-stage
   script: |
@@ -137,7 +137,6 @@ build_docker_image_stage_main:
   image: docker:latest
   services:
     - docker:dind
-
   environment:
     name: arc-web-stage
   script:
