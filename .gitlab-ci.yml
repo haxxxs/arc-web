@@ -122,7 +122,6 @@ build_docker_image_dev_banking:
   only:
     - dev
 
-
 build_docker_image_stage_main:
   stage: build
   image: docker:latest
@@ -160,7 +159,6 @@ build_docker_image_stage_banking:
   only:
     - stage
 
-
 build_docker_image_prod_main:
   stage: build
   image: docker:latest
@@ -176,7 +174,6 @@ build_docker_image_prod_main:
     - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - main
-    - helm
 
 build_docker_image_prod_banking:
   stage: build
@@ -193,7 +190,6 @@ build_docker_image_prod_banking:
     - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - main
-    - helm
 
 Deploy in kubernetes main prod env:
   stage: deploy
@@ -231,8 +227,7 @@ Deploy in kubernetes main prod env:
       --namespace=${NAMESPACE} \
       --debug 
   only:
-    - helm
-  # when: manual
+    - main
 
 Deploy in kubernetes banking prod env:
   stage: deploy
@@ -270,5 +265,4 @@ Deploy in kubernetes banking prod env:
       --namespace=${NAMESPACE} \
       --debug 
   only:
-    - helm
-  # when: manual
+    - main
