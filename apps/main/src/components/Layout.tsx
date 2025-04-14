@@ -122,7 +122,9 @@ export const Layout: React.FC = memo(() => {
   }
 
   return (
-    <div className="bg-background flex h-screen flex-col overflow-hidden">
+    <div className={cn("bg-background flex h-screen flex-col overflow-hidden", {
+      "bg-background-secondary": platform === "web"
+    })}>
       <StyledToaster />
       <div
         className={cn("flex-grow overflow-y-auto")}
