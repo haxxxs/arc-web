@@ -17,9 +17,9 @@ import {
   SettingsRoute,
 } from "@/constants/routes";
 // import { useLaunchParams } from "@telegram-apps/sdk-react";
+
 import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
-
 import { Layout } from "../Layout";
 import { InitTcConnectionsListener } from "./InitTcConnectionsListener";
 import { InitTcTransactionsRequestsListener } from "./InitTcTransactionsRequestsListener";
@@ -55,11 +55,11 @@ const appRoutes = {
   [MarketRoute.list]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.OrdersList }))),
   [MarketRoute.order]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.Order }))),
   [MarketRoute.create]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.CreateOrder }))),
-  [MarketRoute.confirm]: React.lazy(() =>import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
+  [MarketRoute.confirm]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
 
   [AppRoute.buyStars]: React.lazy(() => import("@/pages/Stars/BuyStars").then((module) => ({ default: module.BuyStarsPage }))),
   [AppRoute.congratulations]: React.lazy(() => import("@/pages/Stars/Congratulations").then((module) => ({ default: module.Congratulations }))),
-  
+
   [AppRoute.news]: React.lazy(() => import("@/pages/News").then((module) => ({ default: module.News }))),
   [SettingsRoute.index]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.Settings }))),
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),

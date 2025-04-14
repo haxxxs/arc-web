@@ -104,20 +104,29 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   ];
 
   return (
-    <div className="bg-background flex h-screen flex-col overflow-hidden">
+    <div className={cn("bg-background flex h-screen flex-col overflow-hidden", {
+      "bg-background-secondary": platform === "web"
+    })}>
       <StyledToaster />
       <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
             "mt-8": (platform === "android" || platform === "ios") && !backButtonExclude.includes(location.pathname),
+            "max-w-[480px] mx-auto bg-background": platform === "web",
           })}
         >
           <Outlet />
         </div>
       </div>
 
-      {showMenu && <Menu items={items} standalone={platform === "ios"} />}
+      {showMenu && (
+        <Menu
+          className={platform === "web" ? "max-w-[480px] mx-auto bg-background" : ""}
+          items={items}
+          standalone={platform === "ios"}
+        />
+      )}
 
       <MainButton />
       <BackButton />
