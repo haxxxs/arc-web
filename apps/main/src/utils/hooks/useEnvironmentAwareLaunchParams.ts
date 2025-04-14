@@ -1,10 +1,10 @@
 /* eslint-disable dot-notation */
+import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { useLaunchParams as useTelegramLaunchParams, type LaunchParams as TelegramLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
-import { isTmaEnvironmentAtom } from "@/atoms/ui";
 
 export const detectPlatform = (): string => {
   if (typeof window !== "undefined" && "Capacitor" in window) {
@@ -28,18 +28,15 @@ export const detectPlatform = (): string => {
   return "web";
 };
 
-// Создаем мок данных для использования вне Telegram
 const createMockLaunchParams = (platform: string): TelegramLaunchParams => {
-  // Создаем минимальную структуру данных для initData в соответствии с типом User
   const mockUser = {
     id: 99281932,
-    firstName: "Mock", // Используем camelCase вместо snake_case
-    lastName: "User",   // Используем camelCase вместо snake_case
-    username: "mockuser",
-    languageCode: "en", // Используем camelCase вместо snake_case
+    firstName: "Mockccc", 
+    lastName: "User",   
+    username: "mockuserrr",
+    languageCode: "en", 
   };
   
-  // Для initDataRaw используем snake_case, так как это формат Telegram API
   const mockInitDataRaw = new URLSearchParams([
     ["user", JSON.stringify({
       id: mockUser.id,
@@ -55,7 +52,6 @@ const createMockLaunchParams = (platform: string): TelegramLaunchParams => {
     ["chat_instance", "8428209589180549439"],
   ]).toString();
   
-  // Создаем объект LaunchParams
   return {
     initData: {
       user: mockUser,
@@ -86,22 +82,18 @@ const createMockLaunchParams = (platform: string): TelegramLaunchParams => {
 };
 
 export const useEnvironmentAwareLaunchParams = (): TelegramLaunchParams => {
-  // Всегда вызываем хук на верхнем уровне, но используем его результат только если нужно
   const telegramParams = useTelegramLaunchParams();
   
   const isTma = useAtomValue(isTmaEnvironmentAtom);
   const [platform, setPlatform] = useState<string>("web");
   const [mockParams, setMockParams] = useState<TelegramLaunchParams | null>(null);
   
-  // Определяем платформу
   useEffect(() => {
     const detectedPlatform = detectPlatform();
     setPlatform(detectedPlatform);
-    // Для отладки
     toast.success(`Platform: ${detectedPlatform}`);
   }, []);
   
-  // Создаем мок-параметры при изменении платформы
   useEffect(() => {
     try {
       const params = createMockLaunchParams(platform);
@@ -111,11 +103,8 @@ export const useEnvironmentAwareLaunchParams = (): TelegramLaunchParams => {
     }
   }, [platform]);
   
-  // Если мы в Telegram и telegramParams доступны, используем их
-  // В противном случае используем мок-параметры
   if (isTma) {
     try {
-      // Проверяем, что параметры действительно получены
       if (telegramParams && telegramParams.initData) {
         return telegramParams;
       }
@@ -124,7 +113,6 @@ export const useEnvironmentAwareLaunchParams = (): TelegramLaunchParams => {
     }
   }
   
-  // Возвращаем мок-параметры или создаем новые, если они еще не созданы
   return mockParams || createMockLaunchParams(platform);
 };
 
