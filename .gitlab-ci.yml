@@ -169,7 +169,7 @@ Deploy in kubernetes main prod env:
       --namespace=${NAMESPACE} \
       --debug
   only:
-    - branches
+    - main
 
 Deploy in kubernetes banking prod env:
   stage: deploy
