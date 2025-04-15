@@ -1,19 +1,19 @@
 ---
 services:
-  main:
+  nginx-web-main:
+    image: gitlab.architecton.site:5050/mainapp/arc-web:main-${ENV}
     build:
       context: .
-      dockerfile: Dockerfile
-    image: gitlab.architecton.site:5050/mainapp/arc-web:develop
-    command: pnpm run build
-    volumes:
-      - ./frontend/main:/app/apps/main/dist/
+      dockerfile: Docker-main
+    ports:
+      - 5656:80
+    restart: always
 
-  banking:
+  nginx-web-banking:
+    image: gitlab.architecton.site:5050/mainapp/arc-web:banking-${ENV}
     build:
       context: .
-      dockerfile: Dockerfile
-    image: gitlab.architecton.site:5050/mainapp/arc-web:develop
-    command: pnpm build:banking
-    volumes:
-      - ./frontend/banking:/app/apps/banking/dist
+      dockerfile: Docker-banking
+    ports:
+      - 5757:80
+    restart: always
