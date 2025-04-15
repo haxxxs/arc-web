@@ -13,7 +13,7 @@ services:
     env_file:
       - .env
     networks:
-      - wallet-dev  # Подключаем к сети
+      - wallet-dev # Подключаем к сети
 
   nginx-web-banking:
     build:
@@ -28,7 +28,7 @@ services:
     env_file:
       - .env
     networks:
-      - wallet-dev  # Подключаем к сети
+      - wallet-dev # Подключаем к сети
 
   nginx-web-web:
     image: gitlab.architecton.site:5050/mainapp/arc-web:arc-web-main-${TAG}
@@ -43,8 +43,8 @@ services:
     env_file:
       - .env
     networks:
-      - wallet-dev  # Подключаем к сети
+      - wallet-dev # Подключаем к сети
 
 networks:
   wallet-dev:
-    external: true  # Говорим Docker, что сеть уже существует
+    external: true # Говорим Docker, что сеть уже существует
