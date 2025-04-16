@@ -33,13 +33,15 @@ deploy_dev:
     - docker
   stage: deploy
   image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-dev
   script: |
     echo "Deploying to dev server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
-    ENV=$CI_COMMIT_SHORT_SHA
+    
     cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
