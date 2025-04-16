@@ -39,6 +39,7 @@ deploy_dev:
     echo "Deploying to dev server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
+    ENV=$CI_COMMIT_SHORT_SHA
     cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
