@@ -55,11 +55,12 @@ const BackButtonCapacitor = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const platform = usePlatformFeature();
-  // const [platform, setPlatform] = useState<string>("web");
+  const { prepareForBackNavigation } = useCatalogScrollPosition();
 
   const handleBackClick = useCallback(() => {
+    prepareForBackNavigation();
     navigate(-1);
-  }, [navigate]);
+  }, [navigate, prepareForBackNavigation]);
 
   useEffect(() => {
     if (platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios") {
@@ -80,6 +81,10 @@ const BackButtonCapacitor = () => {
               statusBar.setBackgroundColor({ color: "#17212b" });
             }
 
+            if ("setStyle" in statusBar && typeof statusBar.setStyle === "function") {
+              statusBar.setStyle({ style: "LIGHT" });
+            }
+
             if ("show" in statusBar && typeof statusBar.show === "function") {
               statusBar.show();
             }
@@ -95,7 +100,7 @@ const BackButtonCapacitor = () => {
 
   if (platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios") {
     return (
-      <div className="bg-background fixed left-0 top-0 z-50 flex h-12 w-full items-center">
+      <div className="bg-background fixed left-0 top-5 z-50 flex h-12 w-full items-center">
         <button
           aria-label="Back"
           className="flex h-12 items-center px-4"
@@ -123,6 +128,7 @@ const BackButtonCapacitor = () => {
   }
   return null;
 };
+
 
 const BackButton = () => {
   const platform = usePlatformFeature();
