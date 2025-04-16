@@ -104,9 +104,7 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   ];
 
   return (
-    <div className={cn("bg-background flex h-screen flex-col overflow-hidden", {
-      "bg-background-secondary": platform === "web"
-    })}>
+    <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
       <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
         <div
