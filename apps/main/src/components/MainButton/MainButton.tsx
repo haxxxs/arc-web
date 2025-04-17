@@ -2,11 +2,12 @@ import { memo, useEffect } from "react";
 
 import { init, mainButton, secondaryButton } from "@telegram-apps/sdk";
 import { useAtomValue } from "jotai";
+import { usePlatformFeature } from "@/hooks/platform";
 
 import { cn } from "@arc/ui/cn";
 import { Loader } from "@arc/ui/loader";
 
-import { isTmaEnvironmentAtom, mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
+import { mainButtonAtom, secondaryButtonAtom } from "@/atoms/ui";
 
 interface ButtonProps {
   title?: string;
@@ -133,11 +134,12 @@ const WebButton = memo(
 WebButton.displayName = "WebButton";
 
 export const MainButton = memo(() => {
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  // const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const platform = usePlatformFeature();
   const mainProps = useAtomValue(mainButtonAtom);
   const secondaryProps = useAtomValue(secondaryButtonAtom);
 
-  if (isTma && window.location.hostname !== "localhost") {
+  if (platform.usePlatformData().platform === "tma" && window.location.hostname !== "localhost") {
     return (
       <>
         <MainButtonTMA

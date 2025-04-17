@@ -18,7 +18,8 @@ import {
 } from "@/constants/routes";
 // import { useLaunchParams } from "@telegram-apps/sdk-react";
 
-import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 import { Layout } from "../Layout";
 import { InitTcConnectionsListener } from "./InitTcConnectionsListener";
@@ -71,12 +72,12 @@ const appRoutes = {
 // prettier-ignore-end
 
 export const MainRoutes = () => {
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
 
   const onboardingCompleted = useAtomValue(onboardingCompletedAtom);
   const activeWallet = useTonWallet();
 
-  useStartParamsParser(lp);
+  useStartParamsParser(lp.useTelegramData());
 
   const startPath = useMemo(() => {
     if (!onboardingCompleted) return AppRoute.welcome;
@@ -88,7 +89,7 @@ export const MainRoutes = () => {
   return (
     <>
       <Routes>
-        <Route element={<Layout platform={lp.platform} />}>
+        <Route element={<Layout platform={lp.usePlatformData().platform} />}>
           {Object.entries(appRoutes).map(([path, Component]) => (
             <Route
               key={path}

@@ -111,7 +111,8 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
             "mt-8": (platform === "android" || platform === "ios") && !backButtonExclude.includes(location.pathname),
-            "max-w-[480px] mx-auto bg-background": platform === "tma",
+            "pt-8": platform === "android" || platform === "ios",
+            "max-w-[480px] mx-auto bg-background": platform === "web",
           })}
         >
           <Outlet />
