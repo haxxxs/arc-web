@@ -5,7 +5,8 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { qrScanner } from "@telegram-apps/sdk-react";
-import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 
 import { useTranslation } from "@arc/i18n";
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
@@ -29,11 +30,11 @@ export const EnterAddress = ({
   isNFT?: boolean;
 }) => {
   const { t } = useTranslation("wallet");
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
   const navigate = useNavigate();
   const [address, setAddress] = useState("");
 
-  const showScanner = platformSupportsQRScan(lp.platform);
+  const showScanner = platformSupportsQRScan(lp.usePlatformData().platform);
 
   const navigateToNextStep = (toAddress: string) =>
     navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount, isNFT })}`);
