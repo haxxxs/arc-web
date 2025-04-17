@@ -3,16 +3,20 @@ import type React from "react";
 import { useEffect, useMemo } from "react";
 
 // import { useLaunchParams } from "@telegram-apps/sdk-react";
-import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { Address } from "@ton/core";
 
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { useAuth } from "@arc/shared/api/architecton/useAuth";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
-  const { initDataRaw } = useLaunchParams();
+
+  const { useTelegramData } = usePlatformFeature();
+  const telegramData = useTelegramData();
+  const { initDataRaw } = telegramData;
 
   const authMutation = useAuth();
 

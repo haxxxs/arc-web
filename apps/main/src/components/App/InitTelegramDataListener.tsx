@@ -3,16 +3,17 @@ import { useEffect } from "react";
 import { init, mainButton as mb, secondaryButton as sb } from "@telegram-apps/sdk-react";
 import { useAtom, useAtomValue } from "jotai";
 
-import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
 import { selectedLanguageAtom } from "@arc/shared/atoms/ui";
 import { isTmaEnvironmentAtom } from "@/atoms/ui";
 
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
   const isTma = useAtomValue(isTmaEnvironmentAtom);
-  
+
   if (isTma) {
     init();
     mb.mount();
@@ -42,7 +43,7 @@ export const InitTelegramDataListener = () => {
   }, []);
 
   useEffect(() => {
-    const userLanguage = language || lp.initData?.user?.languageCode;
+    const userLanguage = language || lp.useTelegramData().initData?.user?.language_code;
     if (userLanguage) {
       i18n.languages.forEach((lang) => {
         if (userLanguage === lang) {

@@ -3,7 +3,8 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 import { hapticFeedback, qrScanner } from "@telegram-apps/sdk-react";
-import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -34,7 +35,7 @@ interface WalletControlsProps {
 
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
   const { t } = useTranslation("wallet");
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
   const { formatCurrency } = useFormatter();
 
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
   };
 
-  const showScanner = platformSupportsQRScan(lp.platform);
+  const showScanner = platformSupportsQRScan(lp.usePlatformData().platform);
 
   return (
     <>
