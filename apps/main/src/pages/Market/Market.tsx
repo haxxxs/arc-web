@@ -4,7 +4,7 @@ import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, popup } from "@telegram-apps/sdk-react";
+import { popup } from "@telegram-apps/sdk-react";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
@@ -40,7 +40,6 @@ export const Market: React.FC = () => {
 
   const handleCopyAddress = useCallback((uuid: string) => {
     if (!uuid) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = uuid;
@@ -59,7 +58,9 @@ export const Market: React.FC = () => {
     } catch (err) {
       toast.error(t("UI.FAILED_TO_COPY"));
     }
-  }, [t]);
+  },
+    [t],
+  );
 
   // const onSupportLinkClick = useCallback(() => {
   //   if (isTma) {
@@ -134,7 +135,7 @@ export const Market: React.FC = () => {
         onHistoryChange={onHistoryChange}
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
-        onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
+        onSellClick={() => navigate(MarketRoute.create)}
         onSupportLinkClick={openLink}
         onUUIDCopy={handleCopyAddress}
       />
