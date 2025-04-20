@@ -4,8 +4,7 @@ import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, openTelegramLink, popup } from "@telegram-apps/sdk-react";
-import { useAtomValue } from "jotai";
+import { hapticFeedback, popup } from "@telegram-apps/sdk-react";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
@@ -15,15 +14,16 @@ import { useMyOrders } from "@arc/shared/api/market/useMyOrders";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { isTmaEnvironmentAtom } from "@/atoms/ui";
 import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
   const navigate = useNavigate();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
 
   const { formatDate, formatTime, formatTokenValue } = useFormatter();
   const activeWallet = useTonWallet();
@@ -61,14 +61,14 @@ export const Market: React.FC = () => {
     }
   }, [t]);
 
-  const onSupportLinkClick = useCallback(() => {
-    if (isTma) {
-      // TODO: add support link env
-      openTelegramLink("https://t.me/architecton_support");
-    } else {
-      window.open("https://t.me/architecton_support", "__blank");
-    }
-  }, [isTma]);
+  // const onSupportLinkClick = useCallback(() => {
+  //   if (isTma) {
+  //     // TODO: add support link env
+  //     openTelegramLink("https://t.me/architecton_support");
+  //   } else {
+  //     window.open("https://t.me/architecton_support", "__blank");
+  //   }
+  // }, [isTma]);
 
   const onHistoryChange = (k: "active" | "history") => {
     setOrdersListType(k);
@@ -135,7 +135,7 @@ export const Market: React.FC = () => {
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
         onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
-        onSupportLinkClick={onSupportLinkClick}
+        onSupportLinkClick={openLink}
         onUUIDCopy={handleCopyAddress}
       />
 
