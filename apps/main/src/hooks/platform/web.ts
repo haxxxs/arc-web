@@ -1,5 +1,5 @@
 import toast from "react-hot-toast";
-import { type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
+import { type QrScanResult, type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
 
 export const usePlatformFeature = (): UsePlatformFeature => ({
     usePlatformData: (): PlatformData => 
@@ -73,5 +73,21 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
         platform: 'web',
         version: '1.0'
       };
+    },
+
+    scanQrCode: async (): Promise<QrScanResult> => {
+      try {
+        toast.error("QR scanning not available in web version. Please enter code manually.");
+        return {
+          text: '',
+          cancelled: true
+        };
+      } catch (error) {
+        console.error("Error in web QR scanner:", error);
+        return {
+          text: '',
+          cancelled: true
+        };
+      }
     }
   });

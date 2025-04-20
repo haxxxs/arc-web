@@ -1,6 +1,7 @@
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
-import { hapticFeedback, openTelegramLink, popup, useLaunchParams as useTelegramLaunchParams } from "@telegram-apps/sdk-react";
-import { type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
+import { hapticFeedback, openTelegramLink, popup, qrScanner, useLaunchParams as useTelegramLaunchParams } from "@telegram-apps/sdk-react";
+import { type PlatformData, type QrScanResult, type TelegramData, type UsePlatformFeature } from "./types";
+
 
 export const usePlatformFeature = (): UsePlatformFeature => ({
     usePlatformData: (): PlatformData => {
@@ -32,7 +33,7 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
     
     openLink: async (url: string): Promise<boolean> => {
       try {
-        await openTelegramLink(url);
+        openTelegramLink(url);
         return true;
       } catch (e) {
         console.error("Error opening link:", e);
@@ -77,7 +78,16 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
             username: 'unknown_user'
           };
           
-          const photoUrl = 'photoUrl' in user ? (user as any).photoUrl : 
+          interface UserWithPhoto {
+            id?: number;
+            first_name?: string;
+            last_name?: string;
+            username?: string;
+            language_code?: string;
+            photoUrl?: string;
+          }
+          
+          const photoUrl = 'photoUrl' in user ? (user as UserWithPhoto).photoUrl : 
             "https://t.me/i/userpic/320/EeLzhdhuh6uQchDHg54OyZ7CdUoj9lH6eM9wyfxwntruSEiZ6dgtUMCuUIrN3pCN.svg";
             
           result.initData = {
@@ -123,6 +133,22 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
             authDate,
             hash: '89d6079ad6762351f38c6dbbc41bb53048019256a9443988af7a48bcad16ba31'
           }
+        };
+      }
+    },
+    
+    scanQrCode: async (options?: { text?: string }): Promise<QrScanResult> => {
+      try {
+        const result = await qrScanner.open({ text: options?.text || 'Scan QR Code' });
+        return {
+          text: result || '',
+          cancelled: !result
+        };
+      } catch (error) {
+        console.error("Error scanning QR code:", error);
+        return {
+          text: '',
+          cancelled: true
         };
       }
     }

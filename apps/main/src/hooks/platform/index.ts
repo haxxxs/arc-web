@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
+import { type QrScanResult, type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
 
 const platformModulePromise = (() => {
   // eslint-disable-next-line dot-notation
@@ -72,6 +72,13 @@ export const usePlatformFeature = (): UsePlatformFeature => {
           authDate: Math.floor(Date.now() / 1000),
           hash: ""
         }
-      })
+      }),
+    scanQrCode: async (): Promise<QrScanResult> => {
+      console.warn("Platform module is still loading, QR scanner not available");
+      return {
+        text: '',
+        cancelled: true
+      };
+    }
   };
 };

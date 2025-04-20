@@ -20,7 +20,7 @@ type DropdownFilterKeyType = "active" | "history";
 interface MainPageProps {
   onBuyClick: () => void;
   onSellClick: () => void;
-  onSupportLinkClick: () => void;
+  onSupportLinkClick: (url: string) => Promise<boolean>;
   onOrderCreate: () => void;
   onHistoryChange: (k: "active" | "history") => void;
   onUUIDCopy: (uuid: string) => void;
@@ -99,7 +99,7 @@ export const MainPage: React.FC<MainPageProps> = ({
               leftTopText={t("MAIN.NEED_HELP_ACTION")}
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               withSeparator
-              onClick={onSupportLinkClick}
+              onClick={() => onSupportLinkClick("https://t.me/architecton_support")}
             />
           </List>
         </div>

@@ -16,9 +16,6 @@ import {
   MarketRoute,
   SettingsRoute,
 } from "@/constants/routes";
-// import { useLaunchParams } from "@telegram-apps/sdk-react";
-
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { usePlatformFeature } from "@/hooks/platform";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
 import { Layout } from "../Layout";

@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { hapticFeedback, openLink } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
@@ -12,20 +12,21 @@ import { useNFTDetails } from "@arc/shared/api/architecton/useNFTDetails";
 import { NftDetailPage } from "@arc/ui/features/wallet/nft-detail-page";
 import { PageLoader } from "@arc/ui/loader";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { AppRoute } from "@/constants/routes";
 import { serializeSendParams } from "@/utils/serialize";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const NftDetail = () => {
   const { t } = useTranslation("wallet");
   const navigate = useNavigate();
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
 
   const setShowMenu = useSetAtom(showMenuAtom);
   const wallet = useTonWallet();
   const { address = "" } = useParams<{ address: string }>();
   const { data: nft, isPending } = useNFTDetails(address);
-
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   useEffect(() => {
     setShowMenu(false);
@@ -52,12 +53,8 @@ export const NftDetail = () => {
     }
 
     const url = `https://tonviewer.com/${nftAddress}?section=nft`;
-    if (isTma) {
-      openLink(url, { tryInstantView: true });
-    } else {
-      window.open(url, "__blank");
-    }
-  }, [t, isTma, nft]);
+    openLink(url);
+  }, [t, nft]);
 
   const onOwnerClick = useCallback(() => {
     const ownerUrl = nft?.meta?.details?.ownerUrl;
@@ -67,12 +64,8 @@ export const NftDetail = () => {
       return;
     }
 
-    if (isTma) {
-      openLink(ownerUrl);
-    } else {
-      window.open(ownerUrl, "__blank");
-    }
-  }, [isTma, t, nft]);
+    openLink(ownerUrl);
+  }, [t, nft]);
 
   const onCollectionClick = useCallback(() => {
     const collectionUrl = nft?.meta?.collection.url;
@@ -82,12 +75,8 @@ export const NftDetail = () => {
       return;
     }
 
-    if (isTma) {
-      openLink(collectionUrl);
-    } else {
-      window.open(collectionUrl, "__blank");
-    }
-  }, [isTma, t, nft]);
+    openLink(collectionUrl);
+  }, [t, nft]);
 
   const parsedAddresses = useMemo(() => {
     if (nft && nft.meta.details)

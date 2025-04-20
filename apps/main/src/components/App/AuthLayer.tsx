@@ -2,8 +2,6 @@ import type React from "react";
 
 import { useEffect, useMemo } from "react";
 
-// import { useLaunchParams } from "@telegram-apps/sdk-react";
-// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { Address } from "@ton/core";
 
 import { useNetwork, useTonWallet } from "@arc/sdk";
@@ -13,6 +11,8 @@ import { usePlatformFeature } from "@/hooks/platform";
 export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
+
+  const lp = usePlatformFeature();
 
   const { useTelegramData } = usePlatformFeature();
   const telegramData = useTelegramData();
@@ -32,7 +32,7 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
 
   useEffect(() => {
     authMutation.mutate({
-      authType: "web",
+      authType: lp.usePlatformData().platform === "tma" ? "telegram" : "web",
       initDataRaw,
       initTon,
     });

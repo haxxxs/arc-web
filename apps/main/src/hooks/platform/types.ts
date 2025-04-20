@@ -5,6 +5,11 @@ export interface PlatformUser {
   lastName?: string;
 }
 
+export interface QrScanResult {
+  text: string;
+  cancelled: boolean;
+}
+
 export interface PlatformData {
   platform: "tma" | "web" | "android" | "ios";
   user?: PlatformUser;
@@ -42,4 +47,6 @@ export interface UsePlatformFeature {
   showNotification(message: string): void;
 
   useTelegramData(): TelegramData;
+
+  scanQrCode(options?: { text?: string }): Promise<QrScanResult>;
 }
