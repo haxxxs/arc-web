@@ -1,29 +1,30 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { Image } from "@arc/ui/image";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const Congratulations = () => {
   const showMenu = useSetAtom(showMenuAtom);
   const { t } = useTranslation("wallet");
   const navigate = useNavigate();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
 
-  const onSupportLinkClick = useCallback(() => {
-    if (isTma) {
-      openTelegramLink("https://t.me/architecton_support");
-    } else {
-      window.open("https://t.me/architecton_support", "__blank");
-    }
-  }, [isTma]);
+  // const onSupportLinkClick = useCallback(() => {
+  //   if (isTma) {
+  //     openTelegramLink("https://t.me/architecton_support");
+  //   } else {
+  //     window.open("https://t.me/architecton_support", "__blank");
+  //   }
+  // }, [isTma]);
 
   useEffect(() => {
     showMenu(false);
@@ -39,7 +40,7 @@ export const Congratulations = () => {
       secondary={{
         title: t("STARS.CONTACT_SUPPORT"),
         onClick: () => {
-          onSupportLinkClick();
+          openLink("https://t.me/architecton_support");
         },
       }}
       title={t("STARS.BACK_TO_THE_WALLET")}

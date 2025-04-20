@@ -2,7 +2,8 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, qrScanner } from "@telegram-apps/sdk-react";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
 import { usePlatformFeature } from "@/hooks/platform";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
@@ -27,6 +28,7 @@ import { parseTonConnectUrl } from "@/utils/tonConnect/parseTonConnect";
 
 import { WalletsListModal } from "./WalletsListModal";
 
+
 interface WalletControlsProps {
   walletName?: string;
   walletAddress?: string;
@@ -45,15 +47,15 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: t("CONTROLS.SCAN_QR") });
+    const scanResult = await lp.scanQrCode({ text: t("CONTROLS.SCAN_QR") });
 
     if (!scanResult) {
       toast.error(t("CONTROLS.SCAN_QR_CANCEL"));
       return;
     }
 
-    if (scanResult.startsWith("tc://")) {
-      const parsed = parseTonConnectUrl(scanResult);
+    if (scanResult.text.startsWith("tc://")) {
+      const parsed = parseTonConnectUrl(scanResult.text);
 
       if (!parsed) {
         toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
@@ -66,9 +68,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
 
     // TODO: env var (Same that in referer)
-    if (scanResult.startsWith("https://t.me/") && scanResult.includes("tonconnect")) {
+    if (scanResult.text.startsWith("https://t.me/") && scanResult.text.includes("tonconnect")) {
       // @ts-expect-error conflict of ts and eslint config
-      const startappParam = queryString.parseUrl(scanResult).query.startapp;
+      const startappParam = queryString.parseUrl(scanResult.text).query.startapp;
 
       if (!startappParam || typeof startappParam !== "string") {
         toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
@@ -84,7 +86,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       return;
     }
 
-    const parsedResult = parseTonTransferQRCode(scanResult);
+    const parsedResult = parseTonTransferQRCode(scanResult.text);
 
     if (!parsedResult) {
       toast.error(t("CONTROLS.SCAN_QR_ERROR_ADDRESS"));

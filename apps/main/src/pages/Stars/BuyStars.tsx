@@ -4,9 +4,7 @@ import type { StarsPack } from "@arc/shared/api/architecton/useStarsPacks";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
-
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
@@ -18,7 +16,7 @@ import { cn } from "@arc/ui/cn";
 import { TonIcon } from "@arc/ui/icons/shape";
 import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 
 import { RecipientInput } from "./RecipientInput";
@@ -36,7 +34,7 @@ export const BuyStarsPage = () => {
   const showMenu = useSetAtom(showMenuAtom);
 
   const lp = usePlatformFeature();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const { openLink } = lp;
   const userId = lp.useTelegramData().initData?.user?.id ?? 0;
   const username = lp.useTelegramData().initData?.user?.username ?? "";
 
@@ -66,16 +64,16 @@ export const BuyStarsPage = () => {
     [packages, standardPackages, showExtendedPackages],
   );
 
-  const arcPayOpeningHandler = useCallback(
-    (url: string, isTelegramHost = true) => {
-      if (isTma && isTelegramHost) {
-        openTelegramLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    },
-    [isTma],
-  );
+  // const arcPayOpeningHandler = useCallback(
+  //   (url: string, isTelegramHost = true) => {
+  //     if (isTma && isTelegramHost) {
+  //       openTelegramLink(url);
+  //     } else {
+  //       window.open(url, "_blank", "noopener,noreferrer");
+  //     }
+  //   },
+  //   [isTma],
+  // );
 
   const handleRefreshRate = useCallback(async () => {
     if (starsRate.isRefetching) return;
@@ -119,7 +117,7 @@ export const BuyStarsPage = () => {
       });
 
       if (result.status && result.order_url) {
-        arcPayOpeningHandler(result.order_url);
+        openLink(result.order_url);
       } else {
         toast.error(t("STARS.FAILED_CREATE_ORDER"));
       }
@@ -134,7 +132,7 @@ export const BuyStarsPage = () => {
     starsRate.data,
     recipient,
     createOrder,
-    arcPayOpeningHandler,
+    openLink,
     t,
   ]);
 

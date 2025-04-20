@@ -1,4 +1,4 @@
-import { type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
+import { type PlatformData, type QrScanResult, type TelegramData, type UsePlatformFeature } from "./types";
 
 export const usePlatformFeature = (): UsePlatformFeature => ({
     usePlatformData: (): PlatformData => 
@@ -63,5 +63,49 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
         platform: 'android',
         version: '1.0'
       };
+    },
+
+    scanQrCode: async (options?: { text?: string }): Promise<QrScanResult> => {
+      try {
+        if (typeof window !== "undefined" && "Capacitor" in window) {
+          // eslint-disable-next-line dot-notation
+          const capacitor = (window as unknown as Record<string, unknown>)["Capacitor"];
+          if (
+            typeof capacitor === "object" &&
+            capacitor !== null &&
+            "Plugins" in capacitor &&
+            typeof capacitor.Plugins === "object" &&
+            capacitor.Plugins !== null &&
+            "BarcodeScanner" in capacitor.Plugins
+          ) {
+            const plugins = capacitor.Plugins as Record<string, unknown>;
+            // eslint-disable-next-line dot-notation
+            const barcodeScanner = plugins["BarcodeScanner"] as {
+              scan: (options: { prompt?: string }) => Promise<{ text?: string; hasContent?: boolean }>
+            };
+            
+            const barcodeScannerResult = await barcodeScanner.scan({
+              prompt: options?.text || 'Scan QR Code'
+            });
+            
+            return {
+              text: barcodeScannerResult?.text || '',
+              cancelled: !barcodeScannerResult?.hasContent
+            };
+          }
+        }
+        
+        console.warn("No QR scanner available on this Android platform");
+        return {
+          text: '',
+          cancelled: true
+        };
+      } catch (error) {
+        console.error("Error scanning QR code on Android:", error);
+        return {
+          text: '',
+          cancelled: true
+        };
+      }
     }
   }); 

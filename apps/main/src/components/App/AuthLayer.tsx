@@ -12,6 +12,8 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
 
+  const lp = usePlatformFeature();
+
   const { useTelegramData } = usePlatformFeature();
   const telegramData = useTelegramData();
   const { initDataRaw } = telegramData;
@@ -30,7 +32,7 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
 
   useEffect(() => {
     authMutation.mutate({
-      authType: "web",
+      authType: lp.usePlatformData().platform === "tma" ? "telegram" : "web",
       initDataRaw,
       initTon,
     });

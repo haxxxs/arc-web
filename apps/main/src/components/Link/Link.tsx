@@ -4,10 +4,13 @@ import type { LinkProps } from "react-router-dom";
 import { useCallback } from "react";
 import { Link as RouterLink } from "react-router-dom";
 
-import { classNames, openLink } from "@telegram-apps/sdk-react";
+import { classNames } from "@telegram-apps/sdk-react";
+import { usePlatformFeature } from "@/hooks/platform";
 
 // TODO: refactor without hash
 export const Link: FC<LinkProps> = ({ className, onClick: propsOnClick, to, ...rest }) => {
+  const pf = usePlatformFeature();
+  const { openLink } = pf;
   const onClick = useCallback<MouseEventHandler<HTMLAnchorElement>>(
     (e) => {
       propsOnClick?.(e);
@@ -30,6 +33,8 @@ export const Link: FC<LinkProps> = ({ className, onClick: propsOnClick, to, ...r
         e.preventDefault();
         return openLink(targetUrl.toString());
       }
+
+      return undefined;
     },
     [to, propsOnClick],
   );

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { qrScanner } from "@telegram-apps/sdk-react";
 import { usePlatformFeature } from "@/hooks/platform";
 
 import { useTranslation } from "@arc/i18n";
@@ -39,14 +38,14 @@ export const EnterAddress = ({
     navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount, isNFT })}`);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: t("SEND.SCAN_ADDRESS") });
+    const scanResult = await lp.scanQrCode({ text: t("SEND.SCAN_ADDRESS") });
 
-    if (!scanResult) {
+    if (scanResult.cancelled || !scanResult.text) {
       toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
-    const parsedResult = parseTonTransferQRCode(scanResult);
+    const parsedResult = parseTonTransferQRCode(scanResult.text);
 
     if (!parsedResult) {
       toast.error(t("SEND.SCAN_ADDRESS_ERROR"));
