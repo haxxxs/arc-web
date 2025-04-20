@@ -27,8 +27,8 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
 
   useEffect(() => {
     authMutation.mutate({
-      authType: "web",
-      initDataRaw,
+      authType: "telegram",
+      initDataRaw: import.meta.env.PROD ? initDataRaw : undefined,
       initTon,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
