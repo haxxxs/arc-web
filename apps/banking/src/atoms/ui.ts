@@ -1,4 +1,3 @@
-// import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { retrieveLaunchParams } from "@telegram-apps/sdk";
 import { atom } from "jotai";
 
