@@ -179,12 +179,9 @@ build_docker_image_web_tma_main:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:web-tma-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:web-tma-stage ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA
+    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA -f Docker-web .
     - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:web-tma-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:web-tma-stage-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - feat/mobile-web
 
@@ -198,11 +195,8 @@ build_docker_image_web_main:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:web-web-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:web-web-stage ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA
+    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA -f Docker-web .
     - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:web-web-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:web-web-stage-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - feat/mobile-web
