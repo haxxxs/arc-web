@@ -93,7 +93,7 @@ build_docker_image_main:
     - docker push $DOCKER_IMAGE:latest || exit 1
     - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
   only:
-    - branches
+    - main
 
 build_docker_image_dev_main:
   stage: build
@@ -169,6 +169,25 @@ build_docker_image_stage_banking:
   only:
     - stage
 
+build_docker_image_web_tma_main:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  environment:
+    name: arc-web-stage
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for stage branch..."
+    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-stage -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}:web-tma-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
+    - docker tag ${DOCKER_IMAGE}:web-tma-stage ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA
+    - echo "Pushing Docker image for stage branch..."
+    - docker push ${DOCKER_IMAGE}:web-tma-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:web-tma-stage-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - feat/mobile-web
+
 build_docker_image_web_main:
   stage: build
   image: docker:latest
@@ -179,11 +198,11 @@ build_docker_image_web_main:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM -t ${DOCKER_IMAGE}:main-web-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:main-web-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:main-web-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
+    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-stage -f Docker-banking .
+    - docker tag ${DOCKER_IMAGE}:web-web-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
+    - docker tag ${DOCKER_IMAGE}:web-web-stage ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA
     - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:main-web-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:main-web-stage-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:web-web-stage || exit 1
+    - docker push ${DOCKER_IMAGE}:web-web-stage-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - feat/mobile-web
