@@ -70,7 +70,7 @@ deploy_stage:
     scp .env deployer@84.201.173.142:/srv/arc-web/.env
     ssh -p22 deployer@84.201.173.142 << 'EOF'
       cd /srv/arc-web
-      git pull origin stage
+      git pull origin feat/mobile-web
       docker compose -f docker-compose.dev.yml pull
       docker compose -f docker-compose.dev.yml down
       docker compose -f docker-compose.dev.yml up -d
