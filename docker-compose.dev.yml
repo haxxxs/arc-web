@@ -23,3 +23,12 @@ services:
     ports:
       - 5757:80
     restart: always
+
+  nginx-web-web:
+    image: gitlab.architecton.site:5050/mainapp/arc-web:web-web-${ENV}
+    build:
+      context: .
+      dockerfile: Docker-banking
+    ports:
+      - 5758:80
+    restart: always
