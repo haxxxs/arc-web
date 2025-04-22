@@ -54,6 +54,8 @@ deploy_stage:
     - docker
   stage: deploy
   image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script: |
@@ -75,7 +77,7 @@ deploy_stage:
     EOF
   only:
     refs:
-      - stage
+      - feat/mobile-web
 
 build_docker_image_main:
   stage: build
@@ -157,6 +159,8 @@ build_docker_image_stage_banking:
     - docker:dind
   environment:
     name: arc-web-stage
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
@@ -174,6 +178,8 @@ build_docker_image_web_tma_main:
   image: docker:latest
   services:
     - docker:dind
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script:
@@ -190,6 +196,8 @@ build_docker_image_web_main:
   image: docker:latest
   services:
     - docker:dind
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script:
