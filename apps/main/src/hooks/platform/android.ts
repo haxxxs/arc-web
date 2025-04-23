@@ -1,3 +1,5 @@
+import { BarcodeScanner, SupportedFormat } from '@capacitor-community/barcode-scanner';
+import { Capacitor } from "@capacitor/core";
 import { type PlatformData, type QrScanResult, type TelegramData, type UsePlatformFeature } from "./types";
 
 export const usePlatformFeature = (): UsePlatformFeature => ({
@@ -65,47 +67,74 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
       };
     },
 
-    scanQrCode: async (options?: { text?: string }): Promise<QrScanResult> => {
-      try {
-        if (typeof window !== "undefined" && "Capacitor" in window) {
-          // eslint-disable-next-line dot-notation
-          const capacitor = (window as unknown as Record<string, unknown>)["Capacitor"];
-          if (
-            typeof capacitor === "object" &&
-            capacitor !== null &&
-            "Plugins" in capacitor &&
-            typeof capacitor.Plugins === "object" &&
-            capacitor.Plugins !== null &&
-            "BarcodeScanner" in capacitor.Plugins
-          ) {
-            const plugins = capacitor.Plugins as Record<string, unknown>;
-            // eslint-disable-next-line dot-notation
-            const barcodeScanner = plugins["BarcodeScanner"] as {
-              scan: (options: { prompt?: string }) => Promise<{ text?: string; hasContent?: boolean }>
-            };
-            
-            const barcodeScannerResult = await barcodeScanner.scan({
-              prompt: options?.text || 'Scan QR Code'
-            });
-            
-            return {
-              text: barcodeScannerResult?.text || '',
-              cancelled: !barcodeScannerResult?.hasContent
-            };
+    scanQrCode: async (): Promise<QrScanResult> => {
+      
+      const checkPermissions = async (): Promise<boolean> => {
+        try {
+          const status = await BarcodeScanner.checkPermission({ force: false });
+          if (status.granted) {
+            return true;
           }
+          if (status.denied) {
+            return false;
+          }
+          if (status.restricted || status.unknown) {
+            return false;
+          }
+          
+          if (status.neverAsked || status.asked) {
+            const { granted: permissionGranted } = await BarcodeScanner.checkPermission({ force: true });
+            if (permissionGranted) {
+              return true;
+            } else {
+              return false;
+            }
+          }
+
+          return false;
+        } catch (e) {
+          console.error(e);
+          return false;
         }
-        
-        console.warn("No QR scanner available on this Android platform");
-        return {
-          text: '',
-          cancelled: true
-        };
+      };
+
+      if (!Capacitor || !Capacitor.isNativePlatform() || !Capacitor.isPluginAvailable('BarcodeScanner')) {
+        return { text: '', cancelled: true };
+      }
+      
+      const hasPermission = await checkPermissions();
+      if (!hasPermission) {
+        return { text: '', cancelled: true }; 
+      }
+
+      try {
+        await BarcodeScanner.hideBackground(); 
+        document.body.classList.add('scanner-active');
+
+        const result = await BarcodeScanner.startScan({
+          targetedFormats: [SupportedFormat.QR_CODE] 
+        });
+
+        if (result.hasContent && result.content) {
+          return {
+            text: result.content,
+            cancelled: false,
+          };
+        } else {
+          return {
+            text: '',
+            cancelled: true,
+          };
+        }
       } catch (error) {
-        console.error("Error scanning QR code on Android:", error);
+        console.error(error);
         return {
           text: '',
           cancelled: true
         };
+      } finally {
+        await BarcodeScanner.showBackground();
+        document.body.classList.remove('scanner-active');
       }
     }
   }); 
