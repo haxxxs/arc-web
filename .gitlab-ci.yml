@@ -243,8 +243,7 @@ build_apk:
   environment:
     name: arc-web-stage
   script: |
-    pwd
-    ls
+    echo VITE_PLATFORM=android > apps/main/.env
     pnpm install --no-frozen-lockfile
     pnpm build
     cd apps/main
@@ -255,5 +254,9 @@ build_apk:
     chmod +x gradlew
     ./gradlew assembleRelease
     pwd
+  artifacts:
+    paths:
+      - apps/main/android/app/build/outputs/apk/release/*.apk
+    expire_in: 1 week
   only:
     - feat/mobile-web
