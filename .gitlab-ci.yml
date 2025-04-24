@@ -244,10 +244,11 @@ build_apk:
     name: arc-web-stage
   script: |
     pwd
-    pnpm i
+    ls
+    pnpm install --no-frozen-lockfile
     pnpm build
     cd apps/main
-    pnpm i
+    pnpm install --no-frozen-lockfile
     pnpm build
     npx cap sync android
     cd android
