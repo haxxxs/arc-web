@@ -238,6 +238,7 @@ build_apk:
   environment:
     name: arc-web-stage
   script: |
+    pwd
     pnpm i
     pnpm build
     cd apps/main
