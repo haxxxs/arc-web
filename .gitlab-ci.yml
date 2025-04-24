@@ -1,171 +1,46 @@
----
-image: ubuntu:24.04
+FROM  openjdk:25-slim-bullseye
 
-stages:
-  - build
-  - deploy
+# Установка системных зависимостей и Java 17
+# RUN dpkg --add-architecture i386 && 
 
-variables:
-  DOCKER_IMAGE: $CI_REGISTRY_IMAGE
+# libc6:i386 \
+# libncurses5:i386 \
+# libstdc++6:i386 \
+# zlib1g:i386 \
+# libz1:i386 \
+RUN apt-get update && apt-get install -y \
+    qemu-user-static \
+    build-essential \
+    curl wget unzip git
 
-services:
-  - ubuntu:24.04
+# Установка Node.js 20 и pnpm
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs && \
+    npm install -g pnpm
 
-.deploy_lifecycle: &deploy_lifecycle
-  stage: deploy
-  before_script:
-    - apk add openssh-client
-    - mkdir -p ~/.ssh
-    - eval $(ssh-agent -s)
-    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+# Переменные для Android SDK
+ENV ANDROID_SDK_ROOT=/opt/android-sdk
+ENV PATH="${PATH}:${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin:${ANDROID_SDK_ROOT}/platform-tools"
 
+# Установка Android SDK
+RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools && cd ${ANDROID_SDK_ROOT}/cmdline-tools && \
+    wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O tools.zip && \
+    unzip tools.zip && rm tools.zip && \
+    mv cmdline-tools latest
 
-deploy_dev:
-  <<: *deploy_lifecycle
-  tags:
-    - docker
-  stage: deploy
-  image: bash:latest
-  environment:
-    name: arc-web-dev
-  script: |
-    echo "Deploying to dev server..."
-    TEMPLATE=$(< env)
-    eval "echo -e \"$TEMPLATE\"" > .env
-    cat .env
-    eval $(ssh-agent -s)
-    echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    mkdir -p ~/.ssh
-    chmod 600 ~/.ssh
-    scp .env deployer@89.169.141.104:/srv/arc-web/.env
-    ssh -p22 deployer@89.169.141.104 << 'EOF'
-      cd /srv/arc-web
-      git pull origin dev
-      docker compose -f docker-compose.dev.yml pull
-      docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up -d
-    EOF
-  only:
-    refs:
-      - dev
+# Установка платформ, tools и лицензий (без эмулятора)
+RUN yes | sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses && \
+    sdkmanager --sdk_root=${ANDROID_SDK_ROOT} \
+        "platform-tools" \
+        "platforms;android-36" \
+        "build-tools;35.0.0" \
+        "ndk;27.2.12479018"
 
-deploy_stage:
-  <<: *deploy_lifecycle
-  tags:
-    - docker
-  stage: deploy
-  environment:
-    name: arc-web-stage
-  script: |
-    echo "Deploying to dev server..."
-    TEMPLATE=$(< env)
-    eval "echo -e \"$TEMPLATE\"" > .env
-    cat .env
-    eval $(ssh-agent -s)
-    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    mkdir -p ~/.ssh
-    chmod 600 ~/.ssh
-    scp .env deployer@84.201.173.142:/srv/arc-web/.env
-    ssh -p22 deployer@84.201.173.142 << 'EOF'
-      cd /srv/arc-web
-      git pull origin stage
-      docker compose -f docker-compose.dev.yml pull
-      docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up -d
-    EOF
-  only:
-    refs:
-      - stage
+# Рабочая директория проекта
+# WORKDIR /tmp
 
-build_docker_image_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for main branch..."
-    - docker build -t $DOCKER_IMAGE:latest .
-    - docker tag $DOCKER_IMAGE:latest $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for main branch..."
-    - docker push $DOCKER_IMAGE:latest || exit 1
-    - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - main
+# Копируем проект внутрь контейнера (можно заменить на volume в docker run)
+# COPY . .
 
-build_docker_image_dev_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-develop -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-develop ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:main-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_dev_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-dev
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-develop -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:banking-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_stage_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-stage -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-stage ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:main-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-build_docker_image_stage_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:banking-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
+# Создаем local.properties для Gradle
+RUN echo "sdk.dir=${ANDROID_SDK_ROOT}" > android/local.properties || true
