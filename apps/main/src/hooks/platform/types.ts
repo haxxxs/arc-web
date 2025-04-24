@@ -14,6 +14,7 @@ export interface PlatformData {
   platform: "tma" | "web" | "android" | "ios";
   user?: PlatformUser;
   startParam?: string;
+  isMobileWeb?: boolean;
   chatType?: string;
   queryId?: string;
   raw?: unknown;

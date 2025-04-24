@@ -2,16 +2,18 @@ import toast from "react-hot-toast";
 import { type QrScanResult, type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
 
 export const usePlatformFeature = (): UsePlatformFeature => ({
-    usePlatformData: (): PlatformData => 
-       ({
+    usePlatformData: (): PlatformData => {
+      const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      return {
         platform: 'web',
+        isMobileWeb: isMobile,
         user: {
           id: localStorage.getItem('user_id') || 'web_user',
           username: localStorage.getItem('username') || 'web_user'
         },
         startParam: new URLSearchParams(window.location.search).get('startapp') || undefined
-      })
-    ,
+      }
+    },
     
     openLink: async (url: string): Promise<boolean> => {
       try {

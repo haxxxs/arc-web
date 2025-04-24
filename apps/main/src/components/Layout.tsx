@@ -2,7 +2,6 @@ import { memo } from "react";
 import toast from "react-hot-toast";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { type Platform } from "@telegram-apps/sdk";
 import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
@@ -20,22 +19,21 @@ import { Menu } from "@arc/ui/menu";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { AppRoute, BankRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 
 import BackButton, { backButtonExclude } from "./BackButton";
 import { MainButton } from "./MainButton";
 import { StyledToaster } from "./Toaster";
 import { NoWalletErrorToast } from "./Toasts/NoWalletErrorToast";
 
-interface LayoutProps {
-  platform: Platform;
-}
-
-export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
+export const Layout: React.FC = memo(() => {
   const { i18n, t } = useTranslation("wallet");
   const navigate = useNavigate();
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
   const activeWallet = useTonWallet();
+  const { usePlatformData } = usePlatformFeature();
+  const { platform, isMobileWeb } = usePlatformData();
 
   // TODO: Придумать куда это вынести
   const items = [
@@ -121,7 +119,12 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
 
       {showMenu && (
         <Menu
-          className={platform === "web" ? "max-w-[480px] mx-auto bg-background" : ""}
+          className={cn(
+            platform === "web" ? "max-w-[480px] mx-auto bg-background" : "",
+            {
+              "pb-4": isMobileWeb,
+            }
+          )}
           items={items}
           standalone={platform === "ios"}
         />
