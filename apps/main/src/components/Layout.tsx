@@ -104,7 +104,9 @@ export const Layout: React.FC = memo(() => {
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
+      <div className={cn("flex-grow overflow-y-auto", {
+        "mb-17": showMenu,
+      })} id={SCROLL_CONTAINER_ID}>
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
@@ -118,16 +120,17 @@ export const Layout: React.FC = memo(() => {
       </div>
 
       {showMenu && (
-        <Menu
+        <div
           className={cn(
-            platform === "web" ? "max-w-[480px] mx-auto bg-background" : "",
-            {
-              "pb-4": isMobileWeb,
-            }
+            "fixed bottom-0 left-0 right-0 z-50 border-t-2 border-separator bg-background",
+            platform === "web" ? "mx-auto max-w-[480px]" : ""
           )}
-          items={items}
-          standalone={platform === "ios"}
-        />
+        >
+          <Menu
+            items={items}
+            standalone={platform === "ios"}
+          />
+        </div>
       )}
 
       <MainButton />
