@@ -6,6 +6,7 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
     usePlatformData: (): PlatformData => 
        ({
         platform: 'android',
+        isMobileWeb: false,
         user: {
           id: 'android_user',
           username: 'android_user'

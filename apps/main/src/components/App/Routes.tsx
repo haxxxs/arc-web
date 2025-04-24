@@ -86,7 +86,7 @@ export const MainRoutes = () => {
   return (
     <>
       <Routes>
-        <Route element={<Layout platform={lp.usePlatformData().platform} />}>
+        <Route element={<Layout />}>
           {Object.entries(appRoutes).map(([path, Component]) => (
             <Route
               key={path}
