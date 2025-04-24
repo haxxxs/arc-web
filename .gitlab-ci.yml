@@ -75,9 +75,11 @@ deploy_stage:
       docker compose -f docker-compose.dev.yml down
       docker compose -f docker-compose.dev.yml up -d
     EOF
+  when: manual
   only:
     refs:
       - feat/mobile-web
+  
 
 build_docker_image_main:
   stage: build
@@ -235,7 +237,7 @@ build_docker_baseimage:
 
 build_apk:
   tags:
-    - shell
+    - docker
   stage: deploy
   image: ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA
   environment:
