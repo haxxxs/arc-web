@@ -253,10 +253,9 @@ build_apk:
     cd android
     chmod +x gradlew
     ./gradlew assembleRelease
-    pwd
   artifacts:
     paths:
-      - apps/main/android/app/build/outputs/apk/release/*.apk
+      - apps/main/android/app/build/outputs/apk/debug/*.apk
     expire_in: 1 week
   only:
     - feat/mobile-web
