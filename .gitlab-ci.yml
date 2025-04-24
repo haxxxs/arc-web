@@ -188,6 +188,7 @@ build_docker_image_web_tma_main:
     - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA -f Docker-web .
     - echo "Pushing Docker image for stage branch..."
     - docker push ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA || exit 1
+  when: manual
   only:
     - feat/mobile-web
 
@@ -206,6 +207,7 @@ build_docker_image_web_main:
     - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA -f Docker-web .
     - echo "Pushing Docker image for stage branch..."
     - docker push ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA || exit 1
+  when: manual
   only:
     - feat/mobile-web
 
@@ -228,6 +230,7 @@ build_docker_baseimage:
     - docker push ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - feat/mobile-web
+
 
 
 build_apk:
