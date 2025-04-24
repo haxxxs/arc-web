@@ -1,4 +1,4 @@
-FROM  openjdk:24-bullseye
+FROM  openjdk:21-bullseye
 
 # Установка системных зависимостей и Java 17
 # RUN dpkg --add-architecture i386 && 
