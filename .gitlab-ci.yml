@@ -252,10 +252,7 @@ build_apk:
     npx cap sync android
     cd android
     chmod +x gradlew
-    ./gradlew assembleRelease
-    cd 
-    pwd
-
+    ./gradlew assembleDebug
   artifacts:
     paths:
       - apps/main/android/app/build/outputs/apk/debug/*.apk
