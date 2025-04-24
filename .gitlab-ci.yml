@@ -247,6 +247,7 @@ build_apk:
     pnpm install --no-frozen-lockfile
     pnpm build
     cd apps/main
+    cat .env
     pnpm install --no-frozen-lockfile
     pnpm build
     npx cap sync android
