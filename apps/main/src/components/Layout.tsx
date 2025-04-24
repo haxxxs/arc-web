@@ -33,7 +33,7 @@ export const Layout: React.FC = memo(() => {
   const showMenu = useAtomValue(showMenuAtom);
   const activeWallet = useTonWallet();
   const { usePlatformData } = usePlatformFeature();
-  const { platform, isMobileWeb } = usePlatformData();
+  const { platform } = usePlatformData();
 
   // TODO: Придумать куда это вынести
   const items = [
