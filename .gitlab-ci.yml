@@ -65,9 +65,9 @@ deploy_stage:
     echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
-    scp .env deployer@84.201.173.142:/srv/arc-web/.env
+    scp .env deployer@84.201.173.142:/srv/arc-web-web/.env
     ssh -p22 deployer@84.201.173.142 << 'EOF'
-      cd /srv/arc-web
+      cd /srv/arc-web-web
       git pull origin stage
       docker compose -f docker-compose.dev.yml pull
       docker compose -f docker-compose.dev.yml down
