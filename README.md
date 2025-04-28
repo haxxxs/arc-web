@@ -91,3 +91,39 @@ import { WalletIcon } from "@arc/ui/icons/wallet";
 
 Такой подход позволяет эффективно работать над крупным проектом, сохраняя высокое качество кода и удобство разработки.
 работки и хорошую масштабируемость.
+
+
+#### Структура кошелька
+
+```mermaid
+
+graph TD;
+
+    subgraph WebMainGroup[arc-web-tma]
+        arc-web-tma
+
+
+
+    arc-web-tma --> WalletAPI[wallet-api];
+    arc-web-tma --> CatalogBackend[catalog-backend:9090];
+    end
+    WalletAPI --> WalletDB[TimescaleDB];
+    WebBanking --> WalletDB[TimescaleDB];
+    USER --> WebMainGroup;
+    USER --> WebBanking
+
+    USER --> WebWeb[arc-web-web];
+
+
+    
+    arc-web-tma --> P2PBackend[p2p_backend];
+
+    CatalogBackend --> CatalogDB[PostgreSQL];
+    
+    P2PBackend --> P2PDB[PostgreSQL];
+
+
+    USER --> arc-web-web --> WalletAPI
+
+```
+
