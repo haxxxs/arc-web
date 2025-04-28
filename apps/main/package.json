@@ -16,6 +16,7 @@
     "@arc/ui": "workspace:*",
     "@capacitor-community/barcode-scanner": "^4.0.1",
     "@capacitor/android": "^7.0.1",
+    "@capacitor/assets": "^3.0.5",
     "@capacitor/core": "^7.0.1",
     "@capacitor/ios": "^7.0.1",
     "@sentry/browser": "^8.41.0",
