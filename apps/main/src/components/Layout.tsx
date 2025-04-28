@@ -2,7 +2,6 @@ import { memo } from "react";
 import toast from "react-hot-toast";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { type Platform } from "@telegram-apps/sdk";
 import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
@@ -20,22 +19,21 @@ import { Menu } from "@arc/ui/menu";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { AppRoute, BankRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 
-import BackButton from "./BackButton";
+import BackButton, { backButtonExclude } from "./BackButton";
 import { MainButton } from "./MainButton";
 import { StyledToaster } from "./Toaster";
 import { NoWalletErrorToast } from "./Toasts/NoWalletErrorToast";
 
-interface LayoutProps {
-  platform: Platform;
-}
-
-export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
+export const Layout: React.FC = memo(() => {
   const { i18n, t } = useTranslation("wallet");
   const navigate = useNavigate();
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
   const activeWallet = useTonWallet();
+  const { usePlatformData } = usePlatformFeature();
+  const { platform } = usePlatformData();
 
   // TODO: Придумать куда это вынести
   const items = [
@@ -106,17 +104,34 @@ export const Layout: React.FC<LayoutProps> = memo(({ platform }) => {
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className="flex-grow overflow-y-auto" id={SCROLL_CONTAINER_ID}>
+      <div className={cn("flex-grow overflow-y-auto", {
+        "mb-17": showMenu,
+      })} id={SCROLL_CONTAINER_ID}>
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
+            "mt-10": (platform === "android" || platform === "ios") && !backButtonExclude.includes(location.pathname),
+            "pt-8": platform === "android" || platform === "ios",
+            "max-w-[480px] mx-auto bg-background": platform === "web",
           })}
         >
           <Outlet />
         </div>
       </div>
 
-      {showMenu && <Menu items={items} standalone={platform === "ios"} />}
+      {showMenu && (
+        <div
+          className={cn(
+            "fixed bottom-0 left-0 right-0 z-50 border-t-2 border-separator bg-background",
+            platform === "web" ? "mx-auto max-w-[480px]" : ""
+          )}
+        >
+          <Menu
+            items={items}
+            standalone={platform === "ios"}
+          />
+        </div>
+      )}
 
       <MainButton />
       <BackButton />

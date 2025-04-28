@@ -16,6 +16,7 @@ export interface MenuItem {
 interface MenuProps {
   standalone: boolean;
   items: MenuItem[];
+  className?: string;
 }
 
 // TODO: refactor using splitAtom
@@ -43,12 +44,12 @@ const MenuButton: React.FC<MenuItem> = memo(({ label, icon, onClick, active, dis
 
 MenuButton.displayName = "MenuButton";
 
-export const Menu: React.FC<MenuProps> = ({ standalone, items }) => (
+export const Menu: React.FC<MenuProps> = ({ standalone, items, className }) => (
   <nav
     className={cn({
       "bg-background border-separator z-10 w-full border-t": true,
       "pb-2": standalone,
-    })}
+    }, className)}
   >
     <div className="flex w-full justify-between">
       {items

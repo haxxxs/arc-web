@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
+import { usePlatformFeature } from "@/hooks/platform";
 
 import { useTranslation } from "@arc/i18n";
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
@@ -28,24 +28,24 @@ export const EnterAddress = ({
   isNFT?: boolean;
 }) => {
   const { t } = useTranslation("wallet");
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
   const navigate = useNavigate();
   const [address, setAddress] = useState("");
 
-  const showScanner = platformSupportsQRScan(lp.platform);
+  const showScanner = platformSupportsQRScan(lp.usePlatformData().platform);
 
   const navigateToNextStep = (toAddress: string) =>
     navigate(`${AppRoute.send}${serializeSendParams({ assetAddress, toAddress, amount, isNFT })}`);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: t("SEND.SCAN_ADDRESS") });
+    const scanResult = await lp.scanQrCode({ text: t("SEND.SCAN_ADDRESS") });
 
-    if (!scanResult) {
+    if (scanResult.cancelled || !scanResult.text) {
       toast.error(t("ERRORS.OPERATION_CANCELLED"));
       return;
     }
 
-    const parsedResult = parseTonTransferQRCode(scanResult);
+    const parsedResult = parseTonTransferQRCode(scanResult.text);
 
     if (!parsedResult) {
       toast.error(t("SEND.SCAN_ADDRESS_ERROR"));

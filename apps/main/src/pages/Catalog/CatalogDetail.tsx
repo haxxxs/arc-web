@@ -2,9 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
@@ -12,16 +11,18 @@ import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
 
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
   const showMenu = useSetAtom(showMenuAtom);
 
   const { data, isLoading, isError } = useApp(id);
@@ -45,16 +46,16 @@ export const CatalogDetail: React.FC = () => {
     };
   }, [showMenu, isVoteModalOpen]);
 
-  const appOpeningHandler = useCallback(
-    (url: string, isTelegramHost: boolean = true) => {
-      if (isTma && isTelegramHost) {
-        openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
-    },
-    [isTma],
-  );
+  // const appOpeningHandler = useCallback(
+  //   (url: string, isTelegramHost: boolean = true) => {
+  //     if (isTma && isTelegramHost) {
+  //       openTelegramLink(url);
+  //     } else {
+  //       window.open(url, "_blank");
+  //     }
+  //   },
+  //   [isTma],
+  // );
 
   const onDisabledRatingCategoryClick = useCallback(() => {
     toast.error(t("ERRORS.COMING_SOON"), { icon: null });
@@ -135,7 +136,7 @@ export const CatalogDetail: React.FC = () => {
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
-        onResourceClick={appOpeningHandler}
+        onResourceClick={openLink}
         onVoteClick={onVoteClick}
       />
 

@@ -1,7 +1,6 @@
 import React, { Suspense, useMemo } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai/react";
 
 import { useTonWallet } from "@arc/sdk";
@@ -17,8 +16,8 @@ import {
   MarketRoute,
   SettingsRoute,
 } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 import { useStartParamsParser } from "@/utils/hooks/useStartParamsParser";
-
 import { Layout } from "../Layout";
 import { InitTcConnectionsListener } from "./InitTcConnectionsListener";
 import { InitTcTransactionsRequestsListener } from "./InitTcTransactionsRequestsListener";
@@ -54,11 +53,11 @@ const appRoutes = {
   [MarketRoute.list]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.OrdersList }))),
   [MarketRoute.order]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.Order }))),
   [MarketRoute.create]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.CreateOrder }))),
-  [MarketRoute.confirm]: React.lazy(() =>import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
+  [MarketRoute.confirm]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
 
   [AppRoute.buyStars]: React.lazy(() => import("@/pages/Stars/BuyStars").then((module) => ({ default: module.BuyStarsPage }))),
   [AppRoute.congratulations]: React.lazy(() => import("@/pages/Stars/Congratulations").then((module) => ({ default: module.Congratulations }))),
-  
+
   [AppRoute.news]: React.lazy(() => import("@/pages/News").then((module) => ({ default: module.News }))),
   [SettingsRoute.index]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.Settings }))),
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
@@ -70,12 +69,12 @@ const appRoutes = {
 // prettier-ignore-end
 
 export const MainRoutes = () => {
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
 
   const onboardingCompleted = useAtomValue(onboardingCompletedAtom);
   const activeWallet = useTonWallet();
 
-  useStartParamsParser(lp);
+  useStartParamsParser(lp.useTelegramData());
 
   const startPath = useMemo(() => {
     if (!onboardingCompleted) return AppRoute.welcome;
@@ -87,7 +86,7 @@ export const MainRoutes = () => {
   return (
     <>
       <Routes>
-        <Route element={<Layout platform={lp.platform} />}>
+        <Route element={<Layout />}>
           {Object.entries(appRoutes).map(([path, Component]) => (
             <Route
               key={path}

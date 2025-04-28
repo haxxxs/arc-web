@@ -6,6 +6,7 @@
     "build": "tsc --project tsconfig.build.json && vite build",
     "dev": "vite",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -13,6 +14,10 @@
     "@arc/sdk": "workspace:*",
     "@arc/shared": "workspace:*",
     "@arc/ui": "workspace:*",
+    "@capacitor-community/barcode-scanner": "^4.0.1",
+    "@capacitor/android": "^7.0.1",
+    "@capacitor/core": "^7.0.1",
+    "@capacitor/ios": "^7.0.1",
     "@sentry/browser": "^8.41.0",
     "@tanstack/react-query": "^5.55.4",
     "@telegram-apps/sdk": "^2.0.0",
@@ -38,6 +43,7 @@
     "@arc/eslint-config": "workspace:*",
     "@arc/tailwind-config": "workspace:*",
     "@arc/typescript-config": "workspace:*",
+    "@capacitor/cli": "^7.0.1",
     "@types/react": "^18.3.5",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-basic-ssl": "^1.1.0",
