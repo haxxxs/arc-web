@@ -92,10 +92,7 @@ import { WalletIcon } from "@arc/ui/icons/wallet";
 Такой подход позволяет эффективно работать над крупным проектом, сохраняя высокое качество кода и удобство разработки.
 работки и хорошую масштабируемость.
 
-
 #### Структура кошелька
-
-
 
 ```mermaid
 
@@ -117,11 +114,11 @@ graph TD;
     USER --> WebWeb[arc-web-web];
 
 
-    
+
     arc-web-tma --> P2PBackend[p2p_backend];
 
     CatalogBackend --> CatalogDB[PostgreSQL];
-    
+
     P2PBackend --> P2PDB[PostgreSQL];
 
 
