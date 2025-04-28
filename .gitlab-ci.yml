@@ -54,10 +54,12 @@ deploy_stage:
     - docker
   stage: deploy
   image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script: |
-    echo "Deploying to dev server..."
+    echo "Deploying to stage server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
     cat .env
