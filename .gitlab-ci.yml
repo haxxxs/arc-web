@@ -48,38 +48,7 @@ deploy_dev:
     refs:
       - dev
 
-deploy_stage:
-  <<: *deploy_lifecycle
-  tags:
-    - docker
-  stage: deploy
-  image: bash:latest
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  environment:
-    name: arc-web-stage
-  script: |
-    echo "Deploying to dev server..."
-    TEMPLATE=$(< env)
-    eval "echo -e \"$TEMPLATE\"" > .env
-    cat .env
-    eval $(ssh-agent -s)
-    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    mkdir -p ~/.ssh
-    chmod 600 ~/.ssh
-    scp .env deployer@84.201.173.142:/srv/arc-web/.env
-    ssh -p22 deployer@84.201.173.142 << 'EOF'
-      cd /srv/arc-web
-      git pull origin feat/mobile-web
-      docker compose -f docker-compose.dev.yml pull
-      docker compose -f docker-compose.dev.yml down
-      docker compose -f docker-compose.dev.yml up -d
-    EOF
-  when: manual
-  only:
-    refs:
-      - feat/mobile-web
-  
+
 
 build_docker_image_main:
   stage: build
@@ -136,45 +105,6 @@ build_docker_image_dev_banking:
   only:
     - dev
 
-build_docker_image_stage_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-stage -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-stage ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:main-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-build_docker_image_stage_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-stage
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:banking-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
 build_docker_image_web_tma_main:
   stage: build
   image: docker:latest
@@ -187,14 +117,13 @@ build_docker_image_web_tma_main:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA -f Docker-web .
+    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA -f Docker-main .
     - echo "Pushing Docker image for stage branch..."
     - docker push ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA || exit 1
-  when: manual
   only:
-    - feat/mobile-web
+    - stage
 
-build_docker_image_web_main:
+build_docker_image_web_web_main:
   stage: build
   image: docker:latest
   services:
@@ -206,57 +135,83 @@ build_docker_image_web_main:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA -f Docker-web .
+    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA -f Docker-main .
     - echo "Pushing Docker image for stage branch..."
     - docker push ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA || exit 1
-  when: manual
   only:
-    - feat/mobile-web
+    - stage
 
-
-
-build_docker_baseimage:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA -f Dockerfile-baseimage .
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - feat/mobile-web
-
-
-
-build_apk:
+deploy_stage:
+  <<: *deploy_lifecycle
   tags:
     - docker
   stage: deploy
-  image: ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA
+  image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script: |
-    echo VITE_PLATFORM=web > apps/main/.env
-    pnpm install --no-frozen-lockfile
-    pnpm build
-    cd apps/main
+    echo "Deploying to stage server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
     cat .env
-    pnpm install --no-frozen-lockfile
-    pnpm build
-    npx cap sync android
-    cd android
-    chmod +x gradlew
-    ./gradlew assembleDebug
-  artifacts:
-    paths:
-      - apps/main/android/app/build/outputs/apk/debug/*.apk
-    expire_in: 1 week
+    eval $(ssh-agent -s)
+    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh
+    scp .env deployer@84.201.173.142:/srv/arc-web-web/.env
+    ssh -p22 deployer@84.201.173.142 << 'EOF'
+      cd /srv/arc-web-web
+      git pull origin stage
+      docker compose -f docker-compose.stage.yml pull
+      docker compose -f docker-compose.stage.yml down
+      docker compose -f docker-compose.stage.yml up -d
+    EOF
   only:
-    - feat/mobile-web
+    refs:
+      - stage
+
+# build_docker_baseimage:
+#   stage: build
+#   image: docker:latest
+#   services:
+#     - docker:dind
+#   variables:
+#     ENV: $CI_COMMIT_SHORT_SHA
+#   environment:
+#     name: arc-web-stage
+#   script:
+#     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+#     - echo "Building Docker image for stage branch..."
+#     - docker build -t ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA -f Dockerfile-baseimage .
+#     - echo "Pushing Docker image for stage branch..."
+#     - docker push ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA || exit 1
+#   only:
+#     - feat/mobile-web
+
+# build_apk:
+#   tags:
+#     - docker
+#   stage: deploy
+#   image: ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA
+#   environment:
+#     name: arc-web-stage
+#   script: |
+#     echo VITE_PLATFORM=web > apps/main/.env
+#     pnpm install --no-frozen-lockfile
+#     pnpm build
+#     cd apps/main
+#     cat .env
+#     pnpm install --no-frozen-lockfile
+#     pnpm build
+#     npx cap sync android
+#     cd android
+#     chmod +x gradlew
+#     ./gradlew assembleDebug
+#   artifacts:
+#     paths:
+#       - apps/main/android/app/build/outputs/apk/debug/*.apk
+#     expire_in: 1 week
+#   only:
+#     - feat/mobile-web
