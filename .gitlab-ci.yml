@@ -186,7 +186,7 @@ build_docker_baseimage:
     - echo "Pushing Docker image for stage branch..."
     - docker push ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA || exit 1
   only:
-    - stage
+    - feat/mobile-web
 
 build_apk:
   tags:
