@@ -48,36 +48,7 @@ deploy_dev:
     refs:
       - dev
 
-deploy_stage:
-  <<: *deploy_lifecycle
-  tags:
-    - docker
-  stage: deploy
-  image: bash:latest
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  environment:
-    name: arc-web-stage
-  script: |
-    echo "Deploying to stage server..."
-    TEMPLATE=$(< env)
-    eval "echo -e \"$TEMPLATE\"" > .env
-    cat .env
-    eval $(ssh-agent -s)
-    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    mkdir -p ~/.ssh
-    chmod 600 ~/.ssh
-    scp .env deployer@84.201.173.142:/srv/arc-web-web/.env
-    ssh -p22 deployer@84.201.173.142 << 'EOF'
-      cd /srv/arc-web-web
-      git pull origin stage
-      docker compose -f docker-compose.stage.yml pull
-      docker compose -f docker-compose.stage.yml down
-      docker compose -f docker-compose.stage.yml up -d
-    EOF
-  only:
-    refs:
-      - stage
+
 
 build_docker_image_main:
   stage: build
@@ -171,6 +142,37 @@ build_docker_image_web_web_main:
   when: manual
   only:
     - stage
+
+deploy_stage:
+  <<: *deploy_lifecycle
+  tags:
+    - docker
+  stage: deploy
+  image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
+  environment:
+    name: arc-web-stage
+  script: |
+    echo "Deploying to stage server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
+    eval $(ssh-agent -s)
+    echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh
+    scp .env deployer@84.201.173.142:/srv/arc-web-web/.env
+    ssh -p22 deployer@84.201.173.142 << 'EOF'
+      cd /srv/arc-web-web
+      git pull origin stage
+      docker compose -f docker-compose.stage.yml pull
+      docker compose -f docker-compose.stage.yml down
+      docker compose -f docker-compose.stage.yml up -d
+    EOF
+  only:
+    refs:
+      - stage
 
 build_docker_baseimage:
   stage: build
