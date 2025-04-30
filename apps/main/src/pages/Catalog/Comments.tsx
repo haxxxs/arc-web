@@ -52,14 +52,18 @@ export const Comments: React.FC = () => {
     <>
       <ScrollToTopOnMount />
       <CommentsPage
-        comments={data?.comments.map(comment => ({
-          title: comment.title,
-          text: comment.text,
-          tgName: lp.initData?.user?.username || "",
-          createdAt: comment.createdAt,
-          isVisible: comment.isVisible,
-          details: comment.details,
-        }))}
+        comments={data?.comments
+          .filter(comment =>
+            comment.isVisible || comment.tgName === lp.initData?.user?.username
+          )
+          .map(comment => ({
+            title: comment.title,
+            text: comment.text,
+            tgName: comment.tgName,
+            createdAt: comment.createdAt,
+            isVisible: comment.isVisible,
+            details: comment.details,
+          }))}
         isLoading={isLoading}
         onNewCommentClick={handleNewComment}
         onLoadMore={handleLoadMore}
