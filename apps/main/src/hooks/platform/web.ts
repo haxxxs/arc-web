@@ -46,7 +46,8 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
         last_name: lastName,
         username,
         language_code: 'en',
-        photoUrl: "https://t.me/i/userpic/320/EeLzhdhuh6uQchDHg54OyZ7CdUoj9lH6eM9wyfxwntruSEiZ6dgtUMCuUIrN3pCN.svg"
+        photoUrl: "https://t.me/i/userpic/320/EeLzhdhuh6uQchDHg54OyZ7CdUoj9lH6eM9wyfxwntruSEiZ6dgtUMCuUIrN3pCN.svg",
+        allows_write_to_pm: true
       };
       
       const authDate = Math.floor(Date.now() / 1000);
