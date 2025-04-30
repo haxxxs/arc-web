@@ -1,5 +1,5 @@
 ---
-image: ubuntu:24.04
+# image: ubuntu:24.04
 
 stages:
   - build
@@ -8,8 +8,8 @@ stages:
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
-services:
-  - ubuntu:24.04
+# services:
+#   - ubuntu:24.04
 
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
