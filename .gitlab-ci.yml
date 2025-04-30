@@ -48,8 +48,6 @@ deploy_dev:
     refs:
       - dev
 
-
-
 build_docker_image_main:
   stage: build
   image: docker:latest
@@ -141,7 +139,7 @@ build_docker_image_web_web_main:
   only:
     - stage
 
-deploy_stage:
+deploy_stage_arcweb_web_web:
   <<: *deploy_lifecycle
   tags:
     - docker
