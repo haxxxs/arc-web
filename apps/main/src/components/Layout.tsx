@@ -101,19 +101,29 @@ export const Layout: React.FC = memo(() => {
     },
   ];
 
+  const safeAreaTop =
+    platform === "android" || platform === "ios" ? { paddingTop: "calc(env(safe-area-inset-top) + 1rem)" } : {};
+
+  const safeAreaBottom =
+    platform === "android" || platform === "ios" ? { paddingBottom: "env(safe-area-inset-bottom)" } : {};
+
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
-      <div className={cn("flex-grow overflow-y-auto", {
-        "mb-17": showMenu,
-      })} id={SCROLL_CONTAINER_ID}>
+      <div
+        className={cn("flex-grow overflow-y-auto", {
+          "mb-17": showMenu,
+        })}
+        id={SCROLL_CONTAINER_ID}
+      >
         <div
           className={cn({
             "m-auto box-border flex h-full w-full flex-col p-4": true,
             "mt-10": (platform === "android" || platform === "ios") && !backButtonExclude.includes(location.pathname),
-            "pt-8": platform === "android" || platform === "ios",
-            "max-w-[480px] mx-auto bg-background": platform === "web",
+            // "pt-[env(safe-area-inset-top)]": platform === "android" || platform === "ios",
+            "bg-background mx-auto max-w-[480px]": platform === "web",
           })}
+          style={safeAreaTop}
         >
           <Outlet />
         </div>
@@ -122,14 +132,12 @@ export const Layout: React.FC = memo(() => {
       {showMenu && (
         <div
           className={cn(
-            "fixed bottom-0 left-0 right-0 z-50 border-t-2 border-separator bg-background",
-            platform === "web" ? "mx-auto max-w-[480px]" : ""
+            "border-separator bg-background fixed bottom-0 left-0 right-0 z-50 border-t-2",
+            platform === "web" ? "mx-auto max-w-[480px]" : "",
           )}
+          style={safeAreaBottom}
         >
-          <Menu
-            items={items}
-            standalone={platform === "ios"}
-          />
+          <Menu items={items} standalone={platform === "ios"} />
         </div>
       )}
 
