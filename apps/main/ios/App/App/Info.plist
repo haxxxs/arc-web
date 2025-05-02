@@ -48,5 +48,33 @@
 	<!-- CAMERA USAGE PERMISSION -->
     <key>NSCameraUsageDescription</key>
     <string>This app requires access to the camera for scanning QR codes.</string>
+	<!-- SSL ISSUE -->
+	<key>NSExceptionDomains</key>
+	<dict>
+		<key>api.dedust.io</key>
+		<dict>
+		<key>NSIncludesSubdomains</key>
+		<true/>
+		<key>NSExceptionAllowsInsecureHTTPLoads</key>
+		<false/>
+		<key>NSExceptionRequiresForwardSecrecy</key>
+		<false/>
+		</dict>
+	</dict>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+	<key>NSAllowsArbitraryLoads</key>
+	<true/>
+	<key>NSExceptionDomains</key>
+	<dict>
+		<key>dedust.io</key>
+		<dict>
+		<key>NSIncludesSubdomains</key>
+		<true/>
+		<key>NSExceptionAllowsInsecureHTTPLoads</key>
+		<true/>
+		</dict>
+	</dict>
+	</dict>	
 </dict>
 </plist>
