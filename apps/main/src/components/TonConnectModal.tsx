@@ -1,3 +1,7 @@
+import { useEffect } from "react";
+
+import { useSetAtom } from "jotai";
+
 import { Trans, useTranslation } from "@arc/i18n";
 import { trimAddress, useTonWallet } from "@arc/sdk";
 import { Drawer } from "@arc/ui/drawer";
@@ -7,6 +11,7 @@ import { ListItem } from "@arc/ui/list-item";
 import { Loader } from "@arc/ui/loader";
 import { Skeleton } from "@arc/ui/skeleton";
 
+import { showMenuAtom } from "@/atoms/ui";
 import { useConnectTonConnectAppMutation, useManifest } from "@/utils/tonConnect/hooks";
 import { type ConnectItemReply, type ConnectRequest, type DAppManifest } from "@/utils/tonConnect/types";
 
@@ -26,6 +31,7 @@ export const TonConnectModal = ({
   onClose: (replyItems?: ConnectItemReply[], manifest?: DAppManifest) => void;
 }) => {
   const { t } = useTranslation("wallet");
+  const setShowMenu = useSetAtom(showMenuAtom);
   const { data: manifest, isLoading, isError } = useManifest(params);
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -33,6 +39,10 @@ export const TonConnectModal = ({
   const { mutateAsync: handleTonConnectApp } = useConnectTonConnectAppMutation();
 
   const activeWallet = useTonWallet();
+
+  useEffect(() => {
+    setShowMenu(!isOpen);
+  }, [isOpen, setShowMenu]);
 
   if (!activeWallet) {
     return null;

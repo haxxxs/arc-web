@@ -17,7 +17,7 @@ import { UserIcon } from "@arc/ui/icons/user";
 import { Wallet2Icon } from "@arc/ui/icons/wallet-2";
 import { Menu } from "@arc/ui/menu";
 
-import { showMenuAtom } from "@/atoms/ui";
+import { showCameraAtom, showMenuAtom } from "@/atoms/ui";
 import { AppRoute, BankRoute } from "@/constants/routes";
 import { usePlatformFeature } from "@/hooks/platform";
 
@@ -31,6 +31,7 @@ export const Layout: React.FC = memo(() => {
   const navigate = useNavigate();
   const location = useLocation();
   const showMenu = useAtomValue(showMenuAtom);
+  const showCamera = useAtomValue(showCameraAtom);
   const activeWallet = useTonWallet();
   const { usePlatformData } = usePlatformFeature();
   const { platform } = usePlatformData();
@@ -107,14 +108,27 @@ export const Layout: React.FC = memo(() => {
   const safeAreaBottom =
     platform === "android" || platform === "ios" ? { paddingBottom: "env(safe-area-inset-bottom)" } : {};
 
+  const safeMenuAreaBottom =
+    platform === "android" || platform === "ios"
+      ? { marginBottom: "calc(env(safe-area-inset-bottom) + 4rem)" }
+      : { marginBottom: "4rem" };
+
+  if (showCamera) {
+    return (
+      <div className="flex h-screen flex-col overflow-hidden">
+        <StyledToaster />
+        <div className="text-primary py-6 text-center text-2xl font-bold">Scan QR Code</div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-background flex h-screen flex-col overflow-hidden">
       <StyledToaster />
       <div
-        className={cn("flex-grow overflow-y-auto", {
-          "mb-17": showMenu,
-        })}
+        className={cn("flex-grow overflow-y-auto")}
         id={SCROLL_CONTAINER_ID}
+        style={showMenu ? safeMenuAreaBottom : {}}
       >
         <div
           className={cn({

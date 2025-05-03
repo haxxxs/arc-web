@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 import { hapticFeedback } from "@telegram-apps/sdk";
 import { Address } from "@ton/core";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
@@ -18,6 +19,7 @@ import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { showMenuAtom } from "@/atoms/ui";
 import { sendBadRequestResponse } from "@/utils/tonConnect/createResponse";
 import { sendEventToBridge } from "@/utils/tonConnect/requests";
 
@@ -35,6 +37,8 @@ export const TonConnectTransactionModal = ({
   const { t } = useTranslation("wallet");
   const { formatFromNano } = useFormatter();
 
+  const setShowMenu = useSetAtom(showMenuAtom);
+
   const [errors, setErrors] = useState<string[]>([]);
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
@@ -44,6 +48,10 @@ export const TonConnectTransactionModal = ({
   const activeWallet = useTonWallet();
 
   const balance = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
+
+  useEffect(() => {
+    setShowMenu(!isOpen);
+  }, [isOpen, setShowMenu]);
 
   useEffect(() => {
     if (!transaction) return;
