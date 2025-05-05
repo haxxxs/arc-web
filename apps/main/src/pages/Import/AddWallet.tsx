@@ -7,7 +7,7 @@ import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
-import { AddSquareIcon } from "@arc/ui/assets/icons/add-square";
+import { AddSquareIcon } from "@arc/ui/icons/add-square";
 
 export const AddWallet = () => {
   const { t } = useTranslation("wallet");
