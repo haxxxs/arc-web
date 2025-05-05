@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
-import { AddSquareIcon } from "@arc/ui/icons/add-square";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
+import { AddSquareIcon } from "@arc/ui/assets/icons/add-square";
 
 export const AddWallet = () => {
   const { t } = useTranslation("wallet");

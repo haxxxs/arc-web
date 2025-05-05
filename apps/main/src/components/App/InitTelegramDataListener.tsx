@@ -26,8 +26,8 @@ export const InitTelegramDataListener = () => {
       textColor: "#FFFFFF",
     });
     sb.setParams({
-      backgroundColor: "#07ACFF",
-      textColor: "#FFFFFF",
+      backgroundColor: "#d9e4ff",
+      textColor: "#07ACFF",
     });
   }, []);
 
