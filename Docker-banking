@@ -1,4 +1,6 @@
 FROM node:22-alpine AS build
+ARG VITE_PLATFORM=web
+ENV VITE_PLATFORM=${VITE_PLATFORM}
 WORKDIR /app
 COPY . .
 RUN npm install -g pnpm && pnpm i && pnpm build:banking
