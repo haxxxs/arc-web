@@ -1,0 +1,23 @@
+---
+services:
+  nginx-web-main:
+
+    build:
+      context: .
+      dockerfile: Docker-main
+      args:
+        VITE_PLATFORM: web
+    image: gitlab.architecton.site:5050/mainapp/arc-web:main-${TAG}
+    ports:
+      - 5656:80
+    restart: always
+  nginx-web-banking:
+    build:
+      context: .
+      dockerfile: Docker-banking
+      args:
+        VITE_PLATFORM: web
+    image: gitlab.architecton.site:5050/mainapp/arc-web:banking-${TAG}
+    ports:
+      - 5757:80
+    restart: always
