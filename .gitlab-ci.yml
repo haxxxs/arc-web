@@ -146,7 +146,8 @@ deploy_stage_arcweb_web_web:
   stage: deploy
   image: bash:latest
   variables:
-    ENV: $CI_COMMIT_SHORT_SHA
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: web
   environment:
     name: arc-web-stage
   script: |
