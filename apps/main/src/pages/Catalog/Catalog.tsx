@@ -24,6 +24,8 @@ export const Catalog: React.FC = () => {
   const lp = usePlatformFeature();
   const { openLink } = lp;
 
+  // const isTma = lp.usePlatformData().platform === "tma";
+
   const { saveScrollPosition, shouldPreventScrollToTop } = useCatalogScrollPosition();
 
   const [activeCategory, setActiveCategory] = useQueryState("activeCategory", {
@@ -62,16 +64,16 @@ export const Catalog: React.FC = () => {
     [navigate, saveScrollPosition],
   );
 
-  const handleAdClick = useCallback(
-    (url: string) => {
-      if (isTma) {
-        openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
-    },
-    [isTma],
-  );
+  // const handleAdClick = useCallback(
+  //   (url: string) => {
+  //     if (isTma) {
+  //       lp.openLink(url);
+  //     } else {
+  //       window.open(url, "_blank");
+  //     }
+  //   },
+  //   [isTma],
+  // );
 
   const handleSearchChange = useCallback(
     (value: string) => {

@@ -29,14 +29,16 @@ export const InitTelegramDataListener = () => {
   }, []);
 
   useEffect(() => {
-    mb.setParams({
-      backgroundColor: "#07ACFF",
-      textColor: "#FFFFFF",
-    });
-    sb.setParams({
-      backgroundColor: "#d9e4ff",
-      textColor: "#07ACFF",
-    });
+    if (isTma) {
+      mb.setParams({
+        backgroundColor: "#07ACFF",
+        textColor: "#FFFFFF",
+      });
+      sb.setParams({
+        backgroundColor: "#d9e4ff",
+        textColor: "#07ACFF",
+      });
+    }
   }, []);
 
   useEffect(() => {

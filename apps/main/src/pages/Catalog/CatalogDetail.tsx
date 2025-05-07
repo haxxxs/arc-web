@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useSetAtom } from "jotai";
 
@@ -22,25 +22,31 @@ import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 import { CatalogRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
   const navigate = useNavigate();
   const { formatRelativeTime } = useFormatter();
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
+  // const lp = useLaunchParams();
 
   const showMenu = useSetAtom(showMenuAtom);
   const setCommentState = useSetAtom(catalogCommentStateAtom);
 
-  const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
+  const isTma = lp.usePlatformData().platform === "tma";
+
+  const { data, isLoading, isError } = useApp(id, lp.useTelegramData().initData?.user?.id);
   const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
     appId: id,
     page: 1,
     size: 20,
   });
 
-  const myComment = commentData?.comments?.find((comment) => comment.tgName === lp.initData?.user?.username);
+  const myComment = commentData?.comments?.find(
+    (comment) => comment.tgName === lp.useTelegramData().initData?.user?.username,
+  );
   const mostRecentComment = commentData?.comments?.[0];
   const displayComment = myComment || mostRecentComment;
 
@@ -201,9 +207,13 @@ export const CatalogDetail: React.FC = () => {
         comment={displayComment}
         commentImage={
           <img
-            alt={displayComment?.tgName || lp.initData?.user?.username}
+            alt={displayComment?.tgName || lp.useTelegramData().initData?.user?.username}
             className="h-8 w-8 rounded-full"
-            src={displayComment?.tgName === lp.initData?.user?.username ? lp.initData?.user?.photoUrl : undefined}
+            src={
+              displayComment?.tgName === lp.useTelegramData().initData?.user?.username
+                ? lp.useTelegramData().initData?.user?.photoUrl
+                : undefined
+            }
           />
         }
         data={data}
