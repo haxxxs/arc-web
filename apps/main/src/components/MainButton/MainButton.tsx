@@ -126,8 +126,6 @@ const SecondaryButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: 
       isVisible: !hidden,
       text: title || "",
       position: "top",
-      textColor: "#E64646",
-      backgroundColor: "#faebeb",
     });
   }, [loading, disabled, hidden, title]);
 
