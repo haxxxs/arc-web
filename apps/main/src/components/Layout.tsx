@@ -2,7 +2,6 @@ import { memo } from "react";
 import toast from "react-hot-toast";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
@@ -33,7 +32,7 @@ export const Layout: React.FC = memo(() => {
   const showMenu = useAtomValue(showMenuAtom);
   const showCamera = useAtomValue(showCameraAtom);
   const activeWallet = useTonWallet();
-  const { usePlatformData } = usePlatformFeature();
+  const { usePlatformData, hapticFeedback } = usePlatformFeature();
   const { platform } = usePlatformData();
 
   // TODO: Придумать куда это вынести
@@ -42,7 +41,7 @@ export const Layout: React.FC = memo(() => {
       label: t("MENU.WALLET"),
       icon: <Wallet2Icon />,
       onClick: () => {
-        hapticFeedback.impactOccurred("medium");
+        hapticFeedback("medium");
         navigate(AppRoute.wallet);
       },
       active:
@@ -55,7 +54,7 @@ export const Layout: React.FC = memo(() => {
       label: t("MENU.APPS"),
       icon: <BriefcaseIcon />,
       onClick: () => {
-        hapticFeedback.impactOccurred("medium");
+        hapticFeedback("medium");
         navigate(AppRoute.catalog);
       },
       active: location.pathname.startsWith(AppRoute.catalog),
@@ -65,7 +64,7 @@ export const Layout: React.FC = memo(() => {
       label: t("MENU.MARKET"),
       icon: <Convert3DCubeIcon />,
       onClick: () => {
-        hapticFeedback.impactOccurred("medium");
+        hapticFeedback("medium");
         navigate(AppRoute.market);
       },
       active: location.pathname.startsWith(AppRoute.market),
@@ -75,7 +74,7 @@ export const Layout: React.FC = memo(() => {
       label: t("MENU.BUY"),
       icon: <BankIcon />,
       onClick: async () => {
-        hapticFeedback.impactOccurred("medium");
+        hapticFeedback("medium");
         if (!activeWallet) {
           await i18n.loadNamespaces("bank");
           toast(<NoWalletErrorToast onClick={() => toast.dismiss("buy-bank")} />, {
@@ -94,7 +93,7 @@ export const Layout: React.FC = memo(() => {
       label: t("MENU.ACCOUNT"),
       icon: <UserIcon />,
       onClick: () => {
-        hapticFeedback.impactOccurred("medium");
+        hapticFeedback("medium");
         navigate(AppRoute.settings);
       },
       active: location.pathname.startsWith(AppRoute.settings),

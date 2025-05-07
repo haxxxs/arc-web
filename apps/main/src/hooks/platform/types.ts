@@ -50,4 +50,6 @@ export interface UsePlatformFeature {
   useTelegramData(): TelegramData;
 
   scanQrCode(options?: { text?: string }): Promise<QrScanResult>;
+
+  hapticFeedback(strength: "light" | "medium" | "heavy"): Promise<void>;
 }

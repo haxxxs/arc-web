@@ -85,5 +85,10 @@ export const usePlatformFeature = (): UsePlatformFeature => {
         cancelled: true,
       };
     },
+    hapticFeedback: async (strength: "light" | "medium" | "heavy"): Promise<void> => {
+      console.warn(
+        `Haptic feedback with strength "${strength}" is not available as the platform module is still loading`,
+      );
+    },
   };
 };
