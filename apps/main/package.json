@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc --project tsconfig.build.json && vite build",
+    "cap:sync": "npx cap sync",
     "dev": "vite",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",

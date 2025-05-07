@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
-import { type QrScanResult, type PlatformData, type TelegramData, type UsePlatformFeature } from "./types";
+import { useEffect, useState } from "react";
+
+import { type PlatformData, type QrScanResult, type TelegramData, type UsePlatformFeature } from "./types";
 
 const platformModulePromise = (() => {
   // eslint-disable-next-line dot-notation
   const platform = import.meta.env["VITE_PLATFORM"];
-  
+
   switch (platform) {
     case "tma":
       return import("./tma");
@@ -18,13 +19,13 @@ const platformModulePromise = (() => {
 
 let loadedModule: { usePlatformFeature: () => UsePlatformFeature } | null = null;
 
-platformModulePromise.then(module => {
+platformModulePromise.then((module) => {
   loadedModule = module;
 });
 
 export const usePlatformFeature = (): UsePlatformFeature => {
   const [implementation, setImplementation] = useState<UsePlatformFeature | null>(
-    loadedModule ? loadedModule.usePlatformFeature() : null
+    loadedModule ? loadedModule.usePlatformFeature() : null,
   );
 
   useEffect(() => {
@@ -34,22 +35,24 @@ export const usePlatformFeature = (): UsePlatformFeature => {
     }
 
     let isMounted = true;
-    platformModulePromise.then(module => {
+    platformModulePromise.then((module) => {
       if (isMounted) {
         setImplementation(module.usePlatformFeature());
       }
     });
-    return () => { isMounted = false; };
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   if (implementation) {
     return implementation;
   }
-  
+
   return {
     usePlatformData: (): PlatformData => ({
-      platform: "loading" as 'tma' | 'web' | 'android' | 'ios',
-      user: { id: "loading" }
+      platform: "loading" as "tma" | "web" | "android" | "ios",
+      user: { id: "loading" },
     }),
     openLink: async (): Promise<boolean> => {
       console.warn("Platform module is still loading");
@@ -59,26 +62,26 @@ export const usePlatformFeature = (): UsePlatformFeature => {
       console.warn("Platform module is still loading:", message);
     },
     useTelegramData: (): TelegramData => ({
-        platform: "loading",
-        version: "1.0",
-        initDataRaw: "",
-        initData: {
-          user: {
-            id: 0,
-            username: "loading",
-            first_name: "Loading",
-            last_name: "User"
-          },
-          authDate: Math.floor(Date.now() / 1000),
-          hash: ""
-        }
-      }),
+      platform: "loading",
+      version: "1.0",
+      initDataRaw: "",
+      initData: {
+        user: {
+          id: 0,
+          username: "loading",
+          first_name: "Loading",
+          last_name: "User",
+        },
+        authDate: Math.floor(Date.now() / 1000),
+        hash: "",
+      },
+    }),
     scanQrCode: async (): Promise<QrScanResult> => {
       console.warn("Platform module is still loading, QR scanner not available");
       return {
-        text: '',
-        cancelled: true
+        text: "",
+        cancelled: true,
       };
-    }
+    },
   };
 };

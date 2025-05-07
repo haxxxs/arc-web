@@ -1,4 +1,5 @@
 import * as child from "child_process";
+import path from "path";
 
 import basicSsl from "@vitejs/plugin-basic-ssl";
 import react from "@vitejs/plugin-react-swc";
@@ -51,4 +52,5 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(packageConfig.version),
     __COMMIT_HASH__: JSON.stringify(commitHash),
   },
+  envDir: path.resolve(__dirname, "../../"), // Point to monorepo root
 });
