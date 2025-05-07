@@ -11,6 +11,8 @@ const platformModulePromise = (() => {
       return import("./tma");
     case "android":
       return import("./android");
+    case "ios":
+      return import("./android");
     case "web":
     default:
       return import("./web");
