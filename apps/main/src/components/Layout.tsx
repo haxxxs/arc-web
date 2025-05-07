@@ -115,7 +115,7 @@ export const Layout: React.FC = memo(() => {
 
   if (showCamera) {
     return (
-      <div className="flex h-screen flex-col overflow-hidden">
+      <div className="flex h-screen flex-col overflow-hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <StyledToaster />
         <div className="text-primary py-6 text-center text-2xl font-bold">Scan QR Code</div>
       </div>
