@@ -3,9 +3,10 @@ import { useEffect } from "react";
 import { init, mainButton as mb, secondaryButton as sb } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
-import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
 import { selectedLanguageAtom } from "@arc/shared/atoms/ui";
+
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
@@ -28,16 +29,14 @@ export const InitTelegramDataListener = () => {
   }, []);
 
   useEffect(() => {
-    if (isTma) {
-      mb.setParams({
-        backgroundColor: "#07ACFF",
-        textColor: "#FFFFFF",
-      });
-      sb.setParams({
-        backgroundColor: "#07ACFF",
-        textColor: "#FFFFFF",
-      });
-    }
+    mb.setParams({
+      backgroundColor: "#07ACFF",
+      textColor: "#FFFFFF",
+    });
+    sb.setParams({
+      backgroundColor: "#d9e4ff",
+      textColor: "#07ACFF",
+    });
   }, []);
 
   useEffect(() => {

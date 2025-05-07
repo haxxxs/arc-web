@@ -9,10 +9,10 @@ import { useTopApps } from "@arc/shared/api/catalog/useTopApps";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { MainPage } from "@arc/ui/features/catalog/main-page";
 
-import { CatalogRoute } from "@/constants/routes";
-import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
+import { CatalogRoute } from "@/constants/routes";
 import { usePlatformFeature } from "@/hooks/platform";
+import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -60,6 +60,17 @@ export const Catalog: React.FC = () => {
       navigate(`${CatalogRoute.index}/category/${categoryId}`);
     },
     [navigate, saveScrollPosition],
+  );
+
+  const handleAdClick = useCallback(
+    (url: string) => {
+      if (isTma) {
+        openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    },
+    [isTma],
   );
 
   const handleSearchChange = useCallback(

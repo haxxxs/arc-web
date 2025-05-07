@@ -5,6 +5,14 @@ stages:
   - build
   - deploy
 
+include:
+  - project: devops/modules/regular-modules/conditions
+    file: devops_repo_deployment.yaml
+    ref: main
+  - project: devops/modules/regular-modules/connection
+    file: connect_to_cluster_secure.yaml
+    ref: main
+
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
@@ -19,19 +27,21 @@ services:
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
 
-
 deploy_dev:
   <<: *deploy_lifecycle
   tags:
     - docker
   stage: deploy
   image: bash:latest
+  variables:
+    ENV: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-dev
   script: |
     echo "Deploying to dev server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
+
     cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
@@ -54,6 +64,7 @@ deploy_stage:
   tags:
     - docker
   stage: deploy
+  image: bash:latest
   environment:
     name: arc-web-stage
   script: |
@@ -76,24 +87,6 @@ deploy_stage:
   only:
     refs:
       - stage
-
-build_docker_image_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for main branch..."
-    - docker build -t $DOCKER_IMAGE:latest .
-    - docker tag $DOCKER_IMAGE:latest $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for main branch..."
-    - docker push $DOCKER_IMAGE:latest || exit 1
-    - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - main
 
 build_docker_image_dev_main:
   stage: build
@@ -137,7 +130,6 @@ build_docker_image_stage_main:
   image: docker:latest
   services:
     - docker:dind
-
   environment:
     name: arc-web-stage
   script:
@@ -169,3 +161,111 @@ build_docker_image_stage_banking:
     - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - stage
+
+build_docker_image_prod_main:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  environment:
+    name: arc-web-prod
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for prod branch..."
+    - docker build -t ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - echo "Pushing Docker image for main branch..."
+    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
+
+build_docker_image_prod_banking:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  environment:
+    name: arc-web-prod
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for prod branch..."
+    - docker build -t ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
+    - echo "Pushing Docker image for banking branch..."
+    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
+
+Deploy in kubernetes main prod env:
+  stage: deploy
+  tags:
+    - shell
+  environment:
+    name: arc-web-prod
+  variables:
+    SSL_ISSUER: letsencrypt-production
+    NAMESPACE: wallet-prod
+    HELM_PROJECT: arc-web-main-prod
+    ENV: prod
+    HOST: wallet-main.architecton.site
+  extends:
+    - .to_prod
+    - .connect_to_cluster_prod
+  script: |
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/Values.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/values.yaml
+    cat ./helm/values.yaml
+    eval $(ssh-agent -s)
+    export APP_VERSION="$(date +%d.%m.%y)"
+    export CHART_VERSION="$(date +%d.%m.%y)"
+    echo "adding values to global Values.yaml"
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/chart.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/Chart.yaml
+    cat ./helm/Chart.yaml
+    helm upgrade -i ${HELM_PROJECT}-${ENV} ./helm -f ./helm/values.yaml \
+      --set image.repository=gitlab.architecton.site:5050/mainapp/arc-web:banking- \
+      --set image.tag=$CI_COMMIT_SHORT_SHA  \
+      --set nameOverride=arc-web-main \
+      --set fullnameOverride=arc-web-main \
+      --namespace=${NAMESPACE} \
+      --debug
+  only:
+    - main
+
+Deploy in kubernetes banking prod env:
+  stage: deploy
+  tags:
+    - shell
+  environment:
+    name: arc-web-prod
+  variables:
+    SSL_ISSUER: letsencrypt-production
+    NAMESPACE: wallet-prod
+    HELM_PROJECT: arc-web-banking-prod
+    ENV: prod
+    HOST: wallet-banking.architecton.site
+  extends:
+    - .to_prod
+    - .connect_to_cluster_prod
+  script: |
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/Values.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/values.yaml
+    cat ./helm/values.yaml
+    eval $(ssh-agent -s)
+    export APP_VERSION="$(date +%d.%m.%y)"
+    export CHART_VERSION="$(date +%d.%m.%y)"
+    echo "adding values to global Values.yaml"
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/chart.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/Chart.yaml
+    cat ./helm/Chart.yaml
+    helm upgrade -i ${HELM_PROJECT}-${ENV} ./helm -f ./helm/values.yaml \
+      --set image.repository=gitlab.architecton.site:5050/mainapp/arc-web:main- \
+      --set image.tag=$CI_COMMIT_SHORT_SHA  \
+      --set nameOverride=arc-web-banking \
+      --set fullnameOverride=arc-web-banking \
+      --namespace=${NAMESPACE} \
+      --debug
+  only:
+    - main

@@ -17,10 +17,10 @@ interface ButtonProps {
   hidden?: boolean;
 }
 
+init();
+
 const MainButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: ButtonProps) => {
-  init();
   mainButton.mount();
-  secondaryButton.mount();
   useEffect(() => {
     if (onClick !== undefined) {
       mainButton.onClick(onClick);
@@ -77,13 +77,48 @@ const MainButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: Butto
 MainButtonTMA.displayName = "MainButtonTMA";
 
 const SecondaryButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: ButtonProps) => {
+  secondaryButton.mount();
+
   useEffect(() => {
     if (onClick !== undefined) {
       secondaryButton.onClick(onClick);
       return () => secondaryButton.offClick(onClick);
     }
+    secondaryButton.setParams({ isVisible: false });
     return undefined;
-  }, [onClick]);
+  }, [onClick, hidden]);
+
+  useEffect(() => {
+    if (loading) {
+      secondaryButton.setParams({ isLoaderVisible: true });
+    } else {
+      secondaryButton.setParams({ isLoaderVisible: false });
+    }
+  }, [loading]);
+
+  useEffect(() => {
+    if (disabled) {
+      secondaryButton.setParams({ isEnabled: false });
+    } else {
+      secondaryButton.setParams({ isEnabled: true });
+    }
+  }, [disabled]);
+
+  useEffect(() => {
+    if (title) {
+      secondaryButton.setParams({ text: title });
+    } else {
+      secondaryButton.setParams({ text: "" });
+    }
+  }, [title]);
+
+  useEffect(() => {
+    if (hidden) {
+      secondaryButton.setParams({ isVisible: false });
+    } else {
+      secondaryButton.setParams({ isVisible: true });
+    }
+  }, [hidden]);
 
   useEffect(() => {
     secondaryButton.setParams({
@@ -91,6 +126,7 @@ const SecondaryButtonTMA = memo(({ title, onClick, loading, disabled, hidden }: 
       isEnabled: !disabled,
       isVisible: !hidden,
       text: title || "",
+      position: "top",
     });
   }, [loading, disabled, hidden, title]);
 
@@ -149,15 +185,13 @@ export const MainButton = memo(() => {
           title={mainProps.title}
           onClick={mainProps.onClick}
         />
-        {(secondaryProps.title || secondaryProps.onClick) && (
-          <SecondaryButtonTMA
-            disabled={secondaryProps.disabled}
-            hidden={secondaryProps.hidden}
-            loading={secondaryProps.loading}
-            title={secondaryProps.title}
-            onClick={secondaryProps.onClick}
-          />
-        )}
+        <SecondaryButtonTMA
+          disabled={secondaryProps.disabled}
+          hidden={secondaryProps.hidden}
+          loading={secondaryProps.loading}
+          title={secondaryProps.title}
+          onClick={secondaryProps.onClick}
+        />
       </>
     );
   }

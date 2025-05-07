@@ -1,31 +1,48 @@
+/* eslint-disable react/jsx-sort-props */
+
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
+import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
+import { useAllCommentsQuery } from "@arc/shared/api/catalog/useAllCommentsQuery";
 import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
+import { catalogCommentStateAtom } from "@/atoms/catalog";
 import { showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
-import { usePlatformFeature } from "@/hooks/platform";
+import { CatalogRoute } from "@/constants/routes";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
   const { id } = useParams();
-  const lp = usePlatformFeature();
-  const { openLink } = lp;
+  const navigate = useNavigate();
+  const { formatRelativeTime } = useFormatter();
+  const lp = useLaunchParams();
 
   const showMenu = useSetAtom(showMenuAtom);
+  const setCommentState = useSetAtom(catalogCommentStateAtom);
 
-  const { data, isLoading, isError } = useApp(id);
+  const { data, isLoading, isError } = useApp(id, lp.initData?.user?.id);
+  const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
+    appId: id,
+    page: 1,
+    size: 20,
+  });
+
+  const myComment = commentData?.comments?.find((comment) => comment.tgName === lp.initData?.user?.username);
+  const mostRecentComment = commentData?.comments?.[0];
+  const displayComment = myComment || mostRecentComment;
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -46,16 +63,37 @@ export const CatalogDetail: React.FC = () => {
     };
   }, [showMenu, isVoteModalOpen]);
 
-  // const appOpeningHandler = useCallback(
-  //   (url: string, isTelegramHost: boolean = true) => {
-  //     if (isTma && isTelegramHost) {
-  //       openTelegramLink(url);
-  //     } else {
-  //       window.open(url, "_blank");
-  //     }
-  //   },
-  //   [isTma],
-  // );
+  useEffect(() => {
+    if (data) {
+      setCommentState({
+        commentAlreadyLeaved: data?.commentAlreadyLeaved,
+      });
+    }
+    refetchComments();
+  }, [data, setCommentState, refetchComments]);
+
+  useEffect(() => {
+    refetchComments();
+
+    const intervalId = setInterval(() => {
+      if (myComment && !myComment.isVisible) {
+        refetchComments();
+      }
+    }, 10000);
+
+    return () => clearInterval(intervalId);
+  }, [refetchComments, myComment]);
+
+  const appOpeningHandler = useCallback(
+    (url: string, isTelegramHost: boolean = true) => {
+      if (isTma && isTelegramHost) {
+        openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    },
+    [isTma],
+  );
 
   const onDisabledRatingCategoryClick = useCallback(() => {
     toast.error(t("ERRORS.COMING_SOON"), { icon: null });
@@ -126,18 +164,59 @@ export const CatalogDetail: React.FC = () => {
     });
   }, [data]);
 
+  const handleSeeAllCommentsClick = useCallback(() => {
+    navigate(`/catalog/${id}/comments`);
+  }, [id, navigate]);
+
+  const handleNewCommentClick = useCallback(() => {
+    if (!id) return;
+    if (data?.commentAlreadyLeaved && !myComment?.details) {
+      toast.error("You have already left a comment"); // TODO: i18n
+    } else {
+      const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+      navigate(newCommentPath);
+    }
+  }, [id, navigate, data, myComment]);
+
+  const handleEditCommentClick = useCallback(() => {
+    if (!id || !myComment) return;
+
+    setCommentState((prev) => ({
+      ...prev,
+      editComment: {
+        title: myComment.title,
+        text: myComment.text,
+      },
+    }));
+
+    const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+    navigate(newCommentPath);
+  }, [id, navigate, myComment, setCommentState]);
+
   return (
     <>
       <ScrollToTopOnMount />
 
       <DetailPage
+        comment={displayComment}
+        commentImage={
+          <img
+            alt={displayComment?.tgName || lp.initData?.user?.username}
+            className="h-8 w-8 rounded-full"
+            src={displayComment?.tgName === lp.initData?.user?.username ? lp.initData?.user?.photoUrl : undefined}
+          />
+        }
         data={data}
         isError={isError}
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
-        onResourceClick={openLink}
+        onNewCommentClick={handleNewCommentClick}
+        onEditCommentClick={handleEditCommentClick}
+        onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
+        onSeeAllCommentsClick={handleSeeAllCommentsClick}
+        formatRelativeTime={formatRelativeTime}
       />
 
       {data && (
@@ -151,7 +230,6 @@ export const CatalogDetail: React.FC = () => {
           onConfirm={onVoteConfirm}
         />
       )}
-
       {PincodeModalComponent}
     </>
   );
