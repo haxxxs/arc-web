@@ -1,1 +1,11 @@
 ENV=${ENV}
+
+
+# IOS
+VITE_PLATFORM=tma
+
+# DEV https://dev.architecton.site/api/v2/wallet
+VITE_ARCHITECTON_API_URL=https://app.architecton.site/api/v2/wallet
+
+# DEV https://dev.architecton.site/api/v2/wallet/assets/dedust
+VITE_DEDUST_API_URL=https://api.dedust.io/v2

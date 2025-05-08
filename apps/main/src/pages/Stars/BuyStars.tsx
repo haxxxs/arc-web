@@ -4,9 +4,9 @@ import type { StarsPack } from "@arc/shared/api/architecton/useStarsPacks";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import toast from "react-hot-toast";
 
-import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
+import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
 import { useCreateStarsOrder } from "@arc/shared/api/architecton/useCreateStarsOrder";
 import { useStarsCurrencyRate } from "@arc/shared/api/architecton/useStarsCurrencyRate";
@@ -16,7 +16,7 @@ import { cn } from "@arc/ui/cn";
 import { TonIcon } from "@arc/ui/icons/shape";
 import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 
 import { RecipientInput } from "./RecipientInput";
@@ -33,8 +33,10 @@ export const BuyStarsPage = () => {
   const { t } = useTranslation("wallet");
   const showMenu = useSetAtom(showMenuAtom);
 
-  const lp = useLaunchParams();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
+  const userId = lp.useTelegramData().initData?.user?.id ?? 0;
+  const username = lp.useTelegramData().initData?.user?.username ?? "";
 
   const createOrder = useCreateStarsOrder();
   const starsRate = useStarsCurrencyRate();
@@ -62,16 +64,16 @@ export const BuyStarsPage = () => {
     [packages, standardPackages, showExtendedPackages],
   );
 
-  const arcPayOpeningHandler = useCallback(
-    (url: string, isTelegramHost = true) => {
-      if (isTma && isTelegramHost) {
-        openTelegramLink(url);
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    },
-    [isTma],
-  );
+  // const arcPayOpeningHandler = useCallback(
+  //   (url: string, isTelegramHost = true) => {
+  //     if (isTma && isTelegramHost) {
+  //       openTelegramLink(url);
+  //     } else {
+  //       window.open(url, "_blank", "noopener,noreferrer");
+  //     }
+  //   },
+  //   [isTma],
+  // );
 
   const handleRefreshRate = useCallback(async () => {
     if (starsRate.isRefetching) return;
@@ -93,7 +95,7 @@ export const BuyStarsPage = () => {
         return;
       }
 
-      if (!lp.initData?.user?.id) {
+      if (!userId) {
         toast.error(t("STARS.USER_ID_NOT_FOUND"));
         return;
       }
@@ -107,7 +109,7 @@ export const BuyStarsPage = () => {
       const price = currentRate * amount;
 
       const result: CreateStarsOrderResponse = await createOrder.mutateAsync({
-        tg_id: lp.initData.user.id,
+        tg_id: userId,
         username: recipient,
         price,
         amount,
@@ -115,7 +117,7 @@ export const BuyStarsPage = () => {
       });
 
       if (result.status && result.order_url) {
-        arcPayOpeningHandler(result.order_url);
+        openLink(result.order_url);
       } else {
         toast.error(t("STARS.FAILED_CREATE_ORDER"));
       }
@@ -126,19 +128,19 @@ export const BuyStarsPage = () => {
   }, [
     selectedPackage,
     customAmount,
-    lp.initData?.user?.id,
+    userId,
     starsRate.data,
     recipient,
     createOrder,
-    arcPayOpeningHandler,
+    openLink,
     t,
   ]);
 
   const handleBuyForMyself = useCallback(() => {
-    if (lp.initData?.user?.username) {
-      setRecipient(lp.initData.user.username);
+    if (username) {
+      setRecipient(username || "");
     }
-  }, [lp.initData?.user?.username]);
+  }, [username]);
 
   useEffect(() => {
     showMenu(false);
@@ -165,8 +167,8 @@ export const BuyStarsPage = () => {
 
             <div className="space-y-6">
               <RecipientInput
-                username={lp.initData?.user?.username}
-                userPhotoUrl={lp.initData?.user?.photoUrl}
+                username={lp.useTelegramData().initData?.user?.username}
+                userPhotoUrl={lp.useTelegramData().initData?.user?.photoUrl}
                 value={recipient}
                 onBuyForMyself={handleBuyForMyself}
                 onChange={setRecipient}

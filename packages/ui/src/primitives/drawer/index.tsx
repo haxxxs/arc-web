@@ -15,6 +15,9 @@ interface DrawerProps {
 export const Drawer = ({ children, isOpen, onClose, title, height = "md", isBorderHidden = false }: DrawerProps) => {
   const drawerRef = useRef<HTMLDivElement>(null);
 
+  // const safeAreaTop =
+  //   appPlatform === "android" || appPlatform === "ios" ? { marginTop: "calc(env(safe-area-inset-top))" } : {};
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -78,6 +81,9 @@ export const Drawer = ({ children, isOpen, onClose, title, height = "md", isBord
             "h-2/6 rounded-t-2xl": height === "sm",
           },
         )}
+        style={{
+          paddingTop: height === "full" ? "env(safe-area-inset-top)" : undefined,
+        }}
         role="dialog"
       >
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 p-2">

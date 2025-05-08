@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { type LaunchParams } from "@telegram-apps/sdk-react";
 import { useAtom, useSetAtom } from "jotai";
 
 import { isValidAddress } from "@arc/shared/utils/isValidAddress";
@@ -11,18 +10,23 @@ import { referrerAtom } from "@/atoms/user";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
 
+// import { isTmaEnvironmentAtom } from "@/atoms/ui";
+import { usePlatformFeature } from "@/hooks/platform";
+import { type TelegramData } from "@/hooks/platform/types";
 import { decodeTonConnectStartAppParams } from "../tonConnect/decodeTonConnectStartAppParams";
 import { parseTonConnectUrl } from "../tonConnect/parseTonConnect";
 
-export const useStartParamsParser = (lp: LaunchParams) => {
+export const useStartParamsParser = (lp: TelegramData) => {
   const navigate = useNavigate();
+  const platform = usePlatformFeature();
+  // const isTma = useAtomValue(isTmaEnvironmentAtom);
 
   const [referrer, setReferrer] = useAtom(referrerAtom);
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   // NOTE: Enable debug mode to see all the methods sent and events received.
   useEffect(() => {
-    if (!lp.initData?.startParam) {
+    if (!lp.initData?.startParam || platform.usePlatformData().platform !== "tma") {
       return;
     }
 
@@ -114,3 +118,4 @@ export const useStartParamsParser = (lp: LaunchParams) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 };
+

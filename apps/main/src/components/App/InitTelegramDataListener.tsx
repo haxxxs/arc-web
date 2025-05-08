@@ -1,38 +1,48 @@
 import { useEffect } from "react";
 
-import { init, mainButton as mb, secondaryButton as sb, useLaunchParams } from "@telegram-apps/sdk-react";
+import { init, mainButton as mb, secondaryButton as sb } from "@telegram-apps/sdk-react";
 import { useAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { selectedLanguageAtom } from "@arc/shared/atoms/ui";
 
+import { usePlatformFeature } from "@/hooks/platform";
+
 export const InitTelegramDataListener = () => {
   const { t: _t, i18n } = useTranslation();
-  const lp = useLaunchParams();
-  init();
-  mb.mount();
-  sb.mount();
+  const lp = usePlatformFeature();
+  const isTma = lp.usePlatformData().platform === "tma";
+
+  if (isTma) {
+    init();
+    mb.mount();
+    sb.mount();
+  }
 
   const [language, setLanguage] = useAtom(selectedLanguageAtom);
 
   useEffect(() => {
-    mb.setParams({ isVisible: false });
-    sb.setParams({ isVisible: false });
+    if (isTma) {
+      mb.setParams({ isVisible: false });
+      sb.setParams({ isVisible: false });
+    }
   }, []);
 
   useEffect(() => {
-    mb.setParams({
-      backgroundColor: "#07ACFF",
-      textColor: "#FFFFFF",
-    });
-    sb.setParams({
-      backgroundColor: "#d9e4ff",
-      textColor: "#07ACFF",
-    });
+    if (isTma) {
+      mb.setParams({
+        backgroundColor: "#07ACFF",
+        textColor: "#FFFFFF",
+      });
+      sb.setParams({
+        backgroundColor: "#d9e4ff",
+        textColor: "#07ACFF",
+      });
+    }
   }, []);
 
   useEffect(() => {
-    const userLanguage = language || lp.initData?.user?.languageCode;
+    const userLanguage = language || lp.useTelegramData().initData?.user?.language_code;
     if (userLanguage) {
       i18n.languages.forEach((lang) => {
         if (userLanguage === lang) {
