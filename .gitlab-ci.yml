@@ -16,8 +16,8 @@ include:
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
-services:
-  - ubuntu:24.04
+# services:
+#   - ubuntu:24.04
 
 .deploy_lifecycle: &deploy_lifecycle
   stage: deploy
