@@ -6,8 +6,7 @@ services:
       dockerfile: Docker-main
       args:
         - VITE_PLATFORM=tma
-    image: gitlab.architecton.site:5050/mainapp/arc-web:main-${TAG}
-
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-tma-main-${TAG}
     ports:
       - 5656:80
     restart: always
@@ -18,16 +17,16 @@ services:
       dockerfile: Docker-banking
       args:
         - VITE_PLATFORM=tma
-    image: gitlab.architecton.site:5050/mainapp/arc-web:banking-${TAG}
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-tma-banking-${TAG}
     ports:
       - 5757:80
     restart: always
 
   nginx-web-web:
-    image: gitlab.architecton.site:5050/mainapp/arc-web:web-web-${TAG}
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-web-main-${TAG}
     build:
       context: .
-      dockerfile: Docker-banking
+      dockerfile: Docker-web
       args:
         - VITE_PLATFORM=web
     ports:
