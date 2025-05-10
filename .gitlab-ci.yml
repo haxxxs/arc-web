@@ -32,7 +32,7 @@ deploy_dev:
   tags:
     - docker
   stage: deploy
-  image: bash:latest
+  image: bash:5.2.37
   variables:
     TAG: $CI_COMMIT_SHORT_SHA
   environment:
@@ -63,7 +63,7 @@ deploy_stage:
   tags:
     - docker
   stage: deploy
-  image: bash:latest
+  image: bash:5.2.37
   environment:
     name: arc-web-stage
   script: |
@@ -89,7 +89,7 @@ deploy_stage:
 
 build_docker_image_tma:
   stage: build
-  image: docker:latest
+  image: docker:dind
   # services:
   #   - docker:dind
   environment:
@@ -112,9 +112,9 @@ build_docker_image_tma:
 
 build_docker_image_web:
   stage: build
-  image: docker:latest
-  services:
-    - docker:dind
+  image: docker:dind
+  # services:
+  #   - docker:dind
   environment:
     name: arc-web
   variables:
