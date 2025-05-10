@@ -1,5 +1,5 @@
 ---
-image: ubuntu:24.04
+# image: ubuntu:24.04
 
 stages:
   - build
@@ -34,14 +34,13 @@ deploy_dev:
   stage: deploy
   image: bash:latest
   variables:
-    ENV: $CI_COMMIT_SHORT_SHA
+    TAG: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-dev
   script: |
     echo "Deploying to dev server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
-
     cat .env
     eval $(ssh-agent -s)
     echo "$DEV_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
@@ -88,111 +87,48 @@ deploy_stage:
     refs:
       - stage
 
-build_docker_image_dev_main:
+build_docker_image_tma:
   stage: build
   image: docker:latest
   services:
     - docker:dind
   environment:
-    name: arc-web-prod
+    name: arc-tma
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-develop -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-develop ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:main-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_dev_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-dev
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-develop -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:banking-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_stage_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-stage -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-stage ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:main-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-build_docker_image_stage_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-stage -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-stage ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:banking-stage || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-build_docker_image_prod_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for prod branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA -f Docker-main .
-    - echo "Pushing Docker image for main branch..."
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
+    - echo "Building Docker image for web branch..."
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM -t ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - main
+    - dev
+    - stage
 
-build_docker_image_prod_banking:
+
+build_docker_image_web:
   stage: build
   image: docker:latest
   services:
     - docker:dind
   environment:
-    name: arc-web-prod
+    name: arc-web
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for prod branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
-    - echo "Pushing Docker image for banking branch..."
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
+    - echo "Building Docker image for web branch..."
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM -t ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA || exit 1
   only:
     - main
+    - dev
+    - stage
 
 Deploy in kubernetes main prod env:
   stage: deploy
