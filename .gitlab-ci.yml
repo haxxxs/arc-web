@@ -90,8 +90,8 @@ deploy_stage:
 build_docker_image_tma:
   stage: build
   image: docker:latest
-  services:
-    - docker:dind
+  # services:
+  #   - docker:dind
   environment:
     name: arc-tma
   variables:
