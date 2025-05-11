@@ -10,6 +10,8 @@ services:
     ports:
       - 5656:80
     restart: always
+    env_file:
+      - .env
 
   nginx-web-banking:
     build:
@@ -21,6 +23,8 @@ services:
     ports:
       - 5757:80
     restart: always
+    env_file:
+      - .env
 
   nginx-web-web:
     image: gitlab.architecton.site:5050/mainapp/arc-web:arc-web-main-${TAG}
@@ -32,3 +36,5 @@ services:
     ports:
       - 5758:80
     restart: always
+    env_file:
+      - .env
