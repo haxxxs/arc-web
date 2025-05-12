@@ -4,8 +4,7 @@ import { getDefaultStore } from "jotai";
 import { authTokenAtom } from "@/atoms/user";
 
 export const ARCHITECTON_API_URL =
-  (import.meta as any).env["VITE_ARCHITECTON_API_URL"] ||
-  "https://app.architecton.site/api/v2/wallet";
+  (import.meta as any).env["VITE_ARCHITECTON_API_URL"] || "http://api:8000";
 
 const axiosInstance = axios.create({
   baseURL: `${ARCHITECTON_API_URL}`,
