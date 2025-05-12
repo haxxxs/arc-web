@@ -117,9 +117,7 @@ build_docker_image_web:
   # services:
   #   - docker:dind
   environment:
-    name:
-      # - arc-web-dev
-      - arc-web
+    name: arc-web
   variables:
     TAG: $CI_COMMIT_SHORT_SHA
     VITE_PLATFORM: web
