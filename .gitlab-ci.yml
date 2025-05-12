@@ -89,7 +89,7 @@ deploy_stage:
 
 build_docker_image_tma:
   stage: build
-  image: docker:dind
+  image: docker:28.1.1-dind
   # services:
   #   - docker:dind
   environment:
@@ -113,7 +113,7 @@ build_docker_image_tma:
 
 build_docker_image_web:
   stage: build
-  image: docker:dind
+  image: docker:28.1.1-dind
   # services:
   #   - docker:dind
   environment:
