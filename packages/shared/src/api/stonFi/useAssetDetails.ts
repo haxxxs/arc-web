@@ -96,7 +96,6 @@ const getAssetDetailsWithFallback = async (assetAddress: string) => {
 
     const formattedAssetAddress = formatAssetAddress(assetAddress);
 
-    // Check if error message indicates asset not found
     if (
       error instanceof Error &&
       error.message.includes("could not find asset") &&
@@ -104,6 +103,7 @@ const getAssetDetailsWithFallback = async (assetAddress: string) => {
     ) {
       return ASSET_MOCKS[formattedAssetAddress];
     }
+    // If no mock data available, throw the original error
     throw error;
   }
 };
