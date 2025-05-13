@@ -55,7 +55,6 @@ const fetchAssetDetails = async (assetAddress: string) => {
     GetStonFiAssetResponse | string
   >(`/assets/${assetAddress}`);
 
-  // Check if response contains error message about not finding the asset
   if (
     typeof response.data === "string" &&
     response.data.includes("could not find asset")
@@ -105,7 +104,6 @@ const getAssetDetailsWithFallback = async (assetAddress: string) => {
     ) {
       return ASSET_MOCKS[formattedAssetAddress];
     }
-    // If no mock data available or different error, throw the original error
     throw error;
   }
 };
