@@ -4,7 +4,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: gitlab.architecton.site:5050/mainapp/arc-web:develop
+    # image: gitlab.architecton.site:5050/mainapp/arc-web:develop
     command: pnpm run build
     volumes:
       - ./frontend/main:/app/apps/main/dist/
@@ -13,7 +13,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: gitlab.architecton.site:5050/mainapp/arc-web:develop
+    # image: gitlab.architecton.site:5050/mainapp/arc-web:develop
     command: pnpm build:banking
     volumes:
       - ./frontend/banking:/app/apps/banking/dist
