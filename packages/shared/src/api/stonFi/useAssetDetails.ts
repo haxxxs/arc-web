@@ -86,6 +86,11 @@ const formatAssetAddress = (assetAddress: string) => {
 
 const getAssetDetailsWithFallback = async (assetAddress: string) => {
   try {
+    const formattedAddress = formatAssetAddress(assetAddress);
+    // If we have mock data, return it instead of making API call
+    if (ASSET_MOCKS[formattedAddress]) {
+      return ASSET_MOCKS[formattedAddress];
+    }
     return await fetchAssetDetails(assetAddress);
   } catch (error: unknown) {
     if (!isValidAddress(assetAddress)) throw error;
