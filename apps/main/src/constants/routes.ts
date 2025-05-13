@@ -53,6 +53,7 @@ export const SettingsRoute = {
   walletSafety: `${AppRoute.settings}/wallet-safety`,
   walletLanguage: `${AppRoute.settings}/wallet-language`,
   connectedApps: `${AppRoute.settings}/connected-apps`,
+  referralProgram: `${AppRoute.settings}/referral-program`,
 } as const;
 
 export const AssetsRoute = {

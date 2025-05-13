@@ -16,6 +16,7 @@ import { LogoFillIcon } from "@arc/ui/icons/logo-fill";
 import { NotificationIcon } from "@arc/ui/icons/notification";
 import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
 import { TranslateIcon } from "@arc/ui/icons/translate";
+import { PlayIcon } from "@arc/ui/icons/play-icon";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
@@ -52,6 +53,10 @@ export const Settings: React.FC = () => {
     navigate(SettingsRoute.connectedApps);
   };
 
+  const handleReferralProgramClick = () => {
+    navigate(SettingsRoute.referralProgram);
+  };
+
   return (
     <>
       <h1 className="text-title-1 text-text mb-3 mt-4 font-medium">{t("SETTINGS.ACCOUNT")}</h1>
@@ -67,6 +72,24 @@ export const Settings: React.FC = () => {
         leftTopText={telegramData.initData?.user?.username}
         rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
         onClick={handleComingFeatureClick}
+      />
+      {/* TODO: i18n */}
+      <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">Referral program</h1>
+      {/* TODO: API */}
+      <ListItem
+        leftIcon={
+          <div className="flex items-center justify-center rounded-xl bg-background p-2">
+            <PlayIcon className="stroke-accent h-6 w-6 fill-none" />
+          </div>
+        }
+        leftTopText="Your Referrals"
+        rightIcon={
+          <div className="flex items-center justify-center">
+            <p className="text-text-secondary mr-2">13</p>
+            <ArrowRightIcon className="stroke-text fill-none opacity-35" />
+          </div>
+        }
+        onClick={handleReferralProgramClick}
       />
 
       <h1 className="text-title-1 text-text mb-3 mt-8 font-medium">{t("SETTINGS.TITLE")}</h1>

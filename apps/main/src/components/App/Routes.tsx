@@ -65,6 +65,7 @@ const appRoutes = {
   [SettingsRoute.walletSafety]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletSafety }))),
   [SettingsRoute.walletLanguage]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.WalletLanguage }))),
   [SettingsRoute.connectedApps]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ConnectedApps }))),
+  [SettingsRoute.referralProgram]: React.lazy(() => import("@/pages/Settings").then((module) => ({ default: module.ReferralProgram }))),
 
   [AssetsRoute.nft]: React.lazy(() => import("@/pages/Wallet").then((module) => ({ default: module.NftDetail }))),
 };
