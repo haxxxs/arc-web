@@ -13,6 +13,7 @@ import { Drawer } from "@arc/ui/drawer";
 import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 import { SearchBlock } from "@arc/ui/search-block";
+import { VerifiedIcon } from "@arc/ui/icons/verified";
 
 interface SwapAsset {
   address: string;
@@ -24,6 +25,7 @@ interface SwapAsset {
   balance: number;
   type: "native" | "jetton";
   amountInDollars: number;
+  verified?: boolean;
 }
 
 interface SwapAssetsModalProps {
@@ -93,7 +95,12 @@ export const SwapAssetsModal: FC<SwapAssetsModalProps> = memo(
                     leftIcon={
                       <Image alt={asset.name || ""} className="h-11 w-11 rounded-full" src={asset.image || ""} />
                     }
-                    leftTopText={<p className="words-break break-all font-medium">{asset.symbol}</p>}
+                    leftTopText={
+                      <div className="flex items-center gap-1">
+                        <p className="words-break break-all font-medium">{asset.symbol}</p>
+                        {asset.verified && <VerifiedIcon className="h-4 w-4 text-primary" />}
+                      </div>
+                    }
                     rightBottomText={`$ ${formatCurrency(Number(asset.amountInDollars))}`}
                     rightTopText={<p className="font-medium">{formatTokenValue(Number(asset.balance))}</p>}
                     withSeparator

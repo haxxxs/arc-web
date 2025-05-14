@@ -42,6 +42,7 @@ export const useWalletAssets = () => {
               type: assetsData?.[index]?.asset.type,
               image: assetQuery.data.asset.image_url,
               price: assetPrice,
+              verified: assetsData?.[index]?.verified,
               amountInDollars,
             };
           }

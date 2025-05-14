@@ -71,6 +71,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
           <AssetItem
             key={asset.address}
             address={asset.asset.address}
+            isVerified={asset.verified}
             nanoBalance={asset.balance}
             type={asset.asset.type}
           />

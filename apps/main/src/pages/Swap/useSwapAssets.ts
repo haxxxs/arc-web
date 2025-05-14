@@ -67,6 +67,7 @@ export const useSwapAssets = () => {
               balance: balanceInUnits as number,
               type: matchingAsset?.asset.type || "jetton",
               amountInDollars: Number(balanceInUnits) * Number(assetPrice),
+              verified: matchingAsset?.verified || false,
             };
           }
           return null;
