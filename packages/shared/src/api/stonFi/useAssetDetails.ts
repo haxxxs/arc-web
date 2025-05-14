@@ -51,10 +51,18 @@ export interface GetStonFiAssetResponse {
 }
 
 const fetchAssetDetails = async (assetAddress: string) => {
-  const response = await stonFiAxiosInstance.get<GetStonFiAssetResponse>(
-    `/assets/${assetAddress}`
-  );
-  return response.data;
+  const response = await stonFiAxiosInstance.get<
+    GetStonFiAssetResponse | string
+  >(`/assets/${assetAddress}`);
+
+  if (
+    typeof response.data === "string" &&
+    response.data.includes("could not find asset")
+  ) {
+    throw new Error(response.data);
+  }
+
+  return response.data as GetStonFiAssetResponse;
 };
 
 const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
@@ -77,22 +85,19 @@ const formatAssetAddress = (assetAddress: string) => {
 
 const getAssetDetailsWithFallback = async (assetAddress: string) => {
   try {
-    const formattedAddress = formatAssetAddress(assetAddress);
-    // If we have mock data, return it instead of making API call
-    if (ASSET_MOCKS[formattedAddress]) {
-      return ASSET_MOCKS[formattedAddress];
-    }
     return await fetchAssetDetails(assetAddress);
-  } catch (error) {
+  } catch (error: unknown) {
     if (!isValidAddress(assetAddress)) throw error;
 
     const formattedAssetAddress = formatAssetAddress(assetAddress);
 
-    // If we have mock data and there's an error, return mock data instead of throwing
-    if (ASSET_MOCKS[formattedAssetAddress]) {
+    if (
+      error instanceof Error &&
+      error.message.includes("could not find asset") &&
+      ASSET_MOCKS[formattedAssetAddress]
+    ) {
       return ASSET_MOCKS[formattedAssetAddress];
     }
-    // If no mock data available, throw the original error
     throw error;
   }
 };
@@ -105,7 +110,6 @@ export const useAssetDetails = (assetAddress: string) =>
     staleTime: 120000,
     gcTime: 300000,
     retry: 1,
-    placeholderData: ASSET_MOCKS[formatAssetAddress(assetAddress)],
   });
 
 // try error, try suspensequeries
