@@ -42,7 +42,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
-  const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
+  const { totalBalance, isLoading } = useWalletTotalBalance();
 
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 

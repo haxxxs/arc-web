@@ -1,14 +1,13 @@
-import type { DeDustAsset } from "@arc/shared/api/deDust/useAssetsList";
+import type { Asset } from "@arc/shared/api/architecton/useAssets";
 
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
-import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+import { useAssets } from "@arc/shared/api/architecton/useAssets";
 import { List } from "@arc/ui/list";
 
 import { AppRoute } from "@/constants/routes";
-
 import { SkeletonListItem } from "../Skeleton/ListItem";
 import { AssetItem } from "./WalletAssetItem";
 
@@ -26,7 +25,7 @@ const assetsSortingOrders = [
 export const WalletAssets = ({ address }: WalletAssetsProps) => {
   const navigate = useNavigate();
   const { t } = useTranslation("wallet");
-  const { data: assetsList, isLoading } = useAssetsList(address);
+  const { data: assetsList, isLoading } = useAssets();
 
   const assets = useMemo(() => {
     if (assetsList) {
@@ -38,7 +37,7 @@ export const WalletAssets = ({ address }: WalletAssetsProps) => {
       const uniqueList = new Set([...list.filter((asset) => asset !== undefined)].concat([...assetsList]));
       return [...uniqueList];
     }
-    return [] satisfies DeDustAsset[];
+    return [] satisfies Asset[];
   }, [assetsList]);
 
   if (isLoading)
