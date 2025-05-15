@@ -26,26 +26,35 @@ import { usePlatformFeature } from "@/hooks/platform";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
-  const { id } = useParams();
+  const { id, slug } = useParams();
   const navigate = useNavigate();
   const { formatRelativeTime } = useFormatter();
   const lp = usePlatformFeature();
-  // const lp = useLaunchParams();
 
   const showMenu = useSetAtom(showMenuAtom);
   const setCommentState = useSetAtom(catalogCommentStateAtom);
 
-  const isTma = lp.usePlatformData().platform === "tma";
+  const platformData = lp.usePlatformData();
+  const telegramData = lp.useTelegramData();
 
-  const { data, isLoading, isError } = useApp(id, lp.useTelegramData().initData?.user?.id);
+  const isTma = platformData.platform === "tma";
+  const telegramUserId = telegramData.initData?.user?.id;
+  const telegramUsername = telegramData.initData?.user?.username;
+  const telegramUserPhoto = telegramData.initData?.user?.photoUrl;
+
+  const { data, isLoading, isError } = useApp(
+    id || slug,
+    telegramUserId
+  );
+  const appId = data?.id || id;
   const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
-    appId: id,
+    appId,
     page: 1,
     size: 20,
   });
 
   const myComment = commentData?.comments?.find(
-    (comment) => comment.tgName === lp.useTelegramData().initData?.user?.username,
+    (comment) => comment.tgName === telegramUsername,
   );
   const mostRecentComment = commentData?.comments?.[0];
   const displayComment = myComment || mostRecentComment;
@@ -160,7 +169,8 @@ export const CatalogDetail: React.FC = () => {
   const onCopyLink = useCallback(() => {
     if (!data) return;
 
-    const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
+    const appPath = data.slug ? `app=${data.slug}` : `app=${data.id}`;
+    const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=${appPath}`;
 
     const promise = navigator.clipboard.writeText(telegramLink);
     toast.promise(promise, {
@@ -168,24 +178,24 @@ export const CatalogDetail: React.FC = () => {
       success: t("UI.SUCCESSFULLY_COPIED"),
       error: t("UI.FAILED_TO_COPY"),
     });
-  }, [data]);
+  }, [data, t]);
 
   const handleSeeAllCommentsClick = useCallback(() => {
-    navigate(`/catalog/${id}/comments`);
-  }, [id, navigate]);
+    navigate(`/catalog/${appId}/comments`);
+  }, [appId, navigate]);
 
   const handleNewCommentClick = useCallback(() => {
-    if (!id) return;
+    if (!appId) return;
     if (data?.commentAlreadyLeaved && !myComment?.details) {
       toast.error("You have already left a comment"); // TODO: i18n
     } else {
-      const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+      const newCommentPath = CatalogRoute.newComment.replace(":id", appId);
       navigate(newCommentPath);
     }
-  }, [id, navigate, data, myComment]);
+  }, [appId, navigate, data, myComment]);
 
   const handleEditCommentClick = useCallback(() => {
-    if (!id || !myComment) return;
+    if (!appId || !myComment) return;
 
     setCommentState((prev) => ({
       ...prev,
@@ -195,9 +205,9 @@ export const CatalogDetail: React.FC = () => {
       },
     }));
 
-    const newCommentPath = CatalogRoute.newComment.replace(":id", id);
+    const newCommentPath = CatalogRoute.newComment.replace(":id", appId);
     navigate(newCommentPath);
-  }, [id, navigate, myComment, setCommentState]);
+  }, [appId, navigate, myComment, setCommentState]);
 
   return (
     <>
@@ -207,11 +217,11 @@ export const CatalogDetail: React.FC = () => {
         comment={displayComment}
         commentImage={
           <img
-            alt={displayComment?.tgName || lp.useTelegramData().initData?.user?.username}
+            alt={displayComment?.tgName || telegramUsername}
             className="h-8 w-8 rounded-full"
             src={
-              displayComment?.tgName === lp.useTelegramData().initData?.user?.username
-                ? lp.useTelegramData().initData?.user?.photoUrl
+              displayComment?.tgName === telegramUsername
+                ? telegramUserPhoto
                 : undefined
             }
           />
