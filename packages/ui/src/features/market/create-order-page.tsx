@@ -1,4 +1,4 @@
-import type { CreateOrderAssetData, MarketModeType } from "./types";
+import type { CreateOrderAssetData } from "./types";
 
 import React from "react";
 
@@ -9,21 +9,17 @@ import { SendSquare2Icon } from "@/assets/icons/send-square-2";
 import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 import SelectButton from "@/primitives/select-button";
-import { TabGroup } from "@/primitives/tab-group";
 
 import { AssetSection } from "./components/asset-section";
 import { CreateOrderSkeleton } from "./components/create-order-page-skeleton";
-import { MarketMode } from "./types";
 
 interface CreateOrderProps {
   isEnoughFirstAssetBalance: boolean;
   isEnoughSecondAssetBalance: boolean;
-  orderMode: MarketModeType;
   firstAssetAmount: string;
   secondAssetAmount: string;
   firstAsset: CreateOrderAssetData;
   secondAsset: CreateOrderAssetData;
-  onSelectTab: (value: string) => void;
 
   onFirstAssetClick: () => void;
   onSecondAssetClick: () => void;
@@ -34,12 +30,10 @@ interface CreateOrderProps {
 export const CreateOrderPage: React.FC<CreateOrderProps> = ({
   isEnoughFirstAssetBalance,
   isEnoughSecondAssetBalance,
-  orderMode,
   firstAsset,
   secondAsset,
   firstAssetAmount,
   secondAssetAmount,
-  onSelectTab,
   onFirstAssetClick,
   onSecondAssetClick,
   onFirstAssetAmountChange,
@@ -47,28 +41,13 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
 }) => {
   const { t } = useTranslation("market");
 
-  const orderTypes = [
-    { label: t("TYPE.BUY"), value: MarketMode.BUY },
-    { label: t("TYPE.SELL"), value: MarketMode.SELL },
-  ];
-
   const uiElementsMap = {
-    [MarketMode.BUY]: {
-      firstAssetSelect: t("ORDER.BUY_ASSET"),
-      secondAssetSelect: t("ORDER.GIVEN_ASSET"),
-      firstAssetTitle: t("ORDER.PURCHASE_AMOUNT"),
-      secondAssetTitle: t("ORDER.GIVEN_AMOUNT"),
-      firstAssetIcon: <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />,
-      secondAssetIcon: <SendSquare2Icon className="stroke-accent fill-icon-fill" />,
-    },
-    [MarketMode.SELL]: {
-      firstAssetSelect: t("ORDER.SELL_ASSET"),
-      secondAssetSelect: t("ORDER.RECEIVE_ASSET"),
-      firstAssetTitle: t("ORDER.SELL_AMOUNT"),
-      secondAssetTitle: t("ORDER.RECEIVE_AMOUNT"),
-      firstAssetIcon: <SendSquare2Icon className="stroke-accent fill-icon-fill" />,
-      secondAssetIcon: <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />,
-    },
+    firstAssetSelect: t("ORDER.SELL_ASSET"),
+    secondAssetSelect: t("ORDER.RECEIVE_ASSET"),
+    firstAssetTitle: t("ORDER.SELL_AMOUNT"),
+    secondAssetTitle: t("ORDER.RECEIVE_AMOUNT"),
+    firstAssetIcon: <SendSquare2Icon className="stroke-accent fill-icon-fill" />,
+    secondAssetIcon: <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />,
   };
 
   if (!firstAsset || !secondAsset) {
@@ -79,19 +58,8 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
     <>
       <Section title={t("ORDER.CREATE")}>
         <List className="p-0">
-          <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3 text-base">
-            <div>{t("ORDER.WANT_TO")}</div>
-            <TabGroup
-              className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
-              items={orderTypes}
-              size="xs"
-              value={orderMode}
-              onSelect={onSelectTab}
-            />
-          </div>
-
           <div className="flex grow items-center justify-between border-b border-black/5 px-4 py-3">
-            <div>{uiElementsMap[orderMode].firstAssetSelect}</div>
+            <div>{uiElementsMap.firstAssetSelect}</div>
 
             <SelectButton
               isError={(!firstAsset?.isLoading && !firstAsset?.description) || firstAsset?.isNotSupported}
@@ -104,7 +72,7 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
           </div>
 
           <div className="flex grow items-center justify-between px-4 py-3">
-            <div>{uiElementsMap[orderMode].secondAssetSelect}</div>
+            <div>{uiElementsMap.secondAssetSelect}</div>
 
             <SelectButton
               isError={(!secondAsset?.isLoading && !secondAsset?.description) || secondAsset?.isNotSupported}
@@ -121,18 +89,18 @@ export const CreateOrderPage: React.FC<CreateOrderProps> = ({
       <AssetSection
         amount={firstAssetAmount}
         asset={firstAsset}
-        icon={uiElementsMap[orderMode].firstAssetIcon}
+        icon={uiElementsMap.firstAssetIcon}
         isValid={isEnoughFirstAssetBalance}
-        title={uiElementsMap[orderMode].firstAssetTitle}
+        title={uiElementsMap.firstAssetTitle}
         onChange={onFirstAssetAmountChange}
       />
 
       <AssetSection
         amount={secondAssetAmount}
         asset={secondAsset}
-        icon={uiElementsMap[orderMode].secondAssetIcon}
+        icon={uiElementsMap.secondAssetIcon}
         isValid={isEnoughSecondAssetBalance}
-        title={uiElementsMap[orderMode].secondAssetTitle}
+        title={uiElementsMap.secondAssetTitle}
         onChange={onSecondAssetAmountChange}
       />
     </>

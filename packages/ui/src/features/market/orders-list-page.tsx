@@ -15,6 +15,7 @@ import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
 import { OrdersListSkeleton } from "./components/orders-list-skeleton";
 import { OrderStatus } from "./types";
+import { TabGroup } from "@/primitives/tab-group";
 
 interface OrdersListPageProps {
   fromAsset?: CoinDTO;
@@ -34,6 +35,10 @@ interface OrdersListPageProps {
   searchValue: string;
   onSearchChange: (value: string) => void;
   onGetCollectionName: (order: MarketOrderDTO) => string;
+
+  // New props for asset type filter
+  assetTypeFilter?: string;
+  onAssetTypeFilterChange?: (value: string) => void;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -54,11 +59,21 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   searchValue,
   onSearchChange,
   onGetCollectionName,
+
+  assetTypeFilter = "all",
+  onAssetTypeFilterChange,
 }) => {
   const { t } = useTranslation("market");
 
   const FromAssetPrefix = mode === "buy" ? PlusIcon : MinusIcon;
   const ToAssetPrefix = mode === "buy" ? MinusIcon : PlusIcon;
+
+  // Define asset type tabs
+  const assetTypeItems = [
+    { label: t("ORDERS_LIST.ALL"), value: "all" },
+    { label: t("ORDERS_LIST.TOKENS"), value: "jetton" },
+    { label: t("ORDERS_LIST.NFTS"), value: "nft" },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -80,14 +95,27 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
         />
       </div>
 
-      <div className="flex w-full items-stretch gap-2 overflow-auto">
-        <OrderFilter
+      {/* Asset type filter */}
+      {onAssetTypeFilterChange && (
+        <div className="flex items-center justify-center mb-2">
+          <TabGroup
+            className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
+            items={assetTypeItems}
+            size="xs"
+            value={assetTypeFilter}
+            onSelect={(value) => onAssetTypeFilterChange?.(value)}
+          />
+        </div>
+      )}
+
+      <div className="flex items-center justify-between gap-2 overflow-auto">
+        {/* <OrderFilter
           className="my-0 text-nowrap"
           title={mode === "buy" ? t("ORDERS_LIST.BUYING_ASSET") : t("ORDERS_LIST.SELLING_ASSET")}
           value={fromAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
           withIcon
           onClick={onFromAssetClick}
-        />
+        /> */}
 
         <OrderFilter
           className="my-0 text-nowrap"
@@ -99,7 +127,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
 
         <OrderFilter className="my-0 pr-3" title={t("ORDERS_LIST.AMOUNT")}>
           <TokenAmountInput
-            className="text-text w-full min-w-[3ch] border-none bg-transparent p-0 text-left text-base outline-none"
+            className="text-text max-w-[100px] border-none bg-transparent p-0 text-left text-base outline-none"
             disableStyle
             value={fromAmount}
             onChange={onChangeAmountFilter}

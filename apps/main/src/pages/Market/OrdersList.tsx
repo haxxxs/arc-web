@@ -1,6 +1,6 @@
-import type { MarketOrderDTO } from "@arc/shared/api/market/useMyOrders";
+import type { MarketOrderDTO } from "@arc/ui/features/market/types";
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -50,6 +50,11 @@ export const OrdersList = () => {
     throttleMs: 340,
   });
 
+  const [assetTypeFilter, setAssetTypeFilter] = useQueryState<string>("assetType", {
+    defaultValue: "all",
+    parse: (value) => value || "all",
+  });
+
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
   const isNFTMeta = (meta: unknown): meta is NFTMetaDTO =>
@@ -83,6 +88,29 @@ export const OrdersList = () => {
     search: debouncedSearchValue,
   });
 
+  const filteredOrders = useMemo(() => {
+    if (!orders || assetTypeFilter === "all") return orders;
+
+    return {
+      ...orders,
+      pages: orders.pages.map(page => {
+        if (!page) return page;
+        return {
+          ...page,
+          items: page.items.filter(order => {
+            if (assetTypeFilter === "nft") {
+              return order.fromAsset.type === "nft" || order.toAsset.type === "nft";
+            }
+            if (assetTypeFilter === "jetton") {
+              return (order.fromAsset.type === "jetton" || order.fromAsset.type === "ton") && (order.toAsset.type === "jetton" || order.toAsset.type === "ton");
+            }
+            return true;
+          })
+        };
+      })
+    };
+  }, [orders, assetTypeFilter]);
+
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
 
   const handleChangeAmount = useCallback(
@@ -97,6 +125,13 @@ export const OrdersList = () => {
       setSearchValue(value);
     },
     [setSearchValue],
+  );
+
+  const handleAssetTypeFilterChange = useCallback(
+    (value: string) => {
+      setAssetTypeFilter(value);
+    },
+    [setAssetTypeFilter],
   );
 
   const handleOrderClick = useCallback(
@@ -144,28 +179,29 @@ export const OrdersList = () => {
 
   const fromAssetData = fromAsset
     ? marketSupportedAssets?.assets?.find((asset) =>
-        asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(fromAsset)) : undefined,
-      )
+      asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(fromAsset)) : undefined,
+    )
     : undefined;
 
   const toAssetData = toAsset
     ? marketSupportedAssets?.assets?.find((asset) =>
-        asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(toAsset)) : undefined,
-      )
+      asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(toAsset)) : undefined,
+    )
     : undefined;
 
   return (
     <>
       <OrdersListPage
-        // TODO: избавиться от передачи промптом formatTokenValue, наверное вынесем utils в отдельный слой packages с обязательным tree-shaking?
+        assetTypeFilter={assetTypeFilter}
         formatTokenValue={formatTokenValue}
         fromAmount={fromAmount}
         fromAsset={fromAssetData}
         loaderComponent={LoaderComponent}
         mode={mode}
-        orders={orders}
+        orders={filteredOrders}
         searchValue={searchValue}
         toAsset={toAssetData}
+        onAssetTypeFilterChange={handleAssetTypeFilterChange}
         onChangeAmountFilter={handleChangeAmount}
         onFromAssetClick={handleFromAssetClick}
         onGetCollectionName={getCollectionName}
