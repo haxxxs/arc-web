@@ -7,6 +7,8 @@ import { useTranslation } from "@arc/i18n";
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
+import { JettonIcon } from "@/assets/icons/jetton";
+import { NftIcon } from "@/assets/icons/nft";
 import { Box } from "@/features/market/components/box";
 import { List } from "@/primitives/list";
 import { TokenAmountInput } from "@/primitives/token-input";
@@ -15,7 +17,6 @@ import { AssetIcon } from "./components/asset-icon";
 import { OrderFilter } from "./components/order-filter";
 import { OrdersListSkeleton } from "./components/orders-list-skeleton";
 import { OrderStatus } from "./types";
-import { TabGroup } from "@/primitives/tab-group";
 
 interface OrdersListPageProps {
   fromAsset?: CoinDTO;
@@ -36,7 +37,6 @@ interface OrdersListPageProps {
   onSearchChange: (value: string) => void;
   onGetCollectionName: (order: MarketOrderDTO) => string;
 
-  // New props for asset type filter
   assetTypeFilter?: string;
   onAssetTypeFilterChange?: (value: string) => void;
 }
@@ -68,19 +68,16 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
   const FromAssetPrefix = mode === "buy" ? PlusIcon : MinusIcon;
   const ToAssetPrefix = mode === "buy" ? MinusIcon : PlusIcon;
 
-  // Define asset type tabs
   const assetTypeItems = [
     { label: t("ORDERS_LIST.ALL"), value: "all" },
-    { label: t("ORDERS_LIST.TOKENS"), value: "jetton" },
-    { label: t("ORDERS_LIST.NFTS"), value: "nft" },
+    { label: t("ORDERS_LIST.JETTON"), value: "jetton", icon: JettonIcon },
+    { label: t("ORDERS_LIST.NFTS"), value: "nft", icon: NftIcon },
   ];
 
-  return (
-    <div className="flex flex-col gap-4">
-      <div className="text-title-1 font-medium">
-        {mode === "buy" ? t("ORDERS_LIST.BUYING") : t("ORDERS_LIST.SELLING")}
-      </div>
+  const [selectedAssetType, setSelectedAssetType] = React.useState(assetTypeFilter);
 
+  return (
+    <div className="flex flex-col gap-2">
       <div
         className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base"
         role="presentation"
@@ -94,29 +91,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
           onChange={(e) => onSearchChange(e.target.value)}
         />
       </div>
-
-      {/* Asset type filter */}
-      {onAssetTypeFilterChange && (
-        <div className="flex items-center justify-center mb-2">
-          <TabGroup
-            className="rounded-lg bg-[#f2f3f5] p-0.5 text-base dark:bg-[#0000001f]"
-            items={assetTypeItems}
-            size="xs"
-            value={assetTypeFilter}
-            onSelect={(value) => onAssetTypeFilterChange?.(value)}
-          />
-        </div>
-      )}
-
-      <div className="flex items-center justify-between gap-2 overflow-auto">
-        {/* <OrderFilter
-          className="my-0 text-nowrap"
-          title={mode === "buy" ? t("ORDERS_LIST.BUYING_ASSET") : t("ORDERS_LIST.SELLING_ASSET")}
-          value={fromAsset?.meta?.symbol || t("ORDERS_LIST.ALL")}
-          withIcon
-          onClick={onFromAssetClick}
-        /> */}
-
+      <div className="flex gap-2 overflow-auto">
         <OrderFilter
           className="my-0 text-nowrap"
           title={mode === "buy" ? t("ORDERS_LIST.GIVEN_ASSET") : t("ORDERS_LIST.RECEIVING_ASSET")}
@@ -135,8 +110,27 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
         </OrderFilter>
       </div>
 
-      <div className="flex flex-col">
-        {/* TODO: use isLoading? */}
+      {onAssetTypeFilterChange && (
+        <div className="flex gap-2">
+          {assetTypeItems.map(({ value, label, icon: Icon }) => (
+            <button
+              key={value}
+              className={`rounded-xl px-4 font-medium py-2 text-[15px] flex items-center gap-2 ${selectedAssetType === value ? 'bg-accent' : 'bg-background-secondary'
+                }`}
+              type="button"
+              onClick={() => {
+                setSelectedAssetType(value);
+                onAssetTypeFilterChange?.(value);
+              }}
+            >
+              {Icon && <Icon className="stroke-text" />}
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="flex flex-col mt-2">
         {!orders && <OrdersListSkeleton />}
 
         {orders?.pages.map((page, idx) => (
@@ -183,7 +177,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     type="button"
                     onClick={() => onOrderClick(order)}
                   >
-                    {mode === "buy" ? t("ORDERS_LIST.BUY") : t("ORDERS_LIST.SELL")}
+                    {mode === "buy" ? t("ORDERS_LIST.SWAP") : t("ORDERS_LIST.SELL")}
                   </button>
                 </div>
 
