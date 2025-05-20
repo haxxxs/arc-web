@@ -23,16 +23,16 @@ const generateBody = (body: CreateOrderRequestQuery) => {
   };
 
   // NOTE: backend checks only fromAmount, for this reason we need to reverse assets manually on frontend
-  if (body.type === "buy") {
-    return {
-      ...parsedBody,
-      fromAsset: parsedBody.toAsset,
-      fromValue: body.toValue,
+  // if (body.type === "buy") {
+  //   return {
+  //     ...parsedBody,
+  //     fromAsset: parsedBody.toAsset,
+  //     fromValue: body.toValue,
 
-      toAsset: parsedBody.fromAsset,
-      toValue: body.fromValue,
-    };
-  }
+  //     toAsset: parsedBody.fromAsset,
+  //     toValue: body.fromValue,
+  //   };
+  // }
 
   return parsedBody;
 };

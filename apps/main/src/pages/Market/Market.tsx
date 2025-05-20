@@ -124,7 +124,7 @@ export const Market: React.FC = () => {
         onHistoryChange={onHistoryChange}
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
-        onSellClick={() => navigate(`${MarketRoute.list}?mode=sell`)}
+        onSellClick={() => navigate(MarketRoute.create)}
         onSupportLinkClick={openLink}
         onUUIDCopy={handleCopyAddress}
       />

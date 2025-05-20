@@ -27,6 +27,11 @@
       "types": "./dist/features/*.d.ts",
       "require": "./dist/features/*.cjs",
       "default": "./dist/features/*.js"
+    },
+    "./features/market/types": {
+      "types": "./dist/features/market/types/index.d.ts",
+      "require": "./dist/features/market/types/index.cjs",
+      "default": "./dist/features/market/types/index.js"
     }
   },
   "files": [

@@ -15,6 +15,7 @@
     "BUYING_ASSET": "Buying Asset",
     "GIVEN_ASSET": "Given Asset",
     "BUY": "Buy",
+    "SWAP": "Swap",
     "SELLER": "Seller",
     "STATS": "Stats",
     "SELLING": "Selling",
@@ -28,7 +29,10 @@
     "NO_ORDERS_FOUND": "No orders found",
     "NO_WALLET_CONNECTED": "Please, create or import wallet for view orders",
     "INFORMATION": "Information",
-    "COLLECTION": "Collection"
+    "COLLECTION": "Collection",
+    "TOKENS": "Tokens",
+    "NFTS": "NFT",
+    "JETTON": "Jetton"
   },
 
   "CREATE_AD": "Create Ad",
@@ -60,6 +64,7 @@
     "CREATE": "Create an Order",
     "WANT_TO": "I want to",
     "YOUR_BALANCE": "Your Balance",
+    "INSUFFICIENT_BALANCE": "Insufficient balance",
     "SELL_ASSET": "Sell Asset",
     "RECEIVE_ASSET": "Receive Asset",
     "SELL_AMOUNT": "Sell Amount",
