@@ -7,7 +7,6 @@ import { useNavigate } from "react-router-dom";
 import { useSetAtom } from "jotai";
 
 import { useAssets } from "@arc/shared/api/architecton/useAssets";
-
 import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
 import { List } from "@arc/ui/list";
 
@@ -71,6 +70,7 @@ export const Assets = () => {
                 filterValue={searchValue}
                 nanoBalance={asset.balance}
                 type={asset.asset.type}
+                isVerified={asset.verified}
               />
             ))}
           </List>

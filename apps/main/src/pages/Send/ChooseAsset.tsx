@@ -2,12 +2,12 @@ import { useNavigate } from "react-router-dom";
 
 import { useTranslation } from "@arc/i18n";
 import { useWalletAssets } from "@arc/shared/hooks/useWalletAssets";
+import { VerifiedIcon } from "@arc/ui/icons/verified";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
 import { AppRoute } from "@/constants/routes";
 import { serializeSendParams } from "@/utils/serialize";
-import { VerifiedIcon } from "@arc/ui/assets/icons/verified";
 
 export const ChooseAsset = ({ toAddress, amount }: { toAddress?: string; amount?: string }) => {
   const { t } = useTranslation("wallet");
@@ -26,7 +26,7 @@ export const ChooseAsset = ({ toAddress, amount }: { toAddress?: string; amount?
             leftTopText={
               <div className="flex items-center gap-1">
                 <p className="words-break break-all font-medium">{asset.symbol}</p>
-                {asset.verified && <VerifiedIcon className="h-4 w-4 text-primary" />}
+                {asset.verified && <VerifiedIcon className="text-primary h-4 w-4" />}
               </div>
             }
             withSeparator
