@@ -30,7 +30,6 @@ export const CatalogDetail: React.FC = () => {
   const navigate = useNavigate();
   const { formatRelativeTime } = useFormatter();
   const lp = usePlatformFeature();
-  // const lp = useLaunchParams();
 
   const showMenu = useSetAtom(showMenuAtom);
   const setCommentState = useSetAtom(catalogCommentStateAtom);

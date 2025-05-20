@@ -9,7 +9,6 @@ import { useQueryState } from "nuqs";
 import queryString from "query-string";
 
 import { useTranslation } from "@arc/i18n";
-import { useTonWallet } from "@arc/sdk";
 import { useAssets as useMarketSupportedAssets } from "@arc/shared/api/market/useAssets";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useWalletAssets } from "@arc/shared/hooks/useWalletAssets";
@@ -77,8 +76,7 @@ export const CreateOrder: React.FC = () => {
     parse: (value) => (["jetton", "nft"].includes(value) ? (value as AssetType) : AssetTypes.JETTON),
   });
 
-  const activeWallet = useTonWallet();
-  const { assets } = useWalletAssets(activeWallet?.address);
+  const { assets } = useWalletAssets();
 
   const getAssetsModalAssets = useCallback(
     (assetIndex?: "first" | "second") => {

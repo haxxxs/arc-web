@@ -5,6 +5,7 @@ import { useAssetDetails } from "@arc/shared/api/stonFi/useAssetDetails";
 import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { formatFromNano } from "@arc/shared/utils/format";
+import { VerifiedIcon } from "@arc/ui/icons/verified";
 import { Image } from "@arc/ui/image";
 import { ListItem } from "@arc/ui/list-item";
 
@@ -60,10 +61,11 @@ interface AssetItemProps {
   type: "native" | "jetton";
   address: string;
   nanoBalance: string;
+  isVerified: boolean;
   filterValue?: string;
 }
 
-export const AssetItem = memo(({ type, address, nanoBalance, filterValue }: AssetItemProps) => {
+export const AssetItem = memo(({ type, address, nanoBalance, filterValue, isVerified }: AssetItemProps) => {
   const navigate = useNavigate();
   const { assetName, assetIcon, priceUsd, fullPriceUsd, isLoading, isError, amount } = useAssetInfo({
     type,
@@ -81,7 +83,14 @@ export const AssetItem = memo(({ type, address, nanoBalance, filterValue }: Asse
     <ListItem
       leftBottomText={`$ ${priceUsd}`}
       leftIcon={<Image alt={assetName || ""} className="h-11 w-11 rounded-full" src={assetIcon || ""} />}
-      leftTopText={<p className="words-break break-all font-medium">{assetName}</p>}
+      leftTopText={
+        <div className="words-break break-all font-medium">
+          <div className="flex items-center gap-1">
+            <div>{assetName}</div>
+            {isVerified && <VerifiedIcon className="h-4 w-4" />}
+          </div>
+        </div>
+      }
       rightBottomText={`$ ${fullPriceUsd}`}
       rightTopText={<p className="font-medium">{amount}</p>}
       withSeparator
