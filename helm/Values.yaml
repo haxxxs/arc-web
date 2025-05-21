@@ -17,7 +17,7 @@ image:
 
 # This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
 imagePullSecrets:
-  - name: "gitlab-token-auth"
+  - name: gitlab-token-auth
 # This is to override the chart name.
 nameOverride: ""
 fullnameOverride: ""
@@ -64,7 +64,7 @@ service:
 # This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/
 ingress:
   enabled: true
-  className: "nginx"
+  className: nginx
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-production
     ingress.kubernetes.io/rewrite-target: /
@@ -132,8 +132,6 @@ volumeMounts: []
   # - name: pem
   #   mountPath: /api/security/api.pem
   #   subPath: api.pem
-
-
 
 nodeSelector: {}
 

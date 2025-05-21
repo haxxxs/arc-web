@@ -1,13 +1,12 @@
+import type { Asset } from "@arc/shared/api/architecton/useAssets";
 import type { NFTDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
-import type { DeDustAsset } from "@arc/shared/api/deDust/useAssetsList";
 
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai";
 
-import { useTonWallet } from "@arc/sdk";
-import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+import { useAssets } from "@arc/shared/api/architecton/useAssets";
 import { AssetsPage } from "@arc/ui/features/wallet/assets-page";
 import { List } from "@arc/ui/list";
 
@@ -18,9 +17,8 @@ export const Assets = () => {
   const navigate = useNavigate();
   const setShowMenu = useSetAtom(showMenuAtom);
   const [searchValue, setSearchValue] = useState<string>("");
-  const [filteredAssetsList, setFilteredAssetsList] = useState<DeDustAsset[]>();
-  const activeWallet = useTonWallet();
-  const { data: assetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
+  const [filteredAssetsList, setFilteredAssetsList] = useState<Asset[]>();
+  const { data: assetsList, isLoading: isAssetsLoading } = useAssets();
 
   useEffect(() => {
     setShowMenu(false);
@@ -65,13 +63,14 @@ export const Assets = () => {
       assetsList={
         filteredAssetsList && (
           <List className="mb-4">
-            {filteredAssetsList.map((asset: DeDustAsset) => (
+            {filteredAssetsList.map((asset: Asset) => (
               <AssetItem
                 key={asset.address}
                 address={asset.asset.address}
                 filterValue={searchValue}
                 nanoBalance={asset.balance}
                 type={asset.asset.type}
+                isVerified={asset.verified}
               />
             ))}
           </List>

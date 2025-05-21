@@ -84,14 +84,9 @@ export const MainPage: React.FC<MainPageProps> = ({
         <div className="flex flex-col">
           <Box className="flex w-full items-center justify-around gap-3">
             <IconButton icon={AddIcon} label={t("MAIN.BUY")} onClick={onBuyClick} />
-            <IconButton icon={ArrowUpIcon} label={t("MAIN.SELL")} onClick={onSellClick} />
+            <IconButton icon={ArrowUpIcon} label={t("MAIN.CREATE_ORDER")} onClick={onSellClick} />
           </Box>
-          <List
-            className="my-2 w-full"
-            expandText={t("MAIN.CREATE_ORDER")}
-            isExpandDisabled={!isWalletConnected}
-            onExpand={onOrderCreate}
-          >
+          <List className="my-2 w-full">
             <ListItem
               leftBottomText={t("MAIN.NEED_HELP")}
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}

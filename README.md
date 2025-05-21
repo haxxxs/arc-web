@@ -95,6 +95,8 @@ import { WalletIcon } from "@arc/ui/icons/wallet";
 
 #### Структура кошелька
 
+
+
 ```mermaid
 
 graph TD;
@@ -126,4 +128,3 @@ graph TD;
     USER --> arc-web-web --> WalletAPI
 
 ```
-
