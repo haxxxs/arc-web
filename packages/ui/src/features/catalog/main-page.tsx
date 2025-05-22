@@ -49,7 +49,7 @@ export interface MainPageProps {
 
   onSelectTab: (category: string) => void;
   onCategoryClick: (categoryId: string) => void;
-  onAppClick: (gameId: string) => void;
+  onAppClick: (gameId: string, slug?: string) => void;
   onAdClick: (url: string) => void;
 }
 

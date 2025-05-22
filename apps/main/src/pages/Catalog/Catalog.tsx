@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useQueryState } from "nuqs";
@@ -46,12 +46,20 @@ export const Catalog: React.FC = () => {
     enabled: activeCategory === "Categories",
   });
 
+  useEffect(() => {
+    console.log(data);
+  }, [data]);
+
   const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
   const handleAppClick = useCallback(
-    (gameId: string) => {
+    (gameId: string, slug?: string) => {
       saveScrollPosition();
-      navigate(`${CatalogRoute.index}/${gameId}`);
+      if (slug) {
+        navigate(`${CatalogRoute.index}/${slug}`);
+      } else {
+        navigate(`${CatalogRoute.index}/${gameId}`);
+      }
     },
     [navigate, saveScrollPosition],
   );

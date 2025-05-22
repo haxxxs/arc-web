@@ -3,8 +3,7 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const ARCHITECTON_API_URL =
-  (import.meta as any).env["VITE_ARCHITECTON_API_URL"] ||  "https://dev.architecton.site/api/v2/wallet";
+export const ARCHITECTON_API_URL =  (import.meta as any).env["VITE_ARCHITECTON_API_URL"] ||  "https://dev.architecton.site/api/v2/wallet";
 
 
 const axiosInstance = axios.create({

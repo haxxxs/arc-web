@@ -28,21 +28,24 @@ export interface AppDTO {
   slug: string;
 }
 
-export const useApp = (appId?: string, tgId?: number) => {
+export const useApp = (idOrSlug?: string, tgId?: number) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<AppDTO>({
-    queryKey: ["catalog/app", appId, tgId],
+    queryKey: ["catalog/app", idOrSlug, tgId],
     queryFn: async () => {
-      const response = await catalogAxiosInstance.get<AppDTO>(`/app/${appId}`, {
-        params: {
-          tg_id: tgId
+      const response = await catalogAxiosInstance.get<AppDTO>(
+        `/app/${idOrSlug}`,
+        {
+          params: {
+            tg_id: tgId,
+          },
         }
-      });
+      );
       return response.data;
     },
     staleTime: 120000,
     gcTime: 300000,
-    enabled: !!authToken && !!appId && !!tgId,
+    enabled: !!authToken && !!idOrSlug && !!tgId,
   });
 };
