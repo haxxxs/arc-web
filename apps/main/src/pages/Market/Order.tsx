@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
@@ -10,11 +10,14 @@ import { useExecuteOrderMutation } from "@arc/shared/api/market/useExecuteOrderM
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute, MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
+import { formatFromNano } from "@arc/shared/utils/format";
 
 export const Order: React.FC = () => {
   const { t } = useTranslation("market");
@@ -25,11 +28,30 @@ export const Order: React.FC = () => {
   const showMenu = useSetAtom(showMenuAtom);
 
   const { formatTokenValue } = useFormatter();
+  const { data: mainAssets } = useAssetsList(activeWallet?.address);
 
   const { sendTransaction, PincodeModalComponent } = useTransaction();
   const { mutateAsync: executeOrder } = useExecuteOrderMutation();
 
   const { mode, order } = location.state;
+  const hasEnoughBalance = useMemo(() => {
+    if (!mainAssets || !activeWallet || !order) return false;
+
+    const assetAddress = order.toAsset.type === "ton"
+      ? NATIVE_TON_ADDRESS
+      : order.toAsset.meta?.address;
+
+    const userAsset = mainAssets.find(asset =>
+      asset.asset.type === "native" || asset.asset.address === assetAddress
+    );
+    if (!userAsset) return false;
+
+    const requiredAmount = parseFloat(order.toValue.toString() || "0");
+    const formattedAmount = formatFromNano(userAsset.balance);
+    const availableAmount = formattedAmount === "N/A" ? 0 : formattedAmount;
+
+    return availableAmount >= requiredAmount;
+  }, [mainAssets, activeWallet, order]);
 
   useEffect(() => {
     showMenu(false);
@@ -98,7 +120,11 @@ export const Order: React.FC = () => {
   }
 
   return (
-    <ShowMainButton hidden={false} title={t("CONFIRM")} onClick={onConfirmClick}>
+    <ShowMainButton
+      disabled={!hasEnoughBalance}
+      title={t("CONFIRM")}
+      onClick={onConfirmClick}
+    >
       <OrderPage
         fromValue={formatTokenValue(order.fromValue)}
         mode={mode}
