@@ -6,18 +6,18 @@ import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
+import { DeDustAsset, useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 import { useExecuteOrderMutation } from "@arc/shared/api/market/useExecuteOrderMutation";
+import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { formatFromNano } from "@arc/shared/utils/format";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
-import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
-import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute, MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
-import { formatFromNano } from "@arc/shared/utils/format";
 
 export const Order: React.FC = () => {
   const { t } = useTranslation("market");
@@ -37,12 +37,10 @@ export const Order: React.FC = () => {
   const hasEnoughBalance = useMemo(() => {
     if (!mainAssets || !activeWallet || !order) return false;
 
-    const assetAddress = order.toAsset.type === "ton"
-      ? NATIVE_TON_ADDRESS
-      : order.toAsset.meta?.address;
+    const assetAddress = order.toAsset.type === "ton" ? NATIVE_TON_ADDRESS : order.toAsset.meta?.address;
 
-    const userAsset = mainAssets.find(asset =>
-      asset.asset.type === "native" || asset.asset.address === assetAddress
+    const userAsset = mainAssets.find(
+      (asset: DeDustAsset) => asset.asset.type === "native" || asset.asset.address === assetAddress,
     );
     if (!userAsset) return false;
 
@@ -120,11 +118,7 @@ export const Order: React.FC = () => {
   }
 
   return (
-    <ShowMainButton
-      disabled={!hasEnoughBalance}
-      title={t("CONFIRM")}
-      onClick={onConfirmClick}
-    >
+    <ShowMainButton disabled={!hasEnoughBalance} title={t("CONFIRM")} onClick={onConfirmClick}>
       <OrderPage
         fromValue={formatTokenValue(order.fromValue)}
         mode={mode}
