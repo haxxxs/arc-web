@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useParams } from "react-router-dom";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
+import { hapticFeedback, openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 import { useAtomValue, useSetAtom } from "jotai";
 
@@ -112,18 +112,29 @@ export const CatalogDetail: React.FC = () => {
     [activeWallet, send, promptPincode, t],
   );
 
-  const onCopyLink = useCallback(() => {
+  const onCopyLink = () => {
     if (!data) return;
+    hapticFeedback.impactOccurred("light");
+    try {
+      const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
+      const textarea = document.createElement("textarea");
+      textarea.value = telegramLink;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
 
-    const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
-
-    const promise = navigator.clipboard.writeText(telegramLink);
-    toast.promise(promise, {
-      loading: t("UI.COPYING"),
-      success: t("UI.SUCCESSFULLY_COPIED"),
-      error: t("UI.FAILED_TO_COPY"),
-    });
-  }, [data]);
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
+  };
 
   return (
     <>
