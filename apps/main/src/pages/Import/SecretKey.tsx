@@ -65,14 +65,26 @@ export const SecretKey = () => {
   }, [navigate, mnemonic, mnemonicExists, addWallet, promptPincode, list.length, setMnemonic, t]);
 
   const handleCopy = () => {
+    if (!mnemonic.join(" ")) return;
     hapticFeedback.impactOccurred("light");
-    const promise = navigator.clipboard.writeText(mnemonic.join(" "));
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = mnemonic.join(" ");
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
 
-    toast.promise(promise, {
-      loading: t("UI.COPYING"),
-      success: t("UI.SUCCESSFULLY_COPIED"),
-      error: t("UI.FAILED_TO_COPY"),
-    });
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
   };
 
   return (

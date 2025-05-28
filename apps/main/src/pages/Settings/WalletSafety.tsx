@@ -16,6 +16,7 @@ import { ListItem } from "@arc/ui/list-item";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
+import { hapticFeedback } from "@telegram-apps/sdk-react";
 
 export const WalletSafety: React.FC = () => {
   const { t } = useTranslation("wallet");
@@ -69,9 +70,26 @@ export const WalletSafety: React.FC = () => {
   };
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(mnemonic.join(" "));
-    toast(t("UI.SUCCESSFULLY_COPIED"));
-  };
+    hapticFeedback.impactOccurred("light");
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = mnemonic.join(" ");
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
+  }
 
   const handleComingFeatureClick = () => {
     toast(t("ERRORS.COMING_SOON"), {
