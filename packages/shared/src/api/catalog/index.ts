@@ -8,7 +8,7 @@ export const CATALOG_API_FQDN = "https://dev-catalog.architecton.site";
 
 export const CATALOG_API_URL =
   (import.meta as any).env["VITE_CATALOG_API_URL"] ||
-  "https://dev-catalog.architecton.site";
+  "https://catalog.architecton.site";
 
 const catalogAxiosInstance = axios.create({
   baseURL: `${CATALOG_API_URL}/api/v2/catalog`,
