@@ -5,6 +5,14 @@ stages:
   - build
   - deploy
 
+include:
+  - project: devops/modules/regular-modules/conditions
+    file: devops_repo_deployment.yaml
+    ref: main
+  - project: devops/modules/regular-modules/connection
+    file: connect_to_cluster_secure.yaml
+    ref: main
+
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
 
@@ -24,7 +32,9 @@ deploy_dev:
   tags:
     - docker
   stage: deploy
-  image: bash:latest
+  image: bash:5.2.37
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-dev
   script: |
@@ -48,110 +58,16 @@ deploy_dev:
     refs:
       - dev
 
-build_docker_image_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for main branch..."
-    - docker build -t $DOCKER_IMAGE:latest .
-    - docker tag $DOCKER_IMAGE:latest $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for main branch..."
-    - docker push $DOCKER_IMAGE:latest || exit 1
-    - docker push $DOCKER_IMAGE:$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - main
-
-build_docker_image_dev_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-prod
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:main-develop -f Docker-main .
-    - docker tag ${DOCKER_IMAGE}:main-develop ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:main-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:main-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_dev_banking:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  environment:
-    name: arc-web-dev
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for dev branch..."
-    - docker build -t ${DOCKER_IMAGE}:banking-develop -f Docker-banking .
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:$CI_COMMIT_SHORT_SHA
-    - docker tag ${DOCKER_IMAGE}:banking-develop ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA
-    - echo "Pushing Docker image for dev branch..."
-    - docker push ${DOCKER_IMAGE}:banking-develop || exit 1
-    - docker push ${DOCKER_IMAGE}:banking-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - dev
-
-build_docker_image_web_tma_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=tma -t ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA -f Docker-main .
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:web-tma-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-build_docker_image_web_web_main:
-  stage: build
-  image: docker:latest
-  services:
-    - docker:dind
-  variables:
-    ENV: $CI_COMMIT_SHORT_SHA
-  environment:
-    name: arc-web-stage
-  script:
-    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-    - echo "Building Docker image for stage branch..."
-    - docker build --build-arg VITE_PLATFORM=web -t ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA -f Docker-main .
-    - echo "Pushing Docker image for stage branch..."
-    - docker push ${DOCKER_IMAGE}:web-web-$CI_COMMIT_SHORT_SHA || exit 1
-  only:
-    - stage
-
-deploy_stage_arcweb_web_web:
+deploy_stage:
   <<: *deploy_lifecycle
   tags:
     - docker
   stage: deploy
-  image: bash:latest
-  variables:
-    TAG: $CI_COMMIT_SHORT_SHA
-    VITE_PLATFORM: web
+  image: bash:5.2.37
   environment:
     name: arc-web-stage
   script: |
-    echo "Deploying to stage server..."
+    echo "Deploying to dev server..."
     TEMPLATE=$(< env)
     eval "echo -e \"$TEMPLATE\"" > .env
     cat .env
@@ -159,58 +75,135 @@ deploy_stage_arcweb_web_web:
     echo "$STAGE_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
     mkdir -p ~/.ssh
     chmod 600 ~/.ssh
-    scp .env deployer@84.201.173.142:/srv/arc-web-web/.env
+    scp .env deployer@84.201.173.142:/srv/arc-web/.env
     ssh -p22 deployer@84.201.173.142 << 'EOF'
-      cd /srv/arc-web-web
+      cd /srv/arc-web
       git pull origin stage
-      docker compose -f docker-compose.stage.yml pull
-      docker compose -f docker-compose.stage.yml down
-      docker compose -f docker-compose.stage.yml up -d
+      docker compose -f docker-compose.dev.yml pull
+      docker compose -f docker-compose.dev.yml down
+      docker compose -f docker-compose.dev.yml up -d
     EOF
   only:
     refs:
       - stage
 
-# build_docker_baseimage:
-#   stage: build
-#   image: docker:latest
-#   services:
-#     - docker:dind
-#   variables:
-#     ENV: $CI_COMMIT_SHORT_SHA
-#   environment:
-#     name: arc-web-stage
-#   script:
-#     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
-#     - echo "Building Docker image for stage branch..."
-#     - docker build -t ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA -f Dockerfile-baseimage .
-#     - echo "Pushing Docker image for stage branch..."
-#     - docker push ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA || exit 1
-#   only:
-#     - feat/mobile-web
+build_docker_image_tma:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:dind
+  environment:
+    name: arc-tma
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: tma
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
+    - dev
+    - stage
 
-# build_apk:
-#   tags:
-#     - docker
-#   stage: deploy
-#   image: ${DOCKER_IMAGE}:baseimage-$CI_COMMIT_SHORT_SHA
-#   environment:
-#     name: arc-web-stage
-#   script: |
-#     echo VITE_PLATFORM=web > apps/main/.env
-#     pnpm install --no-frozen-lockfile
-#     pnpm build
-#     cd apps/main
-#     cat .env
-#     pnpm install --no-frozen-lockfile
-#     pnpm build
-#     npx cap sync android
-#     cd android
-#     chmod +x gradlew
-#     ./gradlew assembleDebug
-#   artifacts:
-#     paths:
-#       - apps/main/android/app/build/outputs/apk/debug/*.apk
-#     expire_in: 1 week
-#   only:
-#     - feat/mobile-web
+
+build_docker_image_web:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:dind
+  environment:
+    name: arc-web
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: web
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
+    - dev
+    - stage
+
+Deploy in kubernetes main prod env:
+  stage: deploy
+  tags:
+    - shell
+  environment:
+    name: arc-web-prod
+  variables:
+    SSL_ISSUER: letsencrypt-production
+    NAMESPACE: wallet-prod
+    HELM_PROJECT: arc-web-main-prod
+    ENV: prod
+    HOST: wallet-main.architecton.site
+  extends:
+    - .to_prod
+    - .connect_to_cluster_prod
+  script: |
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/Values.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/values.yaml
+    cat ./helm/values.yaml
+    eval $(ssh-agent -s)
+    export APP_VERSION="$(date +%d.%m.%y)"
+    export CHART_VERSION="$(date +%d.%m.%y)"
+    echo "adding values to global Values.yaml"
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/chart.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/Chart.yaml
+    cat ./helm/Chart.yaml
+    helm upgrade -i ${HELM_PROJECT}-${ENV} ./helm -f ./helm/values.yaml \
+      --set image.repository=gitlab.architecton.site:5050/mainapp/arc-web:banking- \
+      --set image.tag=$CI_COMMIT_SHORT_SHA  \
+      --set nameOverride=arc-web-main \
+      --set fullnameOverride=arc-web-main \
+      --namespace=${NAMESPACE} \
+      --debug
+  only:
+    - main
+
+Deploy in kubernetes banking prod env:
+  stage: deploy
+  tags:
+    - shell
+  environment:
+    name: arc-web-prod
+  variables:
+    SSL_ISSUER: letsencrypt-production
+    NAMESPACE: wallet-prod
+    HELM_PROJECT: arc-web-banking-prod
+    ENV: prod
+    HOST: wallet-banking.architecton.site
+  extends:
+    - .to_prod
+    - .connect_to_cluster_prod
+  script: |
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/Values.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/values.yaml
+    cat ./helm/values.yaml
+    eval $(ssh-agent -s)
+    export APP_VERSION="$(date +%d.%m.%y)"
+    export CHART_VERSION="$(date +%d.%m.%y)"
+    echo "adding values to global Values.yaml"
+    echo "Deploying to prod server..."
+    TEMPLATE=$(< ./helm/chart.yaml)
+    eval "echo -e \"$TEMPLATE\"" > ./helm/Chart.yaml
+    cat ./helm/Chart.yaml
+    helm upgrade -i ${HELM_PROJECT}-${ENV} ./helm -f ./helm/values.yaml \
+      --set image.repository=gitlab.architecton.site:5050/mainapp/arc-web:main- \
+      --set image.tag=$CI_COMMIT_SHORT_SHA  \
+      --set nameOverride=arc-web-banking \
+      --set fullnameOverride=arc-web-banking \
+      --namespace=${NAMESPACE} \
+      --debug
+  only:
+    - main
