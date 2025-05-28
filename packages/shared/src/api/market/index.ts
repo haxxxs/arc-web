@@ -5,10 +5,15 @@ import { authTokenAtom } from "@/atoms/user";
 
 // export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-prod.architecton.site";
 // export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-dev.architecton.site";
-export const ARCHITECTON_P2P_API_FQDN = "https://p2p-api-stage.architecton.site";
+// export const ARCHITECTON_P2P_API_FQDN =
+//   "https://p2p-api-stage.architecton.site";
+
+export const ARCHITECTON_P2P_API_URL =
+  (import.meta as any).env["VITE_ARCHITECTON_P2P_API_URL"] ||
+  "https://p2p-api-prod.architecton.site";
 
 const marketAxiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_P2P_API_FQDN}/v1`,
+  baseURL: `${ARCHITECTON_P2P_API_URL}/v1`,
   headers: {
     "Content-Type": "application/json",
   },
