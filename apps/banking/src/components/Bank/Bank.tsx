@@ -49,14 +49,25 @@ export const Bank: React.FC = () => {
 
   const handleCopyAddress = () => {
     if (!address) return;
-
     hapticFeedback.impactOccurred("light");
-    const promise = navigator.clipboard.writeText(address);
-    toast.promise(promise, {
-      loading: t("UI.COPYING"),
-      success: t("UI.SUCCESSFULLY_COPIED"),
-      error: t("UI.FAILED_TO_COPY"),
-    });
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = address;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
   };
 
   const totalArcAmount = useMemo(() => {
