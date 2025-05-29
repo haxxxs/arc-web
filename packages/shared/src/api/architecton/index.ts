@@ -5,10 +5,10 @@ import { authTokenAtom } from "@/atoms/user";
 
 export const ARCHITECTON_API_URL =
   (import.meta as any).env["VITE_ARCHITECTON_API_URL"] ||
-  "https://architecton.site/api/v2/wallet";
+  "https://app.architecton.site";
 
 const axiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_API_URL}`,
+  baseURL: `${ARCHITECTON_API_URL}/api/v2/wallet`,
   headers: {
     "Content-Type": "application/json",
   },
