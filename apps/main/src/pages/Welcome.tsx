@@ -2,14 +2,10 @@ import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useSetAtom } from "jotai/react";
-import { Trans, useTranslation } from "node_modules/@arc/i18n/src";
+import { useTranslation } from "node_modules/@arc/i18n/src";
 
 import { useApps } from "@arc/shared/api/catalog/useApps";
-import { CoinIcon } from "@arc/ui/icons/coin";
-import { GameboyIcon } from "@arc/ui/icons/gameboy";
-import { ShieldTickIcon } from "@arc/ui/icons/shield-tick";
-import { List } from "@arc/ui/list";
-import { ListItem } from "@arc/ui/list-item";
+import { WalletNewIcon } from "@arc/ui/icons/wallet-new";
 
 import { showMenuAtom } from "@/atoms/ui";
 import { onboardingCompletedAtom } from "@/atoms/user";
@@ -35,41 +31,35 @@ export const Welcome = () => {
 
   return (
     <ShowMainButton
-      title={t("UI.NEXT")}
+      secondary={{
+        title: t("IMPORT.CONNECT_WALLET"),
+        onClick: () => {
+          setOnboardingCompleted(true);
+          navigate(`${AppRoute.import}?mode=existing`);
+        },
+      }}
+      title={t("IMPORT.CREATE_TITLE")}
       onClick={() => {
         setOnboardingCompleted(true);
-        navigate(AppRoute.catalog);
+        navigate(`${AppRoute.import}?mode=secret-key`);
       }}
     >
-      <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">
-        <Trans components={[<span key="0" className="text-accent" />]} i18nKey="WELCOME.TITLE" ns="wallet" />
-      </h1>
+      <div className="h-full w-full flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center gap-6 justify-center">
+          <div className="flex h-32 w-32 items-center justify-center rounded-2xl bg-background-secondary">
+            <WalletNewIcon />
+          </div>
+          <div className="flex flex-col items-center gap-2">
+            <h1 className="text-title-1 text-text font-medium">
+              ArcWallet
+            </h1>
+            <p className="text-text-secondary w-2/3 text-center text-body-2">
+              {t("IMPORT.CREATE_DESCRIPTION")}
+            </p>
+          </div>
+        </div>
+      </div>
 
-      <List withGap>
-        <ListItem
-          className="px-5 py-4"
-          leftBottomText={t("WELCOME.FEES_DESCRIPTION")}
-          leftIcon={<CoinIcon className="stroke-accent h-6 w-6" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">{t("WELCOME.FEES_TITLE")}</div>}
-        />
-
-        <ListItem
-          className="px-5 py-4"
-          leftBottomText={t("WELCOME.GAMES_DESCRIPTION")}
-          leftIcon={<GameboyIcon className="stroke-accent h-6 w-6" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">{t("WELCOME.GAMES_TITLE")}</div>}
-        />
-
-        <ListItem
-          className="px-5 py-4"
-          leftBottomText={t("WELCOME.SECURITY_DESCRIPTION")}
-          leftIcon={<ShieldTickIcon className="stroke-accent h-6 w-6" />}
-          leftIconClassName="self-start"
-          leftTopText={<div className="mt-0.5">{t("WELCOME.SECURITY_TITLE")}</div>}
-        />
-      </List>
     </ShowMainButton>
   );
 };

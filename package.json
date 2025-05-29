@@ -7,6 +7,8 @@
     "build:all": "pnpm build:rc",
     "build:banking": "pnpm build:rc --filter=@arc/banking",
     "build:rc": "turbo build --team=arc --token=2a25157f-3ff9-440a-b549-b0fe7fb4a5ea",
+    "build-mobile": "pnpm run build && pnpm  --filter main cap:sync",
+    "clear": "rm -rf node_modules/.vite dist .turbo && echo '✅ Cache cleared'",
     "dev": "turbo dev --filter=@arc/main...",
     "dev:all": "turbo dev",
     "dev:banking": "turbo dev --filter=@arc/banking...",

@@ -15,7 +15,16 @@ export const StyledToaster = memo(() => {
     },
   };
 
-  return <Toaster toastOptions={toastOptions} />;
+  return (
+    <Toaster
+      toastOptions={toastOptions}
+      containerStyle={{
+        marginTop: "env(safe-area-inset-top)",
+        marginLeft: "env(safe-area-inset-left)",
+        marginRight: "env(safe-area-inset-right)",
+      }}
+    />
+  );
 });
 
 StyledToaster.displayName = "StyledToaster";

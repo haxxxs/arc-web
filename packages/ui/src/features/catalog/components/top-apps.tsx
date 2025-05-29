@@ -13,12 +13,13 @@ interface App {
   subtitle: string;
   icon: string;
   isPartner: boolean;
+  slug: string;
 }
 
 interface TopAppsProps {
   isLoading: boolean;
   items: App[];
-  onAppClick: (appId: string) => void;
+  onAppClick: (appId: string, slug?: string) => void;
 }
 
 export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => {
@@ -43,7 +44,7 @@ export const TopApps = ({ isLoading, items, onAppClick }: TopAppsProps) => {
               isPartner={app.isPartner}
               subtitle={app.subtitle}
               title={app.title}
-              onClick={() => onAppClick?.(app.id)}
+              onClick={() => onAppClick?.(app.id, app.slug)}
             />
           ))}
         </List>

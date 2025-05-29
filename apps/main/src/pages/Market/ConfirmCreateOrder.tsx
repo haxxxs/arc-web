@@ -21,7 +21,6 @@ import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 
-import { MarketMode } from "./CreateOrder";
 import { useMarketAsset } from "./useMarketAsset";
 
 export const ConfirmCreateOrder: React.FC = () => {
@@ -40,7 +39,7 @@ export const ConfirmCreateOrder: React.FC = () => {
   const [firstAssetAmount] = useQueryState("firstAssetAmount", { defaultValue: "" });
   const [secondAssetAmount] = useQueryState("secondAssetAmount", { defaultValue: "" });
   const [orderMode] = useQueryState("orderMode", {
-    parse: (value) => (["buy", "sell"].includes(value) ? (value as MarketModeType) : MarketMode.BUY),
+    parse: () => "sell" as MarketModeType,
   });
 
   const [firstAssetType] = useQueryState<AssetType>("firstAssetType", {
@@ -126,7 +125,6 @@ export const ConfirmCreateOrder: React.FC = () => {
           firstAssetAmount={formatTokenValue(Number(firstAssetAmount))}
           //
           orderExpiredTime={ORDER_EXPIRED_TIME}
-          orderMode={orderMode}
           //
           secondAsset={secondAsset}
           secondAssetAmount={formatTokenValue(Number(secondAssetAmount))}
