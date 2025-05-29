@@ -25,8 +25,11 @@ export const DepositRoute = {
 export const CatalogRoute = {
   index: AppRoute.catalog,
   detail: `${AppRoute.catalog}/:id`,
+  detailSlug: `${AppRoute.catalog}/app/:slug`,
   leaders: `${AppRoute.catalog}/:id/leaders`,
   category: `${AppRoute.catalog}/category/:id`,
+  newComment: `${AppRoute.catalog}/:id/new-comment`,
+  comments: `${AppRoute.catalog}/:id/comments`,
 } as const;
 
 export const BankRoute = {

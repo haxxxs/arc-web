@@ -13,6 +13,7 @@ interface Resource {
 export interface AppDTO {
   id: string;
   title: string;
+  commentAlreadyLeaved: boolean;
   subtitle: string;
   isPartner: boolean;
   icon: string;
@@ -27,17 +28,24 @@ export interface AppDTO {
   slug: string;
 }
 
-export const useApp = (appId?: string) => {
+export const useApp = (idOrSlug?: string, tgId?: number) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<AppDTO>({
-    queryKey: ["catalog/app", appId],
+    queryKey: ["catalog/app", idOrSlug, tgId],
     queryFn: async () => {
-      const response = await catalogAxiosInstance.get<AppDTO>(`/app/${appId}`);
+      const response = await catalogAxiosInstance.get<AppDTO>(
+        `/app/${idOrSlug}`,
+        {
+          params: {
+            tg_id: tgId,
+          },
+        }
+      );
       return response.data;
     },
     staleTime: 120000,
     gcTime: 300000,
-    enabled: !!authToken && !!appId,
+    enabled: !!authToken && !!idOrSlug && !!tgId,
   });
 };

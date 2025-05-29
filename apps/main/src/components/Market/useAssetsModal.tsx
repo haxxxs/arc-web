@@ -113,9 +113,9 @@ export const useAssetsModal = ({ assetsAddresses }: UseAssetsModalOptions) => {
       if (isAssetCanBeShown && assetQuery.data) {
         return {
           type: AssetTypes.JETTON,
-          address: assetQuery.data.asset.contract_address,
-          name: assetQuery.data.asset.display_name,
-          image: assetQuery.data.asset.image_url,
+          address: assetQuery?.data?.asset?.contract_address,
+          name: assetQuery?.data?.asset?.display_name,
+          image: assetQuery?.data?.asset?.image_url,
           isLoading: assetQuery.isLoading,
         };
       }

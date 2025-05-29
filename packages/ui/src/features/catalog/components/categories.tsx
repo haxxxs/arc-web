@@ -17,6 +17,7 @@ interface AppItem {
   subtitle: string;
   icon: string;
   isPartner: boolean;
+  slug: string;
 }
 
 interface CategoryItem {
@@ -28,7 +29,7 @@ interface CategoryItem {
 export const Categories: React.FC<{
   categories: CategoryItem[];
   isLoading: boolean;
-  onAppClick?: (gameId: string) => void;
+  onAppClick?: (gameId: string, slug?: string) => void;
   onSeeAllClick?: (categoryId: string) => void;
 }> = ({ categories, isLoading, onAppClick, onSeeAllClick }) => {
   const { t } = useTranslation("catalog");
@@ -71,7 +72,7 @@ export const Categories: React.FC<{
                     isPartner={app.isPartner}
                     subtitle={app.subtitle}
                     title={app.title}
-                    onClick={() => onAppClick?.(app.id)}
+                    onClick={() => onAppClick?.(app.id, app.slug)}
                   />
                 ))}
               </List>

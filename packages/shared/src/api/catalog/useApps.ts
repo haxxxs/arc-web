@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAtomValue } from "jotai";
-
 import catalogAxiosInstance from "@/api/catalog";
 import { authTokenAtom } from "@/atoms/user";
 
@@ -12,6 +11,7 @@ export interface GameListItemDTO {
   subtitle: string;
   rating: number;
   date?: number;
+  slug: string;
 }
 
 export interface GameCategoryType<T> {
@@ -40,7 +40,11 @@ export interface UseAppsOptions {
   enabled?: boolean;
 }
 
-export const useApps = ({ search = "", categoryId, enabled = true }: UseAppsOptions = {}) => {
+export const useApps = ({
+  search = "",
+  categoryId,
+  enabled = true,
+}: UseAppsOptions = {}) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useQuery<AppsResponse>({

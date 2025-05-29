@@ -8,7 +8,7 @@ interface TabGroupProps<T extends string> {
   items: { label: string; value: T }[];
   value: T;
   size?: "sm" | "md" | "xs";
-  onSelect: (value: T) => void;
+  onSelect?: (value: T) => void;
   className?: string;
 }
 

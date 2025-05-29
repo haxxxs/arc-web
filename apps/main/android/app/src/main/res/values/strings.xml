@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ArcWallet</string>
-    <string name="title_activity_main">ArcWallet</string>
+    <string name="app_name">Architecton Wallet</string>
+    <string name="title_activity_main">Architecton Wallet</string>
     <string name="package_name">site.architecton.wallet</string>
     <string name="custom_url_scheme">site.architecton.wallet</string>
 </resources>

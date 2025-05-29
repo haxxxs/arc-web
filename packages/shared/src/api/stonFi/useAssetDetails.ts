@@ -51,8 +51,18 @@ export interface GetStonFiAssetResponse {
 }
 
 const fetchAssetDetails = async (assetAddress: string) => {
-  const response = await stonFiAxiosInstance.get<GetStonFiAssetResponse>(`/assets/${assetAddress}`);
-  return response.data;
+  const response = await stonFiAxiosInstance.get<
+    GetStonFiAssetResponse | string
+  >(`/assets/${assetAddress}`);
+
+  if (
+    typeof response.data === "string" &&
+    response.data.includes("could not find asset")
+  ) {
+    throw new Error(response.data);
+  }
+
+  return response.data as GetStonFiAssetResponse;
 };
 
 const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
@@ -63,23 +73,35 @@ const ASSET_MOCKS: Record<string, GetStonFiAssetResponse> = {
   [SHKIP_JETTON_ADDRESS]: shkipAssetData,
 };
 
+const formatAssetAddress = (assetAddress: string) => {
+  if (!isValidAddress(assetAddress)) return assetAddress;
+
+  return Address.parse(assetAddress).toString({
+    bounceable: true,
+    testOnly: false,
+    urlSafe: true,
+  });
+};
+
 const getAssetDetailsWithFallback = async (assetAddress: string) => {
   try {
     return await fetchAssetDetails(assetAddress);
-  } catch (error) {
+  } catch (error: unknown) {
     if (!isValidAddress(assetAddress)) throw error;
 
-    const formattedAssetAddress = Address.parse(assetAddress).toString({
-      bounceable: true,
-      testOnly: false,
-      urlSafe: true,
-    });
+    const formattedAssetAddress = formatAssetAddress(assetAddress);
 
-    // If we have mock data and there's an error, return mock data instead of throwing
     if (ASSET_MOCKS[formattedAssetAddress]) {
       return ASSET_MOCKS[formattedAssetAddress];
     }
-    // If no mock data available, throw the original error
+
+    if (
+      error instanceof Error &&
+      error.message.includes("could not find asset")
+    ) {
+      throw error;
+    }
+
     throw error;
   }
 };
@@ -92,7 +114,6 @@ export const useAssetDetails = (assetAddress: string) =>
     staleTime: 120000,
     gcTime: 300000,
     retry: 1,
-    placeholderData: ASSET_MOCKS[assetAddress],
   });
 
 // try error, try suspensequeries
@@ -102,7 +123,7 @@ export const useMultiAssetDetails = (assetsAddresses: string[]) =>
       queryKey: ["assetDetails", address],
       queryFn: () => getAssetDetailsWithFallback(address),
       staleTime: Infinity,
-      placeholderData: ASSET_MOCKS[address],
+      placeholderData: ASSET_MOCKS[formatAssetAddress(address)],
     })),
   });
 
@@ -112,7 +133,7 @@ export const useCombinedMultiAssetDetails = (assetsAddresses: string[]) =>
       queryKey: ["assetDetails", address],
       queryFn: () => getAssetDetailsWithFallback(address),
       staleTime: Infinity,
-      placeholderData: ASSET_MOCKS[address],
+      placeholderData: ASSET_MOCKS[formatAssetAddress(address)],
     })),
     combine: (results) => ({
       data: results.map((result) => result.data),

@@ -63,7 +63,7 @@ export const useStartParamsParser = (lp: TelegramData) => {
 
     if (startParamsString.startsWith(StartParamsCodes.OPEN_APP)) {
       const appId = startParamsString.slice(StartParamsCodes.OPEN_APP.length + 1); // app=
-      navigate(`${AppRoute.catalog}/${appId}`);
+        navigate(`${AppRoute.catalog}/${appId}`);
       return;
     }
 

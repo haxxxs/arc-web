@@ -1,3 +1,5 @@
+import path from "path";
+
 import react from "@vitejs/plugin-react";
 import { globbySync } from "globby";
 import preserveDirectives from "rollup-plugin-preserve-directives";
@@ -56,4 +58,5 @@ export default defineConfig({
       ]),
     },
   },
+  envDir: path.resolve(__dirname, "../../"), // Point to monorepo root
 });

@@ -1,28 +1,50 @@
 ---
 services:
   nginx-web-main:
-    image: gitlab.architecton.site:5050/mainapp/arc-web:main-${ENV}
     build:
       context: .
       dockerfile: Docker-main
+      args:
+        - VITE_PLATFORM=tma
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-tma-main-${TAG}
     ports:
       - 5656:80
     restart: always
+    env_file:
+      - .env
+    networks:
+      - wallet-dev  # Подключаем к сети
 
   nginx-web-banking:
-    image: gitlab.architecton.site:5050/mainapp/arc-web:banking-${ENV}
     build:
       context: .
       dockerfile: Docker-banking
+      args:
+        - VITE_PLATFORM=tma
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-tma-banking-${TAG}
     ports:
       - 5757:80
     restart: always
+    env_file:
+      - .env
+    networks:
+      - wallet-dev  # Подключаем к сети
 
   nginx-web-web:
-    image: gitlab.architecton.site:5050/mainapp/arc-web:web-web-${ENV}
+    image: gitlab.architecton.site:5050/mainapp/arc-web:arc-web-main-${TAG}
     build:
       context: .
-      dockerfile: Docker-banking
+      dockerfile: Docker-web
+      args:
+        - VITE_PLATFORM=web
     ports:
       - 5758:80
     restart: always
+    env_file:
+      - .env
+    networks:
+      - wallet-dev  # Подключаем к сети
+
+networks:
+  wallet-dev:
+    external: true  # Говорим Docker, что сеть уже существует

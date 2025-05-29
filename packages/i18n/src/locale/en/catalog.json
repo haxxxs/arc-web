@@ -49,5 +49,24 @@
     "MORE": "More",
     "HIDE": "Hide",
     "RATINGS": "Ratings"
+  },
+
+  "COMMENTS": {
+    "ADD_COMMENT": "Add Comment",
+    "EDIT_COMMENT": "Edit Comment",
+    "NEW_COMMENT": "New Comment",
+    "COMMENT_ADDED": "Comment added successfully",
+    "COMMENT_UPDATED": "Comment updated successfully",
+    "COMMENT_DELETED": "Comment deleted successfully",
+    "UPDATE_COMMENT": "Update Comment",
+    "SUBMIT": "Submit",
+    "EXTERNAL_LINK_REQUIRES_PAYMENT": "External link requires payment",
+    "HEADER": "Header",
+    "REMOVE_EXTERNAL_LINKS": "Remove External Links",
+    "COMMENT": "Comment",
+    "EXTERNAL_LINK_ADDED_TO_COMMENT": "External link added to the comment",
+    "YOU_NEED_TO_PAY_10_ARC_TO_PUBLISH_YOUR_COMMENT": "You need to pay 10 $ARC to publish your comment because it contains external link",
+    "PLATFORM_RESERVES_THE_RIGHT_TO_DELETE_COMMENTS_THAT_VIOLATE": "The platform reserves the right to delete comments that violate",
+    "TELEGRAM_TERMS_OF_SERVICE": "Telegram's Terms of Service"
   }
 }
