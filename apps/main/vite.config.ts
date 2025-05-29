@@ -15,9 +15,7 @@ let commitHash: string = "unknown";
 try {
   commitHash = child.execSync("git rev-parse --short HEAD").toString();
 } catch (error) {
-  console.error(
-    "Failed to get commit hash. Running in this mode will not be supported."
-  );
+  console.error("Failed to get commit hash. Running in this mode will not be supported.");
 }
 
 // https://vitejs.dev/config/
