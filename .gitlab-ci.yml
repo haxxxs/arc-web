@@ -64,6 +64,8 @@ deploy_stage:
     - docker
   stage: deploy
   image: bash:5.2.37
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
   environment:
     name: arc-web-stage
   script: |
