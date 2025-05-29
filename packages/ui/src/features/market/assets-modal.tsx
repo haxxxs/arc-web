@@ -73,7 +73,7 @@ export const AssetsModal: React.FC<AssetsModalProps> = ({
     setSearchValue("");
   };
 
-  const filteredJettons = jettonsList.filter((asset) => asset.name.toLowerCase().startsWith(searchValue.toLowerCase()));
+  const filteredJettons = jettonsList.filter((asset) => asset?.name?.toLowerCase().startsWith(searchValue.toLowerCase()));
 
   return (
     <Drawer height="full" isOpen={isOpen} title={title} onClose={onClose}>

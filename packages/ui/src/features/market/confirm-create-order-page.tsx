@@ -1,4 +1,4 @@
-import type { CreateOrderAssetData, MarketModeType } from "./types";
+import type { CreateOrderAssetData } from "./types";
 
 import React from "react";
 
@@ -10,19 +10,16 @@ import { List } from "@/primitives/list";
 import { Section } from "@/primitives/section";
 
 import { AssetSection } from "./components/asset-section";
-import { MarketMode } from "./types";
 
 interface ConfirmCreateOrderPageProps {
-  orderMode: MarketModeType;
   firstAsset: CreateOrderAssetData;
   secondAsset: CreateOrderAssetData;
-  firstAssetAmount: string | undefined;
-  secondAssetAmount: string | undefined;
+  firstAssetAmount: string;
+  secondAssetAmount: string;
   orderExpiredTime: number;
 }
 
 export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
-  orderMode,
   firstAsset,
   secondAsset,
   firstAssetAmount,
@@ -34,33 +31,19 @@ export const ConfirmCreateOrderPage: React.FC<ConfirmCreateOrderPageProps> = ({
   return (
     <>
       <AssetSection
-        amount={firstAssetAmount || ""}
+        amount={firstAssetAmount}
         asset={firstAsset}
-        hideBalance
-        icon={
-          orderMode === MarketMode.SELL ? (
-            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
-          ) : (
-            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
-          )
-        }
+        icon={<SendSquare2Icon className="stroke-accent fill-icon-fill" />}
         isValid
-        title={orderMode === MarketMode.BUY ? t("ORDER_CONFIRM.YOU_BUY") : t("ORDER_CONFIRM.YOU_GIVE")}
+        title={t("ORDER_CONFIRM.YOU_SELL")}
       />
 
       <AssetSection
-        amount={secondAssetAmount || ""}
+        amount={secondAssetAmount}
         asset={secondAsset}
-        hideBalance
-        icon={
-          orderMode === MarketMode.SELL ? (
-            <ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />
-          ) : (
-            <SendSquare2Icon className="stroke-accent fill-icon-fill" />
-          )
-        }
+        icon={<ReceiveSquare2Icon className="stroke-accent fill-icon-fill" />}
         isValid
-        title={orderMode === MarketMode.BUY ? t("ORDER_CONFIRM.YOU_SELL") : t("ORDER_CONFIRM.YOU_RECEIVE")}
+        title={t("ORDER_CONFIRM.YOU_RECEIVE")}
       />
 
       <Section title={t("ORDER_CONFIRM.INFO")}>

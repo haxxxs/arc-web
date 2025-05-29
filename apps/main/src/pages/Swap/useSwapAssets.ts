@@ -4,10 +4,12 @@ import { useMemo } from "react";
 
 import { Address } from "@ton/core";
 
-import { useTonWallet } from "@arc/sdk";
-import { useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+import { useAssets } from "@arc/shared/api/architecton/useAssets";
 import { useTitanTokens } from "@arc/shared/api/titan/useTitanTokens";
-import { NATIVE_TON_ADDRESS, TETHER_USDT_ADDRESS } from "@arc/shared/constants/tokens";
+import {
+  NATIVE_TON_ADDRESS,
+  TETHER_USDT_ADDRESS,
+} from "@arc/shared/constants/tokens";
 import { formatFromNano } from "@arc/shared/utils/format";
 
 interface TitanTokenWithAddress extends TitanToken {
@@ -15,17 +17,18 @@ interface TitanTokenWithAddress extends TitanToken {
 }
 
 export const useSwapAssets = () => {
-  const activeWallet = useTonWallet();
-
-  const { data: titanTokensMetadata, isLoading: isTitanTokensLoading } = useTitanTokens();
-  const { data: walletAssetsList, isLoading: isAssetsLoading } = useAssetsList(activeWallet?.address);
+  const { data: titanTokensMetadata, isLoading: isTitanTokensLoading } =
+    useTitanTokens();
+  const { data: walletAssetsList, isLoading: isAssetsLoading } = useAssets();
 
   const assetsList = useMemo(() => {
     if (isTitanTokensLoading || !titanTokensMetadata) return [];
 
     const titanTokensAddresses = Object.keys(titanTokensMetadata);
 
-    const titanTokensArray = titanTokensAddresses.reduce<TitanTokenWithAddress[]>((acc, curr) => {
+    const titanTokensArray = titanTokensAddresses.reduce<
+      TitanTokenWithAddress[]
+    >((acc, curr) => {
       const tokenWithAddress = { address: curr, ...titanTokensMetadata[curr] };
 
       return [...acc, tokenWithAddress] as TitanTokenWithAddress[];
@@ -41,13 +44,18 @@ export const useSwapAssets = () => {
           if (titanAsset) {
             const matchingAsset = walletAssetsList?.find(
               (walletAsset) =>
-                (walletAsset.asset.type === "native" && titanAsset.address === NATIVE_TON_ADDRESS) ||
-                walletAsset.asset.address === titanAsset.address,
+                (walletAsset.asset.type === "native" &&
+                  titanAsset.address === NATIVE_TON_ADDRESS) ||
+                walletAsset.asset.address === titanAsset.address
             );
 
-            const balanceInUnits = (matchingAsset && formatFromNano(matchingAsset.balance, titanAsset.decimals)) || 0;
+            const balanceInUnits =
+              (matchingAsset &&
+                formatFromNano(matchingAsset.balance, titanAsset.decimals)) ||
+              0;
 
-            const assetPrice = titanAsset.priceUsd || titanAsset.priceUsd || "0";
+            const assetPrice =
+              titanAsset.priceUsd || titanAsset.priceUsd || "0";
 
             return {
               address: titanAsset.address,
@@ -59,22 +67,35 @@ export const useSwapAssets = () => {
               balance: balanceInUnits as number,
               type: matchingAsset?.asset.type || "jetton",
               amountInDollars: Number(balanceInUnits) * Number(assetPrice),
+              verified: matchingAsset?.verified || false,
             };
           }
           return null;
         })
         .filter((asset) => asset !== null)
         .sort((a, b) => {
-          if (Address.parse(a.address).equals(Address.parse(NATIVE_TON_ADDRESS))) return -1;
-          if (Address.parse(b.address).equals(Address.parse(NATIVE_TON_ADDRESS))) return 1;
-          if (Address.parse(a.address).equals(Address.parse(TETHER_USDT_ADDRESS))) return -1;
-          if (Address.parse(b.address).equals(Address.parse(TETHER_USDT_ADDRESS))) return 1;
+          if (
+            Address.parse(a.address).equals(Address.parse(NATIVE_TON_ADDRESS))
+          )
+            return -1;
+          if (
+            Address.parse(b.address).equals(Address.parse(NATIVE_TON_ADDRESS))
+          )
+            return 1;
+          if (
+            Address.parse(a.address).equals(Address.parse(TETHER_USDT_ADDRESS))
+          )
+            return -1;
+          if (
+            Address.parse(b.address).equals(Address.parse(TETHER_USDT_ADDRESS))
+          )
+            return 1;
           if (a.amountInDollars > b.amountInDollars) return -1;
           if (a.amountInDollars < b.amountInDollars) return 1;
 
           return 0;
         }),
-    [assetsList, walletAssetsList],
+    [assetsList, walletAssetsList]
   );
 
   return {

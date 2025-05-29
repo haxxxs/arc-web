@@ -95,25 +95,36 @@ import { WalletIcon } from "@arc/ui/icons/wallet";
 
 #### Структура кошелька
 
+
+
 ```mermaid
 
 graph TD;
-    USER --> Front[Front]
-        subgraph Front[Front]
-            arc-web-web[arc-web-web:5658]
-        end
-    Front[Front] --> Back[Back]
-        subgraph Back[Back]
-            wallet-api[wallet-api:8000]
-            catalog-backend[catalog-backend:8080]
-            p2p-backend[p2p-backend:8011]
-        end
-    wallet-api --> wallet-api-db
-    catalog-backend --> catalog-backend-db
-    p2p-backend --> p2p-backend-db
-        subgraph DB[DB]
-            wallet-api-db[wallet-api-db:5432]
-            catalog-backend-db[catalog-backend-db:5232]
-            p2p-backend-db[p2p-backend-db:5432]
-        end
+
+    subgraph WebMainGroup[arc-web-tma]
+        arc-web-tma
+
+
+
+    arc-web-tma --> WalletAPI[wallet-api];
+    arc-web-tma --> CatalogBackend[catalog-backend:9090];
+    end
+    WalletAPI --> WalletDB[TimescaleDB];
+    WebBanking --> WalletDB[TimescaleDB];
+    USER --> WebMainGroup;
+    USER --> WebBanking
+
+    USER --> WebWeb[arc-web-web];
+
+
+    
+    arc-web-tma --> P2PBackend[p2p_backend];
+
+    CatalogBackend --> CatalogDB[PostgreSQL];
+    
+    P2PBackend --> P2PDB[PostgreSQL];
+
+
+    USER --> arc-web-web --> WalletAPI
+
 ```

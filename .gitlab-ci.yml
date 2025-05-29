@@ -1,5 +1,5 @@
 ---
-# image: ubuntu:24.04
+# # image: ubuntu:24.04
 
 stages:
   - build
@@ -91,7 +91,7 @@ build_docker_image_tma:
   stage: build
   image: docker:28.1.1-dind
   # services:
-  #   - docker:dind
+  #   - docker:28.1.1-dind
   environment:
     name: arc-tma
   variables:
@@ -100,7 +100,7 @@ build_docker_image_tma:
   script:
     - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - echo "Building Docker image for web branch..."
-    - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - docker build --build-arg ARCHITECTON_API_URL=$ARCHITECTON_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
     - docker build --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
     - echo "Pushing Docker image for web branch..."
     - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
@@ -110,12 +110,11 @@ build_docker_image_tma:
     - dev
     - stage
 
-
 build_docker_image_web:
   stage: build
   image: docker:28.1.1-dind
   # services:
-  #   - docker:dind
+  #   - docker:28.1.1-dind
   environment:
     name: arc-web
   variables:

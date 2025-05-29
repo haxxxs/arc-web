@@ -46,8 +46,11 @@ const appRoutes = {
 
   [CatalogRoute.index]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.Catalog }))),
   [CatalogRoute.detail]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogDetail }))),
+  [CatalogRoute.detailSlug]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogDetail }))),
   [CatalogRoute.leaders]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogLeaders })),),
   [CatalogRoute.category]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.CatalogCategory })),),
+  [CatalogRoute.comments]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.Comments })),),
+  [CatalogRoute.newComment]: React.lazy(() => import("@/pages/Catalog").then((module) => ({ default: module.NewComment })),),
 
   [MarketRoute.index]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.Market }))),
   [MarketRoute.list]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.OrdersList }))),
