@@ -89,13 +89,13 @@ deploy_stage:
     refs:
       - stage
 
-build_docker_image_tma:
+build_docker_image_tma_stage:
   stage: build
   image: docker:28.1.1-dind
   # services:
   #   - docker:28.1.1-dind
   environment:
-    name: arc-tma
+    name: arc-web-stage
   variables:
     TAG: $CI_COMMIT_SHORT_SHA
     VITE_PLATFORM: tma
@@ -112,13 +112,13 @@ build_docker_image_tma:
     - dev
     - stage
 
-build_docker_image_web:
+build_docker_image_web_stage:
   stage: build
   image: docker:28.1.1-dind
   # services:
   #   - docker:28.1.1-dind
   environment:
-    name: arc-web
+    name: arc-web-stage
   variables:
     TAG: $CI_COMMIT_SHORT_SHA
     VITE_PLATFORM: web
