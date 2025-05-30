@@ -10,6 +10,8 @@ import { App } from "@/components/App";
 
 import "./index.css";
 
+
+
 const rootElement = document.getElementById("root")!;
 
 if (!rootElement.innerHTML) {
@@ -20,3 +22,8 @@ if (!rootElement.innerHTML) {
     </StrictMode>,
   );
 }
+
+window.addEventListener('vite:preloadError', (event) => {
+  console.warn('Failed to load dynamic module, reloading page:', event);
+  window.location.reload();
+});
