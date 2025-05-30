@@ -2,7 +2,6 @@ import React, { useEffect, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
@@ -41,7 +40,6 @@ export const Bank: React.FC = () => {
 
   const handleCopyAddress = () => {
     if (!activeWallet) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = activeWallet.address;

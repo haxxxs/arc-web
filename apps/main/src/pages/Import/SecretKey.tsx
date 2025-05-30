@@ -66,7 +66,6 @@ export const SecretKey = () => {
 
   const handleCopy = () => {
     if (!mnemonic.join(" ")) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = mnemonic.join(" ");

@@ -49,8 +49,8 @@ export const Bank: React.FC = () => {
 
   const handleCopyAddress = () => {
     if (!address) return;
-    hapticFeedback.impactOccurred("light");
     try {
+      hapticFeedback.impactOccurred("light");
       const textarea = document.createElement("textarea");
       textarea.value = address;
       textarea.style.position = "fixed";
