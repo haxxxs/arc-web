@@ -24,7 +24,7 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
           firstName: raw.initData?.user?.firstName,
           lastName: raw.initData?.user?.lastName,
         },
-        startParam: "DEBUG",
+        startParam: launchParams.startParam,
         chatType: raw.initData?.chatType,
         queryId: raw.initData?.queryId,
         raw: launchParams,
@@ -103,7 +103,7 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
             ...user,
             photoUrl,
           },
-          startParam: "DEBUG",
+          startParam: telegramParams.startParam,
           canSendAfter: rawInitData.canSendAfter,
           authDate:
             rawInitData.authDate instanceof Date ? Math.floor(rawInitData.authDate.getTime() / 1000) : undefined,
@@ -139,7 +139,6 @@ export const usePlatformFeature = (): UsePlatformFeature => ({
         initDataRaw: initDataRawParams,
         initData: {
           user: userData,
-          startParam: "DEBUG",
           authDate,
           hash: "89d6079ad6762351f38c6dbbc41bb53048019256a9443988af7a48bcad16ba31",
         },

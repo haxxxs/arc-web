@@ -47,7 +47,7 @@ if (1) {
       ],
       ["auth_date", "1716922846"],
       ["signature", "123"],
-      ["start_param", "DEBUG"],
+      // ["start_param", "DEBUG"],
       ["chat_type", "sender"],
       ["chat_instance", "8428209589180549439"],
     ]).toString();
