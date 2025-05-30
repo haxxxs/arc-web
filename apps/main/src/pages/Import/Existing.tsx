@@ -92,11 +92,6 @@ export const Existing = () => {
     <ShowMainButton
       disabled={!isValid}
       hidden={hideButton}
-      secondary={{
-        title: t("IMPORT.PASTE_SECRET_KEY"),
-        onClick: () => handlePaste(),
-        hidden: hideButton,
-      }}
       title={t("IMPORT.CONNECT")}
       onClick={handleSubmit}
     >
