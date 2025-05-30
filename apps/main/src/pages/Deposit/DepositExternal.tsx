@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
@@ -82,14 +81,24 @@ export const DepositExternal = () => {
   }, [createQRCode]);
 
   const copyAddress = () => {
-    if (wallet?.address) {
-      hapticFeedback.impactOccurred("light");
-      const promise = navigator.clipboard.writeText(wallet.address);
-      toast.promise(promise, {
-        loading: t("UI.COPYING"),
-        success: t("UI.SUCCESSFULLY_COPIED"),
-        error: t("UI.FAILED_TO_COPY"),
-      });
+    if (!wallet?.address) return;
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = wallet?.address;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
     }
   };
 
