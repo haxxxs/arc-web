@@ -41,6 +41,7 @@ export interface MarketOrderDTO {
   executedByTgId?: string;
   executedByUsername?: string;
   finishedAt: string | null;
+  originalOrderType?: "buy" | "sell";
 }
 
 export interface MarketOrdersDTO {

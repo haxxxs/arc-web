@@ -10,7 +10,7 @@ import { useQueryState } from "nuqs";
 import { useTranslation } from "@arc/i18n";
 import { type NFTMetaDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
 import { useAssets } from "@arc/shared/api/market/useAssets";
-import { useInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
+import { useCombinedInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
@@ -25,10 +25,6 @@ export const OrdersList = () => {
 
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssets } = useAssets();
-
-  const [mode] = useQueryState("sell", {
-    defaultValue: "sell",
-  });
 
   const [fromAsset, setFromAsset] = useQueryState<string | null>("fromAsset", {
     defaultValue: null,
@@ -80,8 +76,7 @@ export const OrdersList = () => {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useInfinityOrders({
-    orderType: mode,
+  } = useCombinedInfinityOrders({
     fromAsset,
     toAsset,
     fromAmount,
@@ -138,12 +133,12 @@ export const OrdersList = () => {
     (order: MarketOrderDTO) => {
       navigate(order.uuid, {
         state: {
-          mode,
+          mode: "combined",
           order,
         },
       });
     },
-    [navigate, mode],
+    [navigate],
   );
 
   const { promptAsset, AssetsModalComponent } = useAssetsModal({
@@ -197,7 +192,7 @@ export const OrdersList = () => {
         fromAmount={fromAmount}
         fromAsset={fromAssetData}
         loaderComponent={LoaderComponent}
-        mode={mode}
+        mode="combined"
         orders={filteredOrders}
         searchValue={searchValue}
         toAsset={toAssetData}
