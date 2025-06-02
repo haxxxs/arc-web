@@ -139,6 +139,10 @@ export const useCombinedInfinityOrders = ({
       const sellOrders: MarketOrderDTO[] = sellResponse.data.items.map((order: MarketOrderDTO) => ({
         ...order,
         originalOrderType: "sell" as const,
+        fromAsset: order.toAsset,
+        toAsset: order.fromAsset,
+        fromValue: order.toValue,
+        toValue: order.fromValue,
       }));
 
       const combinedOrders = [...buyOrders, ...sellOrders];
