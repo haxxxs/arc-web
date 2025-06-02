@@ -37,8 +37,8 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
   return (
     <>
       <OrderAssetSection
-        isFromAsset={mode === "buy"}
-        title={t("ORDER_CONFIRM.YOU_BUY")}
+        isFromAsset={mode === "sell"}
+        title={t("ORDER_CONFIRM.YOU_SELL")}
         onClick={onFromAssetClick}
       >
         <Box className="text-title-2 my-0 flex grow items-center gap-3 px-4 py-[13px] font-medium">
@@ -58,7 +58,7 @@ export const OrderPage: React.FC<OrderPageProps> = ({ fromValue, mode, order, to
 
       <OrderAssetSection
         isFromAsset={false}
-        title={t("ORDER_CONFIRM.YOU_PAY")}
+        title={t("ORDER_CONFIRM.YOU_RECEIVE")}
         onClick={onToAssetClick}
       >
         <Box className="text-title-2 my-0 flex grow items-center gap-3 px-4 py-[13px] font-medium">
