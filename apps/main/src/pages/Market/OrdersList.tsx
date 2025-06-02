@@ -26,8 +26,8 @@ export const OrdersList = () => {
   const { formatTokenValue } = useFormatter();
   const { data: marketSupportedAssets } = useAssets();
 
-  const [mode] = useQueryState("mode", {
-    defaultValue: "buy",
+  const [mode] = useQueryState("sell", {
+    defaultValue: "sell",
   });
 
   const [fromAsset, setFromAsset] = useQueryState<string | null>("fromAsset", {
