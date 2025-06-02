@@ -45,18 +45,11 @@ export const Order: React.FC = () => {
     if (!userAsset) return false;
 
     const requiredAmount = parseFloat(order.fromValue.toString() || "0");
-    console.log(requiredAmount)
     const formattedAmount = order.fromAsset.meta?.address === BNK_JETTON_ADDRESS ? userAsset.balance : formatFromNano(userAsset.balance, 9);
-    console.log(formattedAmount)
-    const availableAmount = formattedAmount === "N/A" ? 0 : formattedAmount;
+    const availableAmount = formattedAmount === "N/A" ? 0 : Number(formattedAmount);
 
     return availableAmount >= requiredAmount;
   }, [mainAssets, activeWallet, order]);
-
-  // useEffect(() => {
-  //   console.log(mainAssets);
-  // }, [mainAssets]);
-
 
   useEffect(() => {
     showMenu(false);
