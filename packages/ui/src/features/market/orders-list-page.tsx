@@ -136,7 +136,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
         {orders?.pages.map((page, idx) => (
           <React.Fragment key={page?.page || idx}>
             {page?.items.map((order) => (
-              <List key={order.uuid} className="mb-3">
+              <List key={order.uuid} className="mb-3" onClick={() => onOrderClick(order)}>
                 <div className="flex flex-wrap items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
                   <div className="relative h-[54px] w-[54px]">
                     <AssetIcon

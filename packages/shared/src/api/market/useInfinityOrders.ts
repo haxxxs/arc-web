@@ -81,3 +81,95 @@ export const useInfinityOrders = ({
     },
   });
 };
+
+export const useCombinedInfinityOrders = ({
+  fromAsset = null,
+  toAsset = null,
+  fromAmount = "",
+  search = "",
+}: {
+  fromAsset?: string | null;
+  toAsset?: string | null;
+  fromAmount?: string;
+  search?: string;
+}) => {
+  const authToken = useAtomValue(authTokenAtom);
+
+  return useInfiniteQuery<MarketOrdersDTO | undefined>({
+    queryKey: ["combined-orders-list", authToken, fromAsset, toAsset, fromAmount, search],
+    queryFn: async ({ pageParam }) => {
+      if (!authToken) {
+        return;
+      }
+
+      const [buyResponse, sellResponse] = await Promise.all([
+        marketAxiosInstance.get<MarketOrdersDTO>("/orders/all", {
+          params: {
+            order_type: "buy",
+            from_asset: isSameAddress(fromAsset, NATIVE_TON_ADDRESS) ? "ton" : fromAsset,
+            to_asset: isSameAddress(toAsset, NATIVE_TON_ADDRESS) ? "ton" : toAsset,
+            from_amount: Number(fromAmount) ? fromAmount : undefined,
+            search_text: search || undefined,
+            page: pageParam,
+            size: ORDERS_LIST_PAGE_SIZE,
+          },
+        }),
+        marketAxiosInstance.get<MarketOrdersDTO>("/orders/all", {
+          params: {
+            order_type: "sell",
+            from_asset: isSameAddress(fromAsset, NATIVE_TON_ADDRESS) ? "ton" : fromAsset,
+            to_asset: isSameAddress(toAsset, NATIVE_TON_ADDRESS) ? "ton" : toAsset,
+            from_amount: Number(fromAmount) ? fromAmount : undefined,
+            search_text: search || undefined,
+            page: pageParam,
+            size: ORDERS_LIST_PAGE_SIZE,
+          },
+        }),
+      ]);
+
+      const buyOrders: MarketOrderDTO[] = buyResponse.data.items.map((order: MarketOrderDTO) => ({
+        ...order,
+        originalOrderType: "buy" as const,
+        fromAsset: order.toAsset,
+        toAsset: order.fromAsset,
+        fromValue: order.toValue,
+        toValue: order.fromValue,
+      }));
+
+      const sellOrders: MarketOrderDTO[] = sellResponse.data.items.map((order: MarketOrderDTO) => ({
+        ...order,
+        originalOrderType: "sell" as const,
+      }));
+
+      const combinedOrders = [...buyOrders, ...sellOrders];
+
+      combinedOrders.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+      const totalPages = Math.max(buyResponse.data.pages, sellResponse.data.pages);
+      const totalItems = buyResponse.data.total + sellResponse.data.total;
+
+      return {
+        items: combinedOrders,
+        page: pageParam as number,
+        pages: totalPages,
+        size: ORDERS_LIST_PAGE_SIZE,
+        total: totalItems,
+      };
+    },
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      if (!lastPage) {
+        return;
+      }
+
+      const { page, pages } = lastPage;
+
+      const nextPage = page + 1;
+      if (nextPage <= pages) {
+        return nextPage;
+      }
+
+      return undefined;
+    },
+  });
+};
