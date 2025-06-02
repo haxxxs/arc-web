@@ -91,13 +91,17 @@ const getAssetDetailsWithFallback = async (assetAddress: string) => {
 
     const formattedAssetAddress = formatAssetAddress(assetAddress);
 
-    if (
-      error instanceof Error &&
-      error.message.includes("could not find asset") &&
-      ASSET_MOCKS[formattedAssetAddress]
-    ) {
+    if (ASSET_MOCKS[formattedAssetAddress]) {
       return ASSET_MOCKS[formattedAssetAddress];
     }
+
+    if (
+      error instanceof Error &&
+      error.message.includes("could not find asset")
+    ) {
+      throw error;
+    }
+
     throw error;
   }
 };

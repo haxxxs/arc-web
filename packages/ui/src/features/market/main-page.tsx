@@ -83,15 +83,10 @@ export const MainPage: React.FC<MainPageProps> = ({
         <h1 className="text-title-1 text-text font-medium">{t("MAIN.TITLE")}</h1>
         <div className="flex flex-col">
           <Box className="flex w-full items-center justify-around gap-3">
-            <IconButton icon={AddIcon} label={t("MAIN.BUY")} onClick={onBuyClick} />
-            <IconButton icon={ArrowUpIcon} label={t("MAIN.SELL")} onClick={onSellClick} />
+            <IconButton disabled={!isWalletConnected} icon={AddIcon} label={t("MAIN.BUY")} onClick={onBuyClick} />
+            <IconButton disabled={!isWalletConnected} icon={ArrowUpIcon} label={t("MAIN.CREATE_ORDER")} onClick={onSellClick} />
           </Box>
-          <List
-            className="my-2 w-full"
-            expandText={t("MAIN.CREATE_ORDER")}
-            isExpandDisabled={!isWalletConnected}
-            onExpand={onOrderCreate}
-          >
+          <List className="my-2 w-full">
             <ListItem
               leftBottomText={t("MAIN.NEED_HELP")}
               leftIcon={<MessageQuestionIcon className="stroke-accent" />}
@@ -99,7 +94,7 @@ export const MainPage: React.FC<MainPageProps> = ({
               leftTopText={t("MAIN.NEED_HELP_ACTION")}
               rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
               withSeparator
-              onClick={onSupportLinkClick}
+              onClick={() => onSupportLinkClick("https://t.me/architecton_support")}
             />
           </List>
         </div>
