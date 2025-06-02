@@ -177,14 +177,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     type="button"
                     onClick={() => onOrderClick(order)}
                   >
-                    {mode === "buy" ? t("ORDERS_LIST.SWAP") : t("ORDERS_LIST.SELL")}
+                    {t("ORDERS_LIST.SWAP")}
                   </button>
                 </div>
 
                 <div className="flex flex-col px-4 py-3 text-base">
                   <div className="flex items-center">
                     <div className="text-text-secondary w-2/5">
-                      {mode === "buy" ? t("ORDERS_LIST.SELLER") : t("ORDERS_LIST.BUYER")}
+                      {t("ORDERS_LIST.SELLER")}
                     </div>
                     <div>{order?.userUsername}</div>
                   </div>
