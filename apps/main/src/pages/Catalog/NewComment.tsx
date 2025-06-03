@@ -92,8 +92,8 @@ export const NewComment: React.FC = () => {
       try {
         const result = await createPaymentOrder({
           tg_id: tgId,
-          price: 0.1,
-          currency: "TON",
+          price: 10,
+          currency: "ARC",
         });
 
         if (result?.paymentUrl) {
