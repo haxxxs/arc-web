@@ -19,11 +19,15 @@ const WALLET_VERSIONS_MAP = {
 
 type WalletVersion = (typeof WALLET_VERSIONS)[number];
 
+const SEED_PHRASE_LENGTHS = ["12", "24"] as const;
+type SeedPhraseLength = (typeof SEED_PHRASE_LENGTHS)[number];
+
 export const Existing = () => {
   const { t } = useTranslation("wallet");
   const navigate = useNavigate();
 
   const { promptPincode, PincodeModalComponent } = usePincodeModal();
+  const [seedPhraseLength, setSeedPhraseLength] = useState<SeedPhraseLength>("12");
   const [seedPhrase, setSeedPhrase] = useState<string[]>(Array(24).fill(""));
   const [hideButton, setHideButton] = useState(false);
   const [walletVersion, setWalletVersion] = useState<WalletVersion>("V5R1");
@@ -53,10 +57,12 @@ export const Existing = () => {
     try {
       const text = pastedText || (await navigator.clipboard.readText());
       const words = text.trim().split(/\s+/);
-      if (words.length === 24) {
-        setSeedPhrase(words);
+      const expectedWordCount = parseInt(seedPhraseLength, 10);
+
+      if (words.length === expectedWordCount) {
+        setSeedPhrase(words.concat(Array(24 - words.length).fill("")));
       } else {
-        throw new Error(t("IMPORT.NO_24_WORDS"));
+        throw new Error(t("IMPORT.NO_X_WORDS", { count: expectedWordCount }));
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : t("IMPORT.NO_CLIPBOARD_ACCESS"));
@@ -68,30 +74,48 @@ export const Existing = () => {
     newSeedPhrase[index] = value;
     setSeedPhrase(newSeedPhrase);
 
-    if (value.split(" ").length === 24) {
+    const expectedWordCount = parseInt(seedPhraseLength, 10);
+    if (value.split(" ").length === expectedWordCount) {
       handlePaste(value);
     }
   };
 
+  const handleSeedPhraseLengthChange = (length: string) => {
+    setSeedPhraseLength(length as SeedPhraseLength);
+    setSeedPhrase(Array(parseInt(length, 10)).fill("").concat(Array(24 - parseInt(length, 10)).fill("")));
+  };
+
+  const wordCount = parseInt(seedPhraseLength, 10);
+  const isValid = seedPhrase.slice(0, wordCount).every(word => word.trim().length > 0);
+
   return (
     <ShowMainButton
-      disabled={seedPhrase.some((word) => word.trim().length === 0)}
+      disabled={!isValid}
       hidden={hideButton}
-      title={t("UI.NEXT")}
+      title={t("IMPORT.CONNECT")}
       onClick={handleSubmit}
     >
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-title-1 text-text mb-5 mt-4 font-medium">{t("IMPORT.EXISTING")}</h1>
+      <div className="flex flex-col gap-4 mb-5">
+        <div className="flex justify-between gap-2">
+          <h1 className="text-title-1 text-textfont-medium">{t("IMPORT.EXISTING")}</h1>
+          <TabGroup
+            items={WALLET_VERSIONS.map((version) => ({ label: WALLET_VERSIONS_MAP[version], value: version }))}
+            value={walletVersion}
+            onSelect={setWalletVersion as (value: string) => void}
+          />
+        </div>
 
-        <TabGroup
-          items={WALLET_VERSIONS.map((version) => ({ label: WALLET_VERSIONS_MAP[version], value: version }))}
-          value={walletVersion}
-          onSelect={setWalletVersion as (value: string) => void}
-        />
+        <div className="flex items-center justify-between font-medium gap-2">
+          <TabGroup
+            className="w-full"
+            items={SEED_PHRASE_LENGTHS.map((length) => ({ label: `${length} ${t("IMPORT.WORDS")}`, value: length }))}
+            value={seedPhraseLength}
+            onSelect={handleSeedPhraseLengthChange}
+          />
+        </div>
       </div>
-
-      <div className="grid grid-flow-col grid-cols-2 grid-rows-12 gap-2">
-        {seedPhrase.map((word, index) => (
+      <div className={`grid pb-20 grid-cols-2 gap-2 ${seedPhraseLength === "24" ? "grid-rows-12" : "grid-rows-6"}`}>
+        {seedPhrase.slice(0, wordCount).map((word, index) => (
           // eslint-disable-next-line react/no-array-index-key
           <div key={index} className="bg-background-secondary flex items-center gap-2 rounded-2xl px-5 py-4">
             <div className="text-text-secondary">{index + 1}.</div>

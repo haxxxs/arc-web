@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
@@ -83,10 +82,9 @@ export const DepositExternal = () => {
 
   const copyAddress = () => {
     if (!wallet?.address) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
-      textarea.value = wallet.address;
+      textarea.value = wallet?.address;
       textarea.style.position = "fixed";
       document.body.appendChild(textarea);
       textarea.focus();

@@ -3,11 +3,12 @@ import { getDefaultStore } from "jotai";
 
 import { authTokenAtom } from "@/atoms/user";
 
-export const ARCHITECTON_API_FQDN = "https://app.architecton.site";
-// export const ARCHITECTON_API_FQDN = "https://dev.architecton.site";
+export const ARCHITECTON_API_URL =
+  (import.meta as any).env["VITE_ARCHITECTON_API_URL"] ||
+  "https://stage.architecton.site";
 
 const axiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_API_FQDN}/api/v2/wallet`,
+  baseURL: `${ARCHITECTON_API_URL}/api/v2/wallet`,
   headers: {
     "Content-Type": "application/json",
   },
@@ -29,3 +30,5 @@ axiosInstance.interceptors.request.use(
 );
 
 export default axiosInstance;
+
+// cache remover

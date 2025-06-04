@@ -2,7 +2,6 @@ import { memo, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { hapticFeedback, qrScanner, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai";
 import queryString from "query-string";
 
@@ -16,8 +15,11 @@ import { CopyIcon } from "@arc/ui/icons/copy";
 import { ScannerIcon } from "@arc/ui/icons/scanner";
 
 import { tonConnectParamsAtom } from "@/atoms/tonConnect";
+import { showCameraAtom } from "@/atoms/ui";
 import { StartParamsCodes } from "@/constants/launchParamsCodes";
 import { AppRoute } from "@/constants/routes";
+// import { useLaunchParams } from "@/utils/hooks/useEnvironmentAwareLaunchParams";
+import { usePlatformFeature } from "@/hooks/platform";
 import { parseTonTransferQRCode } from "@/utils/parseTonTransferUrl";
 import { platformSupportsQRScan } from "@/utils/platformSupportsScanner";
 import { serializeSendParams } from "@/utils/serialize";
@@ -33,26 +35,28 @@ interface WalletControlsProps {
 
 export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName, walletAddress }) => {
   const { t } = useTranslation("wallet");
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
   const { formatCurrency } = useFormatter();
-
+  const setShowCamera = useSetAtom(showCameraAtom);
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
-  const { totalBalance, isLoading } = useWalletTotalBalance(walletAddress);
+  const { totalBalance, isLoading } = useWalletTotalBalance();
 
   const setTonConnectParams = useSetAtom(tonConnectParamsAtom);
 
   const handleQRScan = async () => {
-    const scanResult = await qrScanner.open({ text: t("CONTROLS.SCAN_QR") });
+    setShowCamera(true);
+    const scanResult = await lp.scanQrCode({ text: t("CONTROLS.SCAN_QR") });
+    setShowCamera(false);
 
     if (!scanResult) {
       toast.error(t("CONTROLS.SCAN_QR_CANCEL"));
       return;
     }
 
-    if (scanResult.startsWith("tc://")) {
-      const parsed = parseTonConnectUrl(scanResult);
+    if (scanResult.text.startsWith("tc://")) {
+      const parsed = parseTonConnectUrl(scanResult.text);
 
       if (!parsed) {
         toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
@@ -65,9 +69,9 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
 
     // TODO: env var (Same that in referer)
-    if (scanResult.startsWith("https://t.me/") && scanResult.includes("tonconnect")) {
+    if (scanResult.text.startsWith("https://t.me/") && scanResult.text.includes("tonconnect")) {
       // @ts-expect-error conflict of ts and eslint config
-      const startappParam = queryString.parseUrl(scanResult).query.startapp;
+      const startappParam = queryString.parseUrl(scanResult.text).query.startapp;
 
       if (!startappParam || typeof startappParam !== "string") {
         toast.error(t("CONTROLS.SCAN_QR_ERROR_TONCONNECT"));
@@ -83,7 +87,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
       return;
     }
 
-    const parsedResult = parseTonTransferQRCode(scanResult);
+    const parsedResult = parseTonTransferQRCode(scanResult.text);
 
     if (!parsedResult) {
       toast.error(t("CONTROLS.SCAN_QR_ERROR_ADDRESS"));
@@ -95,7 +99,6 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
 
   const handleCopyAddress = () => {
     if (!walletAddress) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = walletAddress;
@@ -116,7 +119,7 @@ export const WalletControls: React.FC<WalletControlsProps> = memo(({ walletName,
     }
   };
 
-  const showScanner = platformSupportsQRScan(lp.platform);
+  const showScanner = platformSupportsQRScan(lp.usePlatformData().platform);
 
   return (
     <>

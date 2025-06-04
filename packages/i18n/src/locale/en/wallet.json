@@ -144,16 +144,20 @@
   "IMPORT": {
     "ADD_WALLET": "Add wallet",
     "CREATE_TITLE": "Create wallet",
-    "CREATE_DESCRIPTION": "Create a new custom wallet in two clicks",
+    "CONNECT_WALLET": "Connect Wallet",
+    "CREATE_DESCRIPTION": "Convenient and reliable non-custodial wallet based on TON blockchain",
     "EXISTING_TITLE": "An existing wallet",
-    "EXISTING_DESCRIPTION": "Add an existing wallet using a 24-word secret key",
+    "EXISTING_DESCRIPTION": "Add an existing wallet using a 12/24-word secret key",
     "CANT_CREATE_WALLET": "We couldn't create a new wallet. Please try again.",
-    "NO_24_WORDS": "It seems the pasted text doesn't contain 24 words. Please check and try again.",
     "NO_CLIPBOARD_ACCESS": "We couldn't access the clipboard. Please try pasting manually.",
-    "EXISTING": "Existing Wallet",
+    "EXISTING": "Enter secret key",
     "ISSUE_WITH_GENERATE": "We encountered an issue generating your secret key. Please restart the app and try again.",
     "YOUR_SECRET_KEY": "Your secret key",
-    "COPY_TO_CLIPBOARD": "Copy to clipboard"
+    "COPY_TO_CLIPBOARD": "Copy to clipboard",
+    "WORDS": "words",
+    "CONNECT": "Connect",
+    "PASTE_SECRET_KEY": "Paste secret key",
+    "NO_X_WORDS": "It seems the pasted text doesn't contain {{count}} words. Please check and try again."
   },
 
   "SETTINGS": {

@@ -3,7 +3,7 @@ export const MarketMode = {
   BUY: "buy",
 } as const;
 
-export type MarketModeType = (typeof MarketMode)[keyof typeof MarketMode];
+export type MarketModeType = typeof MarketMode[keyof typeof MarketMode];
 
 export const OrderStatus = {
   CREATED: "created",
@@ -15,7 +15,7 @@ export const OrderStatus = {
   EXPIRED: "expired",
 } as const;
 
-export type OrderStatusType = (typeof OrderStatus)[keyof typeof OrderStatus];
+export type OrderStatusType = typeof OrderStatus[keyof typeof OrderStatus];
 
 export type CreateOrderAsset = {
   type: string;
@@ -57,6 +57,7 @@ export interface MarketOrderDTO {
   executedByTgId?: string;
   executedByUsername?: string;
   finishedAt: string | null;
+  originalOrderType?: "buy" | "sell";
 }
 
 export interface MarketOrdersDTO {
@@ -172,7 +173,7 @@ export const AssetTypes = {
   NFT: "nft",
 } as const;
 
-export type AssetType = (typeof AssetTypes)[keyof typeof AssetTypes];
+export type AssetType = typeof AssetTypes[keyof typeof AssetTypes];
 
 export interface Asset {
   type: AssetType;
@@ -197,4 +198,8 @@ export interface CreateOrderAssetData {
   balance?: number | string;
   isLoading?: boolean;
   isNotSupported?: boolean;
+}
+
+export interface MarketOrder {
+  type: MarketModeType;
 }

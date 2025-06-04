@@ -2,16 +2,21 @@ import type React from "react";
 
 import { useEffect, useMemo } from "react";
 
-import { useLaunchParams } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
 
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { useAuth } from "@arc/shared/api/architecton/useAuth";
+import { usePlatformFeature } from "@/hooks/platform";
 
 export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const activeWallet = useTonWallet();
   const { network } = useNetwork();
-  const { initDataRaw } = useLaunchParams();
+
+  const lp = usePlatformFeature();
+
+  const { useTelegramData } = usePlatformFeature();
+  const telegramData = useTelegramData();
+  const { initDataRaw } = telegramData;
 
   const authMutation = useAuth();
 
@@ -27,8 +32,8 @@ export const AuthLayer: React.FC<{ children: React.ReactNode }> = ({ children })
 
   useEffect(() => {
     authMutation.mutate({
-      authType: "telegram",
-      initDataRaw: import.meta.env.PROD ? initDataRaw : undefined,
+      authType: lp.usePlatformData().platform === "tma" ? "telegram" : "web",
+      initDataRaw,
       initTon,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps

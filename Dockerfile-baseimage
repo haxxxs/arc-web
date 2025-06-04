@@ -1,0 +1,46 @@
+FROM  openjdk:21-bullseye
+
+# Установка системных зависимостей и Java 17
+# RUN dpkg --add-architecture i386 && 
+
+# libc6:i386 \
+# libncurses5:i386 \
+# libstdc++6:i386 \
+# zlib1g:i386 \
+# libz1:i386 \
+RUN apt update && apt install -y \
+    qemu-user-static \
+    build-essential \
+    curl wget unzip git
+
+# Установка Node.js 20 и pnpm
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt install -y nodejs && \
+    npm install -g pnpm
+
+# Переменные для Android SDK
+ENV ANDROID_SDK_ROOT=/opt/android-sdk
+ENV PATH="${PATH}:${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin:${ANDROID_SDK_ROOT}/platform-tools"
+
+# Установка Android SDK
+RUN mkdir -p ${ANDROID_SDK_ROOT}/cmdline-tools && cd ${ANDROID_SDK_ROOT}/cmdline-tools && \
+    wget https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -O tools.zip && \
+    unzip tools.zip && rm tools.zip && \
+    mv cmdline-tools latest
+
+# Установка платформ, tools и лицензий (без эмулятора)
+RUN yes | sdkmanager --sdk_root=${ANDROID_SDK_ROOT} --licenses && \
+    sdkmanager --sdk_root=${ANDROID_SDK_ROOT} \
+        "platform-tools" \
+        "platforms;android-36" \
+        "build-tools;35.0.0" \
+        "ndk;27.2.12479018"
+
+# Рабочая директория проекта
+WORKDIR /tmp
+
+# Копируем проект внутрь контейнера (можно заменить на volume в docker run)
+# COPY . .
+
+# Создаем local.properties для Gradle
+RUN echo "sdk.dir=${ANDROID_SDK_ROOT}" > android/local.properties || true

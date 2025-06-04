@@ -16,7 +16,6 @@ import { ListItem } from "@arc/ui/list-item";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 
 export const WalletSafety: React.FC = () => {
   const { t } = useTranslation("wallet");
@@ -70,7 +69,7 @@ export const WalletSafety: React.FC = () => {
   };
 
   const handleCopy = () => {
-    hapticFeedback.impactOccurred("light");
+    if (!mnemonic.join(" ")) return;
     try {
       const textarea = document.createElement("textarea");
       textarea.value = mnemonic.join(" ");

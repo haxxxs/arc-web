@@ -2,9 +2,9 @@ import React from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { openTelegramLink, useLaunchParams } from "@telegram-apps/sdk-react";
 import { useAtomValue } from "jotai";
 
+import { usePlatformFeature } from "@/hooks/platform";
 import { LANGUAGES_LIST, Trans, useTranslation } from "@arc/i18n";
 import { useNetwork, useTonWallet } from "@arc/sdk";
 import { ArrowRightIcon } from "@arc/ui/icons/arrow-right";
@@ -25,7 +25,10 @@ import { SettingsRoute } from "@/constants/routes";
 export const Settings: React.FC = () => {
   const navigate = useNavigate();
   const { network } = useNetwork();
-  const lp = useLaunchParams();
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
+  const { useTelegramData } = usePlatformFeature();
+  const telegramData = useTelegramData();
   const activeWallet = useTonWallet();
   const { i18n, t } = useTranslation("wallet");
 
@@ -56,12 +59,12 @@ export const Settings: React.FC = () => {
         leftBottomText="1 level"
         leftIcon={
           <img
-            alt={lp.initData?.user?.username}
+            alt={telegramData.initData?.user?.username}
             className="h-[46px] w-[46px] rounded-full"
-            src={lp.initData?.user?.photoUrl}
+            src={telegramData.initData?.user?.photoUrl}
           />
         }
-        leftTopText={lp.initData?.user?.username}
+        leftTopText={telegramData.initData?.user?.username}
         rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
         onClick={handleComingFeatureClick}
       />
@@ -129,7 +132,7 @@ export const Settings: React.FC = () => {
               ns="wallet"
             />
           }
-          onClick={() => openTelegramLink("https://t.me/architec_ton_bot/banking")}
+          onClick={() => openLink("https://t.me/architec_ton_bot/banking")}
         />
       </List>
 

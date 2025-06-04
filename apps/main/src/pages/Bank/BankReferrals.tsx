@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
@@ -26,7 +25,6 @@ export const BankReferrals: React.FC = () => {
 
   const handleCopyRefLink = () => {
     if (!refLink) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const textarea = document.createElement("textarea");
       textarea.value = refLink;

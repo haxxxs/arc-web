@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 import { hapticFeedback } from "@telegram-apps/sdk";
 import { Address } from "@ton/core";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { trimAddress, useSendTransaction, useTonWallet } from "@arc/sdk";
@@ -18,6 +19,8 @@ import { Drawer } from "@arc/ui/drawer";
 import { List } from "@arc/ui/list";
 import { ListItem } from "@arc/ui/list-item";
 
+import { showMenuAtom } from "@/atoms/ui";
+import { usePlatformFeature } from "@/hooks/platform";
 import { sendBadRequestResponse } from "@/utils/tonConnect/createResponse";
 import { sendEventToBridge } from "@/utils/tonConnect/requests";
 
@@ -32,8 +35,13 @@ export const TonConnectTransactionModal = ({
   transaction: SendTransactionAppRequest | null;
   onClose: (boc?: string, hasRequestErrors?: boolean) => void;
 }) => {
+  const { usePlatformData } = usePlatformFeature();
+  const { platform } = usePlatformData();
+
   const { t } = useTranslation("wallet");
   const { formatFromNano } = useFormatter();
+
+  const setShowMenu = useSetAtom(showMenuAtom);
 
   const [errors, setErrors] = useState<string[]>([]);
 
@@ -44,6 +52,10 @@ export const TonConnectTransactionModal = ({
   const activeWallet = useTonWallet();
 
   const balance = useAssetBalance({ assetAddress: NATIVE_TON_ADDRESS, walletAddress: activeWallet?.address });
+
+  useEffect(() => {
+    setShowMenu(!isOpen);
+  }, [isOpen, setShowMenu]);
 
   useEffect(() => {
     if (!transaction) return;
@@ -179,10 +191,16 @@ export const TonConnectTransactionModal = ({
 
   const walletAddress = transaction?.payload.from || activeWallet?.address;
 
+  const safeAreaTop =
+    platform === "android" || platform === "ios" ? { paddingTop: "calc(env(safe-area-inset-top))" } : {};
+
   return (
     <>
       <Drawer height="full" isOpen={isOpen} onClose={() => onClose(undefined, !!errors.length)}>
-        <div className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4">
+        <div
+          style={safeAreaTop}
+          className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4"
+        >
           <div className="mt-16 flex w-full flex-col items-center justify-center">
             <div className="border-accent bg-tonconnect-app-logo-light dark:bg-tonconnect-app-logo-dark shadow-tonconnect-app-logo-light dark:shadow-tonconnect-app-logo-dark rounded-3xl border-4">
               <img

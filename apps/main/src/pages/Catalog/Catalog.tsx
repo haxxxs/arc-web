@@ -1,8 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { openTelegramLink } from "@telegram-apps/sdk-react";
-import { useAtomValue } from "jotai";
 import { useQueryState } from "nuqs";
 
 import { useApps } from "@arc/shared/api/catalog/useApps";
@@ -11,10 +9,10 @@ import { useTopApps } from "@arc/shared/api/catalog/useTopApps";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { MainPage } from "@arc/ui/features/catalog/main-page";
 
-import { isTmaEnvironmentAtom } from "@/atoms/ui";
-import { CatalogRoute } from "@/constants/routes";
-import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
+import { CatalogRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
+import { useCatalogScrollPosition } from "@/hooks/useCatalogScrollPosition";
 
 const categories = [
   { label: "MAIN.TOP", value: "Top" },
@@ -23,7 +21,10 @@ const categories = [
 
 export const Catalog: React.FC = () => {
   const navigate = useNavigate();
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
+  const lp = usePlatformFeature();
+  const { openLink } = lp;
+
+  // const isTma = lp.usePlatformData().platform === "tma";
 
   const { saveScrollPosition, shouldPreventScrollToTop } = useCatalogScrollPosition();
 
@@ -45,12 +46,20 @@ export const Catalog: React.FC = () => {
     enabled: activeCategory === "Categories",
   });
 
+  useEffect(() => {
+    console.log(data);
+  }, [data]);
+
   const { data: topApps, isLoading: isTopAppsLoading } = useTopApps();
 
   const handleAppClick = useCallback(
-    (gameId: string) => {
+    (gameId: string, slug?: string) => {
       saveScrollPosition();
-      navigate(`${CatalogRoute.index}/${gameId}`);
+      if (slug) {
+        navigate(`${CatalogRoute.index}/${slug}`);
+      } else {
+        navigate(`${CatalogRoute.index}/${gameId}`);
+      }
     },
     [navigate, saveScrollPosition],
   );
@@ -63,16 +72,16 @@ export const Catalog: React.FC = () => {
     [navigate, saveScrollPosition],
   );
 
-  const handleAdClick = useCallback(
-    (url: string) => {
-      if (isTma) {
-        openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
-    },
-    [isTma],
-  );
+  // const handleAdClick = useCallback(
+  //   (url: string) => {
+  //     if (isTma) {
+  //       lp.openLink(url);
+  //     } else {
+  //       window.open(url, "_blank");
+  //     }
+  //   },
+  //   [isTma],
+  // );
 
   const handleSearchChange = useCallback(
     (value: string) => {
@@ -107,7 +116,7 @@ export const Catalog: React.FC = () => {
         searchValue={searchValue}
         tabs={categories}
         topApps={topApps?.items ?? []}
-        onAdClick={handleAdClick}
+        onAdClick={openLink}
         onAppClick={handleAppClick}
         onCategoryClick={handleCategoryClick}
         onSearchChange={handleSearchChange}

@@ -1,30 +1,63 @@
+/* eslint-disable react/jsx-sort-props */
+
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
-import { hapticFeedback, openTelegramLink } from "@telegram-apps/sdk-react";
+import { openTelegramLink } from "@telegram-apps/sdk-react";
 import { Address } from "@ton/core";
-import { useAtomValue, useSetAtom } from "jotai";
+import { useSetAtom } from "jotai";
 
 import { useTranslation } from "@arc/i18n";
 import { useSendTransaction, useTonWallet } from "@arc/sdk";
+import { useAllCommentsQuery } from "@arc/shared/api/catalog/useAllCommentsQuery";
 import { useApp } from "@arc/shared/api/catalog/useApp";
 import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTransactionMutation";
+import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
-import { isTmaEnvironmentAtom, showMenuAtom } from "@/atoms/ui";
+import { showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
+import { CatalogRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
+import { catalogCommentStateAtom } from "@/atoms/catalog";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");
-  const { id } = useParams();
+  const { id, slug } = useParams();
+  const navigate = useNavigate();
+  const { formatRelativeTime } = useFormatter();
+  const lp = usePlatformFeature();
 
-  const isTma = useAtomValue(isTmaEnvironmentAtom);
   const showMenu = useSetAtom(showMenuAtom);
+  const setCommentState = useSetAtom(catalogCommentStateAtom);
 
-  const { data, isLoading, isError } = useApp(id);
+  const platformData = lp.usePlatformData();
+  const telegramData = lp.useTelegramData();
+
+  const isTma = platformData.platform === "tma";
+  const telegramUserId = telegramData.initData?.user?.id;
+  const telegramUsername = telegramData.initData?.user?.username;
+  const telegramUserPhoto = telegramData.initData?.user?.photoUrl;
+
+  const { data, isLoading, isError } = useApp(
+    id || slug,
+    telegramUserId
+  );
+  const appId = data?.id || id;
+  const { data: commentData, refetch: refetchComments } = useAllCommentsQuery({
+    appId,
+    page: 1,
+    size: 20,
+  });
+
+  const myComment = commentData?.comments?.find(
+    (comment) => comment.tgName === telegramUsername,
+  );
+  const mostRecentComment = commentData?.comments?.[0];
+  const displayComment = myComment || mostRecentComment;
 
   const [isVoteModalOpen, setIsVoteModalOpen] = useState(false);
 
@@ -44,6 +77,27 @@ export const CatalogDetail: React.FC = () => {
       showMenu(true);
     };
   }, [showMenu, isVoteModalOpen]);
+
+  useEffect(() => {
+    if (data) {
+      setCommentState({
+        commentAlreadyLeaved: data?.commentAlreadyLeaved,
+      });
+    }
+    refetchComments();
+  }, [data, setCommentState, refetchComments]);
+
+  useEffect(() => {
+    refetchComments();
+
+    const intervalId = setInterval(() => {
+      if (myComment && !myComment.isVisible) {
+        refetchComments();
+      }
+    }, 10000);
+
+    return () => clearInterval(intervalId);
+  }, [refetchComments, myComment]);
 
   const appOpeningHandler = useCallback(
     (url: string, isTelegramHost: boolean = true) => {
@@ -114,7 +168,6 @@ export const CatalogDetail: React.FC = () => {
 
   const onCopyLink = () => {
     if (!data) return;
-    hapticFeedback.impactOccurred("light");
     try {
       const telegramLink = `https://t.me/architec_ton_bot/wallet?startapp=app=${data.id}`;
       const textarea = document.createElement("textarea");
@@ -136,18 +189,63 @@ export const CatalogDetail: React.FC = () => {
     }
   };
 
+  const handleSeeAllCommentsClick = useCallback(() => {
+    navigate(`/catalog/${appId}/comments`);
+  }, [appId, navigate]);
+
+  const handleNewCommentClick = useCallback(() => {
+    if (!appId) return;
+    if (data?.commentAlreadyLeaved && !myComment?.details) {
+      toast.error("You have already left a comment"); // TODO: i18n
+    } else {
+      const newCommentPath = CatalogRoute.newComment.replace(":id", appId);
+      navigate(newCommentPath);
+    }
+  }, [appId, navigate, data, myComment]);
+
+  const handleEditCommentClick = useCallback(() => {
+    if (!appId || !myComment) return;
+
+    setCommentState((prev) => ({
+      ...prev,
+      editComment: {
+        title: myComment.title,
+        text: myComment.text,
+      },
+    }));
+
+    const newCommentPath = CatalogRoute.newComment.replace(":id", appId);
+    navigate(newCommentPath);
+  }, [appId, navigate, myComment, setCommentState]);
+
   return (
     <>
       <ScrollToTopOnMount />
 
       <DetailPage
+        comment={displayComment}
+        commentImage={
+          <img
+            alt={displayComment?.tgName || telegramUsername}
+            className="h-8 w-8 rounded-full"
+            src={
+              displayComment?.tgName === telegramUsername
+                ? telegramUserPhoto
+                : undefined
+            }
+          />
+        }
         data={data}
         isError={isError}
         isLoading={isLoading}
         onCopyLink={onCopyLink}
         onDisabledRatingCategoryClick={onDisabledRatingCategoryClick}
+        onNewCommentClick={handleNewCommentClick}
+        onEditCommentClick={handleEditCommentClick}
         onResourceClick={appOpeningHandler}
         onVoteClick={onVoteClick}
+        onSeeAllCommentsClick={handleSeeAllCommentsClick}
+        formatRelativeTime={formatRelativeTime}
       />
 
       {data && (
@@ -161,7 +259,6 @@ export const CatalogDetail: React.FC = () => {
           onConfirm={onVoteConfirm}
         />
       )}
-
       {PincodeModalComponent}
     </>
   );

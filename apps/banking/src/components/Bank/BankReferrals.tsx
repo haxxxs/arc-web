@@ -20,8 +20,8 @@ export const BankReferrals: React.FC = () => {
 
   const handleCopyRefLink = () => {
     if (!refLink) return;
-    hapticFeedback.impactOccurred("light");
     try {
+      hapticFeedback.impactOccurred("light");
       const textarea = document.createElement("textarea");
       textarea.value = refLink;
       textarea.style.position = "fixed";
