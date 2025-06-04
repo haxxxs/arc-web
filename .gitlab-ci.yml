@@ -121,6 +121,46 @@ deploy_prod:
       - main
   when: manual
 
+build_docker_image_tma_dev:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:28.1.1-dind
+  environment:
+    name: arc-web-dev
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: tma
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - dev
+
+build_docker_image_web_dev:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:28.1.1-dind
+  environment:
+    name: arc-web-dev
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: web
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - dev
+
 build_docker_image_tma_stage:
   stage: build
   image: docker:28.1.1-dind
@@ -240,6 +280,7 @@ Deploy in kubernetes main prod env:
       --debug
   only:
     - main
+  when: manual
 
 Deploy in kubernetes banking prod env:
   stage: deploy
@@ -278,3 +319,4 @@ Deploy in kubernetes banking prod env:
       --debug
   only:
     - main
+  when: manual
