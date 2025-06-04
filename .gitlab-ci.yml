@@ -89,7 +89,6 @@ deploy_stage:
     refs:
       - stage
 
-
 deploy_prod:
   <<: *deploy_lifecycle
   tags:
