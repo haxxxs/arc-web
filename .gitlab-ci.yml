@@ -89,7 +89,6 @@ deploy_stage:
     refs:
       - stage
 
-
 deploy_prod:
   <<: *deploy_lifecycle
   tags:
@@ -99,7 +98,7 @@ deploy_prod:
   variables:
     TAG: $CI_COMMIT_SHORT_SHA
   environment:
-    name: arc-web-dev
+    name: arc-web-prod
   script: |
     echo "Deploying to dev server..."
     TEMPLATE=$(< env)
