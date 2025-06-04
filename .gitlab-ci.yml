@@ -89,6 +89,39 @@ deploy_stage:
     refs:
       - stage
 
+
+deploy_prod:
+  <<: *deploy_lifecycle
+  tags:
+    - docker
+  stage: deploy
+  image: bash:5.2.37
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+  environment:
+    name: arc-web-dev
+  script: |
+    echo "Deploying to dev server..."
+    TEMPLATE=$(< env)
+    eval "echo -e \"$TEMPLATE\"" > .env
+    cat .env
+    eval $(ssh-agent -s)
+    echo "$PROD_SERVER_SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    mkdir -p ~/.ssh
+    chmod 600 ~/.ssh
+    scp .env deployer@46.101.216.127:/srv/arc-web/.env
+    ssh -p22 deployer@46.101.216.127 << 'EOF'
+      cd /srv/arc-web
+      git pull origin main
+      docker compose -f docker-compose.yml pull
+      docker compose -f docker-compose.yml down
+      docker compose -f docker-compose.yml up -d
+    EOF
+  only:
+    refs:
+      - main
+  when: manual
+
 build_docker_image_tma_stage:
   stage: build
   image: docker:28.1.1-dind
@@ -108,8 +141,6 @@ build_docker_image_tma_stage:
     - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
     - docker push ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA || exit 1
   only:
-    - main
-    - dev
     - stage
 
 build_docker_image_web_stage:
@@ -129,9 +160,49 @@ build_docker_image_web_stage:
     - echo "Pushing Docker image for web branch..."
     - docker push ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA || exit 1
   only:
-    - main
-    - dev
     - stage
+
+
+build_docker_image_web_prod:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:28.1.1-dind
+  environment:
+    name: arc-web-prod
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: web
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-web-main-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
+
+
+build_docker_image_tma_prod:
+  stage: build
+  image: docker:28.1.1-dind
+  # services:
+  #   - docker:28.1.1-dind
+  environment:
+    name: arc-web-prod
+  variables:
+    TAG: $CI_COMMIT_SHORT_SHA
+    VITE_PLATFORM: tma
+  script:
+    - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+    - echo "Building Docker image for web branch..."
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA -f Docker-main .
+    - docker build  --build-arg VITE_ARCHITECTON_API_URL=$VITE_ARCHITECTON_API_URL --build-arg VITE_CATALOG_API_URL=$VITE_CATALOG_API_URL --build-arg VITE_ARCHITECTON_P2P_API_URL=$VITE_ARCHITECTON_P2P_API_URL --build-arg VITE_PLATFORM=$VITE_PLATFORM --build-arg VITE_ARCHITECTON_API=$VITE_ARCHITECTON_API --build-arg VITE_DEDUST_API_URL=$VITE_DEDUST_API_URL -t ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA -f Docker-banking .
+    - echo "Pushing Docker image for web branch..."
+    - docker push ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA || exit 1
+    - docker push ${DOCKER_IMAGE}:arc-tma-banking-$CI_COMMIT_SHORT_SHA || exit 1
+  only:
+    - main
 
 Deploy in kubernetes main prod env:
   stage: deploy
