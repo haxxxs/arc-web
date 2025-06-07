@@ -85,17 +85,27 @@ export const TonConnectTransactionModal = ({
 
     if (
       transaction.payload.messages.some(
-        (message) =>
-          !message.address ||
-          !isValidAddress(message.address) ||
-          Address.isRaw(message.address) ||
-          !message.amount ||
-          typeof message.amount !== "string" ||
-          (message.payload && !isValidBoc(message.payload)) ||
-          (message.stateInit && !isValidBoc(message.stateInit)),
+        (message, idx) => {
+          const invalid =
+            !message.address ||
+            !isValidAddress(message.address) ||
+            Address.isRaw(message.address) ||
+            !message.amount ||
+            typeof message.amount !== "string" ||
+            (message.payload && !isValidBoc(message.payload)) ||
+            (message.stateInit && !isValidBoc(message.stateInit));
+          if (invalid) {
+            console.log("[TonConnectTransactionModal] Invalid message:", { idx, message });
+          } else {
+            console.log("[TonConnectTransactionModal] Valid message:", { idx, message });
+          }
+          return invalid;
+        }
       )
     ) {
       errorsAcc.push(t("TONCONNECT.MESSAGES_HAS_INVALID_DATA"));
+      console.log("errorsAcc", errorsAcc);
+      console.log("transaction.payload.messages", transaction.payload.messages);
     }
 
     if (transaction.payload.network !== "-239") {
@@ -198,8 +208,8 @@ export const TonConnectTransactionModal = ({
     <>
       <Drawer height="full" isOpen={isOpen} onClose={() => onClose(undefined, !!errors.length)}>
         <div
-          style={safeAreaTop}
           className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4"
+          style={safeAreaTop}
         >
           <div className="mt-16 flex w-full flex-col items-center justify-center">
             <div className="border-accent bg-tonconnect-app-logo-light dark:bg-tonconnect-app-logo-dark shadow-tonconnect-app-logo-light dark:shadow-tonconnect-app-logo-dark rounded-3xl border-4">
