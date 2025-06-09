@@ -16,6 +16,7 @@ import { type VoteTransactionResponse } from "@arc/shared/api/catalog/useVoteTra
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { DetailPage } from "@arc/ui/features/catalog/detail-page";
 
+import { catalogCommentStateAtom } from "@/atoms/catalog";
 import { showMenuAtom } from "@/atoms/ui";
 import { usePincodeModal } from "@/components/Pincode/usePincodeModal";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";

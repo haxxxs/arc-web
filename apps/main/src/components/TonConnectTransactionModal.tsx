@@ -85,17 +85,27 @@ export const TonConnectTransactionModal = ({
 
     if (
       transaction.payload.messages.some(
-        (message) =>
-          !message.address ||
-          !isValidAddress(message.address) ||
-          Address.isRaw(message.address) ||
-          !message.amount ||
-          typeof message.amount !== "string" ||
-          (message.payload && !isValidBoc(message.payload)) ||
-          (message.stateInit && !isValidBoc(message.stateInit)),
+        (message, idx) => {
+          const invalid =
+            !message.address ||
+            !isValidAddress(message.address) ||
+            Address.isRaw(message.address) ||
+            !message.amount ||
+            typeof message.amount !== "string" ||
+            (message.payload && !isValidBoc(message.payload)) ||
+            (message.stateInit && !isValidBoc(message.stateInit));
+          if (invalid) {
+            console.log("[TonConnectTransactionModal] Invalid message:", { idx, message });
+          } else {
+            console.log("[TonConnectTransactionModal] Valid message:", { idx, message });
+          }
+          return invalid;
+        }
       )
     ) {
       errorsAcc.push(t("TONCONNECT.MESSAGES_HAS_INVALID_DATA"));
+      console.log("errorsAcc", errorsAcc);
+      console.log("transaction.payload.messages", transaction.payload.messages);
     }
 
     if (transaction.payload.network !== "-239") {

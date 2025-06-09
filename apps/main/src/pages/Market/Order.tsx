@@ -10,6 +10,7 @@ import { type DeDustAsset, useAssetsList } from "@arc/shared/api/deDust/useAsset
 import { useExecuteOrderMutation } from "@arc/shared/api/market/useExecuteOrderMutation";
 import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { formatFromNano } from "@arc/shared/utils/format";
 import { OrderPage } from "@arc/ui/features/market/order-page";
 import { KeySquareIcon } from "@arc/ui/icons/key-square";
 
