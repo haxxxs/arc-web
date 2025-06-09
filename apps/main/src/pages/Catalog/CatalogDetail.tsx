@@ -23,7 +23,6 @@ import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
 import { VoteModal } from "@/components/VoteModal/VoteModal";
 import { CatalogRoute } from "@/constants/routes";
 import { usePlatformFeature } from "@/hooks/platform";
-import { catalogCommentStateAtom } from "@/atoms/catalog";
 
 export const CatalogDetail: React.FC = () => {
   const { t } = useTranslation("catalog");

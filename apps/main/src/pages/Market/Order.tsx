@@ -18,7 +18,6 @@ import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute, MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
-import { formatFromNano } from "@arc/shared/utils/format";
 
 export const Order: React.FC = () => {
   const { t } = useTranslation("market");
