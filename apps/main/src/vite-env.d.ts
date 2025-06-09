@@ -9,6 +9,13 @@ interface ImportMetaEnv {
   readonly VITE_API_URL: string;
   readonly VITE_P2P_API_URL: string;
   readonly VITE_ARCNODE_URL: string;
+
+  // PLATFORM & CONFIGURATION
+  readonly VITE_PLATFORM: string;
+  readonly VITE_ARCHITECTON_API_URL: string;
+  readonly VITE_CATALOG_API_URL: string;
+  readonly VITE_ARCHITECTON_P2P_API_URL: string;
+  readonly VITE_DEDUST_API_URL: string;
 }
 
 interface ImportMeta {

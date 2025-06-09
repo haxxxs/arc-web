@@ -37,10 +37,13 @@ export const EnterAmount = ({ assetAddress, toAddress }: { assetAddress: string;
     return formatCurrency(Number(amount) * Number(assetPrice));
   }, [amount, asset?.asset.dex_price_usd, asset?.asset.third_party_price_usd, formatCurrency]);
 
-  const balance = useMemo(
-    () => Number(formatFromNano(balanceInNano, asset?.asset.decimals)),
-    [balanceInNano, asset?.asset.decimals, formatFromNano],
-  );
+  const balance = useMemo(() => {
+    if (!balanceInNano || balanceInNano === "0") return 0;
+    const formattedValue = formatFromNano(balanceInNano, asset?.asset.decimals);
+    if (formattedValue === "N/A") return 0;
+    const formattedBalance = Number(formattedValue);
+    return Number.isNaN(formattedBalance) ? 0 : formattedBalance;
+  }, [balanceInNano, asset?.asset.decimals, formatFromNano]);
 
   const isEnoughBalance = useMemo(() => balance >= Number(amount), [balance, amount]);
 

@@ -208,8 +208,8 @@ export const TonConnectTransactionModal = ({
     <>
       <Drawer height="full" isOpen={isOpen} onClose={() => onClose(undefined, !!errors.length)}>
         <div
-          className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4"
           style={safeAreaTop}
+          className="flex h-full flex-col items-center bg-[url('/images/connect-bg.svg')] bg-contain bg-[0px_-47px] bg-no-repeat p-4"
         >
           <div className="mt-16 flex w-full flex-col items-center justify-center">
             <div className="border-accent bg-tonconnect-app-logo-light dark:bg-tonconnect-app-logo-dark shadow-tonconnect-app-logo-light dark:shadow-tonconnect-app-logo-dark rounded-3xl border-4">

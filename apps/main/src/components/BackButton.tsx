@@ -102,10 +102,10 @@ const BackButtonCapacitor = () => {
   const safeAreaTop =
     platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios"
       ? {
-          paddingTop: "calc(env(safe-area-inset-top)",
-          height: "calc(env(safe-area-inset-top) + 3rem)",
-          alignItems: "flex-end",
-        }
+        paddingTop: "calc(env(safe-area-inset-top)",
+        height: "calc(env(safe-area-inset-top) + 3rem)",
+        alignItems: "flex-end",
+      }
       : {};
 
   if (platform.usePlatformData().platform === "android" || platform.usePlatformData().platform === "ios") {

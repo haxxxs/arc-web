@@ -136,17 +136,43 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
         {orders?.pages.map((page, idx) => (
           <React.Fragment key={page?.page || idx}>
             {page?.items.map((order) => (
-              <List key={order.uuid} className="mb-3">
+              <List key={order.uuid} className="mb-3" onClick={() => onOrderClick(order)}>
                 <div className="flex flex-wrap items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
                   <div className="relative h-[54px] w-[54px]">
-                    <AssetIcon
-                      className="h-12 w-12 rounded-full"
-                      image={order.fromAsset?.meta?.image || order.fromAsset?.meta?.imageData}
-                    />
-                    <AssetIcon
-                      className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
-                      image={order.toAsset?.meta?.image || order.toAsset?.meta?.imageData}
-                    />
+                    {(() => {
+                      const hasNft = order.fromAsset.type === "nft" || order.toAsset.type === "nft";
+
+                      if (hasNft) {
+                        const nftAsset = order.fromAsset.type === "nft" ? order.fromAsset : order.toAsset;
+                        const otherAsset = order.fromAsset.type === "nft" ? order.toAsset : order.fromAsset;
+
+                        return (
+                          <>
+                            <AssetIcon
+                              className="h-12 w-12 rounded-full"
+                              image={nftAsset?.meta?.image || nftAsset?.meta?.imageData}
+                            />
+                            <AssetIcon
+                              className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
+                              image={otherAsset?.meta?.image || otherAsset?.meta?.imageData}
+                            />
+                          </>
+                        );
+                      } else {
+                        return (
+                          <>
+                            <AssetIcon
+                              className="h-12 w-12 rounded-full"
+                              image={order.fromAsset?.meta?.image || order.fromAsset?.meta?.imageData}
+                            />
+                            <AssetIcon
+                              className="border-background-secondary absolute bottom-0 right-0 h-5 w-5 rounded-full border-2 border-solid"
+                              image={order.toAsset?.meta?.image || order.toAsset?.meta?.imageData}
+                            />
+                          </>
+                        );
+                      }
+                    })()}
                   </div>
 
                   <div className="flex grow flex-col">
@@ -177,14 +203,14 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
                     type="button"
                     onClick={() => onOrderClick(order)}
                   >
-                    {mode === "buy" ? t("ORDERS_LIST.SWAP") : t("ORDERS_LIST.SELL")}
+                    {t("ORDERS_LIST.SWAP")}
                   </button>
                 </div>
 
                 <div className="flex flex-col px-4 py-3 text-base">
                   <div className="flex items-center">
                     <div className="text-text-secondary w-2/5">
-                      {mode === "buy" ? t("ORDERS_LIST.SELLER") : t("ORDERS_LIST.BUYER")}
+                      {t("ORDERS_LIST.SELLER")}
                     </div>
                     <div>{order?.userUsername}</div>
                   </div>
