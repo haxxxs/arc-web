@@ -33,8 +33,11 @@ export const useWalletAssets = () => {
             );
             const amountInDollars = Number(balanceInUnits) * Number(assetPrice);
 
-            return {
-              address: assetQuery.data.asset.contract_address,
+            const assetInfo = {
+              address:
+                assetsData?.[index]?.asset.type === "jetton"
+                  ? assetsData?.[index]?.asset.address
+                  : assetQuery.data.asset.contract_address,
               balance: balanceInUnits,
               decimals: assetQuery.data.asset.decimals,
               name: assetQuery.data.asset.display_name,
@@ -45,6 +48,8 @@ export const useWalletAssets = () => {
               verified: assetsData?.[index]?.verified,
               amountInDollars,
             };
+
+            return assetInfo;
           }
 
           return null;

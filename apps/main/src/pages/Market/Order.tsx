@@ -6,9 +6,9 @@ import { useSetAtom } from "jotai";
 
 import { Trans, useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
-import { DeDustAsset, useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
+import { type DeDustAsset, useAssetsList } from "@arc/shared/api/deDust/useAssetsList";
 import { useExecuteOrderMutation } from "@arc/shared/api/market/useExecuteOrderMutation";
-import { NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
+import { BNK_JETTON_ADDRESS, NATIVE_TON_ADDRESS } from "@arc/shared/constants/tokens";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { formatFromNano } from "@arc/shared/utils/format";
 import { OrderPage } from "@arc/ui/features/market/order-page";
@@ -37,16 +37,16 @@ export const Order: React.FC = () => {
   const hasEnoughBalance = useMemo(() => {
     if (!mainAssets || !activeWallet || !order) return false;
 
-    const assetAddress = order.toAsset.type === "ton" ? NATIVE_TON_ADDRESS : order.toAsset.meta?.address;
+    const assetAddress = order.fromAsset.type === "ton" ? NATIVE_TON_ADDRESS : order.fromAsset.meta?.address;
 
     const userAsset = mainAssets.find(
-      (asset: DeDustAsset) => asset.asset.type === "native" || asset.asset.address === assetAddress,
+      (asset: DeDustAsset) => order.fromAsset.type === "ton" ? NATIVE_TON_ADDRESS : asset.asset.address === assetAddress,
     );
     if (!userAsset) return false;
 
-    const requiredAmount = parseFloat(order.toValue.toString() || "0");
-    const formattedAmount = formatFromNano(userAsset.balance);
-    const availableAmount = formattedAmount === "N/A" ? 0 : formattedAmount;
+    const requiredAmount = parseFloat(order.fromValue.toString() || "0");
+    const formattedAmount = order.fromAsset.meta?.address === BNK_JETTON_ADDRESS ? userAsset.balance : formatFromNano(userAsset.balance, 9);
+    const availableAmount = formattedAmount === "N/A" ? 0 : Number(formattedAmount);
 
     return availableAmount >= requiredAmount;
   }, [mainAssets, activeWallet, order]);
@@ -116,6 +116,7 @@ export const Order: React.FC = () => {
   if (!order || !mode) {
     return null;
   }
+
 
   return (
     <ShowMainButton disabled={!hasEnoughBalance} title={t("CONFIRM")} onClick={onConfirmClick}>

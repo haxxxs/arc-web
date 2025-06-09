@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 
-import { hapticFeedback } from "@telegram-apps/sdk-react";
 import { useSetAtom } from "jotai/react";
 
 import { useTranslation } from "@arc/i18n";
@@ -25,13 +24,25 @@ export const BankReferrals: React.FC = () => {
   const refLink = `https://t.me/architec_ton_bot/wallet?startapp=ref=${activeWallet?.address}`;
 
   const handleCopyRefLink = () => {
-    hapticFeedback.impactOccurred("light");
-    const promise = navigator.clipboard.writeText(refLink);
-    toast.promise(promise, {
-      loading: t("UI.COPYING"),
-      success: t("UI.SUCCESSFULLY_COPIED"),
-      error: t("UI.FAILED_TO_COPY"),
-    });
+    if (!refLink) return;
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = refLink;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        toast.success(t("UI.SUCCESSFULLY_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
   };
 
   useEffect(() => {
