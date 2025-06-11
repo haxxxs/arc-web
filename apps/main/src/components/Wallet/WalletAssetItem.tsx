@@ -94,7 +94,7 @@ export const AssetItem = memo(({ type, address, nanoBalance, filterValue, isVeri
       rightBottomText={`$ ${fullPriceUsd}`}
       rightTopText={<p className="font-medium">{amount}</p>}
       withSeparator
-      onClick={() => navigate(`${AppRoute.send}?assetAddress=${type === "native" ? NATIVE_TON_ADDRESS : address}`)}
+      onClick={() => navigate(`${AppRoute.send}?assetAddress=${encodeURIComponent(type === "native" ? NATIVE_TON_ADDRESS : address)}`)}
     />
   );
 });
