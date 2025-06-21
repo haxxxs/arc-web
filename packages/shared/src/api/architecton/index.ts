@@ -8,7 +8,7 @@ export const ARCHITECTON_API_URL =
   "https://stage.architecton.site";
 
 const axiosInstance = axios.create({
-  baseURL: `${ARCHITECTON_API_URL}`,
+  baseURL: `${ARCHITECTON_API_URL}/api/v2/wallet`,
   headers: {
     "Content-Type": "application/json",
   },
