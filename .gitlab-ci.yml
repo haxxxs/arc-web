@@ -12,6 +12,7 @@ include:
   - project: devops/modules/regular-modules/connection
     file: connect_to_cluster_secure.yaml
     ref: main
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
 
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
@@ -26,6 +27,13 @@ variables:
     - mkdir -p ~/.ssh
     - eval $(ssh-agent -s)
     - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+
+
+
+container_scanning:
+  variables:
+    CS_IMAGE: ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA
+
 
 deploy_dev:
   <<: *deploy_lifecycle
