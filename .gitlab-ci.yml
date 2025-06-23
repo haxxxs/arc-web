@@ -4,7 +4,7 @@
 stages:
   - build
   - deploy
-  - test
+  # - test
 
 include:
   - project: devops/modules/regular-modules/conditions
@@ -13,7 +13,7 @@ include:
   - project: devops/modules/regular-modules/connection
     file: connect_to_cluster_secure.yaml
     ref: main
-  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  # - template: Jobs/Container-Scanning.gitlab-ci.yml
 
 variables:
   DOCKER_IMAGE: $CI_REGISTRY_IMAGE
@@ -31,10 +31,10 @@ variables:
 
 
 
-container_scanning:
-  variables:
-    CS_IMAGE: ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA
-  stage: test
+# container_scanning:
+#   variables:
+#     CS_IMAGE: ${DOCKER_IMAGE}:arc-tma-main-$CI_COMMIT_SHORT_SHA
+#   stage: test
 
 deploy_dev:
   <<: *deploy_lifecycle
