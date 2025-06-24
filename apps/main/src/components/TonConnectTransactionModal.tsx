@@ -90,7 +90,10 @@ export const TonConnectTransactionModal = ({
           !isValidAddress(message.address) ||
           Address.isRaw(message.address) ||
           !message.amount ||
-          typeof message.amount !== "string" ||
+          (
+            typeof message.amount !== "string" &&
+            typeof message.amount !== "number"
+          ) ||
           (message.payload && !isValidBoc(message.payload)) ||
           (message.stateInit && !isValidBoc(message.stateInit)),
       )
