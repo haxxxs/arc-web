@@ -193,6 +193,8 @@
     "USER_ID_NOT_FOUND": "User ID not found. Please try again.",
     "FAILED_GET_RATE": "Failed to get current rate. Please try again.",
     "FAILED_CREATE_ORDER": "Failed to create order. Please try again.",
+    "WALLET_NOT_CONNECTED": "To buy bonuses, you need to connect your wallet. Go to settings and connect your wallet.",
+    "RECIPIENT_REQUIRED": "Please specify the recipient's username",
     "BUY_FOR_MYSELF": "Donate myself",
     "BUY_TG_STARS": "Donate to the Project",
     "CHOOSE_QUANTITY": "Choose quantity of Donation Bonus",

@@ -1,13 +1,14 @@
 import type { CreateStarsOrderResponse } from "@arc/shared/api/architecton/useCreateStarsOrder";
 import type { StarsPack } from "@arc/shared/api/architecton/useStarsPacks";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import toast from "react-hot-toast";
 
 import { useSetAtom } from "jotai";
 
 import { usePlatformFeature } from "@/hooks/platform";
 import { useTranslation } from "@arc/i18n";
+import { useTonWallet } from "@arc/sdk";
 import { useCreateStarsOrder } from "@arc/shared/api/architecton/useCreateStarsOrder";
 import { useStarsCurrencyRate } from "@arc/shared/api/architecton/useStarsCurrencyRate";
 import { useStarsPacks } from "@arc/shared/api/architecton/useStarsPacks";
@@ -19,7 +20,7 @@ import { StarsIcon } from "@arc/ui/icons/telegram-stars";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton/ShowMainButton";
 
-import { RecipientInput } from "./RecipientInput";
+import { RecipientInput, type RecipientInputRef } from "./RecipientInput";
 import { StarsAmountInput } from "./StarsAmountInput";
 
 const MINIMUM_STARS_AMOUNT = 50;
@@ -38,6 +39,8 @@ export const BuyStarsPage = () => {
   const userId = lp.useTelegramData().initData?.user?.id ?? 0;
   const username = lp.useTelegramData().initData?.user?.username ?? "";
 
+  const activeWallet = useTonWallet();
+
   const createOrder = useCreateStarsOrder();
   const starsRate = useStarsCurrencyRate();
   const starsPacks = useStarsPacks();
@@ -47,6 +50,9 @@ export const BuyStarsPage = () => {
   const [selectedPackage, setSelectedPackage] = useState<StarsPackageWithPrice | null>(null);
   const [customAmount, setCustomAmount] = useState("");
   const [showExtendedPackages, setShowExtendedPackages] = useState(false);
+  const [recipientError, setRecipientError] = useState(false);
+
+  const recipientInputRef = useRef<RecipientInputRef>(null);
 
   const packages = useMemo<StarsPackageWithPrice[]>(() => {
     if (!starsPacks.data || !starsRate.data) return [];
@@ -64,17 +70,6 @@ export const BuyStarsPage = () => {
     [packages, standardPackages, showExtendedPackages],
   );
 
-  // const arcPayOpeningHandler = useCallback(
-  //   (url: string, isTelegramHost = true) => {
-  //     if (isTma && isTelegramHost) {
-  //       openTelegramLink(url);
-  //     } else {
-  //       window.open(url, "_blank", "noopener,noreferrer");
-  //     }
-  //   },
-  //   [isTma],
-  // );
-
   const handleRefreshRate = useCallback(async () => {
     if (starsRate.isRefetching) return;
 
@@ -88,6 +83,17 @@ export const BuyStarsPage = () => {
 
   const handleBuyClick = useCallback(async () => {
     try {
+      if (!activeWallet) {
+        toast.error(t("STARS.WALLET_NOT_CONNECTED"));
+        return;
+      }
+
+      if (!recipient.trim()) {
+        setRecipientError(true);
+        recipientInputRef.current?.focus();
+        return;
+      }
+
       const amount = selectedPackage?.amount || Number(customAmount);
 
       if (!selectedPackage && (Number.isNaN(amount) || amount < MINIMUM_STARS_AMOUNT)) {
@@ -126,15 +132,23 @@ export const BuyStarsPage = () => {
       toast.error(t("STARS.FAILED_CREATE_ORDER"));
     }
   }, [
+    activeWallet,
     selectedPackage,
     customAmount,
+    recipient,
     userId,
     starsRate.data,
-    recipient,
     createOrder,
     openLink,
     t,
   ]);
+
+  const handleRecipientChange = useCallback((value: string) => {
+    setRecipient(value);
+    if (recipientError && value.trim()) {
+      setRecipientError(false);
+    }
+  }, [recipientError]);
 
   const handleBuyForMyself = useCallback(() => {
     if (username) {
@@ -151,11 +165,9 @@ export const BuyStarsPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isButtonDisabled = !recipient || (!selectedPackage && !customAmount);
 
   return (
     <ShowMainButton
-      disabled={isButtonDisabled}
       loading={createOrder.isPending}
       title={t("STARS.BUY")}
       onClick={handleBuyClick}
@@ -167,11 +179,12 @@ export const BuyStarsPage = () => {
 
             <div className="space-y-6">
               <RecipientInput
+                ref={recipientInputRef}
                 username={lp.useTelegramData().initData?.user?.username}
                 userPhotoUrl={lp.useTelegramData().initData?.user?.photoUrl}
                 value={recipient}
                 onBuyForMyself={handleBuyForMyself}
-                onChange={setRecipient}
+                onChange={handleRecipientChange}
               />
 
               <div>
