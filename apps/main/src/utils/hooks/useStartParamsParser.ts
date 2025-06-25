@@ -73,6 +73,12 @@ export const useStartParamsParser = (lp: TelegramData) => {
       return;
     }
 
+    if (startParamsString.startsWith(StartParamsCodes.OPEN_ORDER)) {
+      const orderId = startParamsString.slice(StartParamsCodes.OPEN_ORDER.length + 1); // order=
+      navigate(`${AppRoute.market}/orders/${orderId}`);
+      return;
+    }
+
     if (startParamsString.startsWith(StartParamsCodes.OPEN_CATEGORY_WITH_SORT)) {
       // TODO: Implement open category with sort
       return;

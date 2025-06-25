@@ -25,6 +25,7 @@ interface MainPageProps {
   onHistoryChange: (k: "active" | "history") => void;
   onUUIDCopy: (uuid: string) => void;
   onOrderCancel: (uuid: string) => void;
+  onOrderShare?: (uuid: string) => void;
   ordersListType: DropdownFilterKeyType;
   orders: MyOrder[];
   isLoading: boolean;
@@ -45,6 +46,7 @@ export const MainPage: React.FC<MainPageProps> = ({
   onHistoryChange,
   onUUIDCopy,
   onOrderCancel,
+  onOrderShare,
   ordersListType,
   orders,
   isLoading,
@@ -129,7 +131,7 @@ export const MainPage: React.FC<MainPageProps> = ({
 
         {!!orders?.length &&
           orders.map((order) => (
-            <OrderCard key={order.uuid} order={order} onCancel={onOrderCancel} onUUIDCopy={onUUIDCopy} />
+            <OrderCard key={order.uuid} order={order} onCancel={onOrderCancel} onShare={onOrderShare} onUUIDCopy={onUUIDCopy} />
           ))}
       </section>
     </>

@@ -67,6 +67,7 @@ export interface CreateOrderRequestQuery {
   toAsset: CreateOrderAsset;
   fromValue: number;
   toValue: number;
+  hidden?: boolean;
 }
 
 export interface OrderTxParams {
