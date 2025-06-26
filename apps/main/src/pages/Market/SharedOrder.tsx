@@ -18,6 +18,7 @@ import { KeySquareIcon } from "@arc/ui/icons/key-square";
 import { showMenuAtom } from "@/atoms/ui";
 import { ShowMainButton } from "@/components/MainButton";
 import { AppRoute, MarketRoute } from "@/constants/routes";
+import { usePlatformFeature } from "@/hooks/platform";
 import { useTransaction } from "@/hooks/useTransaction";
 import { useOrderShareLink } from "@/utils/generateOrderShareLink";
 
@@ -30,11 +31,19 @@ export const SharedOrder: React.FC = () => {
   const { formatTokenValue } = useFormatter();
   const activeWallet = useTonWallet();
   const { generateOrderLink } = useOrderShareLink();
+  const { useTelegramData } = usePlatformFeature();
+  const telegramData = useTelegramData();
+  const currentUsername = telegramData.initData?.user?.username;
 
   const { data: order } = useOrderByUuid(orderId || null);
   const { data: mainAssets } = useAssetsList(activeWallet?.address);
   const { sendTransaction, PincodeModalComponent } = useTransaction();
   const { mutateAsync: executeOrder } = useExecuteOrderMutation();
+
+  const isOwner = useMemo(() => {
+    if (!order || !currentUsername) return false;
+    return order.userUsername === currentUsername;
+  }, [order, currentUsername]);
 
   const hasEnoughBalance = useMemo(() => {
     if (!mainAssets || !activeWallet || !order) return false;
@@ -143,7 +152,6 @@ export const SharedOrder: React.FC = () => {
     return null;
   }
 
-  const { isOwner } = order;
   const canExecute = !isOwner && activeWallet && hasEnoughBalance;
 
   const displayOrder = {
