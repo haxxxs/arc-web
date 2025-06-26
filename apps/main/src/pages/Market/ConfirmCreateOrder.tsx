@@ -1,7 +1,7 @@
 import type { AssetType } from "@/components/Market/useAssetsModal";
 import type { CreateOrderRequestQuery, MarketModeType } from "@arc/shared/api/market/useMyOrders";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
@@ -29,6 +29,8 @@ export const ConfirmCreateOrder: React.FC = () => {
   const navigate = useNavigate();
   const showMenu = useSetAtom(showMenuAtom);
   const { formatTokenValue } = useFormatter();
+
+  const [isHiddenOrder, setIsHiddenOrder] = useState(false);
 
   const [firstAssetAddress] = useQueryState("firstAssetAddress", {
     parse: (value) => (isValidAddress(value) ? value : null),
@@ -94,6 +96,7 @@ export const ConfirmCreateOrder: React.FC = () => {
       toAsset: { type: secondAssetType, address: secondAssetAddress },
       fromValue: Number(firstAssetAmount),
       toValue: Number(secondAssetAmount),
+      hidden: isHiddenOrder,
     };
 
     const orderPromise = confirmOrder(createOrderBody);
@@ -124,10 +127,12 @@ export const ConfirmCreateOrder: React.FC = () => {
           firstAsset={firstAsset}
           firstAssetAmount={formatTokenValue(Number(firstAssetAmount))}
           //
+          isHiddenOrder={isHiddenOrder}
           orderExpiredTime={ORDER_EXPIRED_TIME}
           //
           secondAsset={secondAsset}
           secondAssetAmount={formatTokenValue(Number(secondAssetAmount))}
+          onHiddenOrderChange={setIsHiddenOrder}
         />
       </ShowMainButton>
 

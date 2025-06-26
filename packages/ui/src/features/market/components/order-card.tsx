@@ -7,7 +7,6 @@ import React, { useMemo } from "react";
 
 import { useTranslation } from "@arc/i18n";
 
-import { CopyIcon } from "@/assets/icons/copy";
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { Box } from "@/features/market/components/box";
@@ -16,20 +15,27 @@ import { Image } from "@/primitives/image";
 
 import { OrderStatus } from "../types";
 import { StatusLabel } from "./order-status-label";
+import { CopyIcon } from "@/assets/icons/copy";
 
 interface OrderCardProps {
   order: MyOrder;
   onCancel: (uuid: string) => void;
   onUUIDCopy: (uuid: string) => void;
+  onShare?: (uuid: string) => void;
 }
 
-export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy }) => {
+export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCopy, onShare }) => {
   const { t } = useTranslation("market");
   const { time, timerData } = useOrderCancelCountdown(order.remainingTime);
 
   const onOrderCancel: MouseEventHandler<HTMLButtonElement> = (e) => {
     e.stopPropagation();
     onCancel(order.uuid);
+  };
+
+  const onOrderShare: MouseEventHandler<HTMLDivElement> = (e) => {
+    e.stopPropagation();
+    onShare?.(order.uuid);
   };
 
   const partialUUID = useMemo(
@@ -44,9 +50,14 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
             <div>{t("ORDER.TITLE")}</div>
             <div className="text-text w-auto text-nowrap">{`#${partialUUID}`}</div>
-            <div role="presentation" onClick={() => onUUIDCopy(order.uuid)}>
+            {/* <div role="presentation" onClick={() => onUUIDCopy(order.uuid)}>
               <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
-            </div>
+            </div> */}
+            {onShare && (
+              <div role="presentation" onClick={onOrderShare}>
+                <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
+              </div>
+            )}
           </div>
           <div>
             <StatusLabel isLocked={time > 0} order={order} timerData={timerData} onCancel={onOrderCancel} />

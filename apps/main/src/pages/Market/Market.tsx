@@ -18,6 +18,7 @@ import { ORDER_EXPIRED_TIME } from "@/constants/market";
 import { MarketRoute } from "@/constants/routes";
 import { useTransaction } from "@/hooks/useTransaction";
 import { usePlatformFeature } from "@/hooks/platform";
+import { useOrderShareLink } from "@/utils/generateOrderShareLink";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
@@ -37,6 +38,8 @@ export const Market: React.FC = () => {
 
   const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType, activeWallet?.address);
   const { mutateAsync: sendOrderCancelRequest } = useCancelOrderMutation();
+
+  const { generateOrderLink } = useOrderShareLink();
 
   const handleCopyAddress = useCallback((uuid: string) => {
     if (!uuid) return;
@@ -61,6 +64,30 @@ export const Market: React.FC = () => {
   },
     [t],
   );
+
+  const handleShareOrder = useCallback((uuid: string) => {
+    if (!uuid) return;
+    const orderUrl = generateOrderLink(uuid);
+
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = orderUrl;
+      textarea.style.position = "fixed";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const success = document.execCommand("copy");
+      document.body.removeChild(textarea);
+
+      if (success) {
+        toast.success(t("ORDER.ORDER_LINK_COPIED"));
+      } else {
+        toast.error(t("UI.FAILED_TO_COPY"));
+      }
+    } catch (err) {
+      toast.error(t("UI.FAILED_TO_COPY"));
+    }
+  }, [generateOrderLink, t]);
 
   // const onSupportLinkClick = useCallback(() => {
   //   if (isTma) {
@@ -135,6 +162,7 @@ export const Market: React.FC = () => {
         onHistoryChange={onHistoryChange}
         onOrderCancel={onOrderCancel}
         onOrderCreate={() => navigate(MarketRoute.create)}
+        onOrderShare={handleShareOrder}
         onSellClick={() => navigate(MarketRoute.create)}
         onSupportLinkClick={openLink}
         onUUIDCopy={handleCopyAddress}
