@@ -15,7 +15,7 @@ import { Image } from "@/primitives/image";
 
 import { OrderStatus } from "../types";
 import { StatusLabel } from "./order-status-label";
-import { CopyIcon } from "@/assets/icons/copy";
+import { ExportIcon } from "@/assets/icons/export";
 
 interface OrderCardProps {
   order: MyOrder;
@@ -50,18 +50,17 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           <div className="text-text-secondary flex items-center justify-start gap-1 text-base">
             <div>{t("ORDER.TITLE")}</div>
             <div className="text-text w-auto text-nowrap">{`#${partialUUID}`}</div>
-            {/* <div role="presentation" onClick={() => onUUIDCopy(order.uuid)}>
-              <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
-            </div> */}
             {onShare && (
               <div role="presentation" onClick={onOrderShare}>
-                <CopyIcon bold className="stroke-accent ml-1 h-4 w-4 fill-none" />
+                <ExportIcon className="fill-accent h-4 w-4" />
               </div>
             )}
+
           </div>
           <div>
             <StatusLabel isLocked={time > 0} order={order} timerData={timerData} onCancel={onOrderCancel} />
           </div>
+
         </div>
       </div>
       <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 dark:border-white/5">
@@ -86,7 +85,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
         </div>
       </div>
 
-      <div className="mb-3 flex w-full justify-between border-b border-black/5 p-3 pt-0 last:mb-0 last:border-b-0 last:pb-0 dark:border-white/5">
+      <div className="mb-3 flex w-full justify-between items-center border-b border-black/5 p-3 pt-0 last:mb-0 last:border-b-0 last:pb-0 dark:border-white/5">
         <div className="flex w-full flex-col gap-1 text-base">
           <OrderInfo
             label={t("ORDER.TYPE")}
@@ -95,6 +94,7 @@ export const OrderCard: React.FC<OrderCardProps> = ({ order, onCancel, onUUIDCop
           <OrderInfo label={t("ORDER.DATE")} value={order.date} />
           {order.status !== OrderStatus.ACTIVE && <OrderInfo label={t("ORDER.TIME")} value={order.time} />}
         </div>
+
       </div>
 
       {time > 0 && (
