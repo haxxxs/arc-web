@@ -1,24 +1,25 @@
-import type { MyOrder, MyOrdersStatusType } from "@arc/shared/api/market/useMyOrders";
+import type { MarketOrderDTO } from "@arc/ui/features/market/types";
 
 import React, { useCallback, useMemo } from "react";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-import { popup } from "@telegram-apps/sdk-react";
+import { Address } from "@ton/core";
 import { useQueryState } from "nuqs";
 
 import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
-import { useCancelOrderMutation } from "@arc/shared/api/market/useCancelOrderMutation";
-import { useMyOrders } from "@arc/shared/api/market/useMyOrders";
+import { type NFTMetaDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
+import { useAssets } from "@arc/shared/api/market/useAssets";
+import { useCombinedInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
+import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
-import { ORDER_EXPIRED_TIME } from "@/constants/market";
-import { MarketRoute } from "@/constants/routes";
-import { useTransaction } from "@/hooks/useTransaction";
+import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { MarketRoute, AppRoute } from "@/constants/routes";
+import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { usePlatformFeature } from "@/hooks/platform";
-import { useOrderShareLink } from "@/utils/generateOrderShareLink";
 
 export const Market: React.FC = () => {
   const { t } = useTranslation("market");
@@ -26,149 +27,190 @@ export const Market: React.FC = () => {
   const lp = usePlatformFeature();
   const { openLink } = lp;
 
-  const { formatDate, formatTime, formatTokenValue } = useFormatter();
+  const { formatTokenValue } = useFormatter();
   const activeWallet = useTonWallet();
 
-  const [ordersListType, setOrdersListType] = useQueryState<MyOrdersStatusType>("type", {
-    defaultValue: "active",
-    parse: (value) => value as MyOrdersStatusType,
+  const [fromAsset, setFromAsset] = useQueryState<string | null>("fromAsset", {
+    defaultValue: null,
+    parse: (value) => value || null,
   });
 
-  const { sendTransaction, PincodeModalComponent } = useTransaction();
+  const [toAsset, setToAsset] = useQueryState<string | null>("toAsset", {
+    defaultValue: null,
+    parse: (value) => value || null,
+  });
 
-  const { data: myOrders, isLoading, isPending } = useMyOrders(ordersListType, activeWallet?.address);
-  const { mutateAsync: sendOrderCancelRequest } = useCancelOrderMutation();
+  const [fromAmount, setfromAmount] = useQueryState("fromAmount", {
+    defaultValue: "",
+    throttleMs: 340,
+  });
 
-  const { generateOrderLink } = useOrderShareLink();
+  const [searchValue, setSearchValue] = useQueryState("search", {
+    defaultValue: "",
+    throttleMs: 340,
+  });
 
-  const handleCopyAddress = useCallback((uuid: string) => {
-    if (!uuid) return;
-    try {
-      const textarea = document.createElement("textarea");
-      textarea.value = uuid;
-      textarea.style.position = "fixed";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      const success = document.execCommand("copy");
-      document.body.removeChild(textarea);
+  const [assetTypeFilter, setAssetTypeFilter] = useQueryState<string>("assetType", {
+    defaultValue: "all",
+    parse: (value) => value || "all",
+  });
 
-      if (success) {
-        toast.success(t("UI.SUCCESSFULLY_COPIED"));
-      } else {
-        toast.error(t("UI.FAILED_TO_COPY"));
-      }
-    } catch (err) {
-      toast.error(t("UI.FAILED_TO_COPY"));
+  const debouncedSearchValue = useDebounce(searchValue, 1000);
+
+  const { data: marketSupportedAssets } = useAssets();
+
+  const {
+    data: marketOrders,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useCombinedInfinityOrders({
+    fromAsset,
+    toAsset,
+    fromAmount,
+    search: debouncedSearchValue,
+  });
+
+  const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
+
+  const { promptAsset, AssetsModalComponent } = useAssetsModal({
+    assetsAddresses: marketSupportedAssets?.assets.map((asset) => asset.meta?.address || "") || [],
+  });
+
+  const isNFTMeta = (meta: unknown): meta is NFTMetaDTO =>
+    typeof meta === "object" &&
+    meta !== null &&
+    "collection" in meta &&
+    typeof (meta as NFTMetaDTO).collection?.name === "string";
+
+  const getCollectionName = (order: MarketOrderDTO): string => {
+    if (order.fromAsset.type === "nft" && isNFTMeta(order.fromAsset.meta) && order.fromAsset.meta.collection?.name) {
+      return order.fromAsset.meta.collection.name;
     }
-  },
-    [t],
-  );
 
-  const handleShareOrder = useCallback((uuid: string) => {
-    if (!uuid) return;
-    const orderUrl = generateOrderLink(uuid);
-
-    try {
-      const textarea = document.createElement("textarea");
-      textarea.value = orderUrl;
-      textarea.style.position = "fixed";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      const success = document.execCommand("copy");
-      document.body.removeChild(textarea);
-
-      if (success) {
-        toast.success(t("ORDER.ORDER_LINK_COPIED"));
-      } else {
-        toast.error(t("UI.FAILED_TO_COPY"));
-      }
-    } catch (err) {
-      toast.error(t("UI.FAILED_TO_COPY"));
+    if (order.toAsset.type === "nft" && isNFTMeta(order.toAsset.meta) && order.toAsset.meta.collection?.name) {
+      return order.toAsset.meta.collection.name;
     }
-  }, [generateOrderLink, t]);
 
-  // const onSupportLinkClick = useCallback(() => {
-  //   if (isTma) {
-  //     // TODO: add support link env
-  //     openTelegramLink("https://t.me/architecton_support");
-  //   } else {
-  //     window.open("https://t.me/architecton_support", "__blank");
-  //   }
-  // }, [isTma]);
-
-  const onHistoryChange = (k: "active" | "history") => {
-    setOrdersListType(k);
+    return "";
   };
 
-  const sendCancelTransaction = useCallback(
-    async (uuid: string) => {
-      const tx = await sendOrderCancelRequest(uuid);
-      await sendTransaction(tx);
-    },
-    [sendOrderCancelRequest, sendTransaction],
-  );
+  const filteredMarketOrders = useMemo(() => {
+    if (!marketOrders || assetTypeFilter === "all") return marketOrders;
 
-  const onOrderCancel = useCallback(
-    (uuid: string) => {
-      popup
-        .open({
-          message: t("POPUP.CANCEL_MESSAGE"),
-          buttons: [{ type: "cancel" }, { type: "destructive", id: "confirm", text: t("POPUP.CONFIRM") }],
-        })
-        .then((buttonId) => {
-          if (buttonId === "confirm") {
-            sendCancelTransaction(uuid);
-          }
-        });
-    },
-    [sendCancelTransaction, t],
-  );
-
-  // TODO: remove this, refactor
-  const orders = useMemo(() => {
-    if (!isLoading && !isPending && !!myOrders?.items.length) {
-      return myOrders.items.map((currentOrder) => {
-        const createdAtDate = new Date(currentOrder.finishedAt || currentOrder.createdAt);
-        const timeDelta = Date.now() - createdAtDate.valueOf();
-        const fromValue = formatTokenValue(currentOrder.fromValue);
-        const toValue = formatTokenValue(currentOrder.toValue);
-        const order: MyOrder = {
-          ...currentOrder,
-          fromAsset: currentOrder.isOwner ? currentOrder.fromAsset : currentOrder.toAsset,
-          toAsset: currentOrder.isOwner ? currentOrder.toAsset : currentOrder.fromAsset,
-          formatedFromValue: currentOrder.isOwner ? fromValue : toValue,
-          formatedToValue: currentOrder.isOwner ? toValue : fromValue,
-          date: formatDate(createdAtDate, false, { year: "numeric" }),
-          time: formatTime(createdAtDate),
-          remainingTime: Math.floor((ORDER_EXPIRED_TIME - timeDelta) / 1000),
+    return {
+      ...marketOrders,
+      pages: marketOrders.pages.map(page => {
+        if (!page) return page;
+        return {
+          ...page,
+          items: page.items.filter(order => {
+            if (assetTypeFilter === "nft") {
+              return order.fromAsset.type === "nft" || order.toAsset.type === "nft";
+            }
+            if (assetTypeFilter === "jetton") {
+              return (order.fromAsset.type === "jetton" || order.fromAsset.type === "ton") && (order.toAsset.type === "jetton" || order.toAsset.type === "ton");
+            }
+            return true;
+          })
         };
-        return order;
+      })
+    };
+  }, [marketOrders, assetTypeFilter]);
+
+  const fromAssetData = fromAsset
+    ? marketSupportedAssets?.assets?.find((asset) =>
+      asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(fromAsset)) : undefined,
+    )
+    : undefined;
+
+  const toAssetData = toAsset
+    ? marketSupportedAssets?.assets?.find((asset) =>
+      asset.meta?.address ? Address.parse(asset.meta?.address).equals(Address.parse(toAsset)) : undefined,
+    )
+    : undefined;
+
+  const handleChangeAmount = useCallback(
+    (value: string) => {
+      setfromAmount(value);
+    },
+    [setfromAmount],
+  );
+
+  const handleSearchChange = useCallback(
+    (value: string) => {
+      setSearchValue(value);
+    },
+    [setSearchValue],
+  );
+
+  const handleAssetTypeFilterChange = useCallback(
+    (value: string) => {
+      setAssetTypeFilter(value);
+    },
+    [setAssetTypeFilter],
+  );
+
+  const handleMarketOrderClick = useCallback(
+    (order: MarketOrderDTO) => {
+      navigate(`${AppRoute.market}/orders/${order.uuid}`, {
+        state: {
+          mode: "combined",
+          order,
+        },
       });
-    }
-    return [];
-  }, [isLoading, isPending, myOrders?.items, formatTokenValue, formatDate, formatTime]);
+    },
+    [navigate],
+  );
+
+  const handleFromAssetClick = useCallback(async () => {
+    const asset = await promptAsset({ showResetButtonOverride: !!fromAsset });
+    setFromAsset(asset?.address || null);
+  }, [promptAsset, fromAsset]);
+
+  const handleToAssetClick = useCallback(async () => {
+    const asset = await promptAsset({ showResetButtonOverride: !!toAsset });
+    setToAsset(asset?.address || null);
+  }, [promptAsset, toAsset]);
+
+  const handleOrderInformationClick = useCallback(
+    (addr?: string) => {
+      if (!addr) {
+        toast.error(t("ERRORS.CANT_FETCH"));
+        return;
+      }
+      navigate(AppRoute.nfts + "/" + addr);
+    },
+    [navigate, t],
+  );
 
   return (
     <>
       <MainPage
-        isLoading={isLoading}
-        isPending={isPending}
+        assetTypeFilter={assetTypeFilter}
+        formatTokenValue={formatTokenValue}
+        fromAmount={fromAmount}
+        fromAsset={fromAssetData}
         isWalletConnected={!!activeWallet}
-        orders={orders}
-        ordersListType={ordersListType}
-        onBuyClick={() => navigate(`${MarketRoute.list}?mode=buy`)}
-        onHistoryChange={onHistoryChange}
-        onOrderCancel={onOrderCancel}
+        marketOrders={filteredMarketOrders}
+        marketOrdersLoaderComponent={LoaderComponent}
+        searchValue={searchValue}
+        toAsset={toAssetData}
+        onAssetTypeFilterChange={handleAssetTypeFilterChange}
+        onChangeAmountFilter={handleChangeAmount}
+        onFromAssetClick={handleFromAssetClick}
+        onGetCollectionName={getCollectionName}
+        onMarketOrderClick={handleMarketOrderClick}
+        onMyOrdersClick={() => navigate(MarketRoute.myOrders)}
         onOrderCreate={() => navigate(MarketRoute.create)}
-        onOrderShare={handleShareOrder}
+        onOrderInformationClick={handleOrderInformationClick}
+        onSearchChange={handleSearchChange}
         onSellClick={() => navigate(MarketRoute.create)}
         onSupportLinkClick={openLink}
-        onUUIDCopy={handleCopyAddress}
+        onToAssetClick={handleToAssetClick}
       />
 
-      {PincodeModalComponent}
+      {AssetsModalComponent}
     </>
   );
 };

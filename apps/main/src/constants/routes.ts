@@ -47,6 +47,7 @@ export const MarketRoute = {
   order: `${AppRoute.market}/orders/:orderId`,
   create: `${AppRoute.market}/create`,
   confirm: `${AppRoute.market}/create/confirm`,
+  myOrders: `${AppRoute.market}/my-orders`,
 } as const;
 
 export const SettingsRoute = {

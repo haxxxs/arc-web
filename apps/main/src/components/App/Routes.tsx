@@ -57,6 +57,7 @@ const appRoutes = {
   [MarketRoute.order]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.SharedOrder }))),
   [MarketRoute.create]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.CreateOrder }))),
   [MarketRoute.confirm]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.ConfirmCreateOrder }))),
+  [MarketRoute.myOrders]: React.lazy(() => import("@/pages/Market").then((module) => ({ default: module.MyOrders }))),
 
   [AppRoute.buyStars]: React.lazy(() => import("@/pages/Stars/BuyStars").then((module) => ({ default: module.BuyStarsPage }))),
   [AppRoute.congratulations]: React.lazy(() => import("@/pages/Stars/Congratulations").then((module) => ({ default: module.Congratulations }))),
