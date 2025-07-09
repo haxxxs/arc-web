@@ -28,7 +28,19 @@
     "NO_ORDERS_FOUND": "कोई ऑर्डर नहीं मिला",
     "NO_WALLET_CONNECTED": "ऑर्डर देखने के लिए कृपया वॉलेट बनाएं या आयात करें",
     "INFORMATION": "जानकारी",
-    "COLLECTION": "संग्रह"
+    "COLLECTION": "संग्रह",
+    "NFTS": "NFT",
+    "JETTON": "जेट्टन",
+    "JETTON_TRADES": "जेट्टन ट्रेड्स",
+    "NFT_TRADES": "NFT ट्रेड्स",
+    "TON_TO_JETTON": "TON → जेट्टन",
+    "JETTON_TO_TON": "जेट्टन → TON",
+    "JETTON_TO_JETTON": "जेट्टन → जेट्टन",
+    "NFT_TO_JETTON": "NFT → जेट्टन",
+    "NFT_TO_TON": "NFT → TON",
+    "TON_TO_NFT": "TON → NFT",
+    "JETTON_TO_NFT": "जेट्टन → NFT",
+    "FILTER_ORDERS": "ऑर्डर फ़िल्टर करें"
   },
 
   "CREATE_AD": "विज्ञापन बनाएं",

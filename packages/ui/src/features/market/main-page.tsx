@@ -3,18 +3,16 @@ import React from "react";
 import { useTranslation } from "@arc/i18n";
 
 import { AddIcon } from "@/assets/icons/add";
-import { ArrowRightIcon } from "@/assets/icons/arrow-right";
 import { ArrowUpIcon } from "@/assets/icons/arrow-up";
-import { MessageQuestionIcon } from "@/assets/icons/message-question";
 import { MinusIcon } from "@/assets/icons/minus";
 import { PlusIcon } from "@/assets/icons/plus";
 import { SearchNormalIcon } from "@/assets/icons/search-normal";
+import { FilterSquare } from "@/assets/icons/filter-square";
 import { JettonIcon } from "@/assets/icons/jetton";
 import { NftIcon } from "@/assets/icons/nft";
 import { Box } from "@/features/market/components/box";
 import { IconButton } from "@/primitives/icon-button";
 import { List } from "@/primitives/list";
-import { ListItem } from "@/primitives/list-item";
 import { TokenAmountInput } from "@/primitives/token-input";
 
 import { AssetIcon } from "./components/asset-icon";
@@ -45,6 +43,10 @@ interface MainPageProps {
   onGetCollectionName: (order: MarketOrderDTO) => string;
   assetTypeFilter?: string;
   onAssetTypeFilterChange?: (value: string) => void;
+  orderAssetTypesFilter?: string;
+  onOrderAssetTypesFilterChange?: (value: string) => void;
+  onPromptOrdersFilterModal?: () => void;
+  OrdersFilterModalComponent?: React.ReactNode;
 }
 
 export const MainPage: React.FC<MainPageProps> = ({
@@ -70,6 +72,10 @@ export const MainPage: React.FC<MainPageProps> = ({
   onGetCollectionName,
   assetTypeFilter = "all",
   onAssetTypeFilterChange,
+  orderAssetTypesFilter = "all",
+  onOrderAssetTypesFilterChange,
+  onPromptOrdersFilterModal,
+  OrdersFilterModalComponent,
 }) => {
   const { t } = useTranslation("market");
 
@@ -81,41 +87,47 @@ export const MainPage: React.FC<MainPageProps> = ({
 
   const [selectedAssetType, setSelectedAssetType] = React.useState(assetTypeFilter);
 
+  React.useEffect(() => {
+    setSelectedAssetType(assetTypeFilter);
+  }, [assetTypeFilter]);
+
   return (
     <>
       <section className="flex flex-col gap-2">
         <h1 className="text-title-1 text-text font-medium">{t("MAIN.TITLE")}</h1>
+      </section>
+
+      <section className="">
+        <div className="flex gap-2 mt-4">
+          <div
+            className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base flex-1"
+            role="presentation"
+          >
+            <SearchNormalIcon className="stroke-text-secondary h-6 w-6 shrink-0" />
+            <input
+              className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
+              placeholder={t("UI.SEARCH")}
+              value={searchValue}
+              onChange={(e) => onSearchChange(e.target.value)}
+            />
+          </div>
+
+          {onPromptOrdersFilterModal && (
+            <button
+              className="bg-background-secondary flex items-center justify-center rounded-2xl border-2 border-transparent p-1"
+              type="button"
+              onClick={onPromptOrdersFilterModal}
+            >
+              <FilterSquare className="stroke-text" />
+            </button>
+          )}
+        </div>
+
         <div className="flex flex-col">
           <Box className="flex w-full items-center justify-around gap-3">
             <IconButton disabled={!isWalletConnected} icon={AddIcon} label={t("MAIN.MY_ORDERS")} onClick={onMyOrdersClick} />
             <IconButton disabled={!isWalletConnected} icon={ArrowUpIcon} label={t("MAIN.CREATE_ORDER")} onClick={onSellClick} />
           </Box>
-          <List className="my-2 w-full">
-            <ListItem
-              leftBottomText={t("MAIN.NEED_HELP")}
-              leftIcon={<MessageQuestionIcon className="stroke-accent" />}
-              leftIconClassName="self-start"
-              leftTopText={t("MAIN.NEED_HELP_ACTION")}
-              rightIcon={<ArrowRightIcon className="stroke-text fill-none opacity-35" />}
-              withSeparator
-              onClick={() => onSupportLinkClick("https://t.me/architecton_support")}
-            />
-          </List>
-        </div>
-      </section>
-
-      <section className="">
-        <div
-          className="bg-background-secondary focus-within:border-accent flex items-center gap-3 rounded-2xl border-2 border-transparent px-5 py-3.5 text-base mb-2"
-          role="presentation"
-        >
-          <SearchNormalIcon className="stroke-text-secondary h-6 w-6 shrink-0" />
-          <input
-            className="bg-background-secondary text-text placeholder:text-text-secondary mt-0.5 min-w-[2ch] grow outline-none"
-            placeholder={t("UI.SEARCH")}
-            value={searchValue}
-            onChange={(e) => onSearchChange(e.target.value)}
-          />
         </div>
 
         <div className="flex gap-2 overflow-auto mb-2">
@@ -137,31 +149,12 @@ export const MainPage: React.FC<MainPageProps> = ({
           </OrderFilter>
         </div>
 
-        {onAssetTypeFilterChange && (
-          <div className="flex gap-2 mb-2">
-            {assetTypeItems.map(({ value, label, icon: Icon }) => (
-              <button
-                key={value}
-                className={`rounded-xl px-4 font-medium py-2 text-[15px] flex items-center gap-2 ${selectedAssetType === value ? 'bg-accent' : 'bg-background-secondary'
-                  }`}
-                type="button"
-                onClick={() => {
-                  setSelectedAssetType(value);
-                  onAssetTypeFilterChange?.(value);
-                }}
-              >
-                {Icon && <Icon className="stroke-text" />}
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
 
         <div className="flex flex-col">
           {!marketOrders && <OrdersListSkeleton />}
 
           {marketOrders?.pages.map((page, idx) => (
-            <React.Fragment key={page?.page || idx}>
+            <React.Fragment key={`${page?.page || idx}-${orderAssetTypesFilter}`}>
               {page?.items.map((order) => (
                 <List key={order.uuid} className="mb-3" onClick={() => onMarketOrderClick(order)}>
                   <div className="flex flex-wrap items-center gap-3 border-b border-b-black/5 px-4 py-3 dark:border-b-white/5">
@@ -292,6 +285,7 @@ export const MainPage: React.FC<MainPageProps> = ({
           {MarketOrdersLoaderComponent}
         </div>
       </section>
+      {OrdersFilterModalComponent}
     </>
   );
 };

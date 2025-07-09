@@ -11,12 +11,14 @@ import { useTranslation } from "@arc/i18n";
 import { useTonWallet } from "@arc/sdk";
 import { type NFTMetaDTO } from "@arc/shared/api/architecton/useInfinityNFTs";
 import { useAssets } from "@arc/shared/api/market/useAssets";
-import { useCombinedInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
+import { useInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { OrderAssetTypes, type OrderAssetType } from "@arc/shared/constants/market";
 import { MainPage } from "@arc/ui/features/market/main-page";
 
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
+import { useOrdersFilterModal } from "@/components/FilterModal/useFilterModal";
 import { MarketRoute, AppRoute } from "@/constants/routes";
 import { useInfinityScroll } from "@/hooks/useInfinityScroll";
 import { usePlatformFeature } from "@/hooks/platform";
@@ -55,20 +57,52 @@ export const Market: React.FC = () => {
     parse: (value) => value || "all",
   });
 
+  const [orderAssetTypes, setOrderAssetTypes] = useQueryState<string>("orderAssetTypes", {
+    defaultValue: "all",
+    parse: (value) => value || "all",
+  });
+
   const debouncedSearchValue = useDebounce(searchValue, 1000);
 
   const { data: marketSupportedAssets } = useAssets();
+
+  const { promptOrdersFilterModal, OrdersFilterModalComponent } = useOrdersFilterModal(
+    orderAssetTypes,
+    setOrderAssetTypes
+  );
+
+  const assetsTypesFilter = useMemo((): OrderAssetType[] | undefined => {
+    if (orderAssetTypes === "all") return undefined;
+
+    const validTypes = [
+      OrderAssetTypes.JETTON_TO_JETTON,
+      OrderAssetTypes.TON_TO_JETTON,
+      OrderAssetTypes.JETTON_TO_TON,
+      OrderAssetTypes.NFT_TO_JETTON,
+      OrderAssetTypes.NFT_TO_TON,
+      OrderAssetTypes.TON_TO_NFT,
+      OrderAssetTypes.JETTON_TO_NFT,
+    ];
+
+    if (validTypes.includes(orderAssetTypes as OrderAssetType)) {
+      return [orderAssetTypes as OrderAssetType];
+    }
+
+    return undefined;
+  }, [orderAssetTypes]);
 
   const {
     data: marketOrders,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useCombinedInfinityOrders({
+  } = useInfinityOrders({
     fromAsset,
     toAsset,
     fromAmount,
     search: debouncedSearchValue,
+    assetsTypes: assetsTypesFilter,
+    orderType: "sell",
   });
 
   const { LoaderComponent } = useInfinityScroll({ fetchNextPage, hasNextPage, isFetchingNextPage });
@@ -94,29 +128,6 @@ export const Market: React.FC = () => {
 
     return "";
   };
-
-  const filteredMarketOrders = useMemo(() => {
-    if (!marketOrders || assetTypeFilter === "all") return marketOrders;
-
-    return {
-      ...marketOrders,
-      pages: marketOrders.pages.map(page => {
-        if (!page) return page;
-        return {
-          ...page,
-          items: page.items.filter(order => {
-            if (assetTypeFilter === "nft") {
-              return order.fromAsset.type === "nft" || order.toAsset.type === "nft";
-            }
-            if (assetTypeFilter === "jetton") {
-              return (order.fromAsset.type === "jetton" || order.fromAsset.type === "ton") && (order.toAsset.type === "jetton" || order.toAsset.type === "ton");
-            }
-            return true;
-          })
-        };
-      })
-    };
-  }, [marketOrders, assetTypeFilter]);
 
   const fromAssetData = fromAsset
     ? marketSupportedAssets?.assets?.find((asset) =>
@@ -149,6 +160,13 @@ export const Market: React.FC = () => {
       setAssetTypeFilter(value);
     },
     [setAssetTypeFilter],
+  );
+
+  const handleOrderAssetTypesFilterChange = useCallback(
+    (value: string) => {
+      setOrderAssetTypes(value);
+    },
+    [setOrderAssetTypes],
   );
 
   const handleMarketOrderClick = useCallback(
@@ -192,8 +210,10 @@ export const Market: React.FC = () => {
         fromAmount={fromAmount}
         fromAsset={fromAssetData}
         isWalletConnected={!!activeWallet}
-        marketOrders={filteredMarketOrders}
+        marketOrders={marketOrders}
         marketOrdersLoaderComponent={LoaderComponent}
+        orderAssetTypesFilter={orderAssetTypes}
+        OrdersFilterModalComponent={OrdersFilterModalComponent}
         searchValue={searchValue}
         toAsset={toAssetData}
         onAssetTypeFilterChange={handleAssetTypeFilterChange}
@@ -202,8 +222,10 @@ export const Market: React.FC = () => {
         onGetCollectionName={getCollectionName}
         onMarketOrderClick={handleMarketOrderClick}
         onMyOrdersClick={() => navigate(MarketRoute.myOrders)}
+        onOrderAssetTypesFilterChange={handleOrderAssetTypesFilterChange}
         onOrderCreate={() => navigate(MarketRoute.create)}
         onOrderInformationClick={handleOrderInformationClick}
+        onPromptOrdersFilterModal={promptOrdersFilterModal}
         onSearchChange={handleSearchChange}
         onSellClick={() => navigate(MarketRoute.create)}
         onSupportLinkClick={openLink}

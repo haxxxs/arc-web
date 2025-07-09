@@ -31,7 +31,17 @@
     "INFORMATION": "Информация",
     "COLLECTION": "Коллекция",
     "NFTS": "НФТ",
-    "JETTON": "Жетоны"
+    "JETTON": "Жетоны",
+    "JETTON_TRADES": "Сделки с жетонами",
+    "NFT_TRADES": "Сделки с НФТ",
+    "TON_TO_JETTON": "TON к Жетонам",
+    "JETTON_TO_TON": "Жетоны к TON",
+    "JETTON_TO_JETTON": "Жетоны к Жетонам",
+    "NFT_TO_JETTON": "НФТ к Жетонам",
+    "NFT_TO_TON": "НФТ к TON",
+    "TON_TO_NFT": "TON к НФТ",
+    "JETTON_TO_NFT": "Жетоны к НФТ",
+    "FILTER_ORDERS": "Фильтр ордеров"
   },
 
   "CREATE_AD": "Создать объявление",
@@ -81,6 +91,7 @@
     "SHARE": "Поделиться",
     "SHARE_ORDER": "Поделиться ордером",
     "ORDER_LINK_COPIED": "Ссылка на ордер скопирована",
+    "CLICK_FOR_DETAILS": "Нажмите для деталей",
     "ORDER_NOT_FOUND": "Ордер не найден",
     "HIDDEN_ORDER_DESCRIPTION": "Скрытый ордер не будет отображаться в общем списке, но будет доступен по прямой ссылке",
     "EXECUTE": {

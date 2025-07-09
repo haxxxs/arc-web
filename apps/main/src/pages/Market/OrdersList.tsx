@@ -13,6 +13,7 @@ import { useAssets } from "@arc/shared/api/market/useAssets";
 import { useCombinedInfinityOrders } from "@arc/shared/api/market/useInfinityOrders";
 import { useDebounce } from "@arc/shared/hooks/useDebounce";
 import { useFormatter } from "@arc/shared/hooks/useFormatter";
+import { OrderAssetTypes, type OrderAssetType } from "@arc/shared/constants/market";
 import { OrdersListPage } from "@arc/ui/features/market/orders-list-page";
 
 import { useAssetsModal } from "@/components/Market/useAssetsModal";
@@ -51,7 +52,30 @@ export const OrdersList = () => {
     parse: (value) => value || "all",
   });
 
+  const [orderAssetTypes, setOrderAssetTypes] = useQueryState<string>("orderAssetTypes", {
+    defaultValue: "all",
+    parse: (value) => value || "all",
+  });
+
   const debouncedSearchValue = useDebounce(searchValue, 1000);
+
+  const assetsTypesFilter = useMemo((): OrderAssetType[] | undefined => {
+    if (orderAssetTypes === "all") return undefined;
+
+    const typeMapping: Record<string, OrderAssetType[]> = {
+      "jetton-only": [OrderAssetTypes.JETTON_TO_JETTON, OrderAssetTypes.TON_TO_JETTON, OrderAssetTypes.JETTON_TO_TON],
+      "nft-only": [OrderAssetTypes.NFT_TO_JETTON, OrderAssetTypes.NFT_TO_TON, OrderAssetTypes.TON_TO_NFT, OrderAssetTypes.JETTON_TO_NFT],
+      "ton-to-jetton": [OrderAssetTypes.TON_TO_JETTON],
+      "jetton-to-ton": [OrderAssetTypes.JETTON_TO_TON],
+      "jetton-to-jetton": [OrderAssetTypes.JETTON_TO_JETTON],
+      "nft-to-jetton": [OrderAssetTypes.NFT_TO_JETTON],
+      "nft-to-ton": [OrderAssetTypes.NFT_TO_TON],
+      "ton-to-nft": [OrderAssetTypes.TON_TO_NFT],
+      "jetton-to-nft": [OrderAssetTypes.JETTON_TO_NFT],
+    };
+
+    return typeMapping[orderAssetTypes];
+  }, [orderAssetTypes]);
 
   const isNFTMeta = (meta: unknown): meta is NFTMetaDTO =>
     typeof meta === "object" &&
@@ -81,6 +105,7 @@ export const OrdersList = () => {
     toAsset,
     fromAmount,
     search: debouncedSearchValue,
+    assetsTypes: assetsTypesFilter,
   });
 
   const filteredOrders = useMemo(() => {
@@ -127,6 +152,13 @@ export const OrdersList = () => {
       setAssetTypeFilter(value);
     },
     [setAssetTypeFilter],
+  );
+
+  const handleOrderAssetTypesFilterChange = useCallback(
+    (value: string) => {
+      setOrderAssetTypes(value);
+    },
+    [setOrderAssetTypes],
   );
 
   const handleOrderClick = useCallback(
@@ -193,6 +225,7 @@ export const OrdersList = () => {
         fromAsset={fromAssetData}
         loaderComponent={LoaderComponent}
         mode="combined"
+        orderAssetTypesFilter={orderAssetTypes}
         orders={filteredOrders}
         searchValue={searchValue}
         toAsset={toAssetData}
@@ -200,6 +233,7 @@ export const OrdersList = () => {
         onChangeAmountFilter={handleChangeAmount}
         onFromAssetClick={handleFromAssetClick}
         onGetCollectionName={getCollectionName}
+        onOrderAssetTypesFilterChange={handleOrderAssetTypesFilterChange}
         onOrderClick={handleOrderClick}
         onOrderInformationClick={handleOrderInformationClick}
         onSearchChange={handleSearchChange}

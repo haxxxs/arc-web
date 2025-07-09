@@ -28,7 +28,19 @@
     "NO_ORDERS_FOUND": "No se encontraron órdenes",
     "NO_WALLET_CONNECTED": "Por favor, crea o importa una billetera para ver las órdenes",
     "INFORMATION": "Información",
-    "COLLECTION": "Colección"
+    "COLLECTION": "Colección",
+    "NFTS": "NFT",
+    "JETTON": "Jetton",
+    "JETTON_TRADES": "Intercambios de Jetton",
+    "NFT_TRADES": "Intercambios de NFT",
+    "TON_TO_JETTON": "TON → Jetton",
+    "JETTON_TO_TON": "Jetton → TON",
+    "JETTON_TO_JETTON": "Jetton → Jetton",
+    "NFT_TO_JETTON": "NFT → Jetton",
+    "NFT_TO_TON": "NFT → TON",
+    "TON_TO_NFT": "TON → NFT",
+    "JETTON_TO_NFT": "Jetton → NFT",
+    "FILTER_ORDERS": "Filtrar Órdenes"
   },
 
   "CREATE_AD": "Crear anuncio",

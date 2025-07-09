@@ -9,6 +9,7 @@ import { authTokenAtom } from "@/atoms/user";
 import { ORDERS_LIST_PAGE_SIZE } from "@/constants/market";
 import { NATIVE_TON_ADDRESS } from "@/constants/tokens";
 import { isSameAddress } from "@/utils/isSameAddress";
+import type { OrderAssetType } from "@/constants/market";
 
 import marketAxiosInstance from ".";
 
@@ -18,17 +19,19 @@ export const useInfinityOrders = ({
   toAsset = null,
   fromAmount = "",
   search = "",
+  assetsTypes = undefined,
 }: {
   orderType?: string;
   fromAsset?: string | null;
   toAsset?: string | null;
   fromAmount?: string;
   search?: string;
+  assetsTypes?: OrderAssetType[];
 }) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount, search],
+    queryKey: ["orders-list", authToken, orderType, fromAsset, toAsset, fromAmount, search, assetsTypes],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
@@ -41,6 +44,7 @@ export const useInfinityOrders = ({
           to_asset: isSameAddress(toAsset, NATIVE_TON_ADDRESS) ? "ton" : toAsset,
           from_amount: Number(fromAmount) ? fromAmount : undefined,
           search_text: search || undefined,
+          assets_types: assetsTypes && assetsTypes.length > 0 ? assetsTypes.join(',') : undefined,
           page: pageParam,
           size: ORDERS_LIST_PAGE_SIZE,
         },
@@ -87,16 +91,18 @@ export const useCombinedInfinityOrders = ({
   toAsset = null,
   fromAmount = "",
   search = "",
+  assetsTypes = undefined,
 }: {
   fromAsset?: string | null;
   toAsset?: string | null;
   fromAmount?: string;
   search?: string;
+  assetsTypes?: OrderAssetType[];
 }) => {
   const authToken = useAtomValue(authTokenAtom);
 
   return useInfiniteQuery<MarketOrdersDTO | undefined>({
-    queryKey: ["combined-orders-list", authToken, fromAsset, toAsset, fromAmount, search],
+    queryKey: ["combined-orders-list", authToken, fromAsset, toAsset, fromAmount, search, assetsTypes],
     queryFn: async ({ pageParam }) => {
       if (!authToken) {
         return;
@@ -110,6 +116,7 @@ export const useCombinedInfinityOrders = ({
             to_asset: isSameAddress(toAsset, NATIVE_TON_ADDRESS) ? "ton" : toAsset,
             from_amount: Number(fromAmount) ? fromAmount : undefined,
             search_text: search || undefined,
+            assets_types: assetsTypes && assetsTypes.length > 0 ? assetsTypes.join(',') : undefined,
             page: pageParam,
             size: ORDERS_LIST_PAGE_SIZE,
           },
@@ -121,6 +128,7 @@ export const useCombinedInfinityOrders = ({
             to_asset: isSameAddress(toAsset, NATIVE_TON_ADDRESS) ? "ton" : toAsset,
             from_amount: Number(fromAmount) ? fromAmount : undefined,
             search_text: search || undefined,
+            assets_types: assetsTypes && assetsTypes.length > 0 ? assetsTypes.join(',') : undefined,
             page: pageParam,
             size: ORDERS_LIST_PAGE_SIZE,
           },
@@ -130,10 +138,6 @@ export const useCombinedInfinityOrders = ({
       const buyOrders: MarketOrderDTO[] = buyResponse.data.items.map((order: MarketOrderDTO) => ({
         ...order,
         originalOrderType: "buy" as const,
-        fromAsset: order.toAsset,
-        toAsset: order.fromAsset,
-        fromValue: order.toValue,
-        toValue: order.fromValue,
       }));
 
       const sellOrders: MarketOrderDTO[] = sellResponse.data.items.map((order: MarketOrderDTO) => ({

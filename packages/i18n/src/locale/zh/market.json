@@ -28,7 +28,19 @@
     "NO_ORDERS_FOUND": "未找到订单",
     "NO_WALLET_CONNECTED": "请创建或导入钱包以查看订单",
     "INFORMATION": "信息",
-    "COLLECTION": "收藏"
+    "COLLECTION": "收藏",
+    "NFTS": "NFT",
+    "JETTON": "代币",
+    "JETTON_TRADES": "代币交易",
+    "NFT_TRADES": "NFT交易",
+    "TON_TO_JETTON": "TON → 代币",
+    "JETTON_TO_TON": "代币 → TON",
+    "JETTON_TO_JETTON": "代币 → 代币",
+    "NFT_TO_JETTON": "NFT → 代币",
+    "NFT_TO_TON": "NFT → TON",
+    "TON_TO_NFT": "TON → NFT",
+    "JETTON_TO_NFT": "代币 → NFT",
+    "FILTER_ORDERS": "筛选订单"
   },
 
   "CREATE_AD": "创建广告",

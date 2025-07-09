@@ -39,6 +39,8 @@ interface OrdersListPageProps {
 
   assetTypeFilter?: string;
   onAssetTypeFilterChange?: (value: string) => void;
+  orderAssetTypesFilter?: string;
+  onOrderAssetTypesFilterChange?: (value: string) => void;
 }
 
 export const OrdersListPage: React.FC<OrdersListPageProps> = ({
@@ -62,6 +64,8 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
 
   assetTypeFilter = "all",
   onAssetTypeFilterChange,
+  orderAssetTypesFilter = "all",
+  onOrderAssetTypesFilterChange,
 }) => {
   const { t } = useTranslation("market");
 
@@ -74,7 +78,21 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
     { label: t("ORDERS_LIST.NFTS"), value: "nft", icon: NftIcon },
   ];
 
+  const orderAssetTypeItems = [
+    { label: t("ORDERS_LIST.ALL"), value: "all" },
+    { label: t("ORDERS_LIST.JETTON_TRADES"), value: "jetton-only" },
+    { label: t("ORDERS_LIST.NFT_TRADES"), value: "nft-only" },
+    { label: t("ORDERS_LIST.TON_TO_JETTON"), value: "ton-to-jetton" },
+    { label: t("ORDERS_LIST.JETTON_TO_TON"), value: "jetton-to-ton" },
+    { label: t("ORDERS_LIST.JETTON_TO_JETTON"), value: "jetton-to-jetton" },
+    { label: t("ORDERS_LIST.NFT_TO_JETTON"), value: "nft-to-jetton" },
+    { label: t("ORDERS_LIST.NFT_TO_TON"), value: "nft-to-ton" },
+    { label: t("ORDERS_LIST.TON_TO_NFT"), value: "ton-to-nft" },
+    { label: t("ORDERS_LIST.JETTON_TO_NFT"), value: "jetton-to-nft" },
+  ];
+
   const [selectedAssetType, setSelectedAssetType] = React.useState(assetTypeFilter);
+  const [selectedOrderAssetType, setSelectedOrderAssetType] = React.useState(orderAssetTypesFilter);
 
   return (
     <div className="flex flex-col gap-2">
@@ -111,7 +129,7 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
       </div>
 
       {onAssetTypeFilterChange && (
-        <div className="flex gap-2">
+        <div className="flex gap-2 mb-2">
           {assetTypeItems.map(({ value, label, icon: Icon }) => (
             <button
               key={value}
@@ -124,6 +142,25 @@ export const OrdersListPage: React.FC<OrdersListPageProps> = ({
               }}
             >
               {Icon && <Icon className="stroke-text" />}
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {onOrderAssetTypesFilterChange && (
+        <div className="flex gap-2 mb-2 overflow-x-auto">
+          {orderAssetTypeItems.map(({ value, label }) => (
+            <button
+              key={value}
+              className={`rounded-xl px-3 font-medium py-2 text-[14px] whitespace-nowrap ${selectedOrderAssetType === value ? 'bg-accent text-white' : 'bg-background-secondary text-text'
+                }`}
+              type="button"
+              onClick={() => {
+                setSelectedOrderAssetType(value);
+                onOrderAssetTypesFilterChange?.(value);
+              }}
+            >
               {label}
             </button>
           ))}

@@ -32,7 +32,17 @@
     "COLLECTION": "Collection",
     "TOKENS": "Tokens",
     "NFTS": "NFT",
-    "JETTON": "Jetton"
+    "JETTON": "Jetton",
+    "JETTON_TRADES": "Jetton Trades",
+    "NFT_TRADES": "NFT Trades",
+    "TON_TO_JETTON": "TON to Jetton",
+    "JETTON_TO_TON": "Jetton to TON",
+    "JETTON_TO_JETTON": "Jetton to Jetton",
+    "NFT_TO_JETTON": "NFT to Jetton",
+    "NFT_TO_TON": "NFT to TON",
+    "TON_TO_NFT": "TON to NFT",
+    "JETTON_TO_NFT": "Jetton to NFT",
+    "FILTER_ORDERS": "Filter Orders"
   },
 
   "CREATE_AD": "Create Ad",
@@ -52,6 +62,39 @@
     "LOADING": "Generating transaction...",
     "SUCCESS": "Transaction successfully generated!",
     "ERROR": "Error, can't generate transaction"
+  },
+
+  "MODALS": {
+    "CHOOSE_TOKEN": "Choose Token",
+    "CHOOSE_NFT": "Choose NFT",
+    "CHOOSE_ASSET": "Choose Asset"
+  },
+
+  "NFT": {
+    "VERIFIED": "Verified"
+  },
+
+  "NOTIFICATION": {
+    "NOT_ENOUGH_BALANCE": "Not enough balance",
+    "TOO_MUCH_AMOUNT": "Too much amount",
+    "TOO_LOW_AMOUNT": "Too low amount"
+  },
+
+  "ERRORS": {
+    "NOT_ENOUGH_BALANCE": "You don't have enought {{symbol}} for transaction",
+    "LESS_THEN_MINIMAL": "From asset amount can't be less then {{value}} {{symbol}}",
+    "CANT_FETCH": "Can't fetch data"
+  },
+
+  "UI": {
+    "SEARCH": "Search assets and collections...",
+    "SET_AMOUNT": "Set amount",
+    "TRY_AGAIN": "Try again",
+    "CONTINUE": "Continue",
+    "CANCEL": "Cancel",
+    "RESET": "Reset",
+    "SUCCESSFULLY_COPIED": "Successfully copied!",
+    "FAILED_TO_COPY": "Failed to copy"
   },
 
   "ORDER": {
@@ -75,6 +118,7 @@
     "GIVEN_AMOUNT": "I will give",
     "TYPE": "Type",
     "DATE": "Date",
+    "CLICK_FOR_DETAILS": "Click for details",
     "TIME": "Time",
     "UNLOCK": "Unlock",
     "HIDDEN_ORDER": "Hidden Order",
